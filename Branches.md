@@ -3,7 +3,8 @@ This page is to help contributors understand which branch to work against.
 
 ## Short Story
 We don't use `master` as our default branch, instead it will be `release{N}`, e.g. `release1` or `release2`.
-If in doubt it's always safest to develop against the default release branch, i.e. create your activity branch of the default branch and raise your pull request against the default branch.
+
+If in doubt it's always safest to develop against the default release branch, i.e. create your activity branch off the default branch and raise your pull request against the default branch.
 
 Git/GitHub should handle a lot of this automagically for you.
 
