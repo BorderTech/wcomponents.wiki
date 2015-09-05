@@ -2,14 +2,14 @@
 This page is to help contributors understand which branch to work against.
 
 ## Short Story
-We don't use `master` as our default branch, instead it will be `release{N}`, e.g. `release1` or `release2`.
+We don't use `master` as our default branch, instead it will be `release{N}`, e.g. `release1`, `release2`, etc.
 
 If in doubt it's always safest to develop against the default release branch, i.e. create your activity branch off the default branch and raise your pull request against the default branch.
 
 Git/GitHub should handle a lot of this automagically for you.
 
 ## Release Branches
-Our branch model is designed to support development on parallel releases. For example we may have two "live" releases, `release1` an `release2`. In this example:
+Our branch model is designed to support development on parallel releases. For example we may have two "live" releases, `release1` and `release2`. In this example:
 
 * `release1` is bugfixes only
 * `release2` is active development
