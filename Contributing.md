@@ -13,3 +13,11 @@ We will not pull any changes unless these requirements are met.
 * Your change must be covered by unit tests.
 * The [CI build](https://travis-ci.org/BorderTech/wcomponents) must pass.
 * Your code must follow our coding conventions (TODO document these - for now use existing code as a guide)
+
+## Changelog
+In general changes will require a changelog entry (there will be exceptions, for example if you are reverting a previous change that had not yet been released).
+
+Please update the changelog and be sure to reference the issue number that the change closes.
+
+For example:
+`Fix WKittenLocator not finding tabbies (#999)`.
