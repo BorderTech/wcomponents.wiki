@@ -24,7 +24,7 @@ The internal configuration searches for property files in the working directory 
 
 ## Integrating WComponent configuration with your application's - the Config class
 
-The class au.gov.immi.sfp.ui.util.Config is used to read or modify the current configuration. One-off initialisation should be done as early as possible - before any WComponents are created. The easiest place to do this is in the static initializer of your WServlet class, as shown in the code below.
+The util.Config class is used to read or modify the current configuration. One-off initialisation should be done as early as possible - before any WComponents are created. The easiest place to do this is in the static initializer of your WServlet class, as shown in the code below.
 
     public class MyAppServlet extends WServlet
     {
@@ -46,7 +46,7 @@ WComponent configuration. An example implementation is shown below. It uses the 
     import org.apache.commons.configuration.Configuration;
     import org.apache.commons.configuration.MapConfiguration;
 
-    import au.gov.immi.sfp.ui.util.Config;
+    import com.github.bordertech.wcomponents.util.Config;
 
     public final class MyAppWComponentConfigBridge
     {
@@ -102,8 +102,8 @@ The factory parameters keys are all prefixed with "wcomponent.factory.impl.", wi
 of the key being the fully qualified name of the interface. The value of the
 parameter must be the fully qualified name of the implementing class. For
 example, to use the "com.myapp.MyLookupTable" implementation for the
-"au.gov.immi.sfp.ui.util.LookupTable" interface, you would set:
-`wcomponent.factory.impl.au.gov.immi.sfp.ui.util.LookupTable = com.myapp.MyLookupTable`.
+"com.github.bordertech.wcomponents.util.LookupTable" interface, you would set:
+`wcomponent.factory.impl.com.github.bordertech.wcomponents.util.LookupTable = com.myapp.MyLookupTable`.
 
 ## Complete list of configuration options
 
@@ -210,32 +210,27 @@ example, to use the "com.myapp.MyLookupTable" implementation for the
 </tr>
 <tr>
 <td> bordertech.wcomponents.wrongStep.redirect.url</td>
-	<td>The URL to redirect to when a step error occurs. The default behaviour is to ignore the request and notify the
-		application of the step error. Setting a URL will cause the user to be redirected to the provided URL.</td>
+	<td>The URL to redirect to when a step error occurs. The default behaviour is to ignore the request and notify the application of the step error. Setting a URL will cause the user to be redirected to the provided URL.</td>
 	<td>null</td>
 </tr>
 <tr>
-<td> bordertech.wcomponents.factory.impl.au.gov.immi.sfp.ui.util.LookupTable</td>
-	<td>Controls which lookup table is used. This must be set to the fully qualified name of a class which implements
-		the LookupTable interface.</td>
+<td>bordertech.wcomponents.factory.impl.com.github.wcomponents.util.LookupTable</td>
+	<td>Controls which lookup table is used. This must be set to the fully qualified name of a class which implements the LookupTable interface.</td>
 	<td>null</td>
 </tr>
 <tr>
-<td> bordertech.wcomponents.factory.impl.au.gov.immi.sfp.ui.web.FatalErrorPageFactory</td>
-	<td>Controls which FatalErrorFactory is used. This must be set to the fully qualified name of a class which
-		implements the FatalErrorPageFactory interface.</td>
-	<td>`The default error factory`</td>
+<td>bordertech.wcomponents.factory.impl.com.github.wcomponents.FatalErrorPageFactory</td>
+	<td>Controls which FatalErrorFactory is used. This must be set to the fully qualified name of a class which implements the FatalErrorPageFactory interface.</td>
+	<td>The default error factory</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.timoutWarning.timeoutPeriod</td>
-	<td>Sets the default TIMEOUT interval, being the time in  seconds before the application session will time out so
-		that the user may be warned when this is imminent. The default of 0 uses the http session timeout.</td>
+	<td>Sets the default TIMEOUT interval, being the time in  seconds before the application session will time out so that the user may be warned when this is imminent. The default of 0 uses the http session timeout.</td>
 	<td>0</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.timoutWarning.warningPeriod</td>
-	<td>Sets the default WARNING interval, being the time in seconds before a timeout period is reached in which
-		the user is warned that their session is about to timeout.</td>
+	<td>Sets the default WARNING interval, being the time in seconds before a timeout period is reached in which the user is warned that their session is about to timeout.</td>
 	<td>300</td>
 </tr>
 </tbody>
@@ -250,28 +245,22 @@ example, to use the "com.myapp.MyLookupTable" implementation for the
 <tbody>
 <tr>
 <td> bordertech.wcomponents.dataListCaching.enabled</td>
-	<td>Globally enables/disables client-side caching of data lists. Set this parameter to 'true' to enable client-side
-		caching.</td>
+	<td>Globally enables/disables client-side caching of data lists. Set this parameter to 'true' to enable client-side caching.</td>
 	<td>false</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.velocity.cacheTemplates.enabled</td>
-	<td>This flag controls whether velocity templates are cached. Setting the flag to 'false' disables template
-		caching.</td>
+	<td>This flag controls whether velocity templates are cached. Setting the flag to 'false' disables template caching.</td>
 	<td>true</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.whitespaceFilter.enabled</td>
-	<td>The white space filter removes HTML comments and redundant white space from the XML output. Setting this
-		parameter to 'false' will disable the filter. This is useful for development, as it makes the XML page source
-		easier to read.</td>
+	<td>The white space filter removes HTML comments and redundant white space from the XML output. Setting this parameter to 'false' will disable the filter. This is useful for development, as it makes the XML page source easier to read.</td>
 	<td>true</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.check.duplicate.ids.enabled</td>
-	<td>This flag controls if component ids should be   checked for duplicates. As verifying requires extra resources
-		and memory, this can be disabled if required. Projects are encouraged to at least have this set true in non
-		production environments.</td>
+	<td>This flag controls if component ids should be   checked for duplicates. As verifying requires extra resources and memory, this can be disabled if required. Projects are encouraged to at least have this set true in non production environments.</td>
 	<td>true</td>
 </tr>
 </tbody>
@@ -301,26 +290,22 @@ example, to use the "com.myapp.MyLookupTable" implementation for the
 </tr>
 <tr>
 <td> bordertech.wcomponents.developer.clusterEmulation.enabled</td>
-<td>Simulates what would happen if the UIContext was serialized due to clustering of servers. The UIContext is
-	serialized/deserialized after each request if this parameter is set to 'true'.</td>
+<td>Simulates what would happen if the UIContext was serialized due to clustering of servers. The UIContext is serialized/deserialized after each request if this parameter is set to 'true'.</td>
 <td>false</td>
 </tr>
 <tr>
-<td> bordertech.wcomponents.developer.errorHandling.enabled</td>
-<td>Set this to true to enable "developer friendly" errors (e.g. inclusion of stack-traces). This should not be turned
-	on in production environments.</td>
+<td>bordertech.wcomponents.developer.errorHandling.enabled</td>
+<td>Set this to true to enable "developer friendly" errors (e.g. inclusion of stack-traces). This should not be turned on in production environments.</td>
 <td>false</td>
 </tr>
 <tr>
-<td> bordertech.wcomponents.developer.UIContextDump.enabled</td>
-<td>Setting this flag to true will dump the UIContext contents to the log after each render. This can be useful when
-	trying to reduce application session memory usage.</td>
+<td>bordertech.wcomponents.developer.UIContextDump.enabled</td>
+<td>Setting this flag to true will dump the UIContext contents to the log after each render. This can be useful when trying to reduce application session memory usage.</td>
 <td>false</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.test.selenium.browsers</td>
-<td>If using the MultiBrowserRunner to run Selenium tests in multiple browsers, this parameter must be set to the
-	browsers to use.</td>
+<td>If using the MultiBrowserRunner to run Selenium tests in multiple browsers, this parameter must be set to the browsers to use.</td>
 <td>null</td>
 </tr>
 <tr>
@@ -330,14 +315,12 @@ example, to use the "com.myapp.MyLookupTable" implementation for the
 </tr>
 <tr>
 <td> bordertech.wcomponents.velocity.debugLayout</td>
-<td>If this flag is set to 'true', markers will be added to the XML output to indicate the start and end of velocity
-	templates.</td>
+<td>If this flag is set to 'true', markers will be added to the XML output to indicate the start and end of velocity templates.</td>
 <td>false</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.velocity.fileTemplatesDir</td>
-<td>If this setting is non-null, velocity templates will be loaded from the given directory. This is good for
-	developers, who can point into their source tree directly. Templates will not be cached in this case.</td>
+<td>If this setting is non-null, velocity templates will be loaded from the given directory. This is good for developers, who can point into their source tree directly. Templates will not be cached in this case.</td>
 <td>null</td>
 </tr>
 </tbody>
@@ -397,14 +380,12 @@ example, to use the "com.myapp.MyLookupTable" implementation for the
 </tr>
 <tr>
 <td> bordertech.wcomponents.lde.theme.dir</td>
-<td>This parameter allows developers to configure the LDE to use an external theme. It should be set to the filesystem
-	directory containing the theme.</td>
+<td>This parameter allows developers to configure the LDE to use an external theme. It should be set to the filesystem directory containing the theme.</td>
 <td>null</td>
 </tr>
 <tr>
 <td> bordertech.wcomponents.lde.webdocs.dir</td>
-<td>This parameter allows the developer to configure the LDE to use a different set of servlets (defined in a web.xml)
-	and additional static web content.</td>
+<td>This parameter allows the developer to configure the LDE to use a different set of servlets (defined in a web.xml) and additional static web content.</td>
 <td>null</td>
 </tr>
 <tr>
