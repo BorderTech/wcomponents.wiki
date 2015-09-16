@@ -10,7 +10,7 @@ We chose XML+XSLT over JSON+? because of the question mark - the browser ships w
 
 # Is XSLT Fast?
 XSLT is blazingly fast because:
-* The DOM is built and then updated - no additional repaints / reflows.
+* The DOM is built and then updated with no additional repaints or reflows.
 * The transformation engine is written in native code and does not need to be downloaded - it is part of the browser.
 
 # Can I do Server Side XSLT Instead?
