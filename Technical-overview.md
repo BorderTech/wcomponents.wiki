@@ -81,10 +81,7 @@ transformation in situations where it is not possible to serve XML content.
 
 The following diagram shows the high-level request/response sequence for a WComponents application.
 
-```
-TODO: insert figure here
-![ high level request/response cycle](./images/high_level_request_response.png)
-```
+![ high level request/response cycle](img/high_level_request_response.png)
 
 The sequence of events is as follows:
 
