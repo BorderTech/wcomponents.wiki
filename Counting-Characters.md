@@ -38,7 +38,7 @@ Let's ask a simple text editor how many characters there are, the image below sh
 
 ![Text editor reporting the sample text is actually 206 characters](img/atom.png)
 
-What the?!? The text editor says we have **206** characters long!
+What the?!? The text editor says we have **206** characters!
 
 ### The true character count
 In summary we have copied text from word and pasted into a web browser and a text editor. Each of these reports the following character counts:
