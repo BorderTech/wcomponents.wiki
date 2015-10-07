@@ -58,7 +58,7 @@ We can clearly see twenty rows of ten characters followed by one row of six = 20
 * Text Editor: 206 <- TRUTH
 
 ### What's Going On?
-In the scenario above MS Word and the Web Browser are counting newline characters differently.
+In the scenario above MS Word and the Web Browser are counting newline characters differently. Only the text editor is counting them for what they are.
 
 When you hit `Enter` in MS Word it adds two characters to create the newline, these are shown in the hex editor as `0D 0A`. In English `0D` is called `carriage return` and `0A` is called `line feed`.
 
