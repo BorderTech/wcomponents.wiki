@@ -63,3 +63,8 @@ In the scenario above MS Word and the Web Browser are counting newline character
 When you hit `Enter` in MS Word it adds two characters to create the newline, these are shown in the hex editor as `0D 0A`. In English `0D` is called `carriage return` and `0A` is called `line feed`.
 
 When counting characters MS Word is completely ignoring these character sequences while the web browser is counting them as if they were only one character. As we have proven above, both are wrong.
+
+## WComponents Character Count
+When the user submits a page with a textarea WComponents (server side) counts actual characters, in our example above this means we would count 206 characters.
+
+In some cases this can result in confusion when the user enters a value that does not exceed the maximum length as reported in the browser but is rejected as too long by WComponents on the server. The browser is lying to the user, WComponents is telling the truth.
