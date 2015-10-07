@@ -1,4 +1,5 @@
 # Counting Characters - It's harder than you think!
+This page discusses issues when counting the number of characters in user input.
 
 ## TextArea and MaxLength
 Modern browsers allow developers to restrict the maximum number of characters the user may enter into a [textarea] (http://www.w3.org/TR/html5/forms.html#attr-textarea-maxlength) by setting the `maxlength` attribute.
@@ -31,10 +32,10 @@ When we paste the above 200 characters into our simple HTML form and press the s
 
 ![HTML validation error reporting we have entered 203 characters](img/htmltest.png)
 
-According to the browser we have entered **203** characters, how can this be? MS Word wouldn't lie to us right? The browser wouldn't lie either right? But someone is clearly not telling the truth.
+According to the browser we have entered **203** characters, how can this be? MS Word wouldn't lie to us right? The browser wouldn't lie either right?
 
 ### The count according to Text Editors
-Let's ask a simple text editor how many characters there are, the image below shows the same text pasted into ATOM:
+Let's ask a simple text editor how many characters there are, the image below shows the same text pasted into [https://atom.io/](Atom):
 
 ![Text editor reporting the sample text is actually 206 characters](img/atom.png)
 
