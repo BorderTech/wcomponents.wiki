@@ -14,7 +14,7 @@ For example here is a simple HTML snippet which creates a form with a single tex
 
 The image below shows how this simple page looks when loaded in a web browser.
 
-![HTML textarea and submit button](../img/htmltest_empty.png)
+![HTML textarea and submit button](img/htmltest_empty.png)
 
 ## Client Side Issues
 A common scenario is for a user to copy text from another application into a textarea. In this example we'll assume the user wants to copy from Microsoft Word and paste into the textarea example above (with a limit of 200 characters).
@@ -22,21 +22,21 @@ A common scenario is for a user to copy text from another application into a tex
 ### The count according to MS Word
 The image below shows the MS Word document we are copying from.
 
-![Selected text in MS Word showing 200 characters are selected](../img/msword.png)
+![Selected text in MS Word showing 200 characters are selected](img/msword.png)
 
 Note that, according to MS Word, the selected text is exactly **200** characters long.
 
 ### The count according to Web Browsers
 When we paste the above 200 characters into our simple HTML form and press the submit button here is what we see:
 
-![HTML validation error reporting we have entered 203 characters](../img/htmltest.png)
+![HTML validation error reporting we have entered 203 characters](img/htmltest.png)
 
 According to the browser we have entered **203** characters, how can this be? MS Word wouldn't lie to us right? The browser wouldn't lie either right? But someone is clearly not telling the truth.
 
 ### The count according to Text Editors
 Let's ask a simple text editor how many charaters there are, the image below shows the same text pasted into ATOM:
 
-![Text editor reporting the sample text is actually 206 characters](../img/atom.png)
+![Text editor reporting the sample text is actually 206 characters](img/atom.png)
 
 What the?!? The text editor says we have **206** characters long!
 
@@ -49,7 +49,7 @@ In summary we have copied text from word and pasted into a web browser and a tex
 
 To find who is telling the truth we must examine the raw bytes that make up this text using a hex editor, shown below:
 
-![Hex editor proving the sample text is 206 characters](../img/hex.png)
+![Hex editor proving the sample text is 206 characters](img/hex.png)
 
 We can clearly see twenty rows of ten characters followed by one row of six = 206 characters.
 
