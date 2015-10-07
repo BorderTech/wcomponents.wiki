@@ -67,4 +67,4 @@ When counting characters MS Word is completely ignoring these character sequence
 ## WComponents Character Count
 When the user submits a page with a textarea WComponents (server side) counts actual characters, in our example above this means we would count 206 characters.
 
-In some cases this can result in confusion when the user enters a value that does not exceed the maximum length as reported in the browser but is rejected as too long by WComponents on the server. The browser is lying to the user, WComponents is telling the truth.
+In some cases this can result in confusion when the user enters a value that does not exceed the maximum length as reported in the browser but is rejected as too long by WComponents on the server. As discussed above, the browser is lying to the user, WComponents is telling the truth.
