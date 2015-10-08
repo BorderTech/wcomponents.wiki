@@ -35,7 +35,7 @@ When we paste the above 200 characters into our simple HTML form and press the s
 According to the browser we have entered **203** characters, how can this be? MS Word wouldn't lie to us right? The browser wouldn't lie either right?
 
 ### The count according to Text Editors
-Let's ask a simple text editor how many characters there are, the image below shows the same text pasted into [https://atom.io/](Atom):
+Let's ask a simple text editor how many characters there are, the image below shows the same text pasted into [Atom](https://atom.io/):
 
 ![Text editor reporting the sample text is actually 206 characters](img/atom.png)
 
