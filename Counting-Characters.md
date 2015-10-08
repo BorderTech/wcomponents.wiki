@@ -61,9 +61,16 @@ We can clearly see twenty rows of ten characters followed by one row of six = 20
 ### What's Going On?
 In the scenario above MS Word and the Web Browser are counting newline characters differently. Only the text editor is counting them for what they are.
 
-When you hit `Enter` in MS Word it adds two characters to create the newline, these are shown in the hex editor as `0D 0A`. In English `0D` is called `carriage return` and `0A` is called `line feed`.
+When you hit `Enter` in MS Word it adds two characters to create the newline, these are shown in the hex editor as `0D 0A`. In English `0D` is called `carriage return` and `0A` is called `line feed`, we can abbreviate this combination as `CRLF`.
 
 When counting characters MS Word is completely ignoring these character sequences while the web browser is counting them as if they were only one character. As we have proven above, both are wrong.
+
+### What about Unix Platforms?
+Unix, Linux and Mac OS X do not use `CRLF` to represent newline but instead simply use `LF` (long ago Mac used `CR`). Does this solve the problem? Unfortunately NO!
+
+Even if the user input uses `LF` for newlines the server will receive `CRLF` combinations. This is explained in the [HTML5 Spec](http://www.w3.org/TR/html5/forms.html#the-textarea-element):
+
+> Finally, there is the form submission value. It is normalized so that line breaks use U+000D CARRIAGE RETURN "CRLF" (U+000A) character pairs
 
 ## WComponents Character Count
 When the user submits a page with a textarea WComponents (server side) counts actual characters, in our example above this means we would count 206 characters.
