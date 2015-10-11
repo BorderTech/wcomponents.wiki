@@ -61,7 +61,7 @@ We can clearly see twenty rows of ten characters followed by one row of six = 20
 ### What's Going On?
 In the scenario above MS Word and the Web Browser are counting newline characters differently. Only the text editor is counting them for what they are.
 
-When you hit `Enter` in MS Word it adds two characters to create the newline, these are shown in the hex editor as `0D 0A`. In English `0D` is called `carriage return` and `0A` is called `line feed`, we can abbreviate this combination as `CRLF`.
+When you hit `Enter` in MS Word it adds two characters to create the newline, these are shown in the hex editor as `0D 0A`. In English `0D` is called "Carriage Return" (`CR`) and `0A` is called "Line Feed" (`LF`), we can abbreviate this combination as `CRLF`.
 
 When counting characters MS Word is completely ignoring these character sequences while the web browser is counting them as if they were only one character. As we have proven above, both are wrong.
 
