@@ -18,7 +18,7 @@ The image below shows how this simple page looks when loaded in a web browser.
 ![HTML textarea and submit button](img/htmltest_empty.png)
 
 ## Client Side Issues
-A common scenario is for a user to copy text from another application into a textarea. In this example we'll assume the user wants to copy from Microsoft Word and paste into the textarea example above (with a limit of 200 characters).
+A common scenario is for a user to copy text from another application into a textarea. For example assume the user wants to copy from Microsoft Word and paste into the textarea example above (with a limit of 200 characters).
 
 ### The count according to MS Word
 The image below shows the MS Word document we are copying from.
