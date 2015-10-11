@@ -42,7 +42,7 @@ Let's ask a simple text editor how many characters there are, the image below sh
 What the?!? The text editor says we have **206** characters!
 
 ### The true character count
-In summary we have copied text from word and pasted into a web browser and a text editor. Each of these reports the following character counts:
+In summary we have copied text from MS Word and pasted into a web browser and a text editor. Each of these reports the following character counts:
 
 * MS Word: 200
 * Web Browser: 203
