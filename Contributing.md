@@ -3,10 +3,15 @@ Contributions are welcome. Please use the standard [Fork and Pull](https://help.
 
 Note that your pull request will not be against `master` see [[Our Branches|Branches]].
 
-## Before You Start
-This is not a requirement but if you'd like to talk over your changes before going to the effort of doing the work then feel free to create an issue first.
+## Before you start
+If you'd like to talk over your changes before going to the effort of doing the work then feel free to create an issue first. Actually, this is _actively_ encouraged.
 
-## Mandatory Requirements
+### No back channels
+We want to be transparent and open so if you want to raise or discuss an issue, discuss a proposal, make random musings etc.
+please do it as a [GitHub issue](https://github.com/BorderTech/wcomponents/issues). No-one wants to have to copy information
+from an email, IM, SMS, external blog post or Post-it® note if it is pertinent to a change in the project.
+
+## Mandatory requirements
 We will not pull any changes unless these requirements are met.
 * Your change must make sense within a generic, abstract framework. Special cases and specific components should form part a higher layer, not the core framework itself. (TODO should we create another module for useful but not truly generic components?)
 * Your change must be covered by unit tests.
