@@ -4,12 +4,12 @@ Contributions are welcome. Please use the standard [Fork and Pull](https://help.
 Note that your pull request will not be against `master` see [[Our Branches|Branches]].
 
 ## Before you start
+We ask that you read our [[code of conduct|Code of Conduct]] before you do anything else.
+
 If you'd like to talk over your changes before going to the effort of doing the work then feel free to create an issue first. Actually, this is _actively_ encouraged.
 
 ### No back channels
-We want to be transparent and open so if you want to raise or discuss an issue, discuss a proposal, make random musings etc.
-please do it as a [GitHub issue](https://github.com/BorderTech/wcomponents/issues). No-one wants to have to copy information
-from an email, IM, SMS, external blog post or Post-it® note if it is pertinent to a change in the project.
+We want to be transparent and open so if you want to raise or discuss an issue, discuss a proposal, make random musings etc. please do it as a [GitHub issue](https://github.com/BorderTech/wcomponents/issues). No-one wants to have to copy information from an email, IM, SMS, external blog post or Post-it® note if it is pertinent to a change in the project.
 
 ## Mandatory requirements
 We will not pull any changes unless these requirements are met.
