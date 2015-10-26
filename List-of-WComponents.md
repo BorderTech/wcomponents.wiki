@@ -1,0 +1,106 @@
+The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is the start of a work in progress. Please feel free to help!
+
+## UI controls and features
+
+* [[WAbbrText]]
+* [[WAjaxControl]]
+* [[WAjaxPollingRegion]]
+* [[WApplication]]
+* [[WAudio]]
+* [[WButton]]
+* [[WCardManager]]
+* [[WCheckBox]]
+* [[WCheckBoxSelect]]
+* [[WCollapsible]]
+* [[WCollapsibleToggle]]
+* [[WColumn]] (see also [[WRow]])
+* [[WContainer]]
+* [[WContent]]
+* [[WDataRenderer]]
+* [[WDateField]]
+* [[WDecoratedLabel]]
+* [[WDefinitionList]]
+* [[WDialog]]
+* [[WDialogManager]]
+* [[WDropdown]]
+* [[WEmailField]]
+* [[WField]] (see also [[WFieldLayout]])
+* [[WFieldErrorIndicator]]
+* [[WFieldLayout]]
+* [[WFieldSet]]
+* [[WFieldWarningIndicator]]
+* [[WFileWidget]]
+* [[WHeading]]
+* [[WHiddenComment]]
+* [[WHorizontalRule]]
+* [[WImage]]
+* [[WInternalLink]]
+* [[WLabel]]
+* [[WLink]]
+* [[WList]]
+* [[WMenu]]
+* [[WMenuItem]] (see also [[WMenu]])
+* [[WMenuIemGroup]] (see also [[WMenu]])
+* [[WMessageBox]]
+* [[WMessages]]
+* [[WMultiDropdown]]
+* [[WMultiFileWidget]]
+* [[WMultiSelect]]
+* [[WMultiSelectPair]]
+* [[WMultiTextField]]
+* [[WNumberField]]
+* [[WPasswordField]]
+* [[WPanel]]
+* [[WPartialDateField]]
+* [[WPhoneNumberField]]
+* [[WPopup]]
+* [[WPrintButton]]
+* [[WProgressBar]]
+* [[WRadioButton]]
+* [[WRadioButtonSelect]]
+* [[WRow]] (see also [[WColumn]])
+* [[WSelectToggle]]
+* [[WSection]]
+* [[WSeparator]] (see also [[WMenu]] and [[WTabSet]])
+* [[WShuffler]]
+* [[WSingleSelect]]
+* [[WSkipLinks]]
+* [[WStyledText]]
+* [[WSubMenu]] (see also [[WMenu]])
+* [[WSubordinateControl]]
+* [[WTab]] (see also [[WTabSet]])
+* [[WTable]]
+* [[WTabSet]]
+* [[WText]]
+* [[WValidationErrors]]
+* [[WVideo]]
+* [[WWindow]]
+
+## Non-UI components
+
+These components are involved in server-side processing and data management. THey obviously have an impact on UI but are not directly responsible for UI controls or features.
+
+* [[BeanContainer]]
+* [[FatalErrorPage]]
+* [[ProfileContainer]]
+* [[WBeanComponent]]
+* [[WComponent]]
+* [[WComponentGroup]]
+* [[WRepeater]]
+
+## UI constructs which are not specific WComponents
+
+These UI constructs are XML entities which are parts of other WComponents.
+
+### [[WPanel]] layouts
+
+[[Panel]] may contain a generic [[Content]] element or exactly one of the following:
+
+* [[BorderLayout]]
+* [[ColumnLayout]] (see also [[WRow]] and [[WColumn]])
+* [[FlowLayout]]
+* [[GridLayout]]
+* [[ListLayout]] (see also [[WList]])
+
+
+(**to be continued**)
