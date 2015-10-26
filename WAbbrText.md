@@ -2,20 +2,20 @@ WAbbrText is a component used to create abbreviations and acronyms.
 
 ## HTML Output
 
-WAbbrText outputs: 
+WAbbrText outputs:
 
-* a [HTML abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) if it has content and a description; 
-* a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) if it has content but no description; or 
+* a [HTML abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) if it has content and a description;
+* a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) if it has content but no description; or
 * nothing if it has no text content.
 
 ### Screen shot of a typical use
 
-_to be completed_
+![Screen shot of an abbreviation in a hover state](img/WAbbrText.png)
 
 ## UI-related Properties
 ### The description property
 
-The description property provides the expansion of the abbreviation and **must** be explicitly specified for each use of WAbbrText. 
+The description property provides the expansion of the abbreviation and **must** be explicitly specified for each use of WAbbrText.
 
 It is exposed as an XML attribute and is therefore limited to simple strings. It is output as the title attribute of the abbreviation.
 
