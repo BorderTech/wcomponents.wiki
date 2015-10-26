@@ -29,6 +29,7 @@ The following are the WComponents which output UI controls and features. Note: a
 * [[WFieldLayout]]
 * [[WFieldSet]]
 * [[WFieldWarningIndicator]]
+* [[WFigure]]
 * [[WFileWidget]]
 * [[WHeading]]
 * [[WHiddenComment]]
