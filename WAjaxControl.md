@@ -4,9 +4,9 @@ A WAjaxControl is associated with a single trigger component but may have one or
 
 ## Trigger components
 
-WComponents which are able to trigger a WAjaxControl implement the AjaxControl interface so the best reference for determining those controls is the Javadoc for com.github.bordertech.wcomponents.AjaxTrigger. The following is a precis for UI designers.
+WComponents which are able to trigger a WAjaxControl implement the `AjaxControl` interface so the best reference for determining those controls is the Javadoc for com.github.bordertech.wcomponents.AjaxTrigger.
 
-The following components are able to be the control component of a WAjaxControl (i.e. they will cause an AJAX action). The action is triggered on change unless specified otherwise:
+The following list is a pr&eacute;cis of that information primarily for the use of UI designers and cannot be guaranteed to be up to date; the action is triggered on change unless specified otherwise:
 
 * [[WButton]] action triggered on click;
 * [[WCheckBox]] action triggered on click as the change event is at a time which reduces usability;
@@ -35,7 +35,7 @@ Note: it is expected that [[WTab]] and [[WSubMenu]] may become controllers for W
 
 ## Target components
 
-Any WComponent which implements the AjaxTarget interface may be a target component of a WAjaxControl. This is an extensive list which includes:
+Any WComponent which implements the `AjaxTarget` interface may be a target component of a WAjaxControl. This is an extensive list which includes:
 * all input components;
 * [[WApplication]];
 * [[WAudio]];

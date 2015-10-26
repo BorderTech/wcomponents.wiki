@@ -1,12 +1,13 @@
 # The WSubordinateControl
 
-The WSubordinateControl provides another way to improve the perceived application performance by shifting some basic
+The WSubordinateControl provides a way to improve the perceived application performance by shifting some basic
 conditional operations to the client. The WSubordinateControl enables screen logic (in particular visibility) to be
 abstracted in such a way that the logic can be executed by both the client-side theme and the server-side WComponent
 framework.
 
-A word of warning: Use of this control is likely to cause maintenance issues if it is overused. It is recommended that
-you use it only for simple situations as overly complex rules become difficult to maintain.
+A word of warning: Use of this control is likely to cause maintenance issues if it is overused. It is recommended that you use it only for simple situations as overly complex rules become difficult to maintain.
+
+## The Java API
 
 The subordinate logic can be expressed in pseudo-code as:
 
@@ -71,7 +72,7 @@ control.addRule(rule);
 add(control);
 ```
 
-## Alternative WSubordinateControl syntax
+### Alternative WSubordinateControl syntax
 
 The SubordinateBuilder class provides an easier to read syntax for constructing WSubordinateControls. The previous
 example can also be implemented as:
@@ -104,3 +105,66 @@ builder.whenFalse().setOptional(textInput1, textInput2);
 
 add(builder.build());
 ```
+
+## WSubordinateControl actions
+
+The following actions are available:
+
+* show;
+* hide;
+* enable;
+* disable;
+* make mandatory;
+* make optional;
+* show 1 ... n of a group of n controls (and hide the others);
+* hide 1 ... n of a group of n controls (and show the others);
+* enable 1 ... n of a group of n controls (and disable the others); and
+* disable 1 ... n of a group of n controls (and enable the others).
+
+## Trigger components
+
+WComponents which may be WSubordinateControl triggers implement the `SubordinateTrigger` interface. The best source of information for a complete list of such components is the JavaDoc for com.github.bordertech.wcomponents.SubordinateTrigger.
+
+The following list is a pr&eacute;cis of that information primarily for the use of UI designers and cannot be guaranteed to be up to date:
+
+* RadioButtonGroup (being a single control which comprises a set of [[WRadioButton]] components);
+* [[WCheckBox]];
+* [[WCheckBoxSelect]];
+* [[WDateField]];
+* [[WDropdown]];
+* [[WEmailField]];
+* [[WMultiSelect]];
+* [[WMultiSelectPair]];
+* [[WNumberField]];
+* [[WPartialDateField]];
+* [[WPasswordField]];
+* [[WPhoneNumberField]];
+* [[WRadioButtonSelect]];
+* [[WSingleSelect]];
+* [[WTextArea]]; and
+* [[WTextField]].
+
+## Target components
+
+WComponents which may be the target of a WSubordinateControl omplement the `SubordinateTarget` interface. The best source of information for a complete list of such components is the JavaDoc for com.github.bordertech.wcomponents.SubordinateTarget.
+
+The following list is a pr&eacute;cis of that information primarily for the use of UI designers and cannot be guaranteed to be up to date:
+
+* All input components;
+* [[WButton]];
+* [[WCollapsible]];
+* [[WComponentGroup]];
+* [[WDefinitionList]];
+* [[WField]];
+* [[WFieldLayout]];
+* [[WFieldSet]];
+* [[WFigure]];
+* [[WLink]];
+* [[WMessageBox]];
+* [[WMessages]];
+* [[WPanel]];
+* [[WRow]];
+* [[WSection]]; and
+* [[WTable]].
+
+Note that the addition of [[WTabSet]] and [[WTab]] to this list is on the near-future road-map.
