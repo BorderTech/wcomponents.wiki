@@ -61,3 +61,15 @@ Any WComponent which implements the `AjaxTarget` interface may be a target compo
 ## Components which are intrinsic Ajax controllers
 
 Some container WComponents are interactive containers or containers which have the ability to retrieve or update their content asynchronously without needing an explicit WAjaxControl. These components are described in [[Ajax modes]].
+
+## Setting focus in an AJAX action
+
+A response from an AJAX action may try to reset the focus point in the UI. This is done by calling `setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc) on the component to be focussed. This request for focus is **not** guaranteed to be honoured. Indeed, in most cases it will be ignored.
+
+Focus will **only** be set after an AJAX transaction if the user has lost focus so as to not interrupt the current work flow. Focus will be lost only if:
+
+1. the control which had focus at the time of the AJAX request is a target of that request or is a descendant of a target of the request; and
+2. the user has not refocussed on another component manually between the request being made and the response being received; or
+3. the user explicitly discards focus (for example by clicking on a non-interactive control or container) which is extremely unlikely.
+
+See [[WApplication]] for information regarding settng default focus on page load.
