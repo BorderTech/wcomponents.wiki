@@ -1,4 +1,0 @@
-Related Components
-
-* [[WText]]
-* [[WStyledText]]
