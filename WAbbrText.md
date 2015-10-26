@@ -12,7 +12,8 @@ WAbbrText outputs:
 
 _to be completed_
 
-## The description property
+## UI-related Properties
+### The description property
 
 The description property provides the expansion of the abbreviation and **must** be explicitly specified for each use of WAbbrText. 
 
@@ -21,3 +22,8 @@ It is exposed as an XML attribute and is therefore limited to simple strings. It
 ## Where WAbbrText may be used
 
 WAbbrText always outputs nothing or an element with a content type of phrasing content and is not interactive content. Therefore WAbbrText may be added to any container WComponent without concern for context.
+
+## Related Components
+
+* [[WText]]
+* [[WStyledText]]
