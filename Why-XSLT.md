@@ -15,3 +15,5 @@ XSLT is blazingly fast because:
 
 # Can I do Server Side XSLT Instead?
 Yes you can.
+
+See also [issue #174](https://github.com/BorderTech/wcomponents/issues/174)
