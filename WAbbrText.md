@@ -27,3 +27,9 @@ WAbbrText always outputs nothing or an element with a content type of phrasing c
 
 * [[WText]]
 * [[WStyledText]]
+
+## Further information
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html);
+* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/abbr_xsd.html);
+* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element).

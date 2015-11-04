@@ -1,5 +1,9 @@
 WApplication is the fundamental WComponent of each application. All WComponents in an application are added to WApplication or a descendant of WApplication. WApplication is not able to be specified or manipulated directly. It does, however, have some properties which have an impact on interaction.
 
+## HTML output
+
+WApplication outputs a [HTML form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).
+
 ## UI-related Properties
 
 ### The unsavedChanges property
@@ -33,3 +37,9 @@ See [[WAjaxControl]] for information regarding setting focus after an AJAX actio
 #### Specifying default focus
 
 You should specify the default focus point for every screen in your application and every state of the screen. The default focus point must comply with accessibility requirements. In may cases there will not (or should not) be a default focus point for first load of a screen.
+
+## Further information
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WApplication.html);
+* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/application_xsd.html);
+* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).

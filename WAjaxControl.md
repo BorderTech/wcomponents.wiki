@@ -72,4 +72,10 @@ Focus will **only** be set after an AJAX transaction if the user has lost focus 
 2. the user has not refocussed on another component manually between the request being made and the response being received; or
 3. the user explicitly discards focus (for example by clicking on a non-interactive control or container) which is extremely unlikely.
 
-See [[WApplication]] for information regarding settng default focus on page load.
+See [[WApplication]] for information regarding setting default focus on page load.
+
+
+## Further information
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
+* [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_ajaxRegion.html).
