@@ -39,15 +39,15 @@ The heading Level property allows the WCollapsibles labelling component to be ex
 
 ### The mode property
 
-WCollapsible has a `mode` property which indicates how the WCollapsible's content is loaded. This is important in ensuring optimal performance of your applications and the mode should be explicitly specified for every WCollapsible.
+WCollapsible has a `mode` property which indicates how the WCollapsible's content is loaded, including [[Ajax modes]]. This is important in ensuring optimal performance of your applications and the mode should be explicitly specified for every WCollapsible.
 
 #### Available Modes
 
 The following Modes are supported:
 
-* `CLIENT` in which the content is always present on page load and opening the WCollapsible does not involve any interaction with the server.
-* `LAZY` in which the content is only present if the WCollapsible is open. The content will be fetched using AJAX if and when the WCollapsible is first opened. Once the WCollapsible has been opened the content is kept for the life of the page.
-* `DYNAMIC` in which the content is only present if the WCollapsible is open. The content will be fetched using AJAX if and each time the WCollapsible is opened.
+* `CLIENT` in which the content is always present on page load and opening the WCollapsible does not involve any interaction with the server;
+* `LAZY` in which the content is only present if the WCollapsible is open. The content will be fetched using AJAX if and when the WCollapsible is first opened. Once the WCollapsible has been opened the content is kept for the life of the page;
+* `DYNAMIC` in which the content is only present if the WCollapsible is open. The content will be fetched using AJAX if and each time the WCollapsible is opened;
 * `EAGER` in which the content is not present on page load. The content will be fetched using AJAX as the page loads and in a separate request. It is loaded into the WCollapsible's content panel as soon as it is available. Once the content is loaded it is kept for the life of the page.
 
 ## Grouping WCollapsibles
