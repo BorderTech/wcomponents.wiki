@@ -1,5 +1,7 @@
 The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is the start of a work in progress. Please feel free to help!
 
+The pages which have been created may not contain all expected images and examples and mostly do not contain expected code samples - so if you want to help feel free!
+
 ## UI controls and features
 
 * [[WAbbrText]];
