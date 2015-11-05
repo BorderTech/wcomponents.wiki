@@ -43,10 +43,10 @@ The following components output a HTML tree which includes form controls at some
 
 The following WComponents are able to accept other components as content but which may not contain any of the form bound controls listed on this page.
 
-* the [[title component|WDecoratedLabel]] of a WSubMenu
-* the [[title component|WDecoratedLabel]] of a WMenuItem5
-* the [[title component|WDecoratedLabel]] of a WTab
-* WLabel
+* the [[title component|WDecoratedLabel]] of a WSubMenu;
+* the [[title component|WDecoratedLabel]] of a WMenuItem;
+* the [[title component|WDecoratedLabel]] of a WTab;
+* [[WLabel]] (with some obscure exceptions which are harder to implement than not).
 
 In addition the [[title component|WDecoratedLabel]] of a [[WCollapsible]] and the [[title component|WDecoratedLabel]] of a WFieldSet may contain labelable form controls but not complex form controls. It is recommended that these labeling elements should not contain any interactive control due to issues which may arise from ambiguity of interaction.
 
@@ -70,3 +70,8 @@ These WComponents are used to select 0..n of n options. Some may not allow impli
 * [[WMultiDropdown]] (does not support implicit null selection);
 * [[WMultiSelect]]; and
 * [[WMultiSelectPair]].
+
+## Further information
+
+* [[List of WComponents]]
+* [[WComponent content models]]

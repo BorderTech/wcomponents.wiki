@@ -107,6 +107,7 @@ This property is set to create a custom confirmation message for the WButton. If
 
 * [[WMenuItem]]
 * [[WLink]]
+* [[WComponent form controls]]
 
 ## Further information
 

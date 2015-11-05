@@ -78,6 +78,7 @@ A WCheckBox may be associated with a [[WButton]] in a way that if the user hits 
 * [[WCheckBoxSelect]]
 * [[WRadioButton]]
 * [[WRadioButtonSelect]]
+* [[WComponent form controls]]
 
 ## Further information
 

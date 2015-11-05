@@ -13,7 +13,7 @@ Unlike [[WCheckBox]] no graphic marker is used to indicate the selected state of
 
 ### Where WCheckBoxSelect may be used
 
-WCheckBoxSelect outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories (TODO: port this doco: WComponents which must only contain phrasing content and [[WComponents which must not contain form-bound controls|WComponent form controls]]).
+WCheckBoxSelect outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories: see [[WComponent content models]] and [[WComponent form controls]].
 
 ## Labeling a WCheckBoxSelect
 
@@ -99,14 +99,14 @@ These two restrictions mean that sometimes it is necessary to use a group of WCh
 
 * The check boxes are dispersed in the UI. Note, however, that this will cause usability and accessibility issues which need to be carefully managed; or
 * individual check boxes in the group need to be hidden or disabled; or
-* the label for one or more check boxes must contain something other than text content such as an image or an abbreviation.
-
+* the label for one or more check boxes must contain something other than text content such as an [[image|WImage]] or an [[abbreviation|WAbbrText]].
 
 ## Related components
 
 * [[WCheckBox]]
 * [[WRadioButton]]
 * [[WRadioButtonSelect]]
+* [[WComponent form controls]]
 
 ## Further information
 

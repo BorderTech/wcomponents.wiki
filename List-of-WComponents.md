@@ -82,7 +82,7 @@ The following are the WComponents which output UI controls and features. Note: a
 
 ## Non-UI components
 
-These components are involved in server-side processing and data management. THey obviously have an impact on UI but are not directly responsible for UI controls or features.
+These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
 
 * [[BeanContainer]];
 * [[FatalErrorPage]];
@@ -106,10 +106,10 @@ These UI constructs are XML entities which are parts of other WComponents.
 * [[GridLayout]]; and
 * [[ListLayout]] (see also [[WList]]).
 
-## WComponents by content type
+## WComponents by type
 
-* [[WComponent form controls]];
-* [[WComponent content models]];
+* [[WComponent form controls]]
+* [[WComponent content models]]
 
 
 (**to be continued**)
