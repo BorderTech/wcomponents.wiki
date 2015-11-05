@@ -67,6 +67,6 @@ A WCollapsibleToggle will only act on WCollapsibles explicitly added to its grou
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsible.html);
-* [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_collapsible.html)
+* [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_collapsible.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/collapsible_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-details-element).
