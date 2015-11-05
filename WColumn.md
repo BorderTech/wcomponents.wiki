@@ -1,9 +1,7 @@
 WColumn is a required component of a [[WRow]]. Each WColumn holds content, the [[WRow]] holds the columns.
 
-<figure>
-<img src='img/WRow.png' alt='screen shot'/>
-<figcaption>A screen shot showing four WColumns in a WRow</figcaption>
-</figure>
+## Screenshot of a typical implementation
+![Screen shot of WColumn](img/WRow.png)
 
 ## HTML output
 
@@ -21,10 +19,8 @@ This property determines how the components added to the WColumn will be present
 * `RIGHT` in which components in a WColumn are right aligned relative to the column;
 * `CENTER` in which components in a WColumn are center aligned relative to the column.
 
-<figure>
-<img src='img/WColumn-alignment.png' alt='screen shot'/>
-<figcaption>A screen shot showing WColumns of various alignments</figcaption>
-</figure>
+#### A screen shot showing WColumn alignment
+![Screen shot of WColumns with different alignment](img/WColumn-alignment.png)
 
 ### The width property
 
@@ -36,10 +32,8 @@ The `width` is translated as a percentage to cope with the many variables which 
 
 See [issue #178](https://github.com/BorderTech/wcomponents/issues/178) for a possible alteration to this.
 
-<figure>
-<img src='img/WColumn-width.png' alt='screen shot'/>
-<figcaption>A screen shot showing WColumns of various widths</figcaption>
-</figure>
+#### A screen shot showing WColumn width
+![Screen shot of WColumns with different widths](img/WColumn-width.png)
 
 ## Diagram information
 In the diagrams illustrating the various settings for WColumn the content of each WColumn is comprised of a [[WPanel]] each of which has a border; this is done to provide easy recognition of the column boundaries.
