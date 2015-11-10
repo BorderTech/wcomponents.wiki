@@ -8,6 +8,7 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 
 ## Some useful start pages
 
+* [Maven Site / API Documentation](http://bordertech.github.io/wcomponents/)
 * [[Contributing]] to WComponents
 * [[Branches]] (don't pull to Master)
 * [[Technical overview]]
