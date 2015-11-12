@@ -41,7 +41,18 @@ Your settings.xml file should look a little something like this:
 	</servers>
 </settings>
 ```
+
+The build currently uses `maven-release-plugin` to save a lot of the manual "pom shuffle" work. It needs to connect to SCM so using GitHub as an example you would need to configure access by following these steps:
+
+[Generate new SSH key](https://help.github.com/articles/generating-ssh-keys#step-2-generate-a-new-ssh-key)
+
+[Add public SSH key to GitHub](https://help.github.com/articles/generating-ssh-keys#step-3-add-your-ssh-key-to-github)
+
 ### Building
+Warning - running the commands below makes changes in Git including your remote repository.
+
+Make sure you create a new activity branch before running these commands.
+
 Three release goals are needed and you should ensure you activate the correct profile in your settings.xml. For example if your profile is `sonatype-oss-release`.
 
 `mvn release:clean release:prepare release:perform -Psonatype-oss-release`
