@@ -14,6 +14,8 @@ XSLT is blazingly fast because:
 * The transformation engine is written in native code and does not need to be downloaded - it is part of the browser.
 
 # Can I do Server Side XSLT Instead?
-Yes you can.
+Yes you can. Actually WComponents will default to an inbuilt XSLT transformer and send HTML5 to the browser. You can
+override this inbuilt processor if you have an XSLT processing server (such as [DataPower](http://www-03.ibm.com/software/products/en/datapower-gateway) or [Apache mod-xslt](http://www.modxslt.org))
+or send XML + XSLT to the client for distributed processing.
 
 See also [issue #174](https://github.com/BorderTech/wcomponents/issues/174)
