@@ -103,6 +103,10 @@ This is a Boolean property. If set true then the WButton will act as a cancel bu
 
 This property is set to create a custom confirmation message for the WButton. If set the user will have to confirm that they wish to undertake the action. If the cancel property is set true then this message will only appear if there are unsaved changes.
 
+## Access Keys
+
+A WButton may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+
 ## Related components
 
 * [[WMenuItem]]
@@ -115,4 +119,5 @@ This property is set to create a custom confirmation message for the WButton. If
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/button_xsd.html);
 * [JsDoc for WButton with msg property](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_confirm.html);
 * [JSDoc for Wbutton with cancel property](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_cancelButton.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element).
+* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
+* [[List of WComponents]].

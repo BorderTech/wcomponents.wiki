@@ -46,4 +46,5 @@ In the diagrams illustrating the various settings for WColumn the content of eac
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WColumn.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/row_xsd.html#row_column).
+* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/row_xsd.html#row_column);
+* [[List of WComponents]].

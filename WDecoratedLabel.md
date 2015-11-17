@@ -37,3 +37,9 @@ When a WDecoratedLabel is hidden all of its content is hidden.
 ### Do not hide labelling elements
 
 If you specify a WDecoratedLabel be hidden when it is the labelling element of another WComponent your application may breach accessibility requirements.
+
+## Further information
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDecoratedLabel.html);
+* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/decoratedLabel_xsd.html);
+* [[List of WComponents]].

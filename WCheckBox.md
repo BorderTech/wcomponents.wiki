@@ -84,4 +84,5 @@ A WCheckBox may be associated with a [[WButton]] in a way that if the user hits 
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkBox_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element).
+* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+* [[List of WComponents]].

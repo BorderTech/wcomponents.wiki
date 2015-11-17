@@ -23,4 +23,5 @@ A WCollapsibleToggle should only be specified when a group of [[WCollapsibles|WC
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsibleToggle.html);
 * [JSDoc](http://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_collapsibleToggle.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/collapsibleToggle_xsd.html).
+* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/collapsibleToggle_xsd.html);
+* [[List of WComponents]].

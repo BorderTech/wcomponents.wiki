@@ -31,4 +31,5 @@ For general layout you should consider a WPanel with a layout but groups within 
 * [[ListLayout]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContainer.html)
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContainer.html);
+* [[List of WComponents]].

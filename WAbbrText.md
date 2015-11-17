@@ -32,4 +32,5 @@ WAbbrText always outputs nothing or an element with a content type of phrasing c
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/abbr_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element).
+* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element);
+* [[List of WComponents]].

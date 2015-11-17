@@ -1,0 +1,156 @@
+WDialog is a component for creating a dialog box. This is a floating element which forms part of the underlying form and can be used to display content in isolation from the form. A dialog is not able to be moved out of the current viewport, unlike a popup window.
+
+A dialog may be modal which prevents the user interacting with the underlying form whilst it is open, or non-modal which does not prevent the user interacting with the underlying form.
+
+Users may move a dialog around the viewport by clicking and dragging the title bar or using keyboard shortcuts.
+
+It should be noted that there is a specific accessibility requirement that a user should be able to close a dialog without taking any action. It is not sufficient to include a [[WButton]] in the dialog to cancel operation (though normally one should be included). WDialog will always provide a close button AND a keyboard mapping to the `ESCAPE` key which will cause the dialog to close without taking any further action. This includes not making any further calls to the application server. This is explicit in the W3C guidelines and is non-negotiable.
+
+It is important to carefully consider the interactions which are being modelled before choosing to design with a dialog. To quote from Google:
+
+> Dialogs inform users about critical information, require users to make decisions, or encapsulate multiple tasks within a discrete process. Use dialogs sparingly because they are interruptive in nature—their sudden appearance forces users to stop their current task and refocus on the dialog content. Not every choice, setting, or detail warrants such interruption and prominence.
+
+Alternatives to dialogs include simple menus or inline expansion within the current content area. Both approaches present information or options while maintaining the current context and are less disruptive.1
+
+## HTML output
+
+A WDialog outputs a HTML dialog element which holds the dialog content. An optional [[WButton]] can be included in the dialog (external from the dialog content). This is used to show the dialog and is the _recommended_ way to open a dialog.
+
+Any WComponent except another [[WApplication]] may be added to the content of a WDialog.
+
+The dialog element of a WDialog is appended to the form element after all other content. The opener button is placed in-situ at the place where the WDialog is added to the component tree. Therefore whilst any component may be added to the content of a WDialog and a WDialog without a launch button may be placed anywhere in the component tree a WDialog with a launch button may not be placed in any WComponent which cannot contain interactive content.
+
+## Styling WDialog
+
+WDialog may be styled using application specific CSS based on the dialog element or a class name. It is **strongly** recommended that you avoid this and do not attempt to style the size of a dialog.
+
+A dialog will open in the middle of the viewport but may be offset towards the top. The minimum size of the dialog may be set, this is the size of the dialog when it is first opened. An optional property may be set which allows the dialog to be resized by the user. Resizing can be undertaken by dragging the resize handle in the lower right corner of the dialog or by using keyboard shortcuts whilst the resize handle has focus.
+
+## Opening a dialog
+
+There are two methods of opening a dialog. If the dialog contains a [[WButton]] (not in the dialog content) then this button will open the dialog. If the WDialog does not include the launching [[WButton]] then it will automatically open on page load, however if the dialog is dismissed then it will not be able to be reopened. A dialog with a launching button may be set to open on page load using the open property, obviously these dialogs will be able to be reopened if dismissed as they have an opener button.
+
+The dialog's content is fetched using an AJAX request each time the dialog opens.
+
+### Preferred opening method
+
+It is strongly recommended that a WDialog be opened using the opener [[WButton]]. This is by far the most efficient mechanism for opening a dialog. Opening a dialog from a [[WButton]] in this way is the only way to open a dialog which is guaranteed to meet accessibility requirements. In future releases of WComponents a dialog which is set to automatically open on page load may be flagged as being in an invalid state.
+
+## Dialog position
+
+A WDialog will always open centered in the viewport but offset vertically slightly towards the top. The user may reposition the dialog by dragging the title bar or using keyboard shortcuts. The dialog may not be repositioned totally outside of the viewport.
+
+## Dialog interactions.
+
+A modal dialog will attempt to prevent a user interacting with the underlying page. It is not, however, able to prevent a user interacting with the browser chrome. This may cause some usability issues when a modal dialog is open. For example the underlying page will scroll independently of the dialog content. The dialog's position is fixed (wherever the user puts it) and the content of the underlying form may scroll beneath the dialog's screen underlay. This is expected behaviour and is not a flaw in WDialog.
+
+### Interacting with dialog content
+
+The dialog's content forms part of the underlying form. The dialog is merely a positioned and styled container for that content. If a user changes a field in the dialog then that value will be returned to the server as part of the form payload. If a user interacts with a [[WButton]], [[WCancelButton|WButton]], [[WConfirmButton|WButton]], [[WMenuItem]] or any item which is set to submit on change then the content of the dialog and the content of the underlying form will be submitted. If the user interacts with a [[WLink]] which does not open a pop up window then the whole page will navigate, not just the dialog content.
+
+[[WInternalLink]] cannot be used to access specific parts of a dialog's content as the whole dialog is removed from the page flow. A link to the top of the page may cause scrolling of the underlying page but will not move the focus point to the top of the dialog content.
+
+### Closing a dialog
+
+A dialog can be closed by clicking the close icon in the title bar or pressing the `ESCAPE` key. Placing a [[WButton]] or [[WCancelButton|WButton]] in the dialog content labelled "close" is misleading as it will cause the form containing the dialog to submit to the server, not just close the dialog.
+
+#### Future enhancement
+WComponents has had a long standing request for design of a dialog with default submit and close buttons, where close will dismiss the dialog without causing a round-trip. We expect this to be available in the future but are not able to indicate an expected release.
+
+## Keyboard interactions with dialogs.
+
+The [WAI-ARIA guide for dialog widgets](http://www.w3.org/TR/wai-aria-practices/#dialog_modal) stipulates some recommended key mappings. These are applied to WDialog where possible but are all able to be implemented if the dialog content has a default [[WButton]].
+
+### Closing a dialog
+
+When a dialog has focus the `ESCAPE` key will close the dialog without taking further action as stipulated in the WAI-ARIA recommendations for the dialog widgets (modal and non-modal).
+
+### Resizing a dialog
+
+A `resizeable` dialog may be resized using the arrow keys when the resize handle in the dialog footer has focus. The LEFT arrow will reduce the width of the dialog, the RIGHT arrow will increase the width of the dialog, the UP arrow will reduce the height of the dialog and the DOWN arrow will increase the size of the dialog.
+
+When a dialog is `resizeable` it will have a maximise/restore button in the dialog header. This is a toggle button. When maximised the dialog should fill the viewport.
+
+A dialog should not resize to be larger than the viewport. If a dialog is resized then the viewport reduced to a size smaller than the dialog then the dialog should resize to fill the new viewport dimensions.
+
+When a dialog is presented in a mobile browser it may ignore the `resizeable` setting and **always be displayed full screen**.
+
+### Moving a dialog
+
+A user can move a dialog by using the arrow keys when the dialog header has focus. The dialog will move in the direction of the arrow key pressed.
+
+A dialog will not move in such a way as part of its content box is outside of the viewport.
+
+When a dialog is presented in a mobile browser it will be displayed full screen and not support being able to be moved.
+
+### TAB, SHIFT + TAB and maintaining focus in a modal dialog
+
+When a dialog is modal it will maintain focus. `TAB` and `SHIFT + TAB` will move between focusable items inside the dialog but not allow focus to shift outside of the dialog.
+
+### Default submit and dialogs
+
+If a dialog has editable content then a [[WButton]] should be included in the dialog content. This [[WButton]] should be specified as the default submit button for the dialog content. In this way the ENTER key will activate this default [[WButton]] if the user is interacting with a form control which allows submit on `ENTER`.
+
+## UI Properties of WDialog
+
+The following are the properties of WDialog which are available for manipulation within an application and which have a UI consequence.
+
+### The width property
+
+This sets the initial width for a dialog. This is the width of the dialog when it is first opened and may be adjusted by the user if the `resizeable` property is true.
+
+If the content of the dialog is wider than this setting the dialog will not automatically resize: the content will wrap or a horizontal scroll bar may appear within the dialog depending upon the wrap point of the content. For example a wide [[WDropdown]] will cause scrolling whereas a [[ColumnLayout]] will wrap.
+
+If the set width is larger than the viewport width then the initial width of the dialog will equal the viewport width.
+
+On mobile platforms open dialogs always fill the viewport.
+
+### The height property
+
+This sets the initial height for a dialog. This is the height of the dialog when it is first opened and may be adjusted by the user if the `resizeable` property is true.
+
+If the set height is larger than the larger value of the viewport height or underlying page scroll height then the minimum height of the dialog will equal the larger height of those values.
+
+If the content of the dialog is longer than this setting a vertical scroll bar may appear within the dialog. Scrolling the dialog is independent of scrolling the underlying page.
+
+On mobile platforms open dialogs always fill the viewport.
+
+#### Scroll point dichotomy
+When a dialog's content is longer than the minimum or user-set height then the dialog content will have a scrollbar. This is independent of any page-level scroll bar. The content which is scrolled when the using the mouse wheel or similar tool for scrolling, depends upon the mouse position not the cursor point. Even if the mouse is over the dialog content the underlying page will scroll if the scroll limit of the dialog content is reached. Therefore there may be a disconnect between wheat the user thinks they are doing and what they are actually doing.
+
+To minimise the risk of this it is strongly recommended that a WDialog be used for small, discrete piece of data and the dialog height property be left unset or set to a value appropriate to that content.
+
+### The resizeable property
+
+This is a Boolean property which if set true allows the user to resize the dialog. The default for this is false but for usability reasons it is recommended that this be specified as true for all dialogs. When a dialog is resizeable the dialog header will contain a maximise/restore button and the footer will contain a resize handle.
+
+### The modal property
+
+This is a Boolean property which if set to true makes the dialog pseudo-modal. This means that we make every possible attempt to ensure that the focus point stays inside the dialog and that the user is not able to interact with the underlying form. We are able to prevent access to controls in the underlying form but we are not able to prevent access to the browser chrome in all browsers.
+
+#### Native modal dialogs
+All major web browsers now support native modal dialogs. WComponents _may_ implement this functionality, which provides true modality, when able. There is a significant issue in the implementation of this functionality in Internet Explorer (all versions) which prevents WComponents using native modal dialogs at this time.
+
+### The title property
+
+This property sets the title of the dialog. It is an accessibility requirement that this property be set. If the dialog title is not specified the dialog will have the title "Untitled dialog".
+
+### The open property
+
+This is a Boolean property which if set true will cause the dialog to open on page load. The default for this property is false and we recommend that this not be set. There are usability and accessibility implications of automatically opening a dialog without explicit user action.
+
+## Dialog focus
+
+When a dialog opens it must place focus in the first focusable component within the dialog. For a resizeable dialog this is the maximise/restore button and for all other dialogs it is the close button. If a dialog contains a [[WAjaxControl]] which targets some item within the dialog's content; and if the response from invoking this [[WAjaxControl]] contains a focus request then this focus request will be honoured if no other control has focus including the control (such as a [[WButton]]) which invoked the AJAX transaction.
+
+## Mobile implementations.
+
+When presented in a mobile or tablet the dialog may appear differently. Most commonly all dialogs may be rendered full screen and not allow resizing or moving so as to maximise the usability of the dialog on a small screen.
+
+## Further information
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDialog.html);
+* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/dialog_xsd.html);
+* [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_dialog.html);
+* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element);
+* [[List of WComponents]].

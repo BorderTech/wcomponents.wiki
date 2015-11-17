@@ -40,4 +40,5 @@ The toolTip property is an optional piece of text which can be used to provide a
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html);
 * [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_mediaplayer.html) (media player with legacy support);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/audio_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element).
+* [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element);
+* [[List of WComponents]].
