@@ -33,9 +33,9 @@ When specifying a WCollapsible you must indicate the conditions under which it s
 
 A WCollapsible may be hidden on page load. When hidden the WCollapsible is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a WSubordinateControl. When a WCollapsible is hidden all of its content is hidden.
 
-### The headingLevel property
+### The HeadingLevel property
 
-The heading Level property allows the WCollapsibles labelling component to be exposed as a HTML heading element H1-H6. This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario could be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems.
+The [[HeadingLevel]] property allows the WCollapsibles labelling component to be exposed as a HTML heading element H1-H6. This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario could be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems.
 
 ### The mode property
 

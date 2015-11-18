@@ -1,0 +1,17 @@
+WHorizontalRule is a component for adding a _decorative_ divider between components.
+
+## HTML output
+
+WHorizontalRule outputs a HTML hr Element which has in the flow content category and must not be added to any WComponent which may only contain phrasing content.
+
+## Using WHorizontalRule
+
+WHorizontalRule is a separator. It is used only to separate content which cannot be separated by use of more appropriate grouping tools. If you wish to break up an application into meaningful sections it may be more appropriate to use [[WFieldSet]], [[WPanel]] (especially those of type `CHROME`, `ACTION` or `FEATURE`) or [[WHeading]].
+
+[[WFieldSet]] should always be used to break sections of form controls into semantic parts. WHorizontalRule **must never** be used to group form controls into semantic parts.
+
+## Further Reading
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHorizontalRule.html);
+* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-hr-element);
+* [[List of WComponents]].

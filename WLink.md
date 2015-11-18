@@ -1,0 +1,84 @@
+WLink is a component for creating links to other resources. WInternalLink is a convenience helper to create a page-internal link to another WComponent based on the target component's id. WContentLink is a convenience helper for creating a 'link' to a pop-up to load a file resource (such as a PDF) supplied by WContent.
+
+## WLink, WInternalLink and WContentLink
+
+This documentation specifies WLink but all of these same notes apply to WInternalLink and WContentLink which are convenience helpers in the Java API.
+
+## Usability and WLink
+
+WLink creates links and links navigate to other pages. If a link is followed then the content of the current page is lost, this may result in a user losing work if they accidentally follow a poorly labelled link. If the WLink navigates to a reference internal to the current page then this issue does not arise, this is also the case for WInternalLink. WContentLink always opens the content in a new window/tab/application and therefore is also not subject to this issue.
+
+To mitigate this issue the link can be forced to open in a new window or tab by using a [[WindowAttributes]] sub-component. The minimum requirement for this component is a title for the new window but the [[WindowAttributes]] component supports many properties for determining the browser chrome available in the pop-up window and you should refer to the [[WindowAttributes]] documentation.
+
+### IE on Windows Mobile 8
+No links will open in a new window/tab on Windows Mobile 8. If your application has an external audience or an audience which includes users of Windows Mobile 8 then it cannot use WLink to open a new tab: all links open in the current tab.
+
+## HTML output
+
+* WInternalLink will always output a HTML a element.
+* WContentLink will always output a HTML button element.
+* WLink will output a HTML a element or HTML button element determined by:
+  * if the `type` property is `BUTTON` then the element will be a HTML button element; else:
+  * if the linked resource opens in the same window then the element will be a HTML a element; else
+  * if the linked resource opens in a pop up window and no properties of the pop up are specified in the link's [[WindowAttributes]] sub-component then the element will be a HTML a element; otherwise
+  * the element will be a HTML button element.
+
+### Why we use buttons
+
+A HTML a element has one purpose and that is to _link to other resources_. According to the HTML5 specification this link may open a new viewport by setting the target attribute of the link. The HTML a element is not designed to undertake actions within the client other than navigation.
+
+The appropriate tool for undertaking a client side action is a HTML button element. Opening a pop-up window with particular parameters (such as size, position or absence of certain browser features) is a scripted action, and therefore the appropriate, and semantically correct, HTML element to undertake this action is a button.
+
+## UI Properties
+
+The following are the properties of WLink which are available for manipulation within an application and which have a UI consequence.
+
+### The type property
+
+The type property is used as part of the determination of the element which is output and is the sole determinant of the style applied to that element. Available settings are:
+
+* `BUTTON`: which will output a button element and it will appear as a button; and
+* `LINK`: (default if not specified) which will output an element determined as described above but which will, if a button element, be styled as a link.
+
+## The imageUrl property
+
+This property is used to set an image as the content of the link. Any image may be used and it is output as a HTML img Element. If this property is set and `imagePosition` is not set the image will be the only content of the WLink and the string value of the button is used as the 'alt' attribute of the image and **must be specified**.
+
+### The imagePosition property
+
+This property allows the image to co-exist with text content. It has four available values:
+
+* `NORTH` - the image will appear centred above the link text;
+* `EAST` - the image will appear to the right of the link text;
+* `SOUTH` - the image will appear centred below the link text; and
+* `WEST` - the image will appear to the left of the link text.
+
+### The disabled property
+
+A WLink may be disabled on page load. When disabled the WLink will not respond to user input or interaction.
+
+This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
+
+#### Disabled links
+HTML a elements do not support a disabled state. The WComponents framework does allow links to be disabled and uses the `aria-disabled` state. A WLink which outputs a button element and is in a disabled state is in a HTML disabled state whether is it styled as a link or as a button.
+
+### The hidden property
+
+A WLink may be hidden on page load. When hidden the WLink is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]].
+
+### The URL property
+
+This property is used to set the location of the WLink's target resource. It is a required property with no default and must be explicitly specified for each instance of a WLink in the application.
+
+## Access Keys
+
+A WLink may be given an [[access key|Using Access Keys]] to provide rapid keyboard access. When a user uses an access key to access a WLink the link or button will fire automatically.
+
+## Further information
+
+* [JavaDoc - WLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.html);
+* [JavaDoc - WInternalLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WInternalLink.html);
+* [JavaDoc - WContentLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContentLink.html);
+* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/link_xsd.html);
+* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element);
+* [[List of WComponents]].

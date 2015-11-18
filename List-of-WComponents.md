@@ -18,6 +18,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WColumn]] (see also [[WRow]]);
 * [[WContainer]];
 * [[WContent]];
+* [[WContentLink|WLink]];
 * [[WDataRenderer]];
 * [[WDateField]];
 * [[WDecoratedLabel]];
@@ -36,7 +37,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WHiddenComment]];
 * [[WHorizontalRule]];
 * [[WImage]];
-* [[WInternalLink]];
+* [[WInternalLink|Wlink]];
 * [[WLabel]];
 * [[WLink]];
 * [[WList]];
@@ -97,6 +98,7 @@ These components are involved in server-side processing and data management. The
 
 These UI constructs are entities which are parts of other WComponents.
 
+* [[HeadingLevel]]
 * [[Margin]]
 
 ### [[WPanel]] layouts
