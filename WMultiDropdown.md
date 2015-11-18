@@ -54,11 +54,14 @@ This property marks a WMultiDropdown as being a mandatory field in the UI. The [
 
 ## Related components
 
-* [[WCheckBoxSelect]]
 * [[WDropdown]]
-* [[WMultiSelectPair]]
-* [[WRadioButtonSelect]]
 * [[WComponent form controls]]
+
+## Alternative multi select components
+
+* [[WCheckBoxSelect]]
+* [[WMultiSelect]]
+* [[WMultiSelectPair]]
 
 ## Further information
 
