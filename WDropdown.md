@@ -1,4 +1,4 @@
-WDropdown is a component used to make a space-limited (usually single line) single-select component. WDropdown does not support implicit null selection. If your application requires a null selection to be returned from WDropdown you must provide a null option.
+WDropdown is a component used to make a space-limited (usually single line) single-select component. WDropdown does not support [[implicit null selection|WComponents null selection]]. If your application requires a null selection to be returned from WDropdown you must provide an explicit null option.
 
 There are three fundamental types of WDropdown, determined by the type property. The interactions of these types is similar.
 
@@ -53,7 +53,7 @@ This property marks a WDropdown as being a mandatory field in the UI. The primar
 
 ### Required state and null options
 
-WDropdown does not support implicit null selection therefore it is not practical to determine 'incompleteness' unless the type is COMBO. It is, therefore, an error to specify a WDropdown other than of type COMBO, as being mandatory as a selection is always implied, even when no explicit selection has been made.
+WDropdown does not support [[implicit null selection|WComponents null selection]] therefore it is not practical to determine 'incompleteness' unless the type is COMBO. It is, therefore, an error to specify a WDropdown other than of type COMBO, as being mandatory as a selection is always implied, even when no explicit selection has been made.
 
 When a null option is specified this is still a valid complete state for the component but will trigger a client side validation error (when available).
 

@@ -64,9 +64,76 @@ Some single WComponents output compounds of several form-bound controls. Each of
 
 WFieldSet is a [[marginable|Margin]] component.
 
+## Using WFieldSet
+
+WFieldSet is a component which is not used as widely as it ought. This is almost entirely due to it not being specified as often as it ought.
+
+### What is a FieldSet
+
+A fieldset represents a group of form controls grouped under a common description. The labeling element of a fieldset (a legend) is used to give the user a context for completing the data input controls inside the fieldset.
+
+### Some common uses of a fieldset
+
+#### Grouping fields
+
+A fieldset is used to group multiple input controls into a single block representing all required information to complete a particular task such as:
+
+* fields to complete a credit card details section;
+* date ranges;
+* multiple fields to complete an address block;
+* grouping otherwise identical sets of fields to provide context such as Home, Business and Postal addresses;
+* grouping selection controls (checkboxes or radio buttons) to provide one or more 'answers' to a common question.
+
+### Why use a fieldset
+
+A fieldset performs several important tasks:
+
+* It provides context to the user, including providing valuable information to users of assistive technologies which may not be provided by using a heading. This is especially important in the case of multiple blocks of otherwise identical form fields;
+* It can provide a visual separation of form sections which aid in cognitive assimilation of the form;
+* It can provide a means by which the user's eye can 'rest' on a particular section of a complex form;
+* It provides the only means to semantically group a set of form controls into a single compound control;
+* WCAG 2.0 [Guideline 1.3.1](http://www.w3.org/WAI/WCAG20/quickref/#qr-content-structure-separation-programmatic) makes specific note that fieldsets should be used to provide a description for form controls [H71](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/H71).
+
+### When to specify a WFieldSet
+
+If your UI contains a group of individual input controls which form a semantic group they must to be placed into a WFieldSet. If the controls are a compound control output from a WComponent which outputs a complex form control then it does not need to be added to an explicit WFieldSet but you should still specify if it is to have its fieldset decoration removed (using the frameless property). Note, however, that if a compound control is the only component in the group then it must not be added to an explicit WFieldSet.
+
+### Removing the fieldset decoration
+
+WFieldSet has a `frame` property which allows you to remove the fieldset decoration.
+
+Judicious use of this property allows you to make a fieldset less visually obtrusive without losing the accessibility benefits. Many of the benefits of a fieldset are visual so this property should not be set as a matter of course.
+
+Complex form controls with their own automatic fieldset have a frameless property which can be used to remove the fieldset decoration. To move the legend out of the viewport the label of the component must be either a WLabel for the component specified as hidden or set using the component's toolTip property.
+
+### WFieldSet and compound form components
+
+Some single WComponents output several form-bound controls. Each of these components use a HTML fieldset element as their root output element. This has the following implications:
+
+* you should not use a WFieldSet as a container for exactly one of these components: the fieldset is part of the component; and
+* if the content of a WFieldSet includes one or more of these components in conjunction with other components you will have a nested fieldsets which may cause issues for some users.
+
+### How many fields make a set?
+
+The HTML5 specification states:
+
+> The fieldset element represents a set of form controls optionally grouped under a common name.
+
+This statement implies that a fieldset should contain two or more interactive form controls (not in a read-only state). In theory, however, a set may consist of zero or more elements. A primary position in number theory is the definition of the counting numbers starting at zero which is defined as the set of all items which are not in any set. This is, indeed a set but it is a set with zero members.
+
+It is advised that a fieldset ought to consist of at least two form controls which are not in a read-only state but this advice will not be enforced.
+
+### When not to use a WFieldSet
+
+* If you group all of your components and you end up with a single fieldset then you probably do not need to use one.
+* If you have a single fieldset and the fieldset forms the only content of a WSection, WPanel of Type CHROME, WPanel of Type ACTION or a section of content headed by a WHeading then you should not use the WFieldSet.
+* Do not use a WFieldSet as a wrapper if the field set content would consist of exactly one WComponent which outputs a complex form control.
+* Do not use a WFieldSet as a container for controls which are not form controls or are form controls in a read-only state.
+
 ## Related components
 
 * [[WFieldLayout]]
+* [[WComponent form controls]]
 
 ## Further information
 

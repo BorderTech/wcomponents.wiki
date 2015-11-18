@@ -20,7 +20,7 @@ When designing a UI containing a WCheckBox the label must be placed immediately 
 
 A WCheckBox may be placed into a group. This group can then be addressed by a [[WSelectToggle]]. A logical group of check boxes should be grouped in this way even if they are not the target of a [[WSelectToggle]]. In most cases a logical group of check boxes is best implemented through [[WCheckBoxSelect]]. If a group of WCheckBoxes must be used then they must be grouped in the UI. The only appropriate grouping components are either a [[WFieldSet]] or a column in a [[WTable]].
 
-A Group of WCheckBoxes is a multi-selection (0...n of n options) tool which supports implicit null selection.
+A Group of WCheckBoxes is a multi-selection (0...n of n options) tool which supports [[implicit null selection|WComponents null selection]].
 
 ### When to use a group of WCheckBoxes
 

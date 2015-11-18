@@ -69,6 +69,30 @@ If a WLabel is for a WComponent which outputs a labelable element (other than a 
 
 Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the layout property of [[WFieldLayout]].
 
+## Placing long labels
+Despite our best efforts at copy writing sometimes a form control will have an excessively long label. Long label text is an accessibility problem but not one which WComponents is able to address since it comes down to data.
+
+### Accessibility
+The only accessible way to use a long label is to rewrite it as a short label. Given that we will occasionally have to design a UI with one or more excessively long form control labels we have a few options for dealing with them.
+
+### Positioning a label above a form control
+
+This is probably the best way to deal with a long label as it allows the label to flow across the available space and therefore occupy fewer vertical lines. This must be weighed against the reduced readability of excessive line length though, so you must be aware of the total line length when the label is presented.
+
+To position a label above a control the label:control pair are added to a [[WFieldLayout]] with its `layout` property set to `STACKED`.
+
+The default arrangement for a `STACKED` [[WFieldLayout]] is to place the controls inline with the left edge of the labels. This may cause issues with UI consistency if the rest of the form controls are in a `FLAT` [[WFieldLayout]]. To address this a `STACKED` [[WFieldLayout]] may have its `labelWidth` property set to the same value as surrounding `FLAT` [[WFieldLayout]](s) and this will result in the controls being indented to the same degree. **NOTE:** setting the `labelWidth` property does not affect the width available to the label in a `STACKED` layout.
+
+### Placing a long label beside a control
+
+In some cases the absolute line length of a label above a control may be so long as to outweigh the readability advantages over a multi-line wrapped block. In these cases it may be better to place the label alongside the control (if other label:control pairs are so arranged).
+
+### Using the label hint
+
+WLabel has a `hint` property which can be used to add extended information to a label. This is then displayed as part of the label in a different style from the core part of the label. This allows the core information needed in the label to stand out and allows the user to concentrate on that.
+
+The label hint will not reduce the word length of the label and may even result in the label occupying more vertical space. It does not help address most accessibility issues surrounding long labels. It does help improve the usability of a long label, to a small extent, by splitting the label into a core part and additional information. This split is stylistic and not semantic, the hint is still part of the label and carries no structural information or extended accessibility helpers.
+
 ## Related components
 
 * [[WComponent form controls]]
