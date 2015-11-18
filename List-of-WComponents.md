@@ -96,7 +96,9 @@ These components are involved in server-side processing and data management. The
 
 ## UI constructs which are not specific WComponents
 
-These UI constructs are XML entities which are parts of other WComponents.
+These UI constructs are entities which are parts of other WComponents.
+
+* [[Margin]]
 
 ### [[WPanel]] layouts
 
