@@ -1,4 +1,4 @@
-WMultiDropdown is a component for creating a multi-select tool from a sequence of single-select dropdowns. WMultiDropdown does not support [[implicit null selection|WComponents null selection]]. If a null option is a valid selection then it must be expicitly added to the Selectable Options. Options may be grouped into Selectable Option Groups.
+WMultiDropdown is a component for creating a multi-select tool from a sequence of single-select dropdowns. WMultiDropdown does not support [[implicit null selection|WComponents null selection]]. If a null option is a valid selection then it must be explicitly added to the Selectable Options. Options may be grouped into Selectable Option Groups.
 
 ## HTML output and restrictions
 
