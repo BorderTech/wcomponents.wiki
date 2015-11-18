@@ -4,7 +4,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 
 A WCheckBox will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) in the checkbox state.
 
-If the readOnly property is set `true` then the output will be a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) with a decoration to indicate the state of the WCheckBox. This decoration is determined by WAI-ARIA attributes.
+If the readOnly property is set `true` then the output will be a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) with a decoration to indicate the state of the WCheckBox. This decoration is determined by WAI-ARIA attributes including the next-generation ARIA 1.1 support of `aria-readonly` on the role `checkbox`.
 
 ## Labeling a WCheckBox
 
