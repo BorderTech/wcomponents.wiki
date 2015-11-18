@@ -27,7 +27,6 @@ The pages which have been created may not contain all expected images and exampl
 * [[WDropdown]];
 * [[WEmailField]];
 * [[WField]] (see also [[WFieldLayout]]);
-* [[WFieldErrorIndicator]];
 * [[WFieldLayout]];
 * [[WFieldSet]];
 * [[WFieldWarningIndicator]];
@@ -47,7 +46,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WMessageBox]];
 * [[WMessages]];
 * [[WMultiDropdown]];
-* [[WMultiFileWidget]];
+* [[WMultiFileWidget|WFileWidget]];
 * [[WMultiSelect]];
 * [[WMultiSelectPair]];
 * [[WMultiTextField]];
