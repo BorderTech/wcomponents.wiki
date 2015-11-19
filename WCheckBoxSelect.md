@@ -111,7 +111,7 @@ These two restrictions mean that sometimes it is necessary to use a group of WCh
 ## Alternative multi select components
 
 * [[WMultiDropdown]]
-* [[WMultiSelect]]
+* [[WMultiSelect|WSingleSelect]]
 * [[WMultiSelectPair]]
 
 ## Further information

@@ -11,7 +11,7 @@ If any of these components is delivered to the user with no option selected and 
 * [[WCheckBox]]
 * [[WCheckBoxSelect]]
 * [[WSingleSelect]]
-* [[WMultiSelect]]
+* [[WMultiSelect|WSingleSelect]]
 * [[WMultiSelectPair]]
 
 ## Selection components which never support implicit null selection
@@ -47,7 +47,7 @@ and
 * [[WCheckBoxSelect]]
 * [[WDropdown]]
 * [[WMultiDropdown]]
-* [[WMultiSelect]]
+* [[WMultiSelect|WSingleSelect]]
 * [[WMultiSelectPair]]
 * [[WSingleSelect]]
 * [[WComponent form controls]]

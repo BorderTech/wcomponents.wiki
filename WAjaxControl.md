@@ -17,7 +17,7 @@ The following list is a pr&eacute;cis of that information primarily for the use 
 * [[WMenuItem]] action triggered on click;
 * [[WMultiDropdown]] action triggered on change of selection of existing option(s), add new option and remove option(s);
 * [[WMultiFileWidget]];
-* [[WMultiSelect]];
+* [[WMultiSelect|WSingleSelect]];
 * [[WMultiSelectPair]] action triggered on change of selected option(s);
 * [[WMultiTextField]] action triggered on change of value of an existing option; add new option and remove option(s);
 * [[WNumberField]];

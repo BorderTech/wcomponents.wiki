@@ -48,7 +48,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WMessages]];
 * [[WMultiDropdown]];
 * [[WMultiFileWidget|WFileWidget]];
-* [[WMultiSelect]];
+* [[WMultiSelect|WSingleSelect]];
 * [[WMultiSelectPair]];
 * [[WMultiTextField]];
 * [[WNumberField]];

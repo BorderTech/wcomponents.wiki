@@ -17,7 +17,7 @@ Any use of any of the components in this list must be accompanied by an associat
 * [[WFileWidget]] for making a single file upload tool
 * [[WDropdown]] for making a single select dropdown selection component
 * [[WSingleSelect]] is for making a single select list box with a height (in rows)
-* [[WMultiSelect]] is for making a multiple select list box with a height (in rows)
+* [[WMultiSelect|WSingleSelect]] is for making a multiple select list box with a height (in rows)
 * [[WTextField]] for making simple single line text input fields
 * [[WEmailField]] for making email address specific input fields
 * [[WPasswordField]] for making password fields
@@ -68,7 +68,7 @@ These WComponents are used to select 0..n of n options. Some may not allow [[imp
 * [[WCheckBox]] (as a group of [[WCheckBox]] components);
 * [[WCheckBoxSelect]];
 * [[WMultiDropdown]] (does not support [[implicit null selection|WComponents null selection]]);
-* [[WMultiSelect]]; and
+* [[WMultiSelect|WSingleSelect]]; and
 * [[WMultiSelectPair]].
 
 ## Further information

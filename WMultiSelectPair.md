@@ -70,7 +70,7 @@ If this property is set then an indication of the maximum number of allowed sele
 
 * [[WCheckBoxSelect]]
 * [[WMultiDropdown]]
-* [[WMultiSelect]]
+* [[WMultiSelect|WSingleSelect]]
 
 ## Further information
 

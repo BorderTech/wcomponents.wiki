@@ -17,7 +17,7 @@ A WCollapsibleToggle should only be specified when a group of [[WCollapsibles|WC
 
 ## Related components
 
-* [[WCollapsbile]]
+* [[WCollapsible]]
 
 ## Further information
 

@@ -133,7 +133,7 @@ The following list is a pr&eacute;cis of that information primarily for the use 
 * [[WDateField]];
 * [[WDropdown]];
 * [[WEmailField]];
-* [[WMultiSelect]];
+* [[WMultiSelect|WSingleSelect]];
 * [[WMultiSelectPair]];
 * [[WNumberField]];
 * [[WPartialDateField]];

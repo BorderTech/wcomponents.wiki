@@ -60,7 +60,7 @@ This property marks a WMultiDropdown as being a mandatory field in the UI. The [
 ## Alternative multi select components
 
 * [[WCheckBoxSelect]]
-* [[WMultiSelect]]
+* [[WMultiSelect|WSingleSelect]]
 * [[WMultiSelectPair]]
 
 ## Further information
