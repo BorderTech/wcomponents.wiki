@@ -6,6 +6,8 @@ WComponents is an opinionated Java framework for building accessible web applica
 
 Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web applications without the need for expertise in accessibility or client side technologies.
 
+[![Join the chat at https://gitter.im/BorderTech/wcomponents](https://badges.gitter.im/Join%20Chat.svg)](https://gitter.im/BorderTech/wcomponents?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge&utm_content=badge)
+
 ## Some useful start pages
 
 * [Maven Site / API Documentation](http://bordertech.github.io/wcomponents/)
