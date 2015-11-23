@@ -34,7 +34,7 @@ These properties must be defined in the regular "properties" files, not the i18n
 
 ### Using i18n resources in Javascript
 
-Messages used in Javascript can utilize "printf" tokens (see: [http://php.net/manual/en/function.printf.php]).
+Messages used in Javascript can utilize "printf" tokens (see: http://php.net/manual/en/function.printf.php).
 
 Any javascript can call on the "wc/i18n" which provides a public method for retrieving messages by passing in the message key. For example:
 
