@@ -70,5 +70,5 @@ Note the triple '$'. This is to allow for the property substitution that ANT doe
 
 ## Further information
 
-* [i18n] in WComponents
+* [[i18n]] in WComponents
 * [[Creating a theme]]
