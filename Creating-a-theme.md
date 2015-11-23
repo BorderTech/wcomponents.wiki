@@ -271,6 +271,7 @@ A preferred method for excluding a component's XSLT is by creating a masking tem
 ## Further information
 
 * [[Theme creation step by step]] gives a quick overview of creating a simple theme.
-* [[Debugging a theme]] gives information on setting up a front-end JavaScript/CSS debugging environment.
-* [[Theme server config]] gives information on configuring your web server for correct delivery of theme assets.
-* [[Accessibility]] is a fundamental aspect of WComponents themes.
+* [[Debugging a theme]].
+* [[Theme server config]].
+* [[Accessibility]].
+* [[Internationalisation|Theme i18n]].
