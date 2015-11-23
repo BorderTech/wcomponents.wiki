@@ -238,12 +238,12 @@ accessibility errors and possible data integrity issues). Consider the following
     ```
 
 2. ``` java
-public final class DashableText extends WText {
-   public String getText() {
-      String text = super.getText();
-      return Util.empty(text) ? "-" : text;
-   }
-}
+    public final class DashableText extends WText {
+        public String getText() {
+          String text = super.getText();
+          return Util.empty(text) ? "-" : text;
+       }
+    }
 ```
 
 The first implementation overrides the `preparePaintComponent` method to set the text to a dash if there is no text

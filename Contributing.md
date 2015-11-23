@@ -13,10 +13,12 @@ We want to be transparent and open so if you want to raise or discuss an issue, 
 
 ## Mandatory requirements
 We will not pull any changes unless these requirements are met.
+
 * Your change must make sense within a generic, abstract framework. Special cases and specific components should form part a higher layer, not the core framework itself. (TODO should we create another module for useful but not truly generic components?)
 * Your change must be covered by unit tests.
 * The [CI build](https://travis-ci.org/BorderTech/wcomponents) must pass.
 * Your code must follow our [[coding conventions|Coding conventions]].
+* Theme/front-end code must be [[accessible|Accessibility]]
 
 ## Changelog
 In general changes will require a changelog entry (there will be exceptions, for example if you are reverting a previous change that had not yet been released).

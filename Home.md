@@ -13,3 +13,15 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 * [[Branches]] (don't pull to Master)
 * [[Technical overview]]
 * [[List of WComponents]]
+
+## Building, deploying and server config
+
+* [[Deploying a WComponents Application|Deployment]]
+* List of [[Configuration Properties]]
+
+## Coding and extending WComponents
+
+* [[Contributing]] to WComponents
+* [[Coding conventions]]
+* [[Accessibility]]
+* [[Testing your WComponents theme|Debugging a theme]]
