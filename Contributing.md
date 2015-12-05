@@ -6,7 +6,7 @@ Note that your pull request will not be against `master` see [[Our Branches|Bran
 ## Before you start
 We ask that you read our [[code of conduct|Code of Conduct]] before you do anything else.
 
-If you'd like to talk over your changes before going to the effort of doing the work then feel free to create an issue first. Actually, this is _actively_ encouraged.
+We encourage you to create an issue before doing any work to first discuss the proposed change.
 
 ### No back channels
 We want to be transparent and open so if you want to raise or discuss an issue, discuss a proposal, make random musings etc. please do it as a [GitHub issue](https://github.com/BorderTech/wcomponents/issues). No-one wants to have to copy information from an email, IM, SMS, external blog post or Post-it® note if it is pertinent to a change in the project.
