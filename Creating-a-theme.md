@@ -1,7 +1,8 @@
+TLDR? [[Theme creation step by step]] gives a quick overview of creating a simple theme but you _will_ want to come back here.
+
 A WComponents theme should extend the default `wcomponents-theme`. A theme may also extend another theme which itself extends `wcomponents-theme`.
 
 It is possible to create a complete theme from scratch (which does not extend `wcomponents-theme`) but that is not recommended.
-
 
 The WComponents themes represent the client layer. The theme for a web application will consist of XSLT, JavaScript, Sass, XML and images required to represent the application's user interface in a browser. The rest of this document assumes one is themeing a web application (otherwise don't use WComponents). The intention of the implementation mechanism is to allow customization of `wcomponents-theme`. A typical reason to do this is to change the default banner, the colors, icons, images etc. Other reasons may be to make the scripts smaller by excluding functionality you do not need or to add support for browsers not catered for by WComponents out of the box.
 
