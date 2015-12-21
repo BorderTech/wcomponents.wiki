@@ -49,6 +49,11 @@ Setting a `min` will not automatically make the component mandatory. The `min` i
 
 This property indicates the maximum number of options which may be selected. If set then an indication of this should be included in the component's [[WLabel]].
 
+
+## Cacheable options and performance
+
+The performance of WSingleSelect or WMultiSelect which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+
 ## Access Keys
 
 The component may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.

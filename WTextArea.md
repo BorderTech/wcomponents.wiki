@@ -64,6 +64,9 @@ When in read-only mode the WTextArea will attempt to retain the rows and columns
 
 Most modern browsers allow the user to resize textareas.
 
+## Access Keys
+
+A [[WLabel]] for a WTextArea may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
 ## Related components
 

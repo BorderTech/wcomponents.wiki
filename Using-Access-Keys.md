@@ -1,6 +1,6 @@
 Many WComponents support the use of an access key to provide rapid keyboard access. The use of access keys may improve the accessibility and usability of a UI but has potential hazards.
 
-It is unfortunate but true that assigning access keys to controls may, under some quite common circumstances, actually reduce the accessibility of your application. There are a number of issues with assigning access keys to controls which combine to make choosing access keys rather complex.
+It is unfortunate but true that assigning access keys to controls may, under some quite common circumstances, actually **reduce the accessibility** of your application. There are a number of issues with assigning access keys to controls which combine to make choosing access keys rather complex.
 
 ## Background information
 

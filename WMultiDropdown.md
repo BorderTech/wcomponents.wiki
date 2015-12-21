@@ -52,6 +52,10 @@ The `toolTip` property is an optional piece of text which can be used to provide
 
 This property marks a WMultiDropdown as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. When a WMultiDropdown is marked as mandatory no individual check box is mandatory. Mandatory indicates that at least one option must be selected.
 
+## Cacheable options and performance
+
+The performance of WMultiDropdown can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+
 ## Related components
 
 * [[WDropdown]]

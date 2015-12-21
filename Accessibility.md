@@ -54,3 +54,8 @@ authoring practices where available;
 * all animations must be able to be stopped by the user if they repeat more than three times; and
 * all timed events must provide a mechanism by which the user may extend the time allowed for completion in accordance
 with the limitations explicit in the WCAG 2.0 guidelines.
+
+## Related concepts
+
+* [[Using Access Keys]]
+* [[Ajax modes]]
