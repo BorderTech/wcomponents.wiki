@@ -157,7 +157,9 @@ If a WTable has pagination enabled then it can be configured to allow the user t
 
 The data in a table may be sorted by any specified data-bound column. In addition the table may be provided with a mechanism for the user to determine on which column, from a set of predetermined sortable columns, the data should be sorted.
 
-Each sortable column is provided with controls to sort the data on that column. When the column is sorted a control is provided to reverse the sort order on that column. To be technically sortable the column data must conform to a mechanism which allows the data to be sorted, to be sensibly sortable the column should contain text content which a reasonable user could expect to be sortable and for which the order would be reasonably apparent. For example it would be reasonable to sort text content alphabetically, numeric content or date content. Sorting icon content, on the other hand, may be technically feasible if each icon has a data-bound value but may be nonsensical to a reasonable user or may be easily understood by the user.
+Each sortable column is provided with controls to sort the data on that column. When the column is sorted a control is provided to reverse the sort order on that column. To be technically sortable the column data must conform to a mechanism which allows the data to be sorted, to be sensibly sortable the column should contain text content which a reasonable user could expect to be sortable and for which the order would be reasonably apparent.
+
+It would be reasonable to sort text content alphabetically, for example, numeric content or date content. Sorting icon content, on the other hand, may be technically feasible if each icon has a data-bound value but may be nonsensical to a reasonable user or may not be easily understood by the user.
 
 ![A table with sortable columns](img/WTable-sort.png)
 
@@ -165,9 +167,10 @@ If you specify sortable columns you should indicate:
 
 * the sort criterion (even if self evident);
 * if the data is not obviously sortable (such as image data) the data relationship and values on which the data should be sorted; and
-* which if any column should be sorted initially and in which direction.
+* which, if any, column should be sorted initially and in which direction.
 
 #### Specify sort order for all data tables
+
 Even if your WTable does not have client enabled column sort you should still specify the data point on which to sort the data and the direction of sort. If the sorted column is not the first data column and the sort is not A-Z alphabetic, 0+ numeric, or most recent first date order you should specify the sort criteria (if any) in the table caption.
 
 #### Modes for sorting
