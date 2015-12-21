@@ -305,6 +305,7 @@ If the WTable has row selection enabled and a row is not unselectable then this 
 
 ## Further information
 
+* [[Applying column filters to WTable|WTable filtering]];
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTable.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/table_xsd.html);
 * [[List of WComponents]].
