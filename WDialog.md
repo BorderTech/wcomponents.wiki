@@ -99,7 +99,7 @@ The following are the properties of WDialog which are available for manipulation
 
 This sets the initial width for a dialog. This is the width of the dialog when it is first opened and may be adjusted by the user if the `resizeable` property is true.
 
-If the content of the dialog is wider than this setting the dialog will not automatically resize: the content will wrap or a horizontal scroll bar may appear within the dialog depending upon the wrap point of the content. For example a wide [[WDropdown]] will cause scrolling whereas a [[ColumnLayout]] will wrap.
+If the content of the dialog is wider than this setting the dialog will not automatically resize: the content will wrap or a horizontal scroll bar may appear within the dialog depending upon the wrap point of the content. For example a wide [[WDropdown]] will cause scrolling whereas a [[ColumnLayout|WPanel ColumnLayout]] will wrap.
 
 If the set width is larger than the viewport width then the initial width of the dialog will equal the viewport width.
 

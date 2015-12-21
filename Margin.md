@@ -1,4 +1,4 @@
-A number of layout components are able to have a margin applied to them to allow for more flexible layouts without having to resort to multiple nested [[WPanel]] with [[FlowLayout]] or similar.
+A number of layout components are able to have a margin applied to them to allow for more flexible layouts without having to resort to multiple nested [[WPanel]] with [[FlowLayout|WPanel FlowLayout]] or similar.
 
 A margin may be set on any or all of the following sides of a the component:
 

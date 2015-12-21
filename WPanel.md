@@ -17,11 +17,11 @@ WPanel has a number of options for content layout. These options make WPanel a f
 
 The available layout are:
 
-* [[ColumnLayout]] which splits the content into a predetermined set of columns. The content added to the panel is then allocated one component to each column. When the number of components added to the panel exceeds the number of columns a new row is created containing the same number of columns. Each column may be set to a specific size and alignment.
-* [[FlowLayout]] which allows for horizontal and vertical flows of components with optional gaps between each added component.
-* [[BorderLayout]] which allocates content to specific regions of the panel.
-* [[GridLayout]] which makes an n × m grid of components where each cell in the grid has the same width and each cell in any rows of the grid will be equal in height to all other cells in that row. The width of the cells is determined by the number of columns in the grid.
-* [[ListLayout]] which makes a list element (OL or UL) and makes each added component into a list item. The lists are able to be styled to appear vertical or horizontal and the item separators are able to be adjusted.
+* [[ColumnLayout|WPanel ColumnLayout]] which splits the content into a predetermined set of columns. The content added to the panel is then allocated one component to each column. When the number of components added to the panel exceeds the number of columns a new row is created containing the same number of columns. Each column may be set to a specific size and alignment.
+* [[FlowLayout|WPanel FlowLayout]] which allows for horizontal and vertical flows of components with optional gaps between each added component.
+* [[BorderLayout|WPanel BorderLayout]] which allocates content to specific regions of the panel.
+* [[GridLayout|WPanel GridLayout]] which makes an n × m grid of components where each cell in the grid has the same width and each cell in any rows of the grid will be equal in height to all other cells in that row. The width of the cells is determined by the number of columns in the grid.
+* [[ListLayout|WPanel ListLayout]] which makes a list element (OL or UL) and makes each added component into a list item. The lists are able to be styled to appear vertical or horizontal and the item separators are able to be adjusted.
 
 The WPanel may also contain simple content in which case all components added to the panel are arranged according to their theme determined or native HTML layout.
 
@@ -123,11 +123,11 @@ WPanel is a marginable component.
 
 ## Related Components
 
-* [[BorderLayout]]
-* [[ColumnLayout]]
-* [[FlowLayout]]
-* [[GridLayout]]
-* [[ListLayout]]
+* [[BorderLayout|WPanel BorderLayout]]
+* [[ColumnLayout|WPanel ColumnLayout]]
+* [[FlowLayout|WPanel FlowLayout]]
+* [[GridLayout|WPanel GridLayout]]
+* [[ListLayout|WPanel ListLayout]]
 
 ## Further information
 

@@ -75,7 +75,7 @@ A WMenu of type `TREE` may have any number of [[WSubMenus]] open at any time tho
 
 #### Type COLUMN
 
-WMenu of type `COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a ColumnLayout.
+WMenu of type `COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a [[ColumnLayout|WPanel ColumnLayout]].
 
 If a WMenu of type `COLUMN` has sub menus then each [[WSubMenu]] will open to the side of the column positioned beside its opener button. This is similar to nested [[WSubMenu]]s of types `BAR` and `FLYOUT`. Each sub menu is transient and will flow over other content. If a submenu overflows the right edge of the viewport then it will attempt to open to the left instead of to the right. A WMenu of type `COLUMN` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
 

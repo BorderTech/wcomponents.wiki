@@ -14,7 +14,7 @@ If your application does not need to address a group of components as a group (f
 
 ## When WContainer should not be used
 
-WContainer should not be specified if the grouped components are already grouped in some other way, for example in a [[FlowLayout]], [[WFieldLayout]] or [[WFieldSet]]. If the group of components has a semantic meaning then WContainer is certainly inappropriate and [[WFieldSet]], [[WCollapsible]] or a [[WPanel]] of a particular type may be more appropriate.
+WContainer should not be specified if the grouped components are already grouped in some other way, for example in a [[FlowLayout|WPanel FlowLayout]], [[WFieldLayout]] or [[WFieldSet]]. If the group of components has a semantic meaning then WContainer is certainly inappropriate and [[WFieldSet]], [[WCollapsible]] or a [[WPanel]] of a particular type may be more appropriate.
 
 WContainer has no UI artifact and therefore cannot be used as a target for [[WAjaxControl]] or [[WSubordinateControl]], therefore you should specify a [[WPanel]] with no type for a group which needs to be the target of one of these.
 
@@ -24,11 +24,6 @@ For general layout you should consider a WPanel with a layout but groups within 
 
 ## Related WComponents
 * [[WPanel]]
-* [[FlowLayout]]
-* [[ColumnLayout]]
-* [[GridLayout]]
-* [[BorderLayout]]
-* [[ListLayout]]
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContainer.html);

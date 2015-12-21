@@ -1,12 +1,12 @@
-WRow is a component for laying out a set of columns. It is merely a container for those columns. The [[WColumn]] components of a WRow may be adjusted within an application dependent upon the current UI needs. This makes WRow somewhat more flexible than a [[ColumnLayout]] of [[WPanel]].
+WRow is a component for laying out a set of columns. It is merely a container for those columns. The [[WColumn]] components of a WRow may be adjusted within an application dependent upon the current UI needs. This makes WRow somewhat more flexible than a [[ColumnLayout|WPanel ColumnLayout]] of [[WPanel]].
 
-Columns within a WRow may have their relative width and content alignment set. See the documentation of WColumn for more detail.
+Columns within a WRow may have their relative width and content alignment set. See the documentation of [[WColumn]] for more detail.
 
 ## Spacing rows and columns
 
 WRow is a [[marginable|Margin]] component.
 
-[[WColumns]] may be separated using the `hgap` property. There is no default space applied between columns in a WRow. If your UI requires column spacing then it must be explicitly stated in the UI specification for each WRow.
+[[WColumn]]s may be separated using the `hgap` property. There is no default space applied between columns in a WRow. If your UI requires column spacing then it must be explicitly stated in the UI specification for each WRow.
 
 ### The hgap property
 
@@ -16,7 +16,7 @@ For the first column in a row half of the `hgap` is applied as a right margin on
 
 ## Related components
 
-* [[ColumnLayout]]
+* [[ColumnLayout|WPanel ColumnLayout]]
 * [[WColumn]]
 
 ## Further information

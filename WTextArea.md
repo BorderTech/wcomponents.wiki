@@ -52,7 +52,7 @@ This is used to set the vertical size of the HTML textarea to this number of vis
 
 This is used to set the vertical size of the HTML textarea to this number of visible 'columns'. Whilst seemingly analogous to the WTextField size property user-agents use fundamentally different techniques to calculate the size of the replaced UI widget for both of these element types and they are not the same. A WTextField with a size of 30, for example, will not necessarily be the same width as a WTextArea with a cols of 30.
 
-If this property is not specified the height of the textarea will be determined by the user agent. This property may be over-ridden if the WTextArea is added to a WFieldLayout by setting the WField's inputWidth property. The maximum width of a WTextArea is determined by its containing element but may be overridden by the cols property if the containing element has automatic width (such as a cell in a horizontal FlowLayout).
+If this property is not specified the height of the textarea will be determined by the user agent. This property may be over-ridden if the WTextArea is added to a [[WFieldLayout]] by setting the [[WField]]'s inputWidth property. The maximum width of a WTextArea is determined by its containing element but may be overridden by the cols property if the containing element has automatic width (such as a cell in a horizontal [[FlowLayout|WPanel FlowLayout]]).
 
 ![example WTextArea with cols set](img/WTextArea-cols.png)
 

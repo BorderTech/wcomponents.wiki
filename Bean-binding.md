@@ -131,5 +131,5 @@ order:
 
 Input fields do not update data in the bean by default as it may be transient data sourced from a bean provider or
 data which must not be updated until the user chooses to commit the changes. Applications can update a bean's data
-manually by calling the utility method `au.gov.immi.sfp.ui.web.WebUtilities.updateBeanValue(WComponent)` on a section
+manually by calling the utility method `bordertech.wcomponents.WebUtilities.updateBeanValue(WComponent)` on a section
 of the application tree.

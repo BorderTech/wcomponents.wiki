@@ -105,16 +105,15 @@ These UI constructs are entities which are parts of other WComponents.
 
 [[WPanel]] may contain a generic [[Content]] element or exactly one of the following:
 
-* [[BorderLayout]];
-* [[ColumnLayout]] (see also [[WRow]] and [[WColumn]]);
-* [[FlowLayout]];
-* [[GridLayout]]; and
-* [[ListLayout]] (see also [[WList]]).
+* [[BorderLayout|WPanel BorderLayout]];
+* [[ColumnLayout|WPanel ColumnLayout]] (see also [[WRow]] and [[WColumn]]);
+* [[FlowLayout|WPanel FlowLayout]];
+* [[GridLayout|WPanel GridLayout]]; and
+* [[ListLayout|WPanel ListLayout]] (see also [[WList]]).
 
 ## WComponents by type
 
 * [[WComponent form controls]]
 * [[WComponent content models]]
-
 
 (**to be continued**)

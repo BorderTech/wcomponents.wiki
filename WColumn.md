@@ -28,7 +28,7 @@ This property indicates how wide the WColumn should be. This is indicated as a p
 
 There is no default for WColumn width. The percentage width of all WColumn must be explicitly specified in the UI specification. If a `hgap` is applied to a [[WRow]] to separate WColumns then the actual width of the WColumn will be slightly smaller than the specified width. This is usually negligible. An example showing this is in the [[WRow]] documentation.
 
-The `width` is translated as a percentage to cope with the many variables which determine the user's viewport size. This makes columns a better structural layout element than would be the case if absolute widths were used and a more rigid structural layout than [[FlowLayout]].
+The `width` is translated as a percentage to cope with the many variables which determine the user's viewport size. This makes columns a better structural layout element than would be the case if absolute widths were used and a more rigid structural layout than [[FlowLayout|WPanel FlowLayout]].
 
 See [issue #178](https://github.com/BorderTech/wcomponents/issues/178) for a possible alteration to this.
 
@@ -41,7 +41,7 @@ In the diagrams illustrating the various settings for WColumn the content of eac
 ## Related components
 
 * [[WRow]]
-* [[ColumnLayout]]
+* [[ColumnLayout|WPanel ColumnLayout]]
 
 ## Further information
 
