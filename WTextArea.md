@@ -1,0 +1,77 @@
+WTextArea is a component for creating a multi-line text input field.
+
+## HTML output
+
+A WTextArea will output a HTML textarea element. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
+
+![example WTextArea](img/WTextArea.png)
+
+If the readOnly property is set then the output will be a HTML span element containing the text value of the component. This span will attempt to maintain white space equivalence with the textarea.
+
+![example WTextArea in read-only mode](img/WTextArea-readonly.png)
+
+## UI Properties
+
+WTextArea supports the same properties as [[WTextField]] with the following variations:
+
+* the maxLength property is implemented differently in some user agents;
+* the size property is not supported;
+* the buttonId has no impact as a textarea does not cause a form submission when the user presses the <ENTER> key.
+
+### The maxLength property
+
+The maxLength property indicates the maximum number of characters which are acceptable in the WTextArea.
+
+A user may enter more than the maxLength number of characters. This is to allow users to enter or paste a large amount of text (possibly from an existing, external source) and then edit it down to fit.
+
+The characters remaining ticker will show the maxLength minus the currently entered characters but does not count multi-byte or multi-char characters as multiple characters.
+
+When the user has entered more than maxLength characters the counter will display a negative number and the WTextArea may be placed in an invalid state but the user will still be able to enter further text.
+
+#### The characters remaining ticker
+
+This is a usability enhancement for WTextArea with maxLength set. It provides the user with feedback of how many characters remain within the allowed maxLength. This is a guide only as it reports keyboard characters and does not take into account any keyboard character in the content which may be HTML escaped (such as &lt; or &amp;).
+
+![example WTextArea showing characters remaining](img/WTextArea-ticker.png)
+
+### The minLength property
+
+This property is an Integer value which indicates the minimum number of characters which should be entered into the WTextArea if any input is added at all. This is based on characters, not on bytes, and is character set dependent.
+
+#### minLength does not imply mandatory
+
+Setting a minLength will not automatically make the WTextArea mandatory. The minLength is validated only if the WTextArea has user input. To make a WTextArea mandatory use the required property. These properties may be used in conjunction to enforce a required minimum content input by the user.
+
+### The rows property
+
+This is used to set the vertical size of the HTML textarea to this number of visible rows. If this property is not specified the height of the textarea will be determined by the user agent.
+
+![example WTextArea with rows set](img/WTextArea-rows.png)
+
+### The cols property
+
+This is used to set the vertical size of the HTML textarea to this number of visible 'columns'. Whilst seemingly analogous to the WTextField size property user-agents use fundamentally different techniques to calculate the size of the replaced UI widget for both of these element types and they are not the same. A WTextField with a size of 30, for example, will not necessarily be the same width as a WTextArea with a cols of 30.
+
+If this property is not specified the height of the textarea will be determined by the user agent. This property may be over-ridden if the WTextArea is added to a WFieldLayout by setting the WField's inputWidth property. The maximum width of a WTextArea is determined by its containing element but may be overridden by the cols property if the containing element has automatic width (such as a cell in a horizontal FlowLayout).
+
+![example WTextArea with cols set](img/WTextArea-cols.png)
+
+When in read-only mode the WTextArea will attempt to retain the rows and columns set and any white space entered as part of the user entry.
+
+![example WTextArea in read-ony mode with rows and cols set](img/WTextArea-readonly-rowscols.png)
+
+### User override of rows and cols
+
+Most modern browsers allow the user to resize textareas.
+
+
+## Related components
+
+* [[WComponent form controls]]
+* [[WTextField]]
+
+## Further information
+
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
+* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textArea_xsd.html);
+* [[List of WComponents]].
