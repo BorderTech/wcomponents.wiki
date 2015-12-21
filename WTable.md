@@ -1,4 +1,4 @@
-WTable is used to create tables. Tables must only be used to layout **tabular data**. It is generally an error to use a table to lay out a navigation system (see [[WMenu]] or [[ListLayout]]) or form controls (see [[WFieldLayout]]).
+WTable is used to create tables. Tables must only be used to layout **tabular data**. It is generally an error to use a table to lay out a navigation system (see [[WMenu]] or [[ListLayout|WPanel ListLayout]]) or form controls (see [[WFieldLayout]]).
 
 ## A screenshot of a WTable
 

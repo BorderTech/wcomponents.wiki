@@ -49,7 +49,7 @@ This property is used to specify the layout paradigm for the definition list. Av
 
 * [[WFieldLayout]]
 * [[WList]]
-* [[ListLayout]]
+* [[ListLayout|WPanel ListLayout]]
 
 ## Further information
 
