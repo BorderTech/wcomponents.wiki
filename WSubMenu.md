@@ -16,10 +16,8 @@ WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to 
 A WSubMenu may contain any combination of the following WComponents in any order:
 
 * [[WMenuItem]]
-* [[WMenuItemGroup]]
 * [[WSeparator]]
 * [[WSubMenu]]
-
 
 ## UI Properties
 

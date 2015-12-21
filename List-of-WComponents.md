@@ -43,7 +43,6 @@ The pages which have been created may not contain all expected images and exampl
 * [[WList]];
 * [[WMenu]];
 * [[WMenuItem]] (see also [[WMenu]]);
-* [[WMenuIemGroup]] (see also [[WMenu]]);
 * [[WMessageBox]];
 * [[WMessages]];
 * [[WMultiDropdown]];

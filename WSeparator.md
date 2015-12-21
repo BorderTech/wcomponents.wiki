@@ -2,7 +2,7 @@ WSeparator is a component used to provide a visual separator between [[WMenuItem
 
 ## Use of WSeparator
 
-WSeparator may be added to [[WMenu]], [[WMenuItemGroup]] or [[WSubMenu]].
+WSeparator may be added to [[WMenu]] or [[WSubMenu]].
 
 ### Over use of WSeparator
 
@@ -21,13 +21,12 @@ One issue to be aware of is that [[WSubMenu]] and [[WMenuItem]] may be hidden bu
 Whilst currently included in the schema for [[WTabSet]] there is no support for inclusion of separators in a tabset since:
 
 * the WAI-ARIA tabset and tab roles do not have any corresponding entity for separators;
-* separators are rendered unnecessary by the design of WTab and WTabSet.
+* separators are rendered unnecessary by the design of [[WTab]] and [[WTabSet]].
 
 ## Related components
 
 * [[WMenu]]
 * [[WMenuItem]]
-* [[WMenuItemGroup]]
 * [[WSubMenu]]
 
 ## Further information
