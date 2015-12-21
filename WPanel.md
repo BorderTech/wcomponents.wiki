@@ -117,7 +117,7 @@ WPanel is a marginable component.
 * [[WCollapsible]]
 * [[WContainer]]
 * [[WFieldLayout]]
-* [[WRow]] with [[WColumns]]
+* [[WRow]] with [[WColumn]]s
 * [[WSection]]
 * [[WTabSet]]
 
