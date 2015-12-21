@@ -103,7 +103,7 @@ These UI constructs are entities which are parts of other WComponents.
 
 ### [[WPanel]] layouts
 
-[[WPanel]] may contain a generic [[Content]] element or exactly one of the following:
+[[WPanel]] may contain a generic `Content` element or exactly one of the following:
 
 * [[BorderLayout|WPanel BorderLayout]];
 * [[ColumnLayout|WPanel ColumnLayout]] (see also [[WRow]] and [[WColumn]]);
