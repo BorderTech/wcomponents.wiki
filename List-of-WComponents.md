@@ -99,6 +99,12 @@ These UI constructs are entities which are parts of other WComponents.
 
 * [[HeadingLevel]]
 * [[Margin]]
+* [[Naming context]]
+
+### Generic properties
+
+* [[HTML class|WComponents HTML class property]]
+* [[ID|WComponents ID property]]
 
 ### [[WPanel]] layouts
 
