@@ -276,3 +276,4 @@ A preferred method for excluding a component's XSLT is by creating a masking tem
 * [[Theme server config]].
 * [[Accessibility]].
 * [[Internationalisation|Theme i18n]].
+* [[Adding custom CSS]].
