@@ -83,8 +83,9 @@ If the stylesheet is at a fixed URL it may be able to add it to the application 
 
 ``` java
 // NOTE that the link element must be XML compliant so must be self closing.
-private static final String CSS_LINK_CONTENT = "<link type='text/css' rel='stylesheet'" +
-    " href='//example.com/my_custom_styleshee.css' />";
+private static final String CSS_LINK_CONTENT = 
+    "<link type='text/css' rel='stylesheet'" +
+    " href='//example.com/my_custom_stylesheet.css' />";
 
 private final WText cssLink = new WText(CSS_LINK_CONTENT);
 
@@ -179,5 +180,8 @@ The method getHtmlClass() returns the value as set. It _does not_ return a CSS s
 
 It is possible to add a bunch of "words" to the class attribute using `setHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
 
+### Attribute selectors
 
+Perusing the theme Sass it is clear that WComponents default theme uses a _lot_ of attribute selectors. Many of these selectors (indeed, most of them) are tied to [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def). These WAI-ARIA based attribute selectors are as safe as any for use in custom styles.
 
+Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
