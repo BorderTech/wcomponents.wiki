@@ -28,13 +28,12 @@ The most efficient way to add CSS is usually using a cacheable stylesheet. It is
 
 This is new and not yet in a released version of WComponents (release 1.0.2). If you build from source you will have this method available to you.
 
-`WApplication` has three methods which may be used to add a link element to the page head element:
+`WApplication` has these methods which may be used to add a link element to the page head element:
 
-* `addCssUrl(String url)`;
-* `addCssFile(String fileName)`; and
-* `addCssResource(ApplicationResource resource)`.
+* `addCssUrl(String url)`; and
+* `addCssFile(String fileName)`.
 
-Each of these methods has the same net effect: a HTML link element will be added to the head linking to the url/file/resource.
+Each of these methods has the same net effect: a HTML link element will be added to the head linking to the url or file resource.
 
 ``` java
 // Get the WApplication from the current object'
