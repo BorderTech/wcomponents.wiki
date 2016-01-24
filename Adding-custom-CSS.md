@@ -15,7 +15,7 @@ The CSS applied in a WComponents application is attached in the HTML head elemen
 1. base theme CSS is added to the head element; then
 2. platform and browser specific CSS is added to the head element; then
 3. HTML link elements added to any container component in the application in their order in the source tree are output into the head element; and
-4. CSS links created using ui:css /`WApplication.addCssUrl`, `WApplication.addCssFile` or `WApplication.addCssResource` are added to the head element; then
+4. CSS links created using ui:css /`WApplication.addCssUrl` or `WApplication.addCssFile` are added to the head element; then
 5. HTML style elements added to any container component in the application in their order in the source tree are output in-situ (at the moment) wherever they are in the input stream.
 
 Note that #5 above is under eternal review as there are competing interests of XSLT performance and a preference to have all style elements which do not have a scoped attribute set placed into the head element where they belong. If we eventually hoist unscoped style elements to the head they will be placed after the application specific link elements.
