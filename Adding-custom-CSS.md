@@ -15,15 +15,40 @@ The CSS applied in a WComponents application is attached in the HTML head elemen
 1. base theme CSS is added to the head element; then
 2. platform and browser specific CSS is added to the head element; then
 3. HTML link elements added to any container component in the application in their order in the source tree are output into the head element; and
-4. HTML style elements added to any container component in the application in their order in the source tree are output in-situ (at the moment) wherever they are in the input stream.
+4. CSS links created using ui:css /`WApplication.addCssUrl`, `WApplication.addCssFile` or `WApplication.addCssResource` are added to the head element; then
+5. HTML style elements added to any container component in the application in their order in the source tree are output in-situ (at the moment) wherever they are in the input stream.
 
-Note that #4 above is under eternal review as their are competing interests of XSLT performance and a preference to have all style elements which do not have a scoped attribute set placed into the head element where they belong. If we eventually hoist unscoped style elements to the head they will be placed after the application specific link elements.
+Note that #5 above is under eternal review as there are competing interests of XSLT performance and a preference to have all style elements which do not have a scoped attribute set placed into the head element where they belong. If we eventually hoist unscoped style elements to the head they will be placed after the application specific link elements.
 
 ## Adding a cacheable stylesheet
 
 The most efficient way to add CSS is usually using a cacheable stylesheet. It is not difficult to add one of these, what it should contain is another matter and is dealt with below.
 
+### Using `WApplication`
+
+This is new and not yet in a released version of WComponents (release 1.0.2). If you build from source you will have this method available to you.
+
+`WApplication` has three methods which may be used to add a link element to the page head element:
+
+* `addCssUrl(String url)`;
+* `addCssFile(String fileName)`; and
+* `addCssResource(ApplicationResource resource)`.
+
+Each of these methods has the same net effect: a HTML link element will be added to the head linking to the url/file/resource.
+
+``` java
+// Get the WApplication from the current object'
+WApplication app = WebUtilities.getAncestorOfClass(WApplication.class, this);
+
+// Then use this WApplication to add CSS from a resource.
+app.addCssFile("/path/to/resource/my_css_file.css");
+// Adding from a URL is similar. Use '//'' to avoid defining the protocol.
+app.addCssUrl("//example.com/pthe/to/static_css_file.css");
+```
+
 ### Using `Headers`
+
+This method will be deprecated in favour of that outlined above but is available in WComponents 1.0.2 and before.
 
 A CSS stylesheet can be added to an application using [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String type, String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-) or [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-).
 
@@ -40,14 +65,14 @@ private final WContent css = new WContent();
 // can then be changed if there is a need to update the CSS.
 css.setCacheKey("my.custom.css" + version);
 
-// The resource must be added to the output tree event though it is 
+// The resource must be added to the output tree event though it is
 // not included in the XML output.
 add(css);
 
 // ...
 
 // At some point the css resource must be set up. This could be the
-// first time the object to which css was 'added' is painted in 
+// first time the object to which css was 'added' is painted in
 // preparePaintComponent
 @Override
 protected void preparePaintComponent(final Request request) {
@@ -70,7 +95,7 @@ protected void preparePaintComponent(final Request request) {
     // Finally use addUniqueHeadLine To attach the css
     UIContext uic = UIContextHolder.getCurrent();
     uic.getHeaders().addUniqueHeadLine(
-        "<link type='text/css' rel='stylesheet'" + 
+        "<link type='text/css' rel='stylesheet'" +
         "href='" + WebUtilities.encode(css.getUrl()) + "'></link>");
 }
 ```
@@ -83,7 +108,7 @@ If the stylesheet is at a fixed URL it may be able to add it to the application 
 
 ``` java
 // NOTE that the link element must be XML compliant so must be self closing.
-private static final String CSS_LINK_CONTENT = 
+private static final String CSS_LINK_CONTENT =
     "<link type='text/css' rel='stylesheet'" +
     " href='//example.com/my_custom_stylesheet.css' />";
 
@@ -115,7 +140,7 @@ An example of using [[WText]] is shown below. A **much** more convoluted example
 ``` java
 private final WText cssText = new WText();
 
-// These do not have to be static, or even defined, they are here to make reading 
+// These do not have to be static, or even defined, they are here to make reading
 // this rubbish a bit easier.
 private static final String STYLE_START = "<style type='text/css'>";
 private static final String STYLE_END = "</style>";
@@ -128,7 +153,7 @@ add(cssText);
 
 // ...
 
-// in preparePaintComponent during initial paint so we have access 
+// in preparePaintComponent during initial paint so we have access
 // to the component ID:
 cssText.setText(STYLE_START + "#" + getId() + MY_CSS + STYLE_END);
 cssText.setEncodeText(false);
@@ -162,7 +187,7 @@ Class selectors are much easier to deal with than ID selectors but are much less
 
 #### Inbuilt classes
 
-There are a few groups of inbuilt classes. 
+There are a few groups of inbuilt classes.
 
 1. The local name of the rendered XML element of any component which extends WComponent. This is as close to a public API of class names as we are willing to get and it is **strongly recommended** that every WComponents theme supports this. The class name is attached to the outermost (root) element of the HTMl output stream from teh transformation. This includes, for example, the `panel` local name of [[WPanel]] or the `collapsible` local name of [[WCollapsible]]; for this reason some of our class names are in camelCase. All of these are part of components which support `setHtmlClass()`.
 2. The local name of sub-components not necessarily addressable in the Java API but in the schema. This includes such constructs as the `ui:flowLayout` (etc) child of [[WPanel]]'s ui:panel, the ui:tbody and ui:tr descendants of [[WTable]]. These are not available to attach custom class names using `setHtmlClass(String htmlClass)` but are descendants of components which are. It is reasonably safe to use these classes in your CSS selectors.
