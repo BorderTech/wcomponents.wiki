@@ -43,7 +43,7 @@ WApplication app = WebUtilities.getAncestorOfClass(WApplication.class, this);
 // Then use this WApplication to add CSS from a resource.
 app.addCssFile("/path/to/resource/my_css_file.css");
 // Adding from a URL is similar. Use '//'' to avoid defining the protocol.
-app.addCssUrl("//example.com/pthe/to/static_css_file.css");
+app.addCssUrl("//example.com/path/to/static_css_file.css");
 ```
 
 ### Using `Headers`
