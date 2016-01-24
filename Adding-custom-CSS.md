@@ -10,7 +10,7 @@ Usually the theme should provide all the necessary styling, the following are so
 
 ## Order of precedence
 
-The CSS applied in a WComponents application is attached in the HTML head element in the following order:
+The CSS applied in a WComponents application is attached in the HTML output stream in the following order:
 
 1. base theme CSS is added to the head element; then
 2. platform and browser specific CSS is added to the head element; then
