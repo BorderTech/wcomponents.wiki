@@ -95,7 +95,7 @@ protected void preparePaintComponent(final Request request) {
     UIContext uic = UIContextHolder.getCurrent();
     uic.getHeaders().addUniqueHeadLine(
         "<link type='text/css' rel='stylesheet'" +
-        "href='" + WebUtilities.encode(css.getUrl()) + "'></link>");
+        "href='" + WebUtilities.encode(css.getUrl()) + "'/>");
 }
 ```
 
@@ -209,3 +209,8 @@ It is possible to add a bunch of "words" to the class attribute using `setHtmlCl
 Perusing the theme Sass it is clear that WComponents default theme uses a _lot_ of attribute selectors. Many of these selectors (indeed, most of them) are tied to [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def). These WAI-ARIA based attribute selectors are as safe as any for use in custom styles.
 
 Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
+
+## Related topics
+
+* [[Adding custom JavaScript]]
+* [[Creating a theme]]
