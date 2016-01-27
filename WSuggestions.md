@@ -16,6 +16,18 @@ The following input controls may be associated with a WSuggestions component:
 * [[WEmailField]]; and
 * [[WPhoneNumberField]].
 
+## When to use WSuggestions
+
+WSuggestions provides _non-exclusive_ suggestions. Therefore it should be used when the user input _could_ be from an existing list but does not have to be. The adding of tags or free-text categories to an item would be examples of this; a user may choose an existing tag but is at liberty to create a new one.
+
+There are some use cases where WSuggestions _may_ be appropriate even if the options are prescriptive. Some examples of these type of scenarios could include those listed below.
+
+* The options from which the user may choose changes frequently but which have a common format. In this case the type-ahead search nature of WSuggestions will help users access the latest options more quickly and easily than might be available from [[WDropdown]].
+* The options list is extremely long, such as the list of airports in the world. In this case [[WDropdown]] would be cumbersome.
+* The options list includes many options which have the same initial characters but differ at the end. In this scenario selecting from a [WDropdown] would be difficult with type-ahead as the select element's type-ahead does not include in-string matching. WSuggestions has in-string matching and client side filtering which can be used to quickly whittle down a long list.
+
+It should be noted. however, that in any scenario where the user is expected to select an option from a fixed list this _is not enforced_ in WSuggestions. Therefore the application will have to include validation to ensure the user input is appropriate and provide timely and appropriate feedback to the user if they have not made a suitable selection.
+
 ## Related Components
 
 * [[WDropdown]]
