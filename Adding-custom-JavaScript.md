@@ -23,9 +23,9 @@ Each of these methods has the same net effect: a HTML script element will be add
 WApplication app = WebUtilities.getAncestorOfClass(WApplication.class, this);
 
 // Then use this WApplication to add JS from a resource.
-app.addCssFile("/path/to/resource/my_javascript_file.js");
+app.addJsFile("/path/to/resource/my_javascript_file.js");
 // Adding from a URL is similar. Use '//'' to avoid defining the protocol.
-app.addCssUrl("//example.com/path/to/static_js_file.js");
+app.addJsUrl("//example.com/path/to/static_js_file.js");
 ```
 
 ### Using `Headers`
@@ -41,7 +41,7 @@ private final WContent js = new WContent();
 
 // ...
 
-// Add a cache key to css so that it can be cached. This cache key
+// Add a cache key to js so that it can be cached. This cache key
 // can then be changed if there is a need to update the JavaScript.
 css.setCacheKey("my.custom.js" + version);
 
@@ -51,8 +51,8 @@ add(js);
 
 // ...
 
-// At some point the css resource must be set up. This could be the
-// first time the object to which css was 'added' is painted in
+// At some point the js resource must be set up. This could be the
+// first time the object to which js was 'added' is painted in
 // preparePaintComponent
 @Override
 protected void preparePaintComponent(final Request request) {
@@ -64,7 +64,7 @@ protected void preparePaintComponent(final Request request) {
 
         // ...
 
-       css.setContentAccess(new InternalResource(
+       js.setContentAccess(new InternalResource(
                 "/path/to/resource/my_custom_script.js",
                 "my_custom_script.js"));
         setInitialised(true);
