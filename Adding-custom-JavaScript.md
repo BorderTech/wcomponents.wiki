@@ -5,7 +5,7 @@ It is possible to add application-specific JavaScript to a WComponents applicati
 
 ## Adding a cacheable JavaScript file
 
-The most efficient way to add CSS is usually using a cacheable script file.
+The most efficient way to add JavaScript is usually using a cacheable script file.
 
 ### Using `WApplication`
 
