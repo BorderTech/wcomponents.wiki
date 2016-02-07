@@ -32,7 +32,7 @@ The following components output a HTML tree which includes form controls at some
 
 * [[WCheckBoxSelect]] for making a group of check boxes from a list of options.
 * [[WDateField]] for making a date input field and its associated calendar picker.
-* [[WMultiFileWidget]] for making a multi-file upload tool.
+* [[WMultiFileWidget|WFileWidget]] for making a multi-file upload tool.
 * [[WMultiDropdown]] is for making a group of associated drop down single select components which can be used to select 1..n of n options.
 * [[WMultiTextField]] is for making a group of text inputs which are dynamically added to the UI by the user as new inputs are needed.
 * [[WMultiSelectPair]] is a multiple select tool for selecting 0..n of n components from a list using two side-by-side list boxes. This component also has options for the user to be able to change the order of the selected options.
