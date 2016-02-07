@@ -1,29 +1,6 @@
 Most WComponents extend AbstractWComponent and so have a lot of common properties. Many of these properties are discussed in the individual entries for each component.
 
-## The htmlClass Property
 
-The htmlClass property is an optional String property which may be used to add extra value(s) to the class attribute of the outermost element in the components's rendered HTML. It may then be used to apply styling or functionality which is custom to a particular application rather than built into a WComponents theme.
-
-This string property may include whitespace in which case each 'word' becomes a class. If, for example, the method is called thus: `setHtmlClass("foo bar")` then the output element will have a class attribute which includes " foo bar" and a CSS selector `.foo.bar` may be used. If to take the example further the WComponent is a [[WButton]] (which renders as `ui:button` in the XML stream) then the CSS selector could be `.button.foo.bar`
-
-The method getHtmlClass() returns the value as set. It _does not_ return a CSS selector. The possibility of adding a method to access CSS selectors for components is under consideration and your views are welcome.
-
-``` java
-// Given a WComponent (let us assume a WTextField)
-WTextField givenNameField = new WTextField();
-// set a classname which I can use a s a hook
-givenNameField.setHtmlClass("my-custom-class");
-```
-
-Given the sample above CSS could be applied to change the appearance of the [[WTextField]]'s rendered input element.
-
-``` css
-.my-custom-class:focus {
-	outline: 3px solid red; /* makes the input _really_ stand out! */
-}
-```
-
-For more information about attaching CSS to an application and inbuilt HTML class names see [[Adding custom CSS]].
 
 ## The id Property
 

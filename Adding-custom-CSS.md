@@ -198,7 +198,7 @@ It must be noted that there is no guarantee _your_ theme will support any of the
 
 #### Adding a custom class
 
-WComponents which extend `AbstractWComponent` have a method `setHtmlClass(String htmlClass)` to add value(s) to the class attribute of the root output element. [[More information may be found here|UI components common members#the-htmlclass-property]].
+WComponents which extend `AbstractWComponent` have a method `setHtmlClass(String htmlClass)` to add value(s) to the class attribute of the root output element. [[More information may be found here|WComponents HTML class property]].
 
 It is possible to add a bunch of "words" to the class attribute using `setHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
 

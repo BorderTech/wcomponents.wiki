@@ -1,8 +1,25 @@
-Any WComponent which outputs a UI artefact may have a custom class applied to it.
+ The htmlClass property is an optional String property which may be used to add extra value(s) to the class attribute of the outermost element in the components's rendered HTML. It may then be used to apply styling or functionality which is custom to a particular application rather than built into a WComponents theme. Any WComponent which outputs a UI artefact may have a custom class applied to it.
 
-## Setting a custom HTML class attribute
+This string property may include whitespace in which case each 'word' becomes a class. If, for example, the method is called thus: `setHtmlClass("foo bar")` then the output element will have a class attribute which includes " foo bar" and a CSS selector `.foo.bar` may be used. If to take the example further the WComponent is a [[WButton]] (which renders as `ui:button` in the XML stream) then the CSS selector could be `.button.foo.bar`
 
-A class attribute is merely a string. The HTMLClass property may be set to a simple string ro a space separated string where each 'word' in the string will be a class added to the component instance's HTML output. Where a WComponent transforms to a complex set of nested HTML elements the class is applied to the outermost (root) element.
+The method getHtmlClass() returns the value as set. It _does not_ return a CSS selector. The possibility of adding a method to access CSS selectors for components is under consideration and your views are welcome.
+
+``` java
+// Given a WComponent (let us assume a WTextField)
+WTextField givenNameField = new WTextField();
+// set a classname which I can use a s a hook
+givenNameField.setHtmlClass("my-custom-class");
+```
+
+Given the sample above CSS could be applied to change the appearance of the [[WTextField]]'s rendered input element.
+
+``` css
+.my-custom-class:focus {
+	outline: 3px solid red; /* makes the input _really_ stand out! */
+}
+```
+
+For more information about attaching CSS to an application and inbuilt HTML class names see [[Adding custom CSS]].
 
 ## Inbuilt classes
 
