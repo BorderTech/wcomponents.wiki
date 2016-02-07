@@ -29,11 +29,11 @@ Using naming contexts, preventing ID duplication, determining IDs and methods fo
 
 ## Naming contexts
 
-WComponents containers may implement the concept of a [[Naming context]]. A [[Naming context]] allows reuse of components without the problem of clashing IDs. All [[WRepeater]] and [[WTable]] components contain an inbuilt naming context. For further information see [[Naming context]].
+WComponents containers may implement the concept of a [[Naming context|WNamingContext]]. A [[Naming context|WNamingContext]] allows reuse of components without the problem of clashing IDs. All [[WRepeater]] and [[WTable]] components contain an inbuilt naming context. For further information see [[WNamingContext]].
 
 ## Further information
 
 * [JavaDoc](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractWComponent.html#setIdName-java.lang.String-);
-* [[Naming context|WNamingContext]]
+* [[WNamingContext]]
 * [[WComponents HTML class property]];
 * [[List of WComponents]].
