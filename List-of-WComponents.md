@@ -50,6 +50,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WMultiSelect|WSingleSelect]];
 * [[WMultiSelectPair]];
 * [[WMultiTextField]];
+* [[WNamingContext]];
 * [[WNumberField]];
 * [[WPasswordField]];
 * [[WPanel]];
@@ -105,6 +106,7 @@ These UI constructs are entities which are parts of other WComponents.
 
 * [[HTML class|WComponents HTML class property]]
 * [[ID|WComponents ID property]]
+
 
 ### [[WPanel]] layouts
 
