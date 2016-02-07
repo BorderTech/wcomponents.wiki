@@ -25,7 +25,7 @@ A WLabel may be hidden on page load. When hidden the WLabel is moved out of the 
 A hidden WLabel is present in the source and is not obscured in any way. When a WLabel is hidden all of its content is hidden.
 
 
-**NOTE:** In some cases it may be more appropriate to use the labelled component's [[toolTip|UI components common properties#The-toolTip-property]] property rather than creating a hidden WLabel.
+**NOTE:** In some cases it may be more appropriate to use the labelled component's [[toolTip|UI components common properties#the-tooltip-property]] property rather than creating a hidden WLabel.
 
 ### The hint property
 
@@ -36,7 +36,7 @@ It is strongly recommended that where an input component has constraints (such a
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#The-toolTip-property]]. This information may not be available to keyboard-only users who do not use display assistive technologies and therefore should not contain information vital to the purpose of the label.
+See [[toolTip|UI components common properties#the-tooltip-property]]. This information may not be available to keyboard-only users who do not use display assistive technologies and therefore should not contain information vital to the purpose of the label.
 
 **It is strongly recommended that this property is never used on a WLabel.**
 

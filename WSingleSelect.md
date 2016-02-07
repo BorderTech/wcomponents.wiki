@@ -34,7 +34,7 @@ When in a `readOnly` state the component may be the target of a [[WSubordinateCo
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#The-toolTip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|UI components common properties#the-tooltip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ## Additional properties of WMultiSelect
 

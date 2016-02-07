@@ -90,7 +90,7 @@ This is a Boolean property which if set true will cause the media to initially b
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#The-toolTip-property]]. This property _must never_ be used as a replacement for adequate captions.
+See [[toolTip|UI components common properties#the-tooltip-property]]. This property _must never_ be used as a replacement for adequate captions.
 
 ## Chapters
 

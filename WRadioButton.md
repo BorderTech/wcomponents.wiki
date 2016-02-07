@@ -11,7 +11,7 @@ A WRadioButton will output a HTML input element in the radio state.
 All WRadioButtones in a UI must be associated with a label. This may be done using:
 
 * [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
-* using the [[toolTip|UI components common properties#The-toolTip-property]] property if the label does not have to be visible in the UI.
+* using the [[toolTip|UI components common properties#the-tooltip-property]] property if the label does not have to be visible in the UI.
 
 When designing a UI containing a WRadioButton the label must be placed immediately after the radio button.
 
@@ -75,7 +75,7 @@ A WRadioButton may be hidden on page load. When hidden the WRadioButton is not a
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#The-toolTip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|UI components common properties#the-tooltip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ### The readOnly property
 

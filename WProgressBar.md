@@ -40,7 +40,7 @@ A WProgressBar may be hidden on page load. When hidden the WProgressBar is not a
 
 ### The toolTip property
 
-[[toolTip|UI components common properties#The-toolTip-property]]. The toolTip will always contain the string equivalent of the calculation of the output property.
+[[toolTip|UI components common properties#the-tooltip-property]]. The toolTip will always contain the string equivalent of the calculation of the output property.
 
 ## Further information
 

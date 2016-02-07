@@ -9,7 +9,7 @@ WMultiTextField outputs a HTML fieldset element. The text input elements are the
 All WMultiTextField in a UI must be associated with a label. This may be done using:
 
 * [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
-* using the [[toolTip|UI components common properties#The-toolTip-property]] property if the label does not have to be visible in the UI.
+* using the [[toolTip|UI components common properties#the-tooltip-property]] property if the label does not have to be visible in the UI.
 
 The [[WLabel]] for a WMultiTextField is output as the fieldset's legend element. The appearance and position of this [[WLabel]] is normally that of a legend. However, if the WMultiTextField is in a [[WField]] then the legend will be styled and positioned to appear like a label.
 
@@ -52,7 +52,7 @@ A WMultiTextField in a readOnly state may be the target of a [[WSubordinateContr
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#The-toolTip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|UI components common properties#the-tooltip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ### The required property
 
