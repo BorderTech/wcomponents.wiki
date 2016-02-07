@@ -80,7 +80,7 @@ Setting an access key on a [[WLabel]] or one of the above listed components will
 
 * access keys may interfere with expected behaviour of a user agent or assistive technologies (AT) and if so the AT may prevent use of the access key or the access key may cause the AT to fail preventing use of the application;
 * the browser may over-ride or ignore certain access keys (see browser variations); and
-* the modifier key(s) required to trigger access keys differ between user agents and platforms but the toolTip activation key is fixed as META for OS X and ALT for all others which may cause usability problems; and
+* the modifier key(s) required to trigger access keys differ between user agents and platforms but the activation key is fixed as META for OS X and ALT for all others which may cause usability problems; and
 * many touch devices do not expose access keys unless used with an AT layer.
 
 The `accessKey` property is ignored if:

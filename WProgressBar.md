@@ -40,7 +40,7 @@ A WProgressBar may be hidden on page load. When hidden the WProgressBar is not a
 
 ### The toolTip property
 
-The toolTip property is an optional piece of text which can be used to provide a title attribute to the WProgressBar's output element. This is then exposed in some user agents as a hover-effect "tool tip". The toolTip will always contain the string equivalent of the calculation of the output property.
+[[toolTip|UI components common properties#The-toolTip-property]]. The toolTip will always contain the string equivalent of the calculation of the output property.
 
 ## Further information
 

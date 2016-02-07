@@ -90,7 +90,7 @@ This is a Boolean property which if set true will cause the media to initially b
 
 ### The toolTip property
 
-The toolTip property is an optional piece of text which can be used to provide a title attribute to the WVideo's output element. This is then exposed in some user agents as a hover-effect "tool tip".
+See [[toolTip|UI components common properties#The-toolTip-property]]. This property _must never_ be used as a replacement for adequate captions.
 
 ## Chapters
 

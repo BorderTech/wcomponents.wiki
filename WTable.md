@@ -36,9 +36,9 @@ WTable is a [[marginable|Margin]] component.
 
 ## Table column and row headings
 
-The content of a table column or row heading is inserted into a HTML th element as described above. The HTML th element specification was changed from HTML4.01 to HTML5 and now allows Flow Content but no `HEADER`, `FOOTER`, `HEADING` content or `SECTIONING` content elements. This change will result in an erroneous error if a WComponents application's transformed output is tested against a validator which uses a HTML4.01 DTD or XHTML1.0 Schema so don't do this!
+The content of a table column or row heading is inserted into a HTML `th` element as described above. The HTML `th` element specification was changed from HTML4.01 to HTML5 and now allows flow content but no `header`, `footer`, HEADING content or SECTIONING content elements. This change will result in an false-negative if a WComponents application's transformed output is tested against a validator which uses a HTML4.01 DTD or XHTML1.0 Schema so don't do this!
 
-In addition a row heading **does not** have to be the first child of a tr element. The specification and algorithm for processing rows are both very clear and straight-forward on this point.
+In addition a row heading **does not** have to be the first child of a `tr` element. The specification and [algorithm for processing rows](https://html.spec.whatwg.org/multipage/tables.html#algorithm-for-processing-rows) are both very clear and straight-forward on this point. They are also a **lot** of fun to read so I recommend you read the whole [table processing model](https://html.spec.whatwg.org/multipage/tables.html#processing-model-2).
 
 ### Hiding column headings
 
@@ -79,23 +79,77 @@ When multiple selection is specified selecting a row will not automatically dese
 
 #### Select all/none controls
 
-If multiple selection is enabled and the current table view (for example if pagination is enabled) contains at least one selectable row then the table may be given a set of controls to allow the user to select or deselect all visible rows. This control is analogous to [[WSelectToggle]] and is able to appear in the same forms:
+If `MULTIPLE` selection is enabled and the current table view (for example if pagination is enabled) contains at least one selectable row then the table may be given a set of controls to allow the user to select or deselect all visible rows. This control is analogous to [[WSelectToggle]] and is able to appear in the same forms:
 
-* TEXT which consists of two controls, one to select all and one to deselect all rows. This control is placed in the table header above the column headers and aligned to the left of the table.
+* TEXT which consists of two controls, one to select all and one to deselect all rows. This control is placed above the column headers and aligned to the left of the table.
   ![Table with multiple row selection and select all as text](img/WTable-selection-multi-text.png)
 
-* CONTROL which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selection indicator.
+* CONTROL which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selected state reflection indicator.
 
   ![Table with multiple row selection and select all as control](img/WTable-selection-multi-control.png)
 
 #### Reflecting the state of row selection
 
-Only perceptible rows are able to have their state changed by the select all/none controls.
+Only _perceptible_ rows are able to have their state changed by the select all/none controls.
 
 If the table has collapsed sub rows or pagination then using select all (for example) will only select those rows visible to the user and the control may be in the "mixed" state. Whilst there are means to overcome this limitation we do not generally allow a user to interact with controls they are not able to perceive as this is somewhat akin to magic.
 
+We do allow a table 'select none' control (or deselection of the control if the property value is `CONTROL`) to deselect "hidden" rows. This is to prevent unexpected behaviour and inconsistency when a table has expandable rows.
+
+When table also has row expansion as well as multiple selection and select all/none controls:
+* in client mode all sub rows are present so could be "selectable" by a select toggle;
+* in lazy or dynamic mode only the descendants of opened rows are available.
+
+When "select all" is invoked if we allowed hidden rows to be selected:
+* in client rows the newly visible rows would be selected;
+* in lazy/dynamic mode the newly visible rows would not be selected.
+
+This leads to an inconsistent user experience so we do not _usually_ allow interaction with controls which are not visible.
+
+This can, however, lead to further inconsistency under the following conditions:
+
+1. a row is expanded; then
+2. "select all" is invoked so the (now visible) sub row(s) will be selected;
+3. the row is then collapsed; then
+4. "deselect all" is invoked so the (now hidden) sub row(s) will not be deselected as we do not allow interaction with hidden controls; then
+5. the view (or any part of the view containing the table) is refreshed.
+
+If the expand mode is `LAZY` or `DYNAMIC` the closed row does not have children:
+
+* the parent row is then expanded again;
+* the table state does not include "selected" for the child rows as they are not present;
+* therefore the newly visible rows **will not be selected**.
+
+If the expand mode is `CLIENT` all rows are always present:
+
+* the child rows retain their selected state as they were not deselected by the "deselect all" command since they were hidden (as described above);
+* the parent row is expanded again;
+* the table does not send its state to the server and the child rows are not changed;
+* therefore the newly visible rows **will be selected** which is inconsistent with the above.
+
+To work around this inconsistency we must allow table row selection to **deselect** hidden rows but not **select** them.
+
 #### Select all/none acts only on rows
+
 The select all/none control(s) will only act on selectable rows. If the table contains WCheckBox components their state is unaffected by these controls. A WSelectToggle can adjust the state of WCheckBox components within a WTable and any multi-selectable table rows within its target container.
+
+#### Local select all/none controls for "nested" rows
+
+**New in WComponents 1.0.3**
+
+If a WTable has both `MULTIPLE` row selection **and** row expansion then there is an option to output a local select all/none control in any row which has selectable nested rows. This is done using the method `WTable.setToggleSubRowSelection(final boolean toggleSubRowSelection)`. When this functionality is enabled a controller is placed into the same cell as the row's selected state reflector (note: this is a secondary indicator of the row's selected state, the primary indicator is the row's aria-selected state). This control allows the user to select/deselect the row and its descendant rows. As with the table level select all/none controls select all will only work on _perceptible_ rows whereas select none will work on all available descendant rows.
+``` java
+// given WTable table with a tree model as sub-row selection depends
+// upon the existence of sub-rows...
+
+// the table must have multiple selection to support select all/none.
+table.setSelectMode(WTable.SelectMode.MULTIPLE);
+// the table must have row expansion and nested rows to have sub-row selection
+table.setExpandMode(WTable.ExpandMode.CLIENT); // any mode except NONE will work.
+// then to have a selector in each parent row to control the selection if
+// that rows descendants.
+table.setToggleSubRowSelection(true);
+```
 
 ### Row expansion
 
@@ -117,16 +171,26 @@ Table row expansion supports the following modes:
 * LAZY in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as CLIENT, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
 * DYNAMIC in which the sub row content is fetched each time the row is expanded.
 
-#### Client mode incompatibility with pagination
-
-Row expansion mode client is incompatible with pagination mode client. If your table has both row expansion and pagination then one of these must be mode DYNAMIC.
-For more information about Modes, performance implications, and determining the correct mode to specify see [[Ajax modes]].
-
 #### Expand/Collapse all controls
 
 A table with row expansion enabled and with at least one expandable row in the current view may be specified to have a set of expand all/collapse all buttons which are analogous to [[WCollapsibleToggle]].This control is placed in the table header above the column headers and aligned to the right of the table.
 
 ![A table's expand all/none controls](img/WTable-expand-all.png)
+
+The expand/collapse all controls will only act on rows which are _perceptible_ to prevent inconsistent behaviour between mode `CLIENT` and the ajax modes.
+
+If the table has more than one level of expandable row and a row which is closed has at least one sub-row which is also expandable then the following could occur when "expand all" is invoked is we allowed the row expansion on hidden rows.
+
+* If the expand mode is `CLIENT`:
+  * all rows are present in the UI;
+  * expanding hidden rows would expand all descendants of the top level row and **all rows would be expanded**.
+* If the expand mode is `LAZY` or `DYNAMIC`:
+  * only the sub row(s) of expanded rows are present in the UI
+  * expanding all would expand all rows available in the UI;
+  * expandable rows which are descendants of previously closed rows were not in the UI at the time the state of the table was reported to the server and therefore could not be marked as expanded;
+  * therefore the **newly added expandable rows are collapsed** which is inconsistent with the above.
+
+Further issues would arise if the table also had pagination with mode `CLIENT`. If hidden rows could be expanded then top-level rows on "pages" other than the current page would be expanded showing their descendant rows whilst they themselves remained hidden.
 
 ### Table pagination
 
@@ -134,7 +198,7 @@ Pagination allows a large table to be split into sections for easier consumption
 
 ![WTable with pagination](img/WTable-page.png)
 
-If a table has pagination enabled then the table will show pagination controls. These controls are placed in the table footer and aligned to the right of the table. The user may change page by interacting with either of the drop down page list or the pagination buttons.
+If a table has pagination enabled then the table will show pagination controls. The user may change page by interacting with either of the drop down page list or the pagination buttons.
 
 #### Modes for pagination
 
@@ -143,15 +207,37 @@ Table pagination supports the following modes:
 * CLIENT in which the all pages exist in the original page payload and pagination merely changes which page is shown;
 * DYNAMIC in which the page is changed using AJAX.
 
-#### Client mode incompatibility with row expansion
-Pagination mode client is incompatible with row expansion mode client. If your table has both row expansion and pagination then one of these must be mode DYNAMIC.
-For more information about Modes, performance implications, and determining the correct mode to specify see Modes and Performance.
-
 #### User selectable rows per page
 
 If a WTable has pagination enabled then it can be configured to allow the user to opt to show a different number of rows per page than the default number. This is done via a dropdown in the pagination controls. The values the user can select are determined by the individual application.
 
 ![Table with selectable rows per page](img/WTable-page-rpp.png)
+
+#### Positioning the pagination controls
+
+**New in WComponents 1.0.3**
+
+The pagination controls can be placed above the table, below the table or both. This is controlled by using `WTable.setPaginationLocation(WTable.PaginationLocation location)` and defaults to `AUTO`. The options for `WTable.PaginationLocation `are:
+* `AUTO` - the position is determined solely by the theme. In wcomponents-theme this is below the table;
+* `TOP` - the pagination controls are placed above the table.
+* `BOTTOM` - the pagination controls are placed below the table.
+* `BOTH` - the pagination controls are output both above the table and below the table. This is only really useful for tables with a relatively large number of rows.
+
+``` java
+// given WTable table ...
+
+// this is the default so would only be used to reset.
+table.setPaginationLocation(WTable.PaginationLocation.AUTO);
+
+// put the pagination controls above the table only.
+table.setPaginationLocation(WTable.PaginationLocation.TOP);
+
+// put the pagination controls below the table only.
+table.setPaginationLocation(WTable.PaginationLocation.BOTTOM);
+
+// put the pagination controls above and below the table.
+table.setPaginationLocation(WTable.PaginationLocation.BOTH);
+```
 
 ### Table data sorting
 

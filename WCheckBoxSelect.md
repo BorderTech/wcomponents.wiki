@@ -21,13 +21,13 @@ All WCheckBoxSelects in a UI must be associated with a label. This may be done u
 
 * [[WLabel]] or by using the WCheckBoxSelect in a [[WField]] (preferred) this is required if the label must be visible in the
 UI; or
-* using the toolTip property if the label does not have to be visible in the UI.
+* using the [[toolTip|UI components common properties#The-toolTip-property]] property if the label does not have to be visible in the UI.
 
 ### Accessibility and labelled WCheckBoxSelect
 
 A label for a WCheckBoxSelect will always be included as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WCheckBoxSelect's fieldset. This legend is always rendered out of viewport. If the WCheckBoxSelect is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users). This arrangement allows the use of semantically correct and specification compliant grouping using a fieldset as well as design and usability consistency for complex UIs where a compound control such as a WCheckBoxSelect is arranged in a layout which also includes simple form controls and their labels.
 
-Where a WCheckBoxSelect has its toolTip property set but is not associated with a [[WLabel]] the content of the toolTip is placed in the legend and rendered out of viewport.
+Where a WCheckBoxSelect has its [[toolTip|UI components common properties#The-toolTip-property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|UI components common properties#The-toolTip-property]] is placed in the legend and rendered out of viewport.
 
 ## UI-related Properties
 
@@ -71,7 +71,7 @@ A WCheckBoxSelect in a readOnly state may be the target of a [[WSubordinateContr
 
 ### The toolTip property
 
-The toolTip property is an optional piece of text which can be used to provide a title attribute to the WCheckBoxSelect's output element. This is then exposed in some user agents as a hover-effect "tool tip". This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|UI components common properties#The-toolTip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ### The required property
 

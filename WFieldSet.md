@@ -104,7 +104,7 @@ WFieldSet has a `frame` property which allows you to remove the fieldset decorat
 
 Judicious use of this property allows you to make a fieldset less visually obtrusive without losing the accessibility benefits. Many of the benefits of a fieldset are visual so this property should not be set as a matter of course.
 
-Complex form controls with their own automatic fieldset have a frameless property which can be used to remove the fieldset decoration. To move the legend out of the viewport the label of the component must be either a WLabel for the component specified as hidden or set using the component's toolTip property.
+Complex form controls with their own automatic fieldset have a frameless property which can be used to remove the fieldset decoration. To move the legend out of the viewport the label of the component must be either a [[WLabel]] for the component specified as hidden or set using the component's [[toolTip|UI components common properties#The-toolTip-property]] property.
 
 ### WFieldSet and compound form components
 

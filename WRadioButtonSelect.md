@@ -17,7 +17,7 @@ The interaction model for a set of radio buttons makes it extremely problematic 
 All WRadioButtonSelect in a UI must be associated with a label. This may be done using:
 
 * [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
-* using the `toolTip` property if the label does not have to be visible in the UI.
+* using the [[toolTip|UI components common properties#The-toolTip-property]] property if the label does not have to be visible in the UI.
 
 ## Compared with a group of WRadioButton components
 
@@ -28,7 +28,6 @@ These two restrictions mean that sometimes it is necessary to use a group of [[W
 * the radio buttons are dispersed in the UI **note**, however, that this will cause usability and accessibility issues which need to be carefully managed;
 * individual radio buttons in the group need to be hidden or disabled;
 * the label for one or more radio buttons must contain other than text content, such as an image or an abbreviation.
-
 
 ## UI Properties
 
@@ -71,7 +70,7 @@ A WRadioButtonSelect in a `readOnly` state may be the target of a [[WSubordinate
 
 ### The toolTip property
 
-The `toolTip` property is an optional piece of text which can be used to provide a title attribute to the WRadioButtonSelect's output element. This is then exposed in some user agents as a hover-effect "tool tip".
+See [[toolTip|UI components common properties#The-toolTip-property]].
 
 ### The required property
 

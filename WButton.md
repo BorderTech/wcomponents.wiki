@@ -86,7 +86,7 @@ A WButton may be hidden on page load. When hidden the WButton is not available t
 
 ### The toolTip property
 
-The toolTip property is an optional piece of text which can be used to provide a title attribute to the WButton's output element. This is then exposed in some user agents as a hover-effect "tool tip".
+See [[toolTip|UI components common properties#The-toolTip-property]].
 
 ### The popup property
 

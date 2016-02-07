@@ -84,7 +84,7 @@ This property marks a WPartialDateField as being a mandatory field in the UI. Th
 
 ### The toolTip property
 
-The toolTip property is an optional piece of text which can be used to provide a title attribute to the WPartialDateField's root element. This is then exposed in some user agents as a hover-effect "tool tip". This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|UI components common properties#The-toolTip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ### The buttonId property
 

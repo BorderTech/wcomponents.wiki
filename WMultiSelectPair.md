@@ -11,7 +11,7 @@ WMultiSelectPair outputs non-phrasing content and form-related interactive conte
 All WMultiSelectPair in a UI must be associated with a label. This may be done using:
 
 * [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
-* using the `toolTip` property if the label does not have to be visible in the UI.
+* using the [[toolTip|UI components common properties#The-toolTip-property]] property if the label does not have to be visible in the UI.
 
 The [[WLabel]] should be added to the UI before the WMultiSelectPair. The best way to add a WMultiSelectPair and its [[WLabel]] to a UI is to add it to a [[WFieldLayout]].
 

@@ -11,7 +11,7 @@ When in read-only mode the WMultiDropdown will output a HTML div element contain
 All WMultiDropdown in a UI must be associated with a label. This may be done using:
 
 * [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
-* using the `toolTip` property if the label does not have to be visible in the UI.
+* using the [[toolTip|UI components common properties#The-toolTip-property]] property if the label does not have to be visible in the UI.
 
 The [[WLabel]] for a WMultiDropdown is output as the fieldset's legend element.
 
@@ -46,7 +46,7 @@ A WMultiDropdown in a readOnly state may be the target of a [[WSubordinateContro
 
 ### The toolTip property
 
-The `toolTip` property is an optional piece of text which can be used to provide a title attribute to the WMultiDropdown's output element. This is then exposed in some user agents as a hover-effect "tool tip". This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|UI components common properties#The-toolTip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ### The required property
 

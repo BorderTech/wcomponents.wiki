@@ -198,9 +198,7 @@ It must be noted that there is no guarantee _your_ theme will support any of the
 
 #### Adding a custom class
 
-WComponents which extend `AbstractWComponent` have a method `setHtmlClass(String htmlClass)` to add value(s) to the class attribute of the root output element. This string may include whitespace in which case each 'word' becomes a class. If, for example, the method is called thus: `setHtmlClass("foo bar") then the output element will have a class attribute which includes " foo bar" and a CSS selector `.foo.bar` may be used. If to take the example further the WComponent is a [[WButton]] (which renders as `ui:button` in the XML stream) then the CSS selector could be `.button.foo.bar`
-
-The method getHtmlClass() returns the value as set. It _does not_ return a CSS selector. The possibility of adding a method to access CSS selectors for components is under consideration and your views are welcome.
+WComponents which extend `AbstractWComponent` have a method `setHtmlClass(String htmlClass)` to add value(s) to the class attribute of the root output element. [[More information may be found here|UI components common members#The-htmlClass-Property]].
 
 It is possible to add a bunch of "words" to the class attribute using `setHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
 
