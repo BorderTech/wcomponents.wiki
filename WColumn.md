@@ -24,16 +24,31 @@ This property determines how the components added to the WColumn will be present
 
 ### The width property
 
-This property indicates how wide the WColumn should be. This is indicated as a positive Integer and is translated as a percentage of the available width (the width of the notional content box of the parent container).
+This property indicates how wide the WColumn should be. This is indicated as `0` for undefined or a positive Integer (1 - 100) and is translated as a percentage of the available width (the width of the notional content box of the parent container).
 
 There is no default for WColumn width. The percentage width of all WColumn must be explicitly specified in the UI specification. If a `hgap` is applied to a [[WRow]] to separate WColumns then the actual width of the WColumn will be slightly smaller than the specified width. This is usually negligible. An example showing this is in the [[WRow]] documentation.
 
+``` java
+// The WColumn width may be set on the constructor
+WColumn column = new WColumn(25); // 25% wide
+```
+
 The `width` is translated as a percentage to cope with the many variables which determine the user's viewport size. This makes columns a better structural layout element than would be the case if absolute widths were used and a more rigid structural layout than [[FlowLayout|WPanel FlowLayout]].
 
-See [issue #178](https://github.com/BorderTech/wcomponents/issues/178) for a possible alteration to this.
+When building an application UI one may specify a WColumn width as `0`. This will result in the output HTML not applying a width to the column's artefact. One would then use custom CSS, possibly in conjunction with a htmlClass property setting, to set the desired width of the column.
+
+``` java
+// The WColumn width may be 'undefined'
+WColumn column = new WColumn();
+// then set a htmlClass to allow styling.
+column.setHtmlClass("responsive-col-25"); // could mean anything.
+```
 
 #### A screen shot showing WColumn width
 ![Screen shot of WColumns with different widths](img/WColumn-width.png)
+
+### The htmlClass property
+See [[WComponents HTML class property]].
 
 ## Diagram information
 In the diagrams illustrating the various settings for WColumn the content of each WColumn is comprised of a [[WPanel]] each of which has a border; this is done to provide easy recognition of the column boundaries.
