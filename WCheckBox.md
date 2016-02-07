@@ -10,7 +10,7 @@ All WCheckBoxes in a UI must be associated with a label. This may be done using:
 
 * [[WLabel]] or by using the WCheckBox in a [[WField]] (preferred) this is required if the label must be visible in the
 UI; or
-* using the [[toolTip|UI components common properties#the-tooltip-property]] property if the label does not have to be visible in the UI.
+* using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI.
 
 When designing a UI containing a WCheckBox the label must be placed immediately **after** the checkbox.
 
@@ -49,7 +49,7 @@ A WCheckBox may be hidden on page load. When hidden the WCheckBox is not availab
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#the-tooltip-property]]. A WCheckBox may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
+See [[toolTip|WComponents toolTip property]]. A WCheckBox may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
 
 ### The readOnly property
 

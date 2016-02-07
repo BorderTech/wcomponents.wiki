@@ -30,7 +30,7 @@ This is a Boolean property which if set true will cause the media to initially b
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#the-tooltip-property]].
+See [[toolTip|WComponents toolTip property]].
 
 ## Related Components
 * [[WVideo]]

@@ -65,7 +65,7 @@ A WDropdown in a readOnly state may be the target of a [[WSubordinateControl]] o
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#the-tooltip-property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ## Access Keys
 

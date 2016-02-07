@@ -86,7 +86,7 @@ A WButton may be hidden on page load. When hidden the WButton is not available t
 
 ### The toolTip property
 
-See [[toolTip|UI components common properties#the-tooltip-property]].
+See [[toolTip|WComponents toolTip property]].
 
 ### The popup property
 

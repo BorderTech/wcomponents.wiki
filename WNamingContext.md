@@ -16,7 +16,7 @@ WNamingContext nc = new WNamingContext("My_Named_Context");
 
 ## Using WNamingContext
 ### Duplicate IDs
-There is a brief discussion of setting a custom component id in [[UI components common properties]]. WComponent IDs must be unique, therefore if a particular ID was applied to a component, and that ID was _genuinely_ static, it would be _vital_ the component is not used more than once in a particular view; similarly it would be equally important that the same static ID string was not used on different components where more than one of these components appears in any given view.
+There is a brief discussion of setting a custom component id in [[WComponents ID property]]. WComponent IDs must be unique, therefore if a particular ID was applied to a component, and that ID was _genuinely_ static, it would be _vital_ the component is not used more than once in a particular view; similarly it would be equally important that the same static ID string was not used on different components where more than one of these components appears in any given view.
 
 This may seem make it difficult to use static IDs:
 * in repeated components such as those in a column of a [[WTable]];
