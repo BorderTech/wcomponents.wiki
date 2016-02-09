@@ -103,13 +103,6 @@ These UI constructs are entities which are parts of other WComponents.
 * [[Margin]];
 * [[Naming context|WNamingContext]].
 
-### Generic properties
-
-* [[HTML class|WComponents HTML class property]];
-* [[ID and idName|WComponents ID property]];
-* [[toolTip|WComponents toolTip property]].
-
-
 ### [[WPanel]] layouts
 
 [[WPanel]] may contain a generic `Content` element or exactly one of the following:
@@ -124,5 +117,13 @@ These UI constructs are entities which are parts of other WComponents.
 
 * [[WComponent form controls]]
 * [[WComponent content models]]
+
+## Generic properties
+
+These are properties that are common to many components.
+
+* [[HTML class|WComponents HTML class property]];
+* [[ID and idName|WComponents ID property]];
+* [[toolTip|WComponents toolTip property]].
 
 (**to be continued**)
