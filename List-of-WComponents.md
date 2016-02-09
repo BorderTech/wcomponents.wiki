@@ -91,21 +91,23 @@ These components are involved in server-side processing and data management. The
 * [[ProfileContainer]];
 * [[WBeanComponent]];
 * [[WComponent]];
-* [[WComponentGroup]]; and
+* [[WComponentGroup]];
+* [[WNamingContext]]; and
 * [[WRepeater]].
 
 ## UI constructs which are not specific WComponents
 
 These UI constructs are entities which are parts of other WComponents.
 
-* [[HeadingLevel]]
-* [[Margin]]
-* [[Naming context]]
+* [[HeadingLevel]];
+* [[Margin]];
+* [[Naming context|WNamingContext]].
 
 ### Generic properties
 
-* [[HTML class|WComponents HTML class property]]
-* [[ID|WComponents ID property]]
+* [[HTML class|WComponents HTML class property]];
+* [[ID|WComponents ID property]];
+* [[toolTip|WComponents toolTip property]].
 
 
 ### [[WPanel]] layouts
