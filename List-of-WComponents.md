@@ -106,7 +106,7 @@ These UI constructs are entities which are parts of other WComponents.
 ### Generic properties
 
 * [[HTML class|WComponents HTML class property]];
-* [[ID|WComponents ID property]];
+* [[ID and idName|WComponents ID property]];
 * [[toolTip|WComponents toolTip property]].
 
 
