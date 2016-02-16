@@ -76,15 +76,15 @@ Note that in the table below the Java property is a private member of the WCompo
 
 | WComponent | property    | schema attribute | Exceptions |
 |------------|-------------|------------------|------------|
-| [[WButton]] | `renderAsLink`| `@type` [[1|#n1]] | if `false` (@type='button') |
+| [[WButton]] | `renderAsLink`| `@type` [[1|Test#user-content-n1]] | if `false` (@type='button') |
 | [[WCheckBoxSelect]] | `WCheckBoxSelect.Layout` | `@layout` | none |
 | [[WDefinitionList]] | `WDefinitionList.Type` | `@type` | `WDefinitionList.Type.NORMAL` |
 | [[WFieldLayout]] | `layoutType` | `@layout` | none |
-| [[WLink]] | `renderAsButton`| `@type` [[2|#2]] | if `false` (@type='link') |
-| [[WList|WPanel ListLayout]] | `WList.Alignment` [[3|#3]] | `@align` | `WList.Alignment.LEFT` |
+| [[WLink]] | `renderAsButton`| `@type` [[2|Test#user-content-2]] | if `false` (@type='link') |
+| [[WList|WPanel ListLayout]] | `WList.Alignment` [[3|Test#user-content-3]] | `@align` | `WList.Alignment.LEFT` |
 | [[WList|WPanel ListLayout]] | `WList.Type` | `@type` |  none |
 | [[WList|WPanel ListLayout]] | `WList.Separator` | `@separator` | `WList.Separator.NONE` |
-| [[WPanel ListLayout]] | `ListLayout.Alignment` [[3|#3]] | `@align` | `ListLayout.Alignment.LEFT` |
+| [[WPanel ListLayout]] | `ListLayout.Alignment` [[3|Test#user-content-3]] | `@align` | `ListLayout.Alignment.LEFT` |
 | [[WPanel ListLayout]] | `ListLayout.Type` | `@type` | none |
 | [[WPanel ListLayout]] | `ListLayout.Separator` | `@separator` | `ListLayout.Separator.NONE` |
 | [[WMenu]] | `WMenu.Type` | `@type` | none |
