@@ -76,7 +76,7 @@ Note that in the table below the Java property is a private member of the WCompo
 
 | WComponent | property    | schema attribute | Exceptions |
 |------------|-------------|------------------|------------|
-| [[WButton]] | `renderAsLink`| `@type` [[1|Test#user-content-n1]] | if `false` (@type='button') |
+| [[WButton]] | `renderAsLink`| `@type` [[1|#user-content-n1]] | if `false` (@type='button') |
 | [[WCheckBoxSelect]] | `WCheckBoxSelect.Layout` | `@layout` | none |
 | [[WDefinitionList]] | `WDefinitionList.Type` | `@type` | `WDefinitionList.Type.NORMAL` |
 | [[WFieldLayout]] | `layoutType` | `@layout` | none |
