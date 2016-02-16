@@ -47,7 +47,7 @@ Any WComponent which implements the `AjaxTarget` interface may be a target compo
 * [[WDefinitionList]];
 * [[WDialog]];
 * [[WFigure]];
-* [[WList]];
+* [[WList|WPanel ListLayout]];
 * [[WMenu]];
 * [[WMessageBox]];
 * [[WMessages]];
