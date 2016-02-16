@@ -101,3 +101,7 @@ Some components may be imperceptible to some users (and therefore _may_ not be [
 * a [[WPanel]] Of Type.CHROME with a title property set to an empty string. 
 
 Components in this state are considered to be in an error state and the theme will try to indicate this but cannot do so for all conditions. We try to indicate these issues where possible and add more checks when in [[client side debug mode|Debugging a theme]].
+
+## Further information
+* [[WContainer]];
+* [[List of WComponents]].
