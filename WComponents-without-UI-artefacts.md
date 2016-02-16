@@ -1,17 +1,24 @@
-Some WComponents do not output an in-situ UI artefact in the rendered screen. This is different from components which may not be "visible" or "palpable" in a given view and does _not_ include WComponents which are not output by the renderer (by using `setVisible(false)`).
+##tl;dr
 
-A component which has no in-situ artefact is never specifically rendered to a perceptible HTML element in the place in which it is added to the component tree. This is usually because the element is transformed to JavaScript. These components can cause unusual, unexpected or unwanted UI rendering under some circumstances.
+The list of WComponents below: don't add them by themselves or stuff could look weird.
 
 ## List of WComponents
 
 * [[WAjaxControl]];
 * [[WContent]];
 * [[WDialog]];
-* [[WLabel]] which is hidden using `WLabel.setHidden(true)` (see below);
+* [[WLabel]] which is hidden using `WLabel.setHidden(true)` (<a href="#user-content-special-conditions-for-wlabel">see below</a>);
 * [[WMessages]] when no messages are available for display;
 * [[WPopup]];
-* [[WSubordinateControl]]; and
-* [[WContainer]] containing any combination of one or more of these components without containing any other UI component which _does_ have an in-situ artefact.
+* [[WSubordinateControl]]; 
+* any WComponent in a hidden state (though <a href="#user-content-hidden-components">see below</a>); and
+* [[WContainer]] containing any combination of one or more of these components without containing any other UI component which is _not_ in this list.
+
+## What it is all about
+
+Some WComponents do not output an in-situ UI artefact in the rendered screen. This is different from components which may not be "visible" or "palpable" in a given view and does _not_ include WComponents which are not output by the renderer (by using `setVisible(false)`).
+
+A component which has no in-situ artefact is never specifically rendered to a perceptible HTML element in the place in which it is added to the component tree. This is usually because the element is transformed to JavaScript. These components can cause unusual, unexpected or unwanted UI rendering under some circumstances.
 
 These components must be added to the component tree to have any effect. Care must be taken, however, in determining where they are added.
 
@@ -83,6 +90,12 @@ When a [[WLabel]] is in a `hidden` state its UI artefact is taken out of flow an
 In the case of the label segment of [[WField]] this is all taken care of by the theme. If a [[WLabel]] in a hidden state is added anywhere else it will have the same effect as if it did not generate a UI artefact. This includes generating what _appear_ to be empty wrappers as in the cases described above.
 
 When a [[WLabel]] is `for` a [[labellable component|WComponent form controls]] and that [[labellable component|WComponent form controls]] is in a hidden state then the [[Wlabel]] will also be in a hidden state. Note that if the [[labellable component|WComponent form controls]] is shown (using a [[WSubordinateControl]] action) then the [[WLabel]] will also be shown. If the [[WLabel]] is independently in a hidden state (using `WLabel.setHidden(true)`) then even when it is made _palpable_ as the [[labellable component|WComponent form controls]] is shown it will be out of viewport and may still result in the sort of rendering issues discussed on this page.
+
+## Hidden components
+
+Any WComponent in a hidden state (except [[WLabel]] as <a href="#user-content-special-conditions-for-wlabel">described above</a> will have the same UI consequence as any component with no UI artefact **whilst in the hidden state**. If the hidden WComponent is subsequently shown using a [[WSubordinateControl]] then the component will no longer have this UI impact. This obviously has ramifications when the WComponent is added to a [[WPanel]] layout etc. but these ramifications are not _necessarily_ a cause of error. 
+
+If a WComponent in a hidden state is the sole content of another WComponent then that outer WComponent may suffer from being empty and _may_ be causing an accessibility error in the application.
 
 ## Difference between imperceptible and no in-situ artefact
 
