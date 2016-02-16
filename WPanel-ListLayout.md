@@ -155,6 +155,7 @@ If you specify a ListLayout or WList you should check the markers and spacing be
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ListLayout.html);
+* [JavaDoc for ListLayout](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ListLayout.html);
+* [JavaDoc for WList](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WList.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/panel_xsd.html);
 * [[List of WComponents]].
