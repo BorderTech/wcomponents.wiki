@@ -61,9 +61,9 @@ This property specifies the space between the NORTH cell and following cells and
 
 ## Empty Cells
 
-A BorderLayout may contain empty cells. These cells are produced when a WComponent is added to a BorderLayout but that WComponent has no output into the XML. This may be because the WComponent has no UI consequence or because it is or yet available to the UI.
+A BorderLayout may contain empty cells. These cells are produced when a WComponent is added to a BorderLayout but that WComponent has no output into the XML. This may be because the WComponent has [[no UI consequence|WComponents without UI artefacts]]  or because it is not yet available to the UI.
 
-In this case the cell will be not be output to the UI. If the missing cells are any (but not all) of WEST, CENTER and EAST then the width of those cells present is modified as explained in content width above.
+In this case the cell will be output to the UI but will be empty. If the missing cells are any (but not all) of WEST, CENTER and EAST then the width of those cells present is modified as explained in content width above.
 
 It would be extremely unusual to specify a BorderLayout which did not contain at least two of WEST, CENTER and EAST. A BorderLayout containing zero or one of these is similar in appearance to a vertical [[FlowLayout|WPanel FlowLayout]] but has slightly more weight in the page source and DOM tree.
 
