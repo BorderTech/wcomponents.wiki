@@ -1,7 +1,7 @@
 ListLayout is a content layout model for [[WPanel]]. It produces a list where each WComponent added to the ListLayout forms one list item. Ordered and unordered lists are able to be made using ListLayout. Lists may be vertical or horizontal and unordered lists have a choice of item dividers.
 
 ## WList
-[[WList]] is a special purpose WComponent for making lists from a repeated component. For all design purposes it is identical to ListLayout and the XML output is identical.
+WList is a special purpose WComponent for making lists from a repeated component. For all design purposes it is identical to ListLayout and the XML output is identical. WList is a specific form of [[WRepeater]] and each item in the list is an instance of the [[WRepeater]]'s repeated component.
 
 ## Default layouts
 
@@ -14,6 +14,16 @@ The `ordered` property is used to create an ordered list. This is a semantic rat
 ListLayout supports two properties which are used to put space between components in the list. These are outlined in the `hgap` property and the `vgap` property below. To place space around the ListLayout use its containing [[WPanel]] [[Margin]].
 
 The default space between list items depends upon the list `type` and `alignment` and is determined by the user agent for vertical lists and the theme for `FLAT` lists. Any alteration to the default spaces must be specified in the UI specification.
+
+#### Inconsistent spacing due to "empty" cells
+
+If a ListLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are not output into the HTML and have no effect on the list or the inter-component spacing. 
+
+If any [[WComponents without UI artefacts]] are added _directly_ to the ListLayout each of these will occupy a cell. The cell is not empty and a wrapper element is added to the HTML output but that wrapper element _will_ be empty. In this case the the empty list items:
+
+* may cause unusual or erroneous layout issues; and
+* _will_ have a marker unless Separator.NONE is specified; and
+* _will_ cause a significant accessibility issue.
 
 ### Stylistic interactions with WPanel type
 
@@ -121,7 +131,6 @@ This property specifies the space between components within the ListLayout and h
 
 ![ListLayout with hgap](img/ListLayout-hgap.png)
 
-
 #### The vgap property
 
 This property specifies the space between components within the ListLayout and has effect only if the type property is not FLAT. It is an Integer and is translated as a number of pixels. The vgap is applied as a margin to the top of each component cell in the list excluding the first.
@@ -132,9 +141,9 @@ This property specifies the space between components within the ListLayout and h
 
 A ListLayout may contain empty cells. These cells are produced when a WComponent is added to a ListLayout but that WComponent has no output into the XML. This may be because the WComponent has no UI consequence or because it is or yet available to the UI. If the WComponent is not yet available to the UI then the cell is not output into the flow and has no UI consequence.
 
-If the WComponent is present in the XML but does not have a UI consequence (such as an WAjaxControl or WSubordinateControl) or is hidden then the item for that component will be present in the list. The cell will be empty but will have a marker (unless separator is NONE) and any hgap or vgap will be applied. This may result in inconsistent spacing between the visible components in the list.
+If the WComponent is present in the XML but [[does not have a UI consequence|WComponents without UI artefacts]] (such as an [[WAjaxControl]] or [[WSubordinateControl]]) or is in a hidden state then the item for that component will be present in the list. The cell will be empty but will have a marker (unless separator is `NONE`) and any `hgap` or `vgap` will be applied. This may result in inconsistent spacing between the visible components in the list.
 
-If you specify a ListLayout or [[WList]] you should check the markers and spacing between components to ensure that the developer has not done this.
+If you specify a ListLayout or WList you should check the markers and spacing between components to ensure that the developer has not done this.
 
 ## Related Components
 
@@ -143,7 +152,6 @@ If you specify a ListLayout or [[WList]] you should check the markers and spacin
 * [[ColumnLayout|WPanel ColumnLayout]]
 * [[FlowLayout|WPanel FlowLayout]]
 * [[GridLayout|WPanel GridLayout]]
-* [[WList]]
 
 ## Further information
 
