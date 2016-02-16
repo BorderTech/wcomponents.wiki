@@ -19,7 +19,7 @@ ColumnLayout supports two properties which are used to put space between columns
 
 The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
 
-### Inconsistent spacing due to "empty" cells
+#### Inconsistent spacing due to "empty" cells
 
 If a ColumnLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are output into the HTML so as to maintain the expected arrangement of rows and columns. 
 
