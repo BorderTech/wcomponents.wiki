@@ -125,9 +125,9 @@ One could then use CSS such as the following to style the columns (so much easie
 
 ## Empty Cells
 
-A ColumnLayout may contain empty cells. These cells are produced when a WComponent is added to a ColumnLayout but that WComponent has no output into the XML. This may be because the WComponent has no UI consequence or because it is or yet available to the UI.
+A ColumnLayout may contain empty cells. These cells are produced when a WComponent is added to a ColumnLayout but that WComponent has no output into the XML. This may be because the WComponent has [[no UI consequence|WComponents without UI artefacts]] or because it is not yet available to the UI.
 
-In this case the column produced by the cell will exist in the UI and will have the appropriate width and hgap (if any) for that column.
+In this case the column produced by the cell will exist in the UI and will have the appropriate width and hgap (if any) for that column. It will, however, be empty.
 
 ![Empty content cells creating spaces in columns](img/ColumnLayout-emptyCells.png)
 
