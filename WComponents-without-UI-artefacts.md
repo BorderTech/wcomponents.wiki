@@ -93,7 +93,7 @@ When a [[WLabel]] is `for` a [[labellable component|WComponent form controls]] a
 
 ## Hidden components
 
-Any WComponent in a hidden state (except [[WLabel]] as <a href="#user-content-special-conditions-for-wlabel">described above</a> will have the same UI consequence as any component with no UI artefact **whilst in the hidden state**. If the hidden WComponent is subsequently shown using a [[WSubordinateControl]] then the component will no longer have this UI impact. This obviously has ramifications when the WComponent is added to a [[WPanel]] layout etc. but these ramifications are not _necessarily_ a cause of error. 
+Any WComponent in a hidden state (except [[WLabel]] as <a href="#user-content-special-conditions-for-wlabel">described above</a>) will have the same UI consequence as any component with no UI artefact **whilst in the hidden state**. If the hidden WComponent is subsequently shown using a [[WSubordinateControl]] then the component will no longer have this UI impact. This obviously has ramifications when the WComponent is added to a [[WPanel]] layout etc. but these ramifications are not _necessarily_ a cause of error. 
 
 If a WComponent in a hidden state is the sole content of another WComponent then that outer WComponent may suffer from being empty and _may_ be causing an accessibility error in the application.
 
