@@ -40,7 +40,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WInternalLink|Wlink]];
 * [[WLabel]];
 * [[WLink]];
-* [[WList]];
+* [[WList|WPanel ListLayout]];
 * [[WMenu]];
 * [[WMenuItem]] (see also [[WMenu]]);
 * [[WMessageBox]];
@@ -111,7 +111,7 @@ These UI constructs are entities which are parts of other WComponents.
 * [[ColumnLayout|WPanel ColumnLayout]] (see also [[WRow]] and [[WColumn]]);
 * [[FlowLayout|WPanel FlowLayout]];
 * [[GridLayout|WPanel GridLayout]]; and
-* [[ListLayout|WPanel ListLayout]] (see also [[WList]]).
+* [[ListLayout|WPanel ListLayout]].
 
 ## WComponents HTML output
 
