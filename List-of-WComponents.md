@@ -117,7 +117,7 @@ These UI constructs are entities which are parts of other WComponents.
 
 * [[WComponent form controls]]
 * [[WComponent content models]]
-* [[WComponents which have no in-situ UI artefact|WComponents without UI impact]]
+* [[WComponents which have no in-situ UI artefact|WComponents without UI artefacts]]
 
 ## Generic properties
 
