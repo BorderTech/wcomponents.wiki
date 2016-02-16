@@ -2,13 +2,13 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 
 ## A screenshot of a WTable
 
-* The following screenshot is of a simple WTable:
+The following screenshot is of a simple WTable:
 
-  ![Screenshot of a simple WTable](img/WTable.png)
+![Screenshot of a simple WTable](img/WTable.png)
 
-* The following screenshot is of a WTable with all available options enabled; this is not necessarily a typical WTable:
+The following screenshot is of a WTable with all available options enabled; this is not necessarily a typical WTable:
 
-  ![Screenshot of a WTable with all options](img/WTable-all.png)
+![Screenshot of a WTable with all options](img/WTable-all.png)
 
 ## HTML output
 
