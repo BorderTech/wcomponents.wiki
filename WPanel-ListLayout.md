@@ -152,6 +152,7 @@ If you specify a ListLayout or WList you should check the markers and spacing be
 * [[ColumnLayout|WPanel ColumnLayout]]
 * [[FlowLayout|WPanel FlowLayout]]
 * [[GridLayout|WPanel GridLayout]]
+* [[WRepeater]]
 
 ## Further information
 
