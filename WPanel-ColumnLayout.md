@@ -19,14 +19,6 @@ ColumnLayout supports two properties which are used to put space between columns
 
 The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
 
-#### Inconsistent spacing due to "empty" cells
-
-If a ColumnLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are output into the HTML so as to maintain the expected arrangement of rows and columns. 
-
-If any [[WComponents without UI artefacts]] are added _directly_ to the ColumnLayout each of these will occupy a cell. The cell is not empty and a wrapper element is added to the HTML output but that wrapper element _will_ be empty. 
-
-In both of these cases the empty grid cells may cause unusual or erroneous layout issues.
-
 ## UI Properties
 
 The following are the properties of ColumnLayout which are available for manipulation within an application and which have a UI consequence.
@@ -127,7 +119,7 @@ One could then use CSS such as the following to style the columns (so much easie
 
 A ColumnLayout may contain empty cells. These cells are produced when a WComponent is added to a ColumnLayout but that WComponent has no output into the XML. This may be because the WComponent has [[no UI consequence|WComponents without UI artefacts]] or because it is not yet available to the UI.
 
-In this case the column produced by the cell will exist in the UI and will have the appropriate width and hgap (if any) for that column. It will, however, be empty.
+In this case the column produced by the cell will exist in the UI and will have the appropriate width, `hgap` and `vgap` (if any) for that column. It will, however, be empty. This may lead to unexpected or erroneous layouts.
 
 ![Empty content cells creating spaces in columns](img/ColumnLayout-emptyCells.png)
 
