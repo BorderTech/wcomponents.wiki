@@ -22,6 +22,14 @@ GridLayout supports two properties which are used to put space between cells and
 
 The default for any GridLayout is to not apply any space between cells or rows of cells. Any required space must be specified in the UI specification.
 
+### Inconsistent spacing due to "empty" cells
+
+If a GridLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are output into the HTML so as to maintain the expected arrangement of the grid. 
+
+If any [[WComponents without UI artefacts]] are added _directly_ to the GridLayout each of these will occupy a cell. The cell is not empty and a wrapper element is added to the HTML output but that wrapper element _will_ be empty. 
+
+In both of these cases the empty grid cells may cause unexpected, unusual or erroneous layout issues.
+
 ## UI Properties
 
 The following are the properties of GridLayout which are available for manipulation within an application and which have a UI consequence.
