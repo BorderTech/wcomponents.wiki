@@ -53,9 +53,9 @@ This property specifies the space between rows of cells in a GridLayout. It is a
 
 ## Empty Cells
 
-A GridLayout may contain empty cells. These cells are produced when a WComponent is added to a GridLayout but that WComponent has no output into the XML. This may be because the WComponent has no UI consequence or because it is or yet available to the UI.
+A GridLayout may contain empty cells. These cells are produced when a WComponent is added to a GridLayout but that WComponent has no output into the XML. This may be because the WComponent has no [[UI consequence|WComponents without UI artefacts]] or because it is not yet available to the UI.
 
-In this case the cell will be output to the UI and will have the appropriate width and hgap (if any). This is done to maintain the requested grid formation.
+In this case the cell will be output to the UI and will have the appropriate width, `hgap` and `vgap` (if any) but will be empty. This is done to maintain the requested grid formation. The addition of such components to a GridLayout may result in unexpected or erroneous rendering.
 
 ![Empty content cells creating spaces in the GridLayout](img/GridLayout-emptyCells.png)
 
