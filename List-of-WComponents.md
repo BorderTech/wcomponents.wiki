@@ -113,10 +113,11 @@ These UI constructs are entities which are parts of other WComponents.
 * [[GridLayout|WPanel GridLayout]]; and
 * [[ListLayout|WPanel ListLayout]] (see also [[WList]]).
 
-## WComponents by type
+## WComponents HTML output
 
 * [[WComponent form controls]]
 * [[WComponent content models]]
+* [[WComponents which have no in-situ UI artefact|WComponents without UI impact]]
 
 ## Generic properties
 
