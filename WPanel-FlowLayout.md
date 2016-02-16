@@ -10,9 +10,15 @@ In the diagrams illustrating the various settings for FlowLayout the FlowLayout 
 
 ## Concerning FlowLayout spacing
 
-FlowLayout supports two properties which are used to put space between components in the flow. These are outlined in the hgap property and the vgap property below. To place space around a FLowLayout use the containing [[WPanel]] [[Margin]].
+FlowLayout supports two properties which are used to put space between components in the flow. These are outlined in the `hgap` property and the `vgap` property below. To place space around a FLowLayout use the containing [[WPanel]]'s [[Margin]].
 
 The default for any flow is to not apply any space between components. Any required space must be specified in the UI specification.
+
+### Inconsistent spacing due to "empty" cells
+
+If a FlowLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are not output into the HTML and therefore have no impact on inter-component spacing determined by `hgap` or `vgap`.
+
+If, however, any [[WComponents without UI artefacts]] are added _directly_ to the FlowLayout each of these will occupy a cell. The cell is then not empty and a wrapper element is added to the HTML output but that wrapper element will be empty. This may cause unusual or erroneous layout issues and is discussed in more detail in [[WComponents without UI artefacts]].
 
 ## UI Properties
 
