@@ -25,6 +25,7 @@ The WComponents below may have other WComponents added to them but may not conta
     * the title component of a [[WSubMenu]];
     * the title component of a [[WMenuItem]];
     * the title component of a [[WTab]];
+  
   unless the [[WDecoratedLabel]] is the title component of a [[WSection]], the description of a [[WFigure]] or a column header in a [[WTable]];
 * [[WLabel]].
 
@@ -35,7 +36,7 @@ The following WComponents are able to accept other components as content but whi
 * the [[title component|WDecoratedLabel]] of a WSubMenu;
 * the [[title component|WDecoratedLabel]] of a WMenuItem;
 * the [[title component|WDecoratedLabel]] of a WTab;
-* [[WLabel]] (with some obscure exceptions which are harder to implement than not).
+* [[WLabel]] (with some exceptions which are harder to implement than not).
 
 ## WComponents by category
 
@@ -109,7 +110,16 @@ The following WComponents will output a sectioning root.
 
 * See [[WComponent form controls]].
 
+### No output
+
+[[WComponents without UI artefacts]] (except WComponents in a `hidden` state) do not output HTML at the point in the output tree equivalent to their point in the component tree. 
+
+For most purposes they can be considered empty and any WComponent or (or sub-component which outputs a wrapper element) which contains **only** one or more of these components suffers from being empty.
+
+A WComponent which contains only [[WComponents without UI artefacts]] (including WComponents in a `hidden` state) does not have [palpable content](https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2) which _may_ create an accessibility issue.
+
 ## Further information
 
 * [[List of WComponents]]
 * [[WComponent form controls]]
+* [[WComponents without UI artefacts]] 
