@@ -177,7 +177,7 @@ If the component being styled has has its htmlClass property set then this can b
 
 The simplest selector is an ID selector as it will always be more specific than any selector in the WComponents theme. Even here it may sometimes be necessary to set some rules as `!important` in order to override the inline styles we sometimes have to write in order to support structural layout abstractions such as column widths, `hgap` and `vgap`.
 
-The main problem with ID selectors is that a WComponent's ID is not necessarily fixed. Even if a static ID is set using `setId(String id)` it cannot be guaranteed that the CSS selector `#SOME_ID` will work as IDs are modified if the component is nested within a naming context. There are two ways around this issue.  One, which is guaranteed to always work but which is less efficient is to write the CSS inline and use `getId()` during `preparePaintComponent` to build the selector. This is illustrated above in the [[section on inline CSS|#user-content-adding-inline-css]]
+The main problem with ID selectors is that a WComponent's ID is not necessarily fixed. Even if a static ID is set using `setId(String id)` it cannot be guaranteed that the CSS selector `#SOME_ID` will work as IDs are modified if the component is nested within a naming context. There are two ways around this issue.  One, which is guaranteed to always work but which is less efficient is to write the CSS inline and use `getId()` during `preparePaintComponent` to build the selector. This is illustrated above in <a href="#user-content-adding-inline-css">the section on inline CSS</a>.
 
 
 #### Trying to determine ID selectors from static component IDs
