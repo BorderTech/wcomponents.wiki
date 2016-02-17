@@ -137,25 +137,36 @@ Sometimes a little bit of CSS has to be added to particular renderings or user c
 An example of using [[WText]] is shown below. A **much** more convoluted example is in the wcomponents-examples `com.github.bordertech.wcomponents.examples.theme.WRowExample.addAppLevelCSSExample()`.
 
 ``` java
-private final WText cssText = new WText();
-
-// These do not have to be static, or even defined, they are here to make reading
-// this rubbish a bit easier.
-private static final String STYLE_START = "<style type='text/css'>";
-private static final String STYLE_END = "</style>";
-private static final String MY_CSS = "{font-size:3em;}";
-
+// ...
+// in amongst the class members
+// Something to hold the custom CSS
+final private cssText = new WText();
+// Something to style - 
+// this can be any component with a UI artefact but some are easier than others.
+// it can be initialised later.
+private WStyledText inverseText;
+// ASSUME we have a specific CSS requirement for ease of example
+private static final String CSS_BLOCK = "{background-color:white;color:black;padding:0.25em;}";
 // ...
 
-// Add the WText to the output tree.
+// Make sure we turn of encoding - e.g. in the constructor.
+cssText.cssText.setEncodeText(false);
+// and if we do not add we do not get ...
 add(cssText);
+//...
 
-// ...
-
-// in preparePaintComponent during initial paint so we have access
-// to the component ID:
-cssText.setText(STYLE_START + "#" + getId() + MY_CSS + STYLE_END);
-cssText.setEncodeText(false);
+// later, in preparePaintComponent 
+// this could be in an override of preparePaintComponent for inverseText
+// if necessary.
+@Override
+protected void preparePaintComponent(final Request request) {
+    super.preparePaintComponent(request);
+    if (!isInitialised()) { // do this only once.
+        // A better Java developer would use StringBuilder or StringBuffer - I am a lazy JS hack!
+        cssText.setText("<style type='text/css'>#" + inverseText.getId() + CSS_BLOCK + "</style>");
+        setInitialised(true); // do this only once.
+    }
+}
 ```
 
 If the component being styled has has its htmlClass property set then this can be used as a selector instead of an ID. This has a slight advantage over using an ID in that the htmlClass is not changed by inclusion in a naming context whereas a components ID is. The most significant disadvantage of using `getHtmlClass()` as the _only_ CSS selector is that it may not be specific enough to change theme CSS.
@@ -166,7 +177,8 @@ If the component being styled has has its htmlClass property set then this can b
 
 The simplest selector is an ID selector as it will always be more specific than any selector in the WComponents theme. Even here it may sometimes be necessary to set some rules as `!important` in order to override the inline styles we sometimes have to write in order to support structural layout abstractions such as column widths, `hgap` and `vgap`.
 
-The main problem with ID selectors is that a WComponent's ID is not necessarily fixed. Even if a static ID is set using `setId(String id)` it cannot be guaranteed that the CSS selector `#SOME_ID` will work as IDs are modified if the component is nested within a naming context. There are two ways around this issue.  One, which is guaranteed to always work but which is less efficient is to write the CSS inline and use `getId()` during `preparePaintComponent` to build the selector. This is illustrated above.
+The main problem with ID selectors is that a WComponent's ID is not necessarily fixed. Even if a static ID is set using `setId(String id)` it cannot be guaranteed that the CSS selector `#SOME_ID` will work as IDs are modified if the component is nested within a naming context. There are two ways around this issue.  One, which is guaranteed to always work but which is less efficient is to write the CSS inline and use `getId()` during `preparePaintComponent` to build the selector. This is illustrated above in the [[section on inline CSS|#user-content-adding-inline-css]]
+
 
 #### Trying to determine ID selectors from static component IDs
 An alternative which allows for cacheable style sheets depends on the full structure of all uses of a component being known. This is **extremely fragile**  and is **not recommended**.
