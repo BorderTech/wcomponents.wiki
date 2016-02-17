@@ -30,7 +30,7 @@ app.addJsUrl("//example.com/path/to/static_js_file.js");
 
 ### Using `Headers`
 
-This method will be deprecated in favour of that outlined above but is available in WComponents 1.0.2 and before. In this case the HTML script element is placed in the body in the position in which it is added to the component tree.
+This technique is **being phased out** in favour of that outlined above but is available in WComponents 1.0.2 and before. The methods for setting and getting headlines shown in the example are all **deprecated**.
 
 A JavaScript file can be added to an application using [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String type, String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-) or [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-).
 
