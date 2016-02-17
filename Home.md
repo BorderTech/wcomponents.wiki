@@ -33,3 +33,4 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 
 ### Customising an individual app
 * [[Adding custom CSS]] to an application
+* [[Adding custom JavaScript]] to an application
