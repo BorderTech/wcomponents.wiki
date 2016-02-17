@@ -12,13 +12,13 @@ Usually the theme should provide all the necessary styling, the following are so
 
 The CSS applied in a WComponents application is attached in the HTML output stream in the following order:
 
-1. base theme CSS is added to the head element; then
-2. platform and browser specific CSS is added to the head element; then
-3. HTML link elements added to any container component in the application in their order in the source tree are output into the head element; and
-4. CSS links created using ui:css /`WApplication.addCssUrl` or `WApplication.addCssFile` are added to the head element; then
+1. base **theme** CSS is added to the head element; then
+2. platform and browser specific **theme** CSS is added to the head element; then
+3. CSS links created using ui:css /`WApplication.addCssUrl` or `WApplication.addCssFile` are added to the head element; then
+4. HTML link elements (with rel='stylesheet') added to any container component in the application in their order in the source tree are output into the head element; then
 5. HTML style elements added to any container component in the application in their order in the source tree are output in-situ (at the moment) wherever they are in the input stream.
 
-Note that #5 above is under eternal review as there are competing interests of XSLT performance and a preference to have all style elements which do not have a scoped attribute set placed into the head element where they belong. If we eventually hoist unscoped style elements to the head they will be placed after the application specific link elements.
+Note that #5 above is under eternal review as there are competing interests of XSLT performance and a preference to have all style elements which do not have a scoped attribute set placed into the head element where they belong. If we eventually hoist unscoped style elements to the head they will be placed **after** the application specific link elements so will remain last in order.
 
 ## Adding a cacheable stylesheet
 
@@ -47,7 +47,7 @@ app.addCssUrl("//example.com/path/to/static_css_file.css");
 
 ### Using `Headers`
 
-This method is deprecated in favour of that outlined above but is available in WComponents 1.0.2 and before.
+This technique is **being phased out** in favour of that outlined above but is available in WComponents 1.0.2 and before. The methods for setting and getting headlines shown in the example are all **deprecated**.
 
 A CSS stylesheet can be added to an application using [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String type, String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-) or [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-).
 
@@ -163,7 +163,7 @@ protected void preparePaintComponent(final Request request) {
     super.preparePaintComponent(request);
     if (!isInitialised()) { // do this only once.
         // A better Java developer would use StringBuilder or StringBuffer - I am a lazy JS hack!
-        cssText.setText("<style type='text/css'>#" + inverseText.getId() + CSS_BLOCK + "</style>");
+        cssText.setText("<style type='text/css' scoped='scoped'>#" + inverseText.getId() + CSS_BLOCK + "</style>");
         setInitialised(true); // do this only once.
     }
 }
