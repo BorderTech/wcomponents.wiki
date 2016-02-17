@@ -1,5 +1,5 @@
 ## tl;dr
-This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here should you ever want to build [application-level CSS|Adding custom CSS] (not recommended) and can't be arsed with attribute selectors.
+This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here should you ever want to build [[application-level CSS|Adding custom CSS]] (not recommended) and can't be arsed with attribute selectors.
 
 # Default class names
 **New in WComponents post - version 1.0.3**
