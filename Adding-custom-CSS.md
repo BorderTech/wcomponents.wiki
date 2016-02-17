@@ -47,7 +47,7 @@ app.addCssUrl("//example.com/path/to/static_css_file.css");
 
 ### Using `Headers`
 
-This method will be deprecated in favour of that outlined above but is available in WComponents 1.0.2 and before.
+This method is deprecated in favour of that outlined above but is available in WComponents 1.0.2 and before.
 
 A CSS stylesheet can be added to an application using [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String type, String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-) or [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-).
 
@@ -180,33 +180,25 @@ Given a [[WButton]], for example, where the button has been given the ID "fancyS
 
 I told you it was fragile!
 
+### Attribute selectors
+
+WComponents default theme uses a _lot_ of attribute selectors. Many of these selectors (indeed, most of them) are tied to [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def). These WAI-ARIA based attribute selectors are as safe as any for use in custom styles.
+
+Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
+
 ### Class selectors
 
-Class selectors are much easier to deal with than ID selectors but are much less specific. One may have to use some cunning to get a selector specific enough to override theme determined styles. Knowledge of the CSS selectors used in the default WComponents theme may (should) help but these are not _strictly_ enforceable in any application theme as the rendering is done in XSLT which is itself part of the theme and may be overridden.
+Class selectors should only be used to add _additional_ styles to a component to which a class attribute value has been added using `setHtmlClass(String className)` Class selectors are much easier to deal with than ID selectors but are much less specific. One may have to use some cunning to get a selector specific enough to override theme determined styles. Knowledge of the CSS selectors used in the default WComponents theme may (should) help but these are not _strictly_ enforceable in any application theme as the rendering is done in XSLT which is itself part of the theme and may be overridden.
 
 #### Inbuilt classes
 
-There are a few groups of inbuilt classes.
-
-1. The local name of the rendered XML element of any component which extends WComponent. This is as close to a public API of class names as we are willing to get and it is **strongly recommended** that every WComponents theme supports this. The class name is attached to the outermost (root) element of the HTMl output stream from teh transformation. This includes, for example, the `panel` local name of [[WPanel]] or the `collapsible` local name of [[WCollapsible]]; for this reason some of our class names are in camelCase. All of these are part of components which support `setHtmlClass()`.
-2. The local name of sub-components not necessarily addressable in the Java API but in the schema. This includes such constructs as the `ui:flowLayout` (etc) child of [[WPanel]]'s ui:panel, the ui:tbody and ui:tr descendants of [[WTable]]. These are not available to attach custom class names using `setHtmlClass(String htmlClass)` but are descendants of components which are. It is reasonably safe to use these classes in your CSS selectors.
-3. A very small number of fake element-name classes which are applied in certain contexts where there is a known XML element with a particular class but then other HTML artefacts which are not part of the XML input stream implement the same job. It is reasonably safe to use these classes in your selectors but their support is _not_ fixed in stone. At the moment this group consists of:
-  * `row`
-4. classes we make up as we go along which constitute a more-or-less 'private' member equivalence. These all start `wc_` and should not usually be included in your CSS selectors unless you have no other option.
-
-It must be noted that there is no guarantee _your_ theme will support any of these, even support for the first is _recommended_ and never _enforced_.
+There are a few groups of inbuilt classes; these are discussed _at some length_ in [[Theme class name conventions]]. It must be noted that there is no guarantee _your_ theme will support any of these, even support for the first is _recommended_ and never _enforced_.
 
 #### Adding a custom class
 
 WComponents which extend `AbstractWComponent` have a method `setHtmlClass(String htmlClass)` to add value(s) to the class attribute of the root output element. [[More information may be found here|WComponents HTML class property]].
 
 It is possible to add a bunch of "words" to the class attribute using `setHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
-
-### Attribute selectors
-
-Perusing the theme Sass it is clear that WComponents default theme uses a _lot_ of attribute selectors. Many of these selectors (indeed, most of them) are tied to [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def). These WAI-ARIA based attribute selectors are as safe as any for use in custom styles.
-
-Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
 
 ## Related topics
 
