@@ -205,6 +205,7 @@ require(["wc/ui/controller"],
 # Related topics
 
 * [[Adding custom CSS]]
+* [[WComponents HTML class property]]]]
 
 # Notes
 

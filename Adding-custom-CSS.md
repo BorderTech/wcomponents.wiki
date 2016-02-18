@@ -26,7 +26,7 @@ The most efficient way to add CSS is usually using a cacheable stylesheet. It is
 
 ### Using `WApplication`
 
-This is new and not yet in a released version of WComponents (release 1.0.2). If you build from source you will have this method available to you.
+**New in WComponents 1.0.3**
 
 `WApplication` has these methods which may be used to add a link element to the page head element:
 
@@ -141,12 +141,12 @@ An example of using [[WText]] is shown below. A **much** more convoluted example
 // in amongst the class members
 // Something to hold the custom CSS
 final private cssText = new WText();
-// Something to style - 
-// this can be any component with a UI artefact but some are easier than others.
-// it can be initialised later.
+// Something to style - this can be any component with a UI artefact
+// but some are easier than others. It can be initialised later.
 private WStyledText inverseText;
 // ASSUME we have a specific CSS requirement for ease of example
-private static final String CSS_BLOCK = "{background-color:white;color:black;padding:0.25em;}";
+private static final String CSS_BLOCK
+  = "{background-color:white;color:black;padding:0.25em;}";
 // ...
 
 // Make sure we turn of encoding - e.g. in the constructor.
@@ -155,17 +155,20 @@ cssText.cssText.setEncodeText(false);
 add(cssText);
 //...
 
-// later, in preparePaintComponent 
+// later, in preparePaintComponent
 // this could be in an override of preparePaintComponent for inverseText
 // if necessary.
 @Override
 protected void preparePaintComponent(final Request request) {
-    super.preparePaintComponent(request);
-    if (!isInitialised()) { // do this only once.
-        // A better Java developer would use StringBuilder or StringBuffer - I am a lazy JS hack!
-        cssText.setText("<style type='text/css' scoped='scoped'>#" + inverseText.getId() + CSS_BLOCK + "</style>");
-        setInitialised(true); // do this only once.
-    }
+  super.preparePaintComponent(request);
+  if (!isInitialised()) { // do this only once.
+    // A better Java developer would use StringBuilder or StringBuffer:
+    // I am a lazy JS hack!
+    cssText.setText("<style type='text/css' scoped='scoped'>#"
+      + inverseText.getId()
+      + CSS_BLOCK + "</style>");
+    setInitialised(true); // do this only once.
+  }
 }
 ```
 
@@ -216,5 +219,6 @@ It is possible to add a bunch of "words" to the class attribute using `setHtmlCl
 
 * [[Creating a theme]]
 * [[WComponents ID property]]
+* [[WComponents HTML class property]]]]
 * [[Adding custom JavaScript]]
 * [[Theme class name conventions]]

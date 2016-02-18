@@ -40,5 +40,6 @@ Wherever a custom class is used to change the design or functionality of a compo
 
 ## Further information
 
-* [[WComponents ID property]];
-* [[List of WComponents]].
+* [[WComponents ID property]]
+* [[Theme class name conventions]]
+* [[List of WComponents]]
