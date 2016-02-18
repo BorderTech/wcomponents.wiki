@@ -57,7 +57,6 @@ We are in the process of adding methods to `WApplication` to make the process of
 
 ```java
 private final WContent css = new WContent();
-
 // ...
 
 // Add a cache key to css so that it can be cached. This cache key
@@ -67,7 +66,6 @@ css.setCacheKey("my.custom.css" + version);
 // The resource must be added to the output tree event though it is
 // not included in the XML output.
 add(css);
-
 // ...
 
 // At some point the css resource must be set up. This could be the
@@ -76,21 +74,15 @@ add(css);
 @Override
 protected void preparePaintComponent(final Request request) {
     super.preparePaintComponent(request);
-
     // ...
-
     if (!isInitialised()) {
-
         // ...
-
        css.setContentAccess(new InternalResource(
                 "/path/to/resource/my_custom_stylesheet.css",
                 "my_custom_stylesheet.css"));
         setInitialised(true);
     }
-
     // ...
-
     // Finally use addUniqueHeadLine To attach the css
     UIContext uic = UIContextHolder.getCurrent();
     uic.getHeaders().addUniqueHeadLine(
