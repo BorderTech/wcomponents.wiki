@@ -137,6 +137,29 @@ A very small number of class values are applied in certain contexts where there 
 | Rows               |[[WRow]]        | each 'row' in any [[WPanel ColumnLayout]], [[WPanel GridLayout]], [[WCheckBoxSelect]] with `WCheckBoxSelect.Layout.COLUMN`, [[WRadioButtonSelect]] with `WRadioButtonSelect.Layout.COLUMN`. |`wc-row` |
 | Columns            |[[WColumn]]     | each 'column' in the components listed above. |`wc-column` |
 
+### Utility classes for styling
+
+There are a small number of semi-private class values which are used to style similar artefacts. These differ from the above set as they do not get the class value based on a root element. It is _probably_ OK to use these classes for application-level styling.
+
+|Types of component                     |HTML class attribute value|
+|---------------------------------------|--------------------------|
+|Lists with no bullet                   | `wc_list_nb`             |
+|Buttons without a button appearance    |`wc_btn_nada`             |
+|Buttons which have an iconic appearance|`wc_btn_icon`             |
+
+#### Included libraries
+
+WComponents after version 1.0.3 will ship with [Font Awesome](http://fontawesome.io) compatibility. Therefore all classes exposed by [Font Awesome](http://fontawesome.io) may be used. We recommend using [[WStyledText]] with `setHtmlClass("fa fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
+
+We will add any other libraries here as support is added. Of course one can add any other library using [[WApplication]]`.setCssUrl(String url)`. So to use a CDN version of [Unsemantic](http://unsemantic.com) grid system (for example) one could:
+
+``` java
+// with WApplication application
+application.addCssUrl("https://cdnjs.cloudflare.com/ajax/libs/unsemantic/1.0.3/unsemantic-grid-responsive.min.css");
+```
+
+Then use a [[WTemplate]] to set up your screen architecture and plonk WComponents' accessible UI controls into that layout.
+
 ### Other class values
 
 There is a second group of class values which are applied to Components which have a common core of appearance or functionality. These values are used internally for styling or function and _we do not recommend_ relying on them for application-level customisation.
@@ -150,6 +173,7 @@ There is a second group of class values which are applied to Components which ha
 | Lists with no bullet |[[WList|WPanel ListLayout]] or [[WPanel ListLayout]] with default Separator; most [[complex controls | WComponent form controls#wcomponents which output complex form controls]] when in a read-only state and have multiple values or selections. | `wc_list_nb` |
 | left and right tabbed tabsets |[[WTabSet]] Type.LEFT and Type.RIGHT | `wc_tab_lr` |
 | Buttons without a button appearance | Many components which generate button elements such as [[WTab]], [[WMenuItem]], [[WSubMenu]] | `wc_btn_nada` |
+| Buttons which have an iconic appearance | Many components such as the buttons in [[WMultiSelectPair]] and the paginationbuttons in a [[WTable]] | `wc_btn_icon` |
 
 There are a large number of class values we make up as we go along which constitute a more-or-less 'private' member equivalence. These all start `wc_` and **should not** be relied upon as part of application level customisations of CSS or JavaScript unless you have absolutely no other option.
 
