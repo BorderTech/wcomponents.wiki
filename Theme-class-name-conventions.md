@@ -158,7 +158,7 @@ There are a small number of semi-private class values which are used to style si
 
 |Types of component                     |HTML class attribute value|
 |---------------------------------------|--------------------------|
-|Lists with no bullet                   | `wc_list_nb`             |
+|Lists with no bullet                   |`wc_list_nb`              |
 |Buttons without a button appearance    |`wc_btn_nada`             |
 |Buttons which have an iconic appearance|`wc_btn_icon`             |
 
@@ -185,12 +185,9 @@ There is a second group of class values which are applied to Components which ha
 | Single checkable controls in a read-only state |[[WCheckBox]] and WRadioButton | `wc_ro_sel` |
 | 'Multi' fields     |[[WMultiDropdown]], [[WMultiTextField]] | `wc_mfc`|
 | Grouped checkable components |[[WCheckBoxSelect]], [[WRadioButtonSelect]] | `wc_chkgrp` |
-| Lists with no bullet |[[WList|WPanel ListLayout]] or [[WPanel ListLayout]] with default Separator; most [[complex controls | WComponent form controls#wcomponents which output complex form controls]] when in a read-only state and have multiple values or selections. | `wc_list_nb` |
-| left and right tabbed tabsets |[[WTabSet]] Type.LEFT and Type.RIGHT | `wc_tab_lr` |
-| Buttons without a button appearance | Many components which generate button elements such as [[WTab]], [[WMenuItem]], [[WSubMenu]] | `wc_btn_nada` |
-| Buttons which have an iconic appearance | Many components such as the buttons in [[WMultiSelectPair]] and the paginationbuttons in a [[WTable]] | `wc_btn_icon` |
+| left and right tabbed tabsets |[[WTabSet]] `Type.LEFT` and `Type.RIGHT` | `wc_tab_lr` |
 
-There are a large number of class values we make up as we go along which constitute a more-or-less 'private' member equivalence. These all start `wc_` and **should not** be relied upon as part of application level customisations of CSS or JavaScript unless you have absolutely no other option.
+There are a large number of class values we make up as we go along which constitute a more-or-less 'private' member equivalence. These all start `wc_` and **should not** be relied upon as part of application level customisations of CSS or JavaScript unless you have absolutely no other option. 
 
 # Use in CSS
 
