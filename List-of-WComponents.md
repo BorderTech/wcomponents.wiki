@@ -75,6 +75,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WTab]] (see also [[WTabSet]]);
 * [[WTable]];
 * [[WTabSet]];
+* [[WTemplate]];
 * [[WText]];
 * [[WTextArea]];
 * [[WTextField]];
