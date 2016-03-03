@@ -1,6 +1,21 @@
 ## tl;dr
 This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here should you ever want to build [[application-level CSS|Adding custom CSS]] (not recommended) and can't be arsed with attribute selectors.
 
+## Contents
+* [Default class names](#default-class-names)
+  * [UI components](#ui-components)
+     * [Classes based on properties](#classes-based-on-properties)
+  * [Sub-components](#sub-components)
+  * [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
+    * [Common classes](#common-classes)
+    * [Utility classes](#utility-classes)
+      * [Included libraries](#included-libraries)
+    * [Other class values](#other-classes)
+* [Use in CSS](#use-in-css)
+* [Use in JavaScript](#use-in-javascript)
+* [Related topics](#related-topics)
+* [Notes](#notes)
+
 # Default class names
 **New in WComponents post - version 1.0.3**
 
@@ -70,7 +85,7 @@ Most UI components have an XML schema which defines the output element for that 
 |[[WValidationErrors]]           |`wc-validationerrors` |n/a                |
 |[[WVideo]]                      |`wc-video`            |n/a                |
 
-### UI component classes based on properties
+### Classes based on properties
 
 Some UI components have an value in the HTML class attribute of the outer element based on the value of a component property. This is in _addition_ to the class value based on the component as outlined above. The possible values values of this class are provided by the XML schema for the component. The property will have a token restriction in the schema and each enumeration value of that restriction will be a possible value.
 
@@ -128,7 +143,7 @@ These are parts of a WComponent UI component which are not directly addressable 
 
 There are class values which are not based on element or attribute names from the XML schema. These values are generally not reliable as they do not derive from a part of the WComponents public API. It is intended that in the wcomponent-default theme, which forms the core for the transformed HTML for all other themes, these values will _always_ be prefixed `wc_` to differentiate them from the schema element based class values which are prefixed `wc-`.
 
-### Common class values for 'similar' components
+### Common classes
 
 A very small number of class values are applied in certain contexts where there is a known XML element with a particular name-based class value and other HTML artefacts which are not necessarily part of the XML input stream, and which in all cases have a different element name, but which do the same job. It _should be reasonably safe_ to use these classes in your selectors but their **support is not fixed** in stone.
 
@@ -137,7 +152,7 @@ A very small number of class values are applied in certain contexts where there 
 | Rows               |[[WRow]]        | each 'row' in any [[WPanel ColumnLayout]], [[WPanel GridLayout]], [[WCheckBoxSelect]] with `WCheckBoxSelect.Layout.COLUMN`, [[WRadioButtonSelect]] with `WRadioButtonSelect.Layout.COLUMN`. |`wc-row` |
 | Columns            |[[WColumn]]     | each 'column' in the components listed above. |`wc-column` |
 
-### Utility classes for styling
+### Utility classes
 
 There are a small number of semi-private class values which are used to style similar artefacts. These differ from the above set as they do not get the class value based on a root element. It is _probably_ OK to use these classes for application-level styling.
 
@@ -160,7 +175,7 @@ application.addCssUrl("https://cdnjs.cloudflare.com/ajax/libs/unsemantic/1.0.3/u
 
 Then use a [[WTemplate]] to set up your screen architecture and plonk WComponents' accessible UI controls into that layout.
 
-### Other class values
+### Other classes
 
 There is a second group of class values which are applied to Components which have a common core of appearance or functionality. These values are used internally for styling or function and _we do not recommend_ relying on them for application-level customisation.
 
@@ -177,7 +192,7 @@ There is a second group of class values which are applied to Components which ha
 
 There are a large number of class values we make up as we go along which constitute a more-or-less 'private' member equivalence. These all start `wc_` and **should not** be relied upon as part of application level customisations of CSS or JavaScript unless you have absolutely no other option.
 
-# Using inbuilt classes in custom CSS
+# Use in CSS
 
 You should note that WComponents only uses classes in CSS where a WAI-ARIA attribute is not available or leads to ambiguity or _excessive_ nesting. Therefore a simple class selector may not be sufficient to override some inbuilt CSS.
 
@@ -197,7 +212,7 @@ Where custom CSS is being used to add new rules then a simple class selector wil
 }
 ```
 
-# Using inbuilt classes in custom JavaScript
+# Use in JavaScript
 
 WComponents UI control JavaScript is based on WAI-ARIA attributes where available. In the unlikely case that theme functionality is to be overridden in a specific application the control in question should, where possible, be obtained by requiring the theme controller class and using its getWidget() method. The custom behaviour may then be applied by using this Widget directly or, where the new functionality is only to be applied to a specific instance of the component, by extending this Widget with the custom class attribute value. A rather empty example of this is shown below:
 
