@@ -48,6 +48,9 @@ The build currently uses `maven-release-plugin` to save a lot of the manual "pom
 
 [Add public SSH key to GitHub](https://help.github.com/articles/generating-ssh-keys#step-3-add-your-ssh-key-to-github)
 
+#### OS X
+To build the release on OS X you will need the [Xcode command line tools](https://developer.apple.com/downloads/).
+
 ### Building
 Warning - running the commands below makes changes in Git including your remote repository.
 
