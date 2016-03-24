@@ -66,11 +66,12 @@ If this property is set then an indication of the maximum number of allowed sele
 
 * [[WComponent form controls]]
 
-### Alternate multi selection components
+### Alternate multi select components
 
 * [[WCheckBoxSelect]]
 * [[WMultiDropdown]]
 * [[WMultiSelect|WSingleSelect]]
+* [[WTree]]
 
 ## Further information
 

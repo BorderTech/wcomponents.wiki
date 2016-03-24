@@ -2,7 +2,7 @@ WMenu is a component for creating menus. It has a number of styled outputs deter
 
 ## HTML output
 
-WMenu will output a HTML menu Element. This precludes a WMenu from being placed in the content of WComponents which must only contain phrasing content.
+WMenu will output a HTML menu Element. This precludes a WMenu from being placed in the content of WComponents which must [[only contain phrasing content|WComponent content models]].
 
 WMenus must not be nested.
 
@@ -25,14 +25,14 @@ A simple one level bar menu could easily be a row of [[WButton]] components. Usi
 
 * menus have a single focus point which makes it quicker to by-pass when using a keyboard;
 * [[WMenuItem]] and [[WSubMenu]] allow selection which provides 'stickiness'; so the state of a menu item can be remembered between page loads;
-* a [[WMenuItem]] which does not have its url or submit properties set may contain rich content allowing for a greater degree of flexibility in interface design;
 * sets of similar functions may be placed into a [[WSubMenu]] reducing the visual clutter of a large set of buttons.
 
 On the other hand you may prefer to use a row of WButton components if:
 
 * your control set is only two or three commands and one of them is a submit/save command;
 * the commands are to be placed in a non-contiguous block;
-* your design requires the controls take on a simple link-like appearance.
+* your design requires the controls take on a simple link-like appearance;
+* you _really_ like buttons.
 
 ## WMenu content
 
@@ -52,7 +52,7 @@ This property determines the appearance and interaction model of a WMenu. Availa
 
 * `BAR`;
 * `FLYOUT`;
-* `TREE`; and
+* `TREE` (deprecated in favour of [[WTree]]); and
 * `COLUMN`.
 
 #### Type BAR
@@ -68,6 +68,8 @@ Type `FLYOUT` outputs a horizontal menu bar which will fill only enough horizont
 A WMenu of type `FLYOUT` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
 
 #### Type TREE
+
+Type.TREE is being phased out in favour of [[WTree]]<a href="#user-content-n1" name="a1"><sup>1</sup></a>.
 
 A menu of type `TREE` displays as a vertical menu. Each [[WSubMenu]] added to the menu is indented relative to its parent. Each [[WMenuItem]] and [[WSubMenu]] opener control occupies the full width available to the menu.
 
@@ -100,6 +102,7 @@ A WMenu may be hidden on page load. When hidden the WMenu is not available to an
 * [[WButton]]
 * [[WMenuItem]]
 * [[WSubMenu]]
+* [[WTree]] replaces WMenu Type.TREE from WComponents 1.1.0.
 
 ## Further information
 
@@ -115,3 +118,6 @@ A WMenu may be hidden on page load. When hidden the WMenu is not available to an
 * [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu);
 * [WAI-ARIA authoring practices for a tree](http://www.w3.org/TR/wai-aria-practices/#TreeView);
 * [[List of WComponents]].
+
+## Notes
+1. <a name="n1">Type.TREE</a> may be replaced with a purely navigational tree-like structure which does not have the selection and interaction limitations of the [WAI-ARIA role of `tree`](http://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#tree) and its associated [authoring practices](http://www.w3.org/TR/wai-aria-practices/#TreeView) if there is sufficient demand **and** it is possible to create an accessible and usable branching structure which is not a [tree](http://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#tree). <a href="#user-content-a1">Back to Type.TREE properties</a>.

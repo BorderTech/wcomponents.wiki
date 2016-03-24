@@ -108,14 +108,15 @@ These two restrictions mean that sometimes it is necessary to use a group of WCh
 * [[WRadioButtonSelect]]
 * [[WComponent form controls]]
 
-## Alternative multi select components
+## Alternative multi selection components
 
 * [[WMultiDropdown]]
 * [[WMultiSelect|WSingleSelect]]
 * [[WMultiSelectPair]]
+* [[WTree]]
 
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBoxSelect.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkBoxSelect_xsd.html);
+* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkboxselect_xsd.html);
 * [[List of WComponents]].

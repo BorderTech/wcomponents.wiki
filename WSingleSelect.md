@@ -67,12 +67,14 @@ The component may be given an [[access key|Using Access Keys]] to provide rapid 
 * [[WDropdown]]
 * [[WRadioButton]]
 * [[WRadioButtonSelect]]
+* [[WTree]]
 
-## Alternative multi select components
+### Alternative multi selection components
 
 * [[WCheckBoxSelect]]
 * [[WMultiDropdown]]
 * [[WMultiSelectPair]]
+* [[WTree]]
 
 ## Further information
 

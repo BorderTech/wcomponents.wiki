@@ -61,11 +61,12 @@ The performance of WMultiDropdown can be significantly improved by specifying th
 * [[WDropdown]]
 * [[WComponent form controls]]
 
-## Alternative multi select components
+### Alternative multi selection components
 
 * [[WCheckBoxSelect]]
 * [[WMultiSelect|WSingleSelect]]
 * [[WMultiSelectPair]]
+* [[WTree]]
 
 ## Further information
 
