@@ -1,6 +1,40 @@
-WAjaxControl provides a mechanism to link a UI control to an asynchronous server request. It does not have a UI artefact itself, it is used to tell the UI that a particular component will trigger an AJAX action and which UI components are the AJAX action's targets.
+WAjaxControl provides a mechanism to link a UI control to an asynchronous server request. WAjaxControl does not have a UI artefact itself, it is used to tell the UI that a particular component will trigger an AJAX action and which UI component(s) are the AJAX action's target(s).
 
 A WAjaxControl is associated with a single trigger component but may have one or more target components.
+
+## Example
+
+When a [[WButton]] which has an AJAX target is clicked, for example, an AJAX request is made to the server. The server response will only contain an update for the branch of the UI which starts at the target component.
+
+It is possible to use other input components as AJAX triggers, and update multiple sections of the UI using
+WAjaxControl. The following code snippet shows how to set up an WAjaxControl which updates multiple components
+when a [[WButton]] is pressed.
+
+``` java
+final WTextField myTextField = new WTextField();
+add(myTextField);
+
+final WText myText = new WText();
+WPanel myPanel = new WPanel();
+myPanel.add(myText);
+add(myPanel);
+
+WButton myButton = new WButton("AJAX button");
+add(myButton);
+
+WAjaxControl ajaxControl = new WAjaxControl(myButton,
+                            new AjaxTarget[]{myPanel, myTextField});
+
+add(ajaxControl);
+
+myButton.setAction(new Action() {
+   public void execute(final ActionEvent event) {
+      String message = "Updated at " + new Date();
+      myText.setText(message);
+      myTextField.setText(message);
+   }
+});
+```
 
 ## Trigger components
 
