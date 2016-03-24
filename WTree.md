@@ -98,6 +98,7 @@ Triggering a [[WAjaxControl]] is not undertaken on expand/collapse as branch exp
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTree.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/tree_xsd.html);
+* [SchemaDoc treeItem](https://bordertech.github.io/wcomponents/schema/treeItem_xsd.html);
 * [WAI-ARIA tree role](http://www.w3.org/TR/wai-aria/roles#tree);
 * [WAI-ARIA treeitem role](http://www.w3.org/TR/wai-aria/roles#treeitem);
 * [WAI-ARIA authoring practices for a tree](http://www.w3.org/TR/wai-aria-practices/#TreeView);

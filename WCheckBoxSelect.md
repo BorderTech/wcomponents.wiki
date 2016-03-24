@@ -118,5 +118,5 @@ These two restrictions mean that sometimes it is necessary to use a group of WCh
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBoxSelect.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkboxselect_xsd.html);
+* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkBoxSelect_xsd.html);
 * [[List of WComponents]].
