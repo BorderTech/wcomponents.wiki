@@ -7,7 +7,7 @@ The following Modes are supported by most components which support the `mode` pr
 * `CLIENT` in which the content is always present on page load and opening the component does not involve any interaction with the server.
 * `LAZY` in which the content is only present if the component is open. The content will be fetched using AJAX if and when the component is first opened. Once the component has been opened the content is kept for the life of the page.
 * `DYNAMIC` in which the content is only present if the component is open. The content will be fetched using AJAX if and each time the component is opened.
-* `EAGER` in which the content is not present on page load. The content will be fetched using AJAX as the page loads and in a separate request. It is loaded into the component's content panel as soon as it is available. Once the content is loaded it is kept for the life of the page. This mode is not available for any part of WTable.
+* `EAGER` in which the content is not present on page load. The content will be fetched using AJAX as the page loads and in a separate request. It is loaded into the component's content panel as soon as it is available. Once the content is loaded it is kept for the life of the page. This mode is not available for [[WTable]] or [[WTree]].
 
 ## Determining an appropriate mode
 
@@ -16,20 +16,21 @@ When determining the Wcomponent mode you should take into account the following 
 * the amount of content in the component;
 * the probability the component will need to be opened;
 * the probability the component will need to be open on page load;
-* the position of the component in the UI: will it be below the fold;
-the amount of time which will elapse before a typical user undergoing normal use cases will need to interact with the component's content; and
+* the position of the component in the UI - will it be below the fold;
+* the amount of time which will elapse before a typical user undergoing normal use cases will need to interact with the component's content; and
 * if the component's content is populated from data which requires external service calls how long these service calls take and the weight of the content and data returned.
 
 Each of these factors will combine to determine the most appropriate mode for each component. The most appropriate mode is rarely a perfect mode and some statistical analysis will be required in addition to knowledge of the information architecture, external process speed, business processes, use cases and user personæ profiles.
 
-### basic suggestions for mode determination
+### Suggestions for mode determination
+These are _suggestions_ and represent some _very_ basic hints as a start point for determining the appropriate mode.
 
 #### CLIENT Mode
 
 `CLIENT` mode is most appropriate for components with:
 
-* a very high probability of being opened or a moderate to high probability of being open on page load; and
-* a low to moderate content weight; and
+* a very high probability of being opened or a moderate to high probability of being open on page load; **and**
+* a low to moderate content weight; **and**
 * is above the fold for a typical user or likely to be required immediately on page load.
 
 #### LAZY Mode
@@ -44,19 +45,20 @@ If a `LAZY` mode component is open on page load then it is identical to a `CLIEN
 
 #### EAGER Mode
 
-`EAGER` mode is generally the most appropriate mode for components which have a high probability of being opened and:
+`EAGER` mode is generally the most appropriate mode for components which have
 
-* a low probability of being open on page load; or
-* are below the fold for a typical user; or
-* not likely to be required immediately on page load.
+* a high probability of being opened **and**:
+  * a low probability of being open on page load; or
+  * are below the fold for a typical user; or
+  * not likely to be required immediately on page load.
 
-## WComponents which have the mode property
+## WComponents which have a mode property
 
 * [[WCollapsible]];
 * [[WTable]] supports subsets of modes for various interactions
     * `DYNAMIC` for sort
-	* `DYNAMIC`, `LAZY` or `CLIENT` for row expansion;
-	* `DYNAMIC` or `CLIENT` for pagination;
+    * `DYNAMIC`, `LAZY` or `CLIENT` for row expansion;
+    * `DYNAMIC` or `CLIENT` for pagination;
 * [[WTab]];
-* [[WPanel]] supports `LAZY` and `EAGER` mode;
-* [[WSection]] supports `LAZY` and `EAGER` mode.
+* [[WPanel]], [[WFigure]] and [[WSection]] support `LAZY` and `EAGER, though `LAZY` is only useful if the component is initially hidden then shown using a [[WSubordinateControl]];
+* [[WTree]] supports `DYNAMIC`, `LAZY` and `CLIENT` for expansion.
