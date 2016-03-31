@@ -51,6 +51,11 @@ The build currently uses `maven-release-plugin` to save a lot of the manual "pom
 #### OS X
 To build the release on OS X you will need the [Xcode command line tools](https://developer.apple.com/downloads/).
 
+#### Java and Maven Versions
+Please ensure you are building using the correct versions of Java and Maven.
+
+For example: Java `1.7.0_79` and Maven `3.2.2`
+
 ### Building
 Warning - running the commands below makes changes in Git including your remote repository.
 
