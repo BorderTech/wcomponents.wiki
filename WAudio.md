@@ -18,11 +18,11 @@ WAudio will output links to source (and track if provided) files in any user age
 
 ### The autoplay property
 
-This property is part of the HTML5 AUDIO element specification but is not supported as it is in direct contravention of WCAG 2.0 guidelines SC [1.4.2 G171: Playing sounds only on user request](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171). Some common user agents which support native audio players disable autoplay. This property should _never_ be specified and is in the API for completeness.
+This property is part of the HTML5 AUDIO element specification but is not supported as it is in direct contravention of WCAG 2.0 guidelines SC [1.4.2 G171: Playing sounds only on user request](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171). Some common user agents which support native audio players disable autoplay. This property should _never_ be specified; it is in the API for completeness and is under review.
 
 ### The loop property
 
-This is a Boolean property which if true will cause the audio to automatically restart once it finishes. This defaults to false and should generally be left there. This property should _never_ be specified and is in the API for completeness.
+This is a Boolean property which if true will cause the audio to automatically restart once it finishes. This defaults to false and should generally be left there. This property should _never_ be specified; it is in the API for completeness and is under review.
 
 ### The muted property
 
