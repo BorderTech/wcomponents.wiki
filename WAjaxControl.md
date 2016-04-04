@@ -2,6 +2,14 @@ WAjaxControl provides a mechanism to link a UI control to an asynchronous server
 
 A WAjaxControl is associated with a single trigger component but may have one or more target components.
 
+## Contents
+* [Example](#example)
+* [AJAX Triggers](#trigger-components)
+* [Allowed targets](#target-components)
+* [Intrinsic Ajax controllers](#intrinsic-ajax-controllers)
+  * [[Ajax modes]]
+* [Setting focus](#setting-focus)
+
 ## Example
 
 When a [[WButton]] which has an AJAX target is clicked, for example, an AJAX request is made to the server. The server response will only contain an update for the branch of the UI which starts at the target component.
@@ -92,12 +100,10 @@ Any WComponent which implements the `AjaxTarget` interface may be a target compo
 * [[WTabSet]]; and
 * [[WVideo]].
 
-## Components which are intrinsic Ajax controllers
-
+## Intrinsic Ajax controllers
 Some container WComponents are interactive containers or containers which have the ability to retrieve or update their content asynchronously without needing an explicit WAjaxControl. These components are described in [[Ajax modes]].
 
-## Setting focus in an AJAX action
-
+## Setting focus
 A response from an AJAX action may try to reset the focus point in the UI. This is done by calling `setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc) on the component to be focussed. This request for focus is **not** guaranteed to be honoured. Indeed, in most cases it will be ignored.
 
 Focus will **only** be set after an AJAX transaction if the user has lost focus so as to not interrupt the current work flow. Focus will be lost only if:
@@ -108,9 +114,11 @@ Focus will **only** be set after an AJAX transaction if the user has lost focus 
 
 See [[WApplication]] for information regarding setting default focus on page load.
 
+## Related components
+* [[WSubordinateControl]]
 
 ## Further information
-
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
 * [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_ajaxRegion.html);
+* [[Ajax modes]];
 * [[List of WComponents]].

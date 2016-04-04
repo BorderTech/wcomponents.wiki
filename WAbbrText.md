@@ -41,11 +41,10 @@ label.add(abbr);
 WAbbrText may get its data from a lookup table for use as a repeated component in [[WRepeater]], a column in [[WTable]] or in [[WList|WPanel ListLayout]]; or added to a [[ListLayout|WPanel ListLayout]]. For use in these conditions the methods [`setTextWithCode`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithCode-java.lang.Object-) and [`setTextWithDesc`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithDesc-java.lang.Object-) are provided to allow the WAbbrText to be populated from a code table. The following snippet shows the use of `setTextWithCode` on a list of WAbbrText components added to a [[ListLayout|WPanel ListLayout]].
 
 ``` java
-// given a table provided through an implementation of 
-// com.github.bordertech.wcomponents.util.LookupTable by 
-// com.github.bordertech.wcomponents.util.Factory; and a 
+// given a table provided through an implementation of
+// com.github.bordertech.wcomponents.util.LookupTable by
+// com.github.bordertech.wcomponents.util.Factory; and a
 // WPanel with a ListLayout:
-
 LookupTable lookup = Factory.newInstance(LookupTable.class);
 
 for (Object entry : lookup.getTable("table_name")) {
