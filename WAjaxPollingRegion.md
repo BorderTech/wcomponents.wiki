@@ -44,3 +44,13 @@ This component exists as a quick-and-dirty helper and has a number of issues whi
 * WAjaxPollingRegion is always a [[WPanel]] but this may not be the appropriate container for the job at hand or may not be allowed in the context where the content is being applied (see [[WComponent content models|WComponent content models#wcomponents-by-category]] for more details).
 
 For these reasons it may be more appropriate and better practice to construct custom pollers for each use-case than to rely on WAjaxPollingRegion.
+
+## Related components
+
+* [[WAjaxControl]];
+* [[WPanel]].
+
+## Further information 
+
+* [[Ajax modes]];
+* [WCAG quick guide](https://www.w3.org/WAI/WCAG20/quickref/).
