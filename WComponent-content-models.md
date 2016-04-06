@@ -8,7 +8,7 @@ These WComponents may contain any content including form-bound controls:
 
 * [[WCollapsible]];
 * [[WContainer]];
-* [[WPanel]];
+* [[WPanel]] (and therefore [[WAjaxPollingRegion]];
 * [[WFieldSet]];
 * [[WSection]];
 * [[WDecoratedLabel]] if it  is the title component of a [[WSection]], the description of a [[WFigure]] or a column header in a [[WTable]].
@@ -63,6 +63,7 @@ These WComponents are stand-alone components which output only phrasing content 
 
 The following WComponents are those which are stand-alone components so can be placed anywhere in the Java tree but output HTML which contains one or more elements which are incompatible with a phrasing content content model. None of these elements may be used where phrasing content is required.
 
+* [[WAjaxPollingRegion]]
 * [[WAudio]];
 * [[WCollapsible]];
 * [[WCollapsibleToggle]];
@@ -94,7 +95,7 @@ The following WComponents are those which are stand-alone components so can be p
 
 The following components will output sectioning content:
 
-* [[WPanel]] if the `type` property is `ACTION` or `CHROME`;
+* [[WPanel]] (and therefore [[WAjaxPollingRegion]]) if the `Type` property is `ACTION` or `CHROME`;
 * [[WSection]].
 
 #### Sectioning roots
