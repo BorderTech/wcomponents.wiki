@@ -1,5 +1,9 @@
 WAudio is a component for creating audio output controls.
 
+## Accessibility
+Every use of WAudio **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/). The WCAG quick references pertinent to WAudio can be found at
+[Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv), [Guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133#visual-audio-contrast-dis-audio) and [Guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio).
+
 ## HTML output
 
 WAudio is based on a [HTML audio element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element). This is embedded content and is, in itself, phrasing content. However, it may be converted to, or be wrapped in, other components depending upon the user agent and the audio media.
@@ -18,15 +22,11 @@ WAudio will output links to source (and track if provided) files in any user age
 
 ### The autoplay property
 
-This property is part of the HTML5 AUDIO element specification but is not supported as it is in direct contravention of WCAG 2.0 guidelines SC [1.4.2 G171: Playing sounds only on user request](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171). Some common user agents which support native audio players disable autoplay. This property should _never_ be specified; it is in the API for completeness and is under review.
+When set true this property will cause the audio to play automatically in supported browsers. Use of this setting is discouraged as it may conflict with [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio). It is recommended that audio clips be played _only_ on user request as outlined in [G171](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171). Some common user agents which support native audio players disable autoplay.
 
 ### The loop property
 
 This is a Boolean property which if true will cause the audio to automatically restart once it finishes. This defaults to false and should generally be left there. This property should _never_ be specified; it is in the API for completeness and is under review.
-
-### The muted property
-
-This is a Boolean property which if set true will cause the media to initially be muted. The default is false and should generally be left in that state since we do not support autoplay so it makes little sense to mute an audio player which will only operate if explicitly triggered by the user.
 
 ### The toolTip property
 
@@ -37,6 +37,12 @@ See [[toolTip|WComponents toolTip property]].
 
 ## Further information
 
+* [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
+* [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
+* [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
+* [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
+* [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
+* [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html);
 * [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_mediaplayer.html) (media player with legacy support);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/audio_xsd.html);

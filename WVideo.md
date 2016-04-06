@@ -1,5 +1,11 @@
 WVideo is a component used to add an video player component to an application.
 
+
+## Accessibility
+Every use of WVideo **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/).
+
+The WCAG quick references pertinent to WVideo can be found at [Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv) and if the video contains audio then those guidelines which pertain to audio content also apply. These are linked from the above document and are included in the documentation of [[WAudio]].
+
 ## HTML output
 
 WVideo is based on a [HTML video element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element). This is embedded content and is, in itself, phrasing content. However, it may be converted to, or be wrapped in, other components depending upon the user agent and the video media. For all design purposes you should assume that WVideo includes non-phrasing content and interactive controls.
@@ -10,7 +16,12 @@ WVideo is based on a [HTML video element](https://html.spec.whatwg.org/multipage
 
 ## Captioning and transcripts
 
-WVideo supports closed captioning of pre-recorded video using WebVTT format captions. The following types of closed captioning are all independently available for any given video:
+Pre-recorded vido _should_ include an alternative as outlined in [Guideline 1.2.1](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133%2C122&currentsidebar=%23col_overview&levels=aaa&technologies=pdf%2Cflash%2Csl&techniques=advisory#media-equiv-av-only-alt)
+> Either an alternative for time-based media or an audio track is provided that presents equivalent information for prerecorded video-only content.
+
+Where such a video includes an audio transcription or track then this track must comply with the accessibility requirements for audio which are described in the documentation for [[WAudio]].
+
+Captions and/or transcripts **must** be provided for pre-recorded video (with limited exceptions) to meet [WCAG guidelines 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv). WVideo supports closed captioning of pre-recorded video using WebVTT format captions. The following types of closed captioning are all independently available for any given video:
 
 * Subtitles;
 * Captions; and
@@ -19,7 +30,7 @@ WVideo supports closed captioning of pre-recorded video using WebVTT format capt
 For more information about the different closed caption track types (and the chapters track which is also supported) see
 the [HTML track element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element).
 
-The implementation of the TRACK element is user-agent dependant.
+The implementation of the TRACK element is user-agent dependent.
 
 ## Video files
 
@@ -78,7 +89,7 @@ Sets the height of the video player in pixels.
 
 ### The autoplay property
 
-This property is part of the HTML video element specification but is not supported as it is in direct contravention of WCAG 2.0 guidelines. This property **should never be specified** and is in the API for completeness.
+When set true this property will cause the video to play automatically in supported browsers. Use of this setting is discouraged as it may conflict with [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio). It is recommended that clips containing audio be played _only_ on user request as outlined in [G171](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171). Some common user agents which support native video players disable autoplay.
 
 ### The loop property
 
@@ -86,7 +97,8 @@ This is a Boolean property which if true will cause the video to automatically r
 
 ### The muted property
 
-This is a Boolean property which if set true will cause the media to initially be muted. The default is `false` and should generally be left in that state.
+This is a Boolean property which if set true will cause the media to initially be muted. The default is false and should generally be left in that state. This property is not supported if the controls property is set to `NONE` or `PLAY_PAUSE` since there will be no way for the user to "unmute" the component.
+
 
 ### The toolTip property
 
@@ -101,6 +113,13 @@ If the video media is able to be divided into chapters then these chapters may b
 
 ## Further information
 
+
+* [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
+* [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
+* [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
+* [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
+* [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
+* [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WViseo.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/video_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element);
