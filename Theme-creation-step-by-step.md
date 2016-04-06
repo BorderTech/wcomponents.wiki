@@ -49,6 +49,7 @@ Sass and image overrides described above are generally sufficient to get a WComp
 ## Further information
 
 * [[Creating a theme]] gives a detailed overview of creating a theme.
+* How to [[build|Building]] the theme and set build options.
 * [[Debugging a theme]] gives information on setting up a front-end JavaScript/CSS debugging environment.
 * [[Theme server config]] gives information on configuring your web server for correct delivery of theme assets.
 * [[Accessibility]] is a fundamental aspect of WComponents themes.
