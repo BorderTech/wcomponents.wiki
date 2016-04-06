@@ -53,4 +53,6 @@ For these reasons it may be more appropriate and better practice to construct cu
 ## Further information 
 
 * [[Ajax modes]];
-* [WCAG quick guide](https://www.w3.org/WAI/WCAG20/quickref/).
+* [WCAG quick guide](https://www.w3.org/WAI/WCAG20/quickref/);
+* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxPollingRegion.html);
+* [[List of WComponents]].
