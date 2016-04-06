@@ -121,7 +121,7 @@ WPanel is a marginable component.
 * [[WSection]]
 * [[WTabSet]]
 
-## Related Components
+## Related components
 
 * [[BorderLayout|WPanel BorderLayout]]
 * [[ColumnLayout|WPanel ColumnLayout]]
