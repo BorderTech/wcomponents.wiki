@@ -20,6 +20,7 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 
 * [[Deploying a WComponents Application|Deployment]]
 * List of [[Configuration Properties]]
+* [[Building]] without building the theme
 
 ## Coding and extending WComponents
 
@@ -30,6 +31,7 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 * [[Creating a theme]]
 * [[Testing your WComponents theme|Debugging a theme]]
 * [[Accessibility]]
+* [[Building]] for beginners
 
 ### Customising an individual app
 * [[Adding custom CSS]] to an application
