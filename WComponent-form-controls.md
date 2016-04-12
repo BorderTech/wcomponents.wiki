@@ -28,7 +28,7 @@ Any use of any of the components in this list must be accompanied by an associat
 
 ## WComponents which output complex form controls
 
-The following components output a HTML tree which includes form controls at some level of nesting. All of these components also output a HTML element which is not phrasing content, usually as the root of the output tree. Therefore none of these components may be used in situations where only phrasing content is permitted. Although these WComponents do not output a labelable element they must still be associated with a [[WLabel]] and the framework takes care of ensuring the correct semantic HTML is used and accessibility requirements are met.
+The following components output a HTML tree which includes form controls at some level of nesting. All of these components also output a HTML element which is not phrasing content, usually as the root of the output tree. Therefore none of these components may be used in situations where only phrasing content is permitted. Although these WComponents do not output a labelable element they must still be associated with a [[WLabel]] (unless specified otherwise below) and the framework takes care of ensuring the correct semantic HTML is used and accessibility requirements are met.
 
 * [[WCheckBoxSelect]] for making a group of check boxes from a list of options.
 * [[WDateField]] for making a date input field and its associated calendar picker.
@@ -36,8 +36,9 @@ The following components output a HTML tree which includes form controls at some
 * [[WMultiDropdown]] is for making a group of associated drop down single select components which can be used to select 1..n of n options.
 * [[WMultiTextField]] is for making a group of text inputs which are dynamically added to the UI by the user as new inputs are needed.
 * [[WMultiSelectPair]] is a multiple select tool for selecting 0..n of n components from a list using two side-by-side list boxes. This component also has options for the user to be able to change the order of the selected options.
-* [[WPartialDateField]] for making a series of controls to select any combination of a date, month and year without constraining the user to entering an actual date.
+* [[WPartialDateField]] for making a control to select any combination of a date, month and year without constraining the user to entering an actual date.
 * [[WShuffler]] is a tool for user determined ordering of a list of options.
+* [[WTree]] is a selection tool which may be single _or_ multi-select. It should not be associated with a [[WLabel]] but it _may_ be the only form control inside a [[WFieldSet]]. It _may_ be the sole content beneath a [[WHeading]] or be the only content of a [[WSection]].
 
 ## WComponents which may not include interactive form controls
 
@@ -58,8 +59,9 @@ These WComponents are used to select 1 of n options. Some may allow [[implicit n
 
 * [[WDropdown]];
 * [[WSingleSelect]] (supports [[implicit null selection|WComponents null selection]]
-* [[WRadioButtonSelect]] (supports [[implicit null selection|WComponents null selection]] unless the user interacts with the [[WRadioButtonSelect]]); and
-* a group of [[WRadioButton]]s (supports [[implicit null selection|WComponents null selection]] unless the user interacts with any individual [[WRadioButton]]).
+* [[WRadioButtonSelect]] (supports [[implicit null selection|WComponents null selection]] unless the user interacts with the [[WRadioButtonSelect]]);
+* a group of [[WRadioButton]]s (supports [[implicit null selection|WComponents null selection]] unless the user interacts with any individual [[WRadioButton]]); and
+* [[WTree]] when not multi-selectable.
 
 ### WComponents which are multi-select controls
 
@@ -68,8 +70,9 @@ These WComponents are used to select 0..n of n options. Some may not allow [[imp
 * [[WCheckBox]] (as a group of [[WCheckBox]] components);
 * [[WCheckBoxSelect]];
 * [[WMultiDropdown]] (does not support [[implicit null selection|WComponents null selection]]);
-* [[WMultiSelect|WSingleSelect]]; and
-* [[WMultiSelectPair]].
+* [[WMultiSelect|WSingleSelect]];
+* [[WMultiSelectPair]]; and
+* [[WTree]] when multi-selectable.
 
 ## Further information
 

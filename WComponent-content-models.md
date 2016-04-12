@@ -25,7 +25,7 @@ The WComponents below may have other WComponents added to them but may not conta
     * the title component of a [[WSubMenu]];
     * the title component of a [[WMenuItem]];
     * the title component of a [[WTab]];
-  
+
   unless the [[WDecoratedLabel]] is the title component of a [[WSection]], the description of a [[WFigure]] or a column header in a [[WTable]];
 * [[WLabel]].
 
@@ -87,6 +87,7 @@ The following WComponents are those which are stand-alone components so can be p
 * [[WStyledText]] if the whiteSpace property is PARAGRAPH or PRESERVE;
 * [[WTable]];
 * [[WTabSet]];
+* [[WTree]];
 * [[WValidationErrors]];
 * [[WVideo]];
 * All WComponents which output [[complex form controls|WComponent form controls]].
@@ -113,7 +114,7 @@ The following WComponents will output a sectioning root.
 
 ### No output
 
-[[WComponents without UI artefacts]] (except WComponents in a `hidden` state) do not output HTML at the point in the output tree equivalent to their point in the component tree. 
+[[WComponents without UI artefacts]] (except WComponents in a `hidden` state) do not output HTML at the point in the output tree equivalent to their point in the component tree.
 
 For most purposes they can be considered empty and any WComponent or (or sub-component which outputs a wrapper element) which contains **only** one or more of these components suffers from being empty.
 
@@ -123,4 +124,4 @@ A WComponent which contains only [[WComponents without UI artefacts]] (including
 
 * [[List of WComponents]]
 * [[WComponent form controls]]
-* [[WComponents without UI artefacts]] 
+* [[WComponents without UI artefacts]]
