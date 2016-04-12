@@ -9,7 +9,7 @@ WComponent                                                        | HTML output 
 Any WComponent in a specified read-only mode                      | span        | This element will have no label-like behaviour.
 [[WButton]], [[WConfirmButton|WButton]], [[WCancelButton|WButton]], [[WPrintButton]]|span| These components should not be associated with a WLabel.
 WComponents which output [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]] which are not buttons | label       |	 
-WComponents which output [[complex form controls||WComponent form controls#wcomponents-which-output-complex-form-controls]]| legend and span | The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span.
+WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]| legend and span | The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span.
 Other WComponents | span | This element will have no label-like behaviour and these components should not be associated with a WLabel.
 
 The actual rendering may depend upon the context of the label. A WLabel for a WComponent which outputs a complex form control will take on the appearance of a legend unless the WLabel is a child of a [[WField]]. In this case it will be a HTML span element but look and behave like a label and a HTML legend element will be output out-of-viewport but within the component's wrapper.
