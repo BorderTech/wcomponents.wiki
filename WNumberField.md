@@ -1,5 +1,33 @@
 WNumberField is a component for creating a number input field. When accessed from a user agent and platform which supports alternate soft keyboards (such as modern tablets or smart phones) the user will be presented with a keyboard optimised for numeric input. WNumberField also provides keyboard drivability in line with modern HTML5 implementations of number fields.
 
+## Contents
+
+* [Using WNumberField](#using-wnumberfield)
+  * [When not to use](#when-not-to-use)
+* [HTML output](#html-output)
+* [UI Properties](#ui-properties)
+  * [The required property](#the-required-property)
+  * [The min property](#the-min-property)
+  * [The max property](#the-max-property)
+  * [The step property](#the-step-property)
+    * [Maintaining step and min specification compliance](#maintaining-step-and-min-specification-compliance)
+    * [Step mismatch](#step-mismatch)
+  * [The decimals property](#the-decimals-property)
+* [Accessibility and keyboard driving](#accessibility-and-keyboard-driving)
+* [Non-numeric input](#non-numeric-input)
+* [Related components](#related-components)
+* [Further information](#f	urther-information)
+
+## Using WNumberField
+
+WNumber field should be used when the input is a number and when it makes some sense to use a spinbox to change the value of the number. For example, if one wanted to obtain a year based on the current year and within a small finite range (for example the year of expiry for a credit card), then a WNumberField would be appropriate. In the case of credit card expiry one could set the initial value and min to the current year and max to current year + 10.
+
+### When not to use
+
+WNumberField is to be used for input which represent numbers, but **not** for inputs which represent number-like values which are not strict numbers. It would not be appropriate, for example, to use a WNumberField for an Australian ABN or Postcode. For more clarification see the [note on the specification](https://html.spec.whatwg.org/multipage/forms.html#number-state-(type=number)):
+
+> The type=number state is not appropriate for input that happens to only consist of numbers but isn't strictly speaking a number. For example, it would be inappropriate for credit card numbers or US postal codes. A simple way of determining whether to use type=number is to consider whether it would make sense for the input control to have a spinbox interface (e.g. with "up" and "down" arrows). Getting a credit card number wrong by 1 in the last digit isn't a minor mistake, it's as wrong as getting every digit incorrect. So it would not make sense for the user to select a credit card number using "up" and "down" buttons. When a spinbox interface is not appropriate, type=text is probably the right choice (possibly with a pattern attribute).
+
 ## HTML output
 
 A WNumberField will output a HTML input element in the number state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
@@ -27,7 +55,7 @@ This property sets the maximum acceptable value for the number field. This is su
 
 This property sets allowed increments for acceptable values between `min` and `max` and the increment through which entries will step when using the inputs native controls. This is supported on the client in HTML5 capable user agents. If this property is not specified the default is 1.
 
-#### maintaining step and min specification compliance
+#### Maintaining step and min specification compliance
 
 The `step` property can be a decimal float (for example 0.1) but only if `min` is specified and is also a decimal. However, if `min` is not specified, or if `min` is an integer, then step must be an integer. To work with this WComponents will attempt to set min and step to support both as float if either is defined as a float such that:
 
@@ -43,11 +71,11 @@ The `step` property can be a decimal float (for example 0.1) but only if `min` i
 A WNumberField can have its value set to any number by the user. If this number is not a valid `step` increment above the `min` value then the field is suffering from a step mismatch. In this case the user agent _may_ (note: not must) round the number to the nearest value not suffering from a step mismatch. If there are two such values then choosing the one closest to positive infinity.
 This means that the user agent may choose to change the value entered by the user. This is analogous to a text field amending user input when it reaches its maxLength.
 
-### the decimals property
+### The decimals property
 
 This sets the number of decimal places to show when the input is loaded. Not yet implemented in the client.
 
-## Keyboard driving a WNumberField
+## Accessibility and keyboard driving
 
 When a WNumberField is active the following keystrokes will change the current value:
 
