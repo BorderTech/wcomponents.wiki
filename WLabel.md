@@ -7,12 +7,12 @@ The HTML output of WLabel is dependent upon the WComponent being labeled and us 
 WComponent                                                        | HTML output | Notes
 ------------------------------------------------------------------|-------------|------
 Any WComponent in a specified read-only mode                      | span        | This element will have no label-like behaviour.
-WButton, WConfirmButton, WCancelButton, WPrintButton              | span        | These components should not be associated with a WLabel.
-WComponents which output labelable elements which are not buttons | label       |	 
-WComponents which output complex form controls                    | legend and span | The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span.
+[[WButton]], [[WConfirmButton|WButton]], [[WCancelButton|WButton]], [[WPrintButton]]|span| These components should not be associated with a WLabel.
+WComponents which output [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]] which are not buttons | label       |	 
+WComponents which output [[complex form controls||WComponent form controls#wcomponents-which-output-complex-form-controls]]| legend and span | The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span.
 Other WComponents | span | This element will have no label-like behaviour and these components should not be associated with a WLabel.
 
-The actual rendering may depend upon the context of the label. A WLabel for a WComponent which outputs a complex form control will take on the appearance of a legend unless the WLabel is a child of a [[WField]]. In this case it will be a HTML span element but look and behave like a label and a HTML legen element will be output out-of-viewport but within the component's wrapper.
+The actual rendering may depend upon the context of the label. A WLabel for a WComponent which outputs a complex form control will take on the appearance of a legend unless the WLabel is a child of a [[WField]]. In this case it will be a HTML span element but look and behave like a label and a HTML legend element will be output out-of-viewport but within the component's wrapper.
 
 ## UI Properties
 
@@ -23,7 +23,6 @@ The following are the properties of WLabel which are available for manipulation 
 A WLabel may be hidden on page load. When hidden the WLabel is moved out of the viewport but is still available to assistive technologies, this could be used for multiple text fields in an address block for example. This differs from the hidden state of other WComponents which hides the component from all conforming user agents. In addition, if the component labeled by the WLabel is hidden then the WLabel will also be hidden. In this case the WLabel will be hidden from all conforming user agents including assistive technologies. Showing a component using [[WSubordinateControl]] will also show its label, which may be rendered outside of the viewport depending upon the WLabel's own hidden setting.
 
 A hidden WLabel is present in the source and is not obscured in any way. When a WLabel is hidden all of its content is hidden.
-
 
 **NOTE:** In some cases it may be more appropriate to use the labelled component's [[toolTip|WComponents toolTip property]] property rather than creating a hidden WLabel.
 
