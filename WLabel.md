@@ -37,6 +37,20 @@ Other WComponents | span | This element will have no label-like behaviour and th
 
 The actual rendering may depend upon the context of the label. A WLabel for a WComponent which outputs a complex form control will take on the appearance of a legend unless the WLabel is a child of a [[WField]]. In this case it will be a HTML span element but look and behave like a label and a HTML legend element will be output out-of-viewport but within the component's wrapper.
 
+### Sample outputs
+
+* A sample WLabel 'for' a WTextField:<br>
+   ![A label next to a text input](img/wlabel_input.png)
+* A sample WLabel 'for' a WCheckBox:<br>
+   ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
+   In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is set as aria-hidden so that AT do not read the content twice as the real labelling component is the legend.
+* A sample label 'for' a WCheckBox:<br>
+   ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
+   When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
+* A sample showing a hidden WLabel:<br>
+   ![A label next to a text input followed by a hidden label next to a different text input](img/wlabel_hidden.png)<br>
+   In this example the second [[WTextField]] is associated with a WLabel which is hidden.
+
 ## Label content
 
 The content of a WLabel must be palpable and accessible to all users. It is **strongly** recommended that the content of a WLabel is a string. A WLabel _may_ contain non-text content so long as that content has a text equivalent which adequately labels the corresponding form control. For example a label for a credit card select [[WRadioButton]] _may_ contain an image corresponding to the branding of the credit card but that [[WImage]] must have alt text which indicates the type of credit card option being represented.
