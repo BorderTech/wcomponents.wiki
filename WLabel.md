@@ -39,7 +39,7 @@ The actual rendering may depend upon the context of the label. A WLabel for a WC
 
 ## Label content
 
-The content of a WLabel must be palpable and accessible to all users. It is **strongly** recommended that the content of a WLabel is a string. A WLabel _may_ contain non-text content so long as that content has a text equivalent which adequately labels the corresponding form control. For example a label for a credit card select [[WRadioButton]] _may_ contain an image corresponding to the branding of the credit card but that [[WInage]] must have alt text which indicates the type of credit card option being represented.
+The content of a WLabel must be palpable and accessible to all users. It is **strongly** recommended that the content of a WLabel is a string. A WLabel _may_ contain non-text content so long as that content has a text equivalent which adequately labels the corresponding form control. For example a label for a credit card select [[WRadioButton]] _may_ contain an image corresponding to the branding of the credit card but that [[WImage]] must have alt text which indicates the type of credit card option being represented.
 
 ### Nesting other WComponents
 
