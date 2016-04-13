@@ -57,7 +57,7 @@ Recommended content for WLabel:
 
 ### Writing a label
 
-Labels should be succint. They **must** provide enough information to indicate the purpose of the labelled control but _should not_ be convoluted. See [[below|#placing-long-labels]] for more information about long label content.
+Labels should be succint. They **must** provide enough information to indicate the purpose of the labelled control but _should not_ be convoluted. See [below](#placing-long-labels) for more information about long label content.
 
 ## UI Properties
 
