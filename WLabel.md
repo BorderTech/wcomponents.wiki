@@ -25,7 +25,7 @@ WLabel label = field.getLabel();
 
 ## HTML output
 
-The HTML output of WLabel is dependent upon the WComponent being labeled and us shown in the table below. In all cases the element has a content model of phrasing-content and therefore must not contain any W[[Components which output non-phrasing content|WComponent content models]].
+The HTML output of WLabel is dependent upon the WComponent being labeled and us shown in the table below. In all cases the element has a content model of phrasing-content and therefore must not contain any [[Components which output non-phrasing content|WComponent content models]].
 
 WComponent                                                        | HTML output | Notes
 ------------------------------------------------------------------|-------------|------
