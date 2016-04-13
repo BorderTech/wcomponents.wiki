@@ -40,30 +40,30 @@ The following components output a HTML tree which includes form controls at some
 * [[WShuffler]] is a tool for user determined ordering of a list of options.
 * [[WTree]] is a selection tool which may be single _or_ multi-select. It should not be associated with a [[WLabel]] but it _may_ be the only form control inside a [[WFieldSet]]. It _may_ be the sole content beneath a [[WHeading]] or be the only content of a [[WSection]].
 
-## WComponents which may not include interactive form controls
+## WComponents which must not include interactive form controls
 
 The following WComponents are able to accept other components as content but which may not contain any of the form bound controls listed on this page.
 
 * the [[title component|WDecoratedLabel]] of a WSubMenu;
 * the [[title component|WDecoratedLabel]] of a WMenuItem;
 * the [[title component|WDecoratedLabel]] of a WTab;
-* [[WLabel]] (with some obscure exceptions which are harder to implement than not).
+* [[WLabel]] (with a specific exception described in that document).
 
 In addition the [[title component|WDecoratedLabel]] of a [[WCollapsible]] and the [[title component|WDecoratedLabel]] of a WFieldSet may contain labelable form controls but not complex form controls. It is recommended that these labeling elements should not contain any interactive control due to issues which may arise from ambiguity of interaction.
 
-## WComponents which are used for making a selection from options
+## Selection components
 
-### WComponents which are single select controls
+### Single select controls
 
 These WComponents are used to select 1 of n options. Some may allow [[implicit null selection|WComponents null selection]] and therefore are able to select 0-1 of n options.
 
 * [[WDropdown]];
-* [[WSingleSelect]] (supports [[implicit null selection|WComponents null selection]]
+* [[WSingleSelect]] (supports [[implicit null selection|WComponents null selection]]);
 * [[WRadioButtonSelect]] (supports [[implicit null selection|WComponents null selection]] unless the user interacts with the [[WRadioButtonSelect]]);
 * a group of [[WRadioButton]]s (supports [[implicit null selection|WComponents null selection]] unless the user interacts with any individual [[WRadioButton]]); and
-* [[WTree]] when not multi-selectable.
+* [[WTree]] when not multi-selectable (supports [[implicit null selection|WComponents null selection]]).
 
-### WComponents which are multi-select controls
+### Multi-select controls
 
 These WComponents are used to select 0..n of n options. Some may not allow [[implicit null selection|WComponents null selection]] and therefore are used to select 1..n of n options.
 
