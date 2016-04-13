@@ -171,6 +171,7 @@ The label hint will not reduce the word length of the label and may even result 
 ## Related components
 
 * [[WComponent form controls]]
+* [[Labelable WComponents|WComponent form controls#wcomponents-which-output-labelable-elements]]
 * [[WDecoratedLabel]] is used as a labelling component of some containers and non-labellable interactive controls;.
 
 ## Further information
