@@ -1,5 +1,18 @@
 WLabel is a component used for adding labels to [[WComponents which output form controls|WComponent form controls]]. It is notionally possible to associate a WLabel with any WComponent but not all components produce labellable elements, therefore WLabel will output the correct HTML element dependent upon the component being labeled.
 
+## Contents
+
+* [Creating WLabel](#creating-wlabel)
+* [HTML output](#html-output)
+* [Positioning labels](#positioning-labels)
+* [Label content](#label-content)
+  * [Nesting WComponents](#nesting-wcomponents)
+  * [Writing a label](#writing-a-label)
+* [UI Properties](#ui-properties)
+* [Long labels](#long-labels)
+* [Related components](#Rrelated-components)
+* [Further information](#further-information)
+
 ## Creating WLabel
 
 WLabel may be instantiated directly by calling a constructor or implicitly through `[[WFieldLayout]].addField(String, WComponent)`.
@@ -37,7 +50,7 @@ Other WComponents | span | This element will have no label-like behaviour and th
 
 The actual rendering may depend upon the context of the label. A WLabel for a WComponent which outputs a complex form control will take on the appearance of a legend unless the WLabel is a child of a [[WField]]. In this case it will be a HTML span element but look and behave like a label and a HTML legend element will be output out-of-viewport but within the component's wrapper.
 
-### Sample outputs
+### Examples
 
 * A sample WLabel 'for' a WTextField:<br>
    ![A label next to a text input](img/wlabel_input.png)
@@ -51,11 +64,27 @@ The actual rendering may depend upon the context of the label. A WLabel for a WC
    ![A label next to a text input followed by a hidden label next to a different text input](img/wlabel_hidden.png)<br>
    In this example the second [[WTextField]] is associated with a WLabel which is hidden.
 
+## Positioning labels
+
+If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position **must** be:
+
+* if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
+* in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
+
+WComponents which output [[complex form controls}|WComponent form controls]] should be associated with a WLabel but if these form controls are _not_ in a [[WFieldLayout]] then the WLabel's output may simply be sitting around the UI looking silly (the WLabel transforms to a span and for a11y purposes the WLabel's content is also output in an out-of-viewport legend element). In this case it is probably (though not always) best to:
+
+* ensure the WLabel is placed immediately before the component being labelled; and/or
+* set the WLabel's hidden property to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
+
+Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the layout property of [[WFieldLayout]].
+
+If a label has particularly long content (rewrite it) then it may be more difficult to place. Some techniques for addressing this are described [below](#long-label).
+
 ## Label content
 
 The content of a WLabel must be palpable and accessible to all users. It is **strongly** recommended that the content of a WLabel is a string. A WLabel _may_ contain non-text content so long as that content has a text equivalent which adequately labels the corresponding form control. For example a label for a credit card select [[WRadioButton]] _may_ contain an image corresponding to the branding of the credit card but that [[WImage]] must have alt text which indicates the type of credit card option being represented.
 
-### Nesting other WComponents
+### Nesting WComponents
 
 WLabel may contain any other component which outputs [[phrasing content|WComponent content models#phrasing-content]] except another WLabel.
 
@@ -71,7 +100,7 @@ Recommended content for WLabel:
 
 ### Writing a label
 
-Labels should be succint. They **must** provide enough information to indicate the purpose of the labelled control but _should not_ be convoluted. See [below](#placing-long-labels) for more information about long label content.
+Labels should be succint. They **must** provide enough information to indicate the purpose of the labelled control but _should not_ be convoluted. See [below](#long-labels) for more information about long label content.
 
 ## UI Properties
 
@@ -118,20 +147,8 @@ This mechanism does not have to include extra information for users of assistive
 
 The indication that a field is mandatory is a facet of the WComponent which outputs the field, not upon the WLabel for the WComponent.
 
-## Positioning labels
-
-If a WLabel is for a WComponent which outputs a labelable element (other than a button component) then its position must be:
-
-* if the WLabel is for a WCheckBox or WRadioButton then the WLabel must immediately follow the labelled WComponent;
-* in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
-
-Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the layout property of [[WFieldLayout]].
-
-## Placing long labels
-Despite best efforts at copy writing sometimes a form control will have an excessively long label. Long label text is an accessibility problem but not one which WComponents is able to address since it comes down to data.
-
-### Accessibility
-The only accessible way to use a long label is to rewrite it as a short label. Given that we will occasionally have to design a UI with one or more excessively long form control labels we have a few options for dealing with them.
+## Long labels
+Despite best efforts at copy writing sometimes a form control will have an excessively long label. Long label text is an accessibility problem but not one which WComponents is able to address since it comes down to data. The only accessible way to use a long label is to rewrite it as a short label. Given that we will occasionally have to design a UI with one or more excessively long form control labels we have a few options for dealing with them.
 
 ### Positioning a label above a form control
 
