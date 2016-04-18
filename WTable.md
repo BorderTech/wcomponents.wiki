@@ -44,6 +44,8 @@ In addition a row heading **does not** have to be the first child of a `tr` elem
 
 A column heading may be hidden on page load. This is done by specifying the WTable's header's hidden property to be `true`. If set `true` the column headings will be moved out of the viewport but will still be available to assistive technologies. This is **strongly discouraged** since your table should **always** provide **all** users with information as to the data presented. _This property is under review and may be removed in future releases_.
 
+Column headings must not be hidden if the table implements sorting (as the column heading is the sort control) _or_ has multiple row selection with `selectAll` set to `CONTROL` (as the select all/none control is in the heading row).
+
 ## Optional functional aspects of WTable
 
 A WTable may provide support for any combination of the following:
@@ -63,8 +65,6 @@ Any WTable may be configured so that the user may select 0-1 (single row) or 0..
 
 Row selection is used in combination with table actions to provide a mechanism to undertake specific activities based on the number of rows selected.
 
-If the WTable is in the `disabled` state then all row selection is disabled.
-
 #### Single selection
 
 When single selection is specified selecting a row will automatically deselect the previously selected row (if any). The rows are analogous to a set of radio buttons and may be navigated using the arrow keys. The row selection indicator is a decoration which appears similar to a radio button and the selected state of the row is indicated in a manner equivalent to the appearance of a selected radio button.
@@ -82,6 +82,7 @@ When multiple selection is specified selecting a row will not automatically dese
 If `MULTIPLE` selection is enabled and the current table view (for example if pagination is enabled) contains at least one selectable row then the table may be given a set of controls to allow the user to select or deselect all visible rows. This control is analogous to [[WSelectToggle]] and is able to appear in the same forms:
 
 * TEXT which consists of two controls, one to select all and one to deselect all rows. This control is placed above the column headers and aligned to the left of the table.
+
   ![Table with multiple row selection and select all as text](img/WTable-selection-multi-text.png)
 
 * CONTROL which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selected state reflection indicator.
@@ -165,11 +166,11 @@ A table row with a sub row is expanded or collapsed by interacting with the sub 
 
 #### Modes for row expansion
 
-Table row expansion supports the following modes:
+Table row expansion supports the following [[modes|Ajax modes]]:
 
-* CLIENT in which the sub row exists in the original page payload and expansion merely shows it, this should be the mode in most cases;
-* LAZY in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as CLIENT, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
-* DYNAMIC in which the sub row content is fetched each time the row is expanded.
+* `CLIENT` in which the sub row exists in the original page payload and expansion merely shows it;
+* `LAZY` in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as `CLIENT`, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
+* `DYNAMIC` in which the sub row content is fetched each time the row is expanded.
 
 #### Expand/Collapse all controls
 
@@ -202,10 +203,10 @@ If a table has pagination enabled then the table will show pagination controls. 
 
 #### Modes for pagination
 
-Table pagination supports the following modes:
+Table pagination supports the following [[modes|Ajax modes]]:
 
-* CLIENT in which the all pages exist in the original page payload and pagination merely changes which page is shown;
-* DYNAMIC in which the page is changed using AJAX.
+* `CLIENT` in which the all pages exist in the original page payload and pagination merely changes which page is shown;
+* `DYNAMIC` in which the page is changed using AJAX.
 
 #### User selectable rows per page
 
@@ -261,15 +262,13 @@ Even if your WTable does not have client enabled column sort you should still sp
 
 #### Modes for sorting
 
-Table sorting supportsonly mode DYNAMIC in which the data order is changed using AJAX.
+Table sorting supports only [[mode|Ajax modes]] `DYNAMIC`.
 
 ### Table actions
 
 A table action is a [[submit button|WButton]] and performs a complete form submission. Unlike a normal [[WButton]], however, a table action may be tied to the state of selected rows in a particular table. The table action can also include a custom message as either a warning (which allows the user to continue the action after confirmation) or an error (which prevents the action) based on a minimum and/or maximum number of rows selected.
 
 A particular action may include a warning under some conditions and an error under others. A table action need not be tied to any row selection condition(s) and table actions are available even if the table does not support row selection. If the table does not support row selection then no conditions should be specified for an action since they will not be able to be met.
-
-When a WTable has actions they are invoked from buttons placed in a row in the table footer and aligned to the left of the table.
 
 ![Table with a simple refresh action](img/WTable-action.png)
 
@@ -299,11 +298,11 @@ The table caption is a string property which represents the title of the table. 
 
 This property, if defined, sets alternating row or column background effects to produce a striped table which may provide usability improvements especially in large tables. Available settings for this property are:
 
-* ROWS in which the striping is horizontal.
+* `ROWS` in which the striping is horizontal.
 
   ![Table with row striping](img/WTable-stripe-rows.png)
 
-* COLS in which the striping is vertical.
+* `COLS` in which the striping is vertical.
 
   ![Table with column striping](img/WTable-stripe-cols.png)
 
@@ -313,15 +312,15 @@ This property has no default and there is no default striping paradigm. You must
 
 This property, if set, will place borders between rows and/or columns to provide visible separation of the set table structure. The available settings for this property are:
 
-* HORIZONTAL in which rows are separated by a single pixel combined border.
+* `HORIZONTAL` in which rows are separated by a single pixel combined border.
 
   ![Table with horizontal separators](img/WTable-separator-horizontal.png)
 
-* VERTICAL in which columns are separated by a single pixel combined border.
+* `VERTICAL` in which columns are separated by a single pixel combined border.
 
   ![Table with vertical separators](img/WTable-separator-vertical.png)
 
-* BOTH in which both separators are show.
+* `BOTH` in which both separators are show.
 
   ![Table with both separators](img/WTable-separator-both.png)
 
@@ -352,9 +351,9 @@ This specifies the preferred width for the column in percent. If you do not spec
 
 This specifies the alignment of the content of the column relative to the column. Available settings for this property are:
 
-* LEFT (default);
-* CENTER; and
-* RIGHT.
+* `LEFT` (default);
+* `CENTER`; and
+* `RIGHT`.
 
 The content of a row is always aligned to the top of the row.
 

@@ -4,7 +4,7 @@ Throughout this document a [[WPanel]] with the type property of `CHROME` is refe
 
 The `CHROME` panel is used to delineate a major section of an application and is interchangeable with [[WSection]]. In many cases it is more appropriate to use a `CHROME` panel than a [[WSection]] because of [[WSection]]'s heavier component weight due to it containing a WDecoratedLabel and a [[WPanel]].
 
-The `CHROME` panel is sectioning content. It restarts the document tree and provides a section for assistive technologies. In this case the panel title is exposed as a heading and is ah1 Element.
+The `CHROME` panel is sectioning content. It restarts the document tree and provides a section for assistive technologies. In this case the panel title is exposed as a heading and is a h1 Element.
 
 `CHROME` panels should not be used as generic containers or as a replacement for [[WFieldSet]] to group form controls. In cases where the content consists of a semantically related group of label:input pairs a [[WFieldSet]] should be used to group the content.
 
