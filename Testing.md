@@ -1,2 +1,43 @@
 # Automated testing
- TODO
+WComponents endeavors to provide first class support for automated testing.
+If you encounter any obstacles please report an issue.
+
+## Selenium
+We are currently developing a java utility layer to facilitate interaction with WComponents widgets.
+
+## Other Tools
+
+### Page Ready
+The module [wc/a8n](https://github.com/BorderTech/wcomponents/blob/charlie/wcomponents-theme/src/main/js/wc/a8n.js) provides both a javascript and pure DOM "hook" to determine if the page is "ready".
+
+Ready means:
+* The DOM is ready.
+* Initialization scripts have run.
+* There is no pending AJAX.
+* There are no pending timeouts (`window.setTimeout`).
+
+**DOM**
+
+The `body` element has an attribute `data-wc-domready` which will be `false` if the DOM is potentially pending an update and `true` when there are no pending updates.
+
+This attribute will always exist (it will never be removed) and will always be either "true" or "false".
+
+**JS**
+
+The automation module provides a `subscribe` method which can be used to register a function that will be called with a boolean, `true` if the DOM is "ready" or `false` if the DOM is potentially pending an update.
+
+Example:
+
+```
+require(["wc/a8n"], function(a8n) {
+    a8n.subscribe(function(isReady) {
+        console.log("isReady:", isReady);
+    });
+});
+```
+
+### Finding Elements
+
+#### By ID
+Static IDs are optional in WComponents but they make certain types of automated testing much easier. Ensure that application developers take the time to [[set meaningful IDs|WComponents-ID-property]] for WComponents widgets. This is especially important for form controls (as opposed to layout widgets).
+
