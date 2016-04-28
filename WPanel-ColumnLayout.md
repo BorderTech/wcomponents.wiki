@@ -8,34 +8,32 @@ In the diagrams illustrating the various settings for ColumnLayout the ColumnLay
 ![A Simple ColumnLayout](img/ColumnLayout.png)
 
 ## Using ColumnLayout
-
 Columns are an instrinsic structural component for many web UIs and are generally mere containers for other content. Therefore there are few styling options available in ColumnLayout. The relative width of columns, and the alignment of elements within a column can be specified, as can the space between rows and columns.
 
 The content of all columns is vertically aligned to the top of the column.
 
 ### Concerning ColumnLayout spacing
-
 ColumnLayout supports two properties which are used to put space between columns and rows. These are outlined in the hgap property for space between columns and the vgap property for space between rows. To provide spacing around the ColumnLayout its containing [[WPanel]] may have a [[Margin]].
 
 The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
 
 ## UI Properties
-
 The following are the properties of ColumnLayout which are available for manipulation within an application and which have a UI consequence.
 
 ### The hgap property
-
-This property specifies the space between columns. It is an Integer and is translated as a number of pixels. Half of the `hgap` is applied as each of a left and right margin to each column except the first and last.
-
-For the first column in a row half of the `hgap` is applied as a right margin only. For the last column in a row half of the `hgap` is applied as a left margin only. This makes the first and last columns slightly wider (half of the hgap) than the other columns. This makes a smaller difference than any alternative which would result in one column being a whole `hgap` wider than the other columns leading to greater visual disparity.
+This property specifies the space between columns. Half of the `hgap` is applied to the left and right of each column except the first and last. For the first column in a row half of the `hgap` is applied only to the right. For the last column in a row half of the `hgap` is applied only to the left. This makes the first and last columns slightly wider (half of the hgap) than the other columns (if the column widths are all equal). This makes a smaller difference than any alternative which would result in one column being a whole `hgap` wider than the other columns leading to greater visual disparity.
 
 ![hgap space between columns](img/ColumnLayout-hgap.png)
 
 If `hgap` is not set within the application the columns will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them.
 
-### The vgap property
+#### Calculating hgap
+From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the ColumnLayout's row `div` element(s). In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels as inline CSS on _every column_.
 
-This property specifies the space between rows in a ColumnLayout and has effect only if the number of components added to the ColumnLayout is greater than the specified number of columns. It is an Integer and is translated as a number of pixels. The `vgap` is applied as a margin to the top of each row of columns excluding the first.
+This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+
+### The vgap property
+This property specifies the space between rows in a ColumnLayout and has effect only if the number of components added to the ColumnLayout is greater than the specified number of columns. The `vgap` is applied to the top of each row of columns except the first.
 
 If `vgap` is not set within the application the rows will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them.
 
@@ -43,10 +41,14 @@ If `vgap` is not set within the application the rows will abut each other unless
 
 ![A ColumnLayout with both hgap and vgap](img/ColumnLayout-hgapvgap.png)
 
+#### Calculating vgap
+From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the ColumnLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each row in the layout other than the first.
+
+This change was made because by moving `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+
 ### UI Properties of columns.
 
 #### The align property.
-
 This property determines how the components added to the ColumnLayout will be presented in the UI.
 
 Available settings for this property are:
@@ -58,7 +60,6 @@ Available settings for this property are:
 ![Column Alignment](img/ColumnLayout-align.png)
 
 #### The width property
-
 This property indicates how wide the column should be. This is indicated as a positive Integer and is translated as a percentage of the available width (the width of the notional content box of the parent container).
 
 ![Column Width](img/ColumnLayout-width.png)
@@ -74,7 +75,6 @@ Column width for any or all columns may be set to `0` when creating a ColumnLayo
 
 
 ##### Example with undefined widths
-
 An outer layout for an application may require three columns in a ColumnLayout but we want granular control over when columns collapse.
 
 ``` java
@@ -82,41 +82,41 @@ An outer layout for an application may require three columns in a ColumnLayout b
 WPanel panel = new WPanel();
 panel.setHtmlClass("outer-columns");
 panel.setLayout(new ColumnLayout(new int[]{0, 0, 0});
+
 ```
 
 One could then use CSS such as the following to style the columns (so much easier to write in Sass!).
 
 ``` css
-.outer-columns > .columnLayout > .row > .cell {
+.outer-columns > .wc-columnlayout > .wc-row > .wc-column {
   width: 20%
 }
 
-.outer-columns > .columnLayout > .row > .cell:first-child {
+.outer-columns > .wc-columnlayout > .wc-row > .wc-column:first-child {
   width: 50%
 }
 
-.outer-columns > .columnLayout > .row > .cell:last-child {
+.outer-columns > .wc-columnlayout > .wc-row > .wc-column:last-child {
   width: 30%
 }
 
-.outer-columns > .columnLayout > .row + .row {
+.outer-columns > .wc-columnlayout > .wc-row + .wc-row {
   margin-top: 0.5em
 }
 
 @media only screen and (max-width: 1000px) {
-  .outer-columns > .columnLayout > .row > .cell {
+  .outer-columns > .wc-columnlayout > .wc-row > .wc-column {
     display: block;
     width: 100%;
     text-align: left;
   }
-  .outer-columns > .columnLayout > .row > .cell + .cell {
+  .outer-columns > .wc-columnlayout > .wc-row > .wc-column + .wc-column {
     margin-top: 0.25em;
   }
 }
 ```
 
 ## Empty Cells
-
 A ColumnLayout may contain empty cells. These cells are produced when a WComponent is added to a ColumnLayout but that WComponent has no output into the XML. This may be because the WComponent has [[no UI consequence|WComponents without UI artefacts]] or because it is not yet available to the UI.
 
 In this case the column produced by the cell will exist in the UI and will have the appropriate width, `hgap` and `vgap` (if any) for that column. It will, however, be empty. This may lead to unexpected or erroneous layouts.
@@ -133,7 +133,6 @@ In this case the column produced by the cell will exist in the UI and will have 
 * [[WRow]] and [[WColumn]]
 
 ## Further information
-
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ColumnLayout.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/panel_xsd.html);
 * [[List of WComponents]].
