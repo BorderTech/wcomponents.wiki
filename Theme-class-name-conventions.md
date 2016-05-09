@@ -103,7 +103,7 @@ Note that in the table below the Java property is a private member of the WCompo
 |[[WList|WPanel ListLayout]]|`WList.Type`                  |`@type`         |`wc_ll_`| none     |
 |[[WList|WPanel ListLayout]]|`WList.Separator`             |`@separator`    |`wc_ll_`|`WList.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
 |[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc_mn_` |none      |
-|[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a> |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
+|[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>| |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
 |[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        | |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
 |[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wc_ll_`|none      |
 |[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc_ll_`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
