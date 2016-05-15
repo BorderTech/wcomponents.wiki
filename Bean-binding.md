@@ -117,7 +117,7 @@ re-read from the underlying service. For this reason it is up to each individual
 bind to a bean directly or indirectly. Note that bean values are temporarily cached in the user session per
 action/render phase to avoid excessive calls to the provider.
 
-### Editable components and order of precedence
+## Editable components and order of precedence
 
 AbstractInput, the superclass for data-entry fields, is a bean-aware component. An input component can therefore have
 many sources of data at any given moment. If there are multiple sources of data they are returned in the following
@@ -129,6 +129,7 @@ order:
 4. a bean provided by a bean-aware parent component;
 5. the field's default value.
 
+# Uodating bean values
 Input fields do not update data in the bean by default as it may be transient data sourced from a bean provider or
 data which must not be updated until the user chooses to commit the changes. Applications can update a bean's data
 manually by calling the utility method `bordertech.wcomponents.WebUtilities.updateBeanValue(WComponent)` on a section
