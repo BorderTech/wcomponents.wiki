@@ -129,7 +129,7 @@ order:
 4. a bean provided by a bean-aware parent component;
 5. the field's default value.
 
-# Uodating bean values
+# Updating bean values
 Input fields do not update data in the bean by default as it may be transient data sourced from a bean provider or
 data which must not be updated until the user chooses to commit the changes. Applications can update a bean's data
 manually by calling the utility method `bordertech.wcomponents.WebUtilities.updateBeanValue(WComponent)` on a section
