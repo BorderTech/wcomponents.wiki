@@ -49,7 +49,7 @@ This property specifies the space between rows of cells in a GridLayout. The `vg
 
 ![vgap space between rows](img/GridLayout-vgap.png)
 
-![A GridLayout with both hgap and vgap]](img/GridLayout-hgapvgap.png)
+![A GridLayout with both hgap and vgap](img/GridLayout-hgapvgap.png)
 
 #### Calculating vgap
 From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the GridLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each row in the grid other than the first.
