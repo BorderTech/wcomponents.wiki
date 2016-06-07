@@ -26,6 +26,7 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 
 * [[Contributing]] to WComponents
 * [[Coding conventions]]
+* [[Release instructions|Releasing]]
 
 ### Customising a theme
 * [[Creating a theme]]
