@@ -4,7 +4,7 @@ Building is done using Maven and a normal Maven invocation. This document is not
 
 Building wcomponent-parent will build all modules. This may be unnecessary for some use cases. The theme build is rather long as it uses Maven to launch ANT and then launches various sub-processes from ANT. For a framework Java developer it can be frustrating building the theme when no changes have been made. 
 
-To build without the theme in Maven one can skip modules using the -pl (PapaLima) flag and the ! (not) operator for the module(s) to be omitted.
+To build without the theme in Maven one can skip modules using the `-pl` (PapaLima) flag and the `!` (not) operator for the module(s) to be omitted.
 
 From the `wcomponents-parent` root dir building without the theme one would use:
 ```
@@ -40,7 +40,7 @@ mvn clean install
 
 ### Building the theme from the parent
 
-If you want to build the theme this from the wcomponents-parent dir, without building the other modules then ones uses the -pl (PAPA LIME) flag. To build only the theme from the parent directory for example:
+If you want to build the theme this from the wcomponents-parent dir, without building the other modules then ones uses the `-pl` (PapaLima) flag. To build only the theme from the parent directory for example:
 ```
 mvn -pl wcomponents-theme compile
 ```
