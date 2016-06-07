@@ -143,7 +143,7 @@ A very small number of class values are applied in certain contexts where there 
 
 | Types of component | Base WComponent | Additional WComponents | HTML class attribute value |
 |--------------------|-----------------|------------------------|----------------------------|
-| Rows               |[[WRow]]        | each 'row' in any [[WPanel ColumnLayout]], [[WPanel GridLayout]], [[WCheckBoxSelect]] with `WCheckBoxSelect.Layout.COLUMN`, [[WRadioButtonSelect]] with `WRadioButtonSelect.Layout.COLUMN`. |`wc-row` |
+| Rows               |[[WRow]]        | each 'row' in any [[WPanel ColumnLayout]], [[WCheckBoxSelect]] with `WCheckBoxSelect.Layout.COLUMN`, [[WRadioButtonSelect]] with `WRadioButtonSelect.Layout.COLUMN`. |`wc-row` |
 | Columns            |[[WColumn]]     | each 'column' in the components listed above. |`wc-column` |
 
 ### Utility classes
