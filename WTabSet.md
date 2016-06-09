@@ -19,29 +19,41 @@ The main differences between these are:
 * The interaction models for the two components differ in important areas and if you intend to design a UI which uses a WTabSet then you should be familiar with the WAI-ARIA authoring practices for each.
 
 ## Accessibility of tab sets and accordions
-
 The underlying structure of a tab set and an accordion has been carefully determined to provide a component which meets WCAG 2.0 AAA accessibility requirements if used unmodified. The styling of the components and the interaction controllers then use the accessibility features as the determinant of appearance and function.
 
 It is still possible to build an inaccessible tab set by specifying non-palpable or inaccessible content as the sole content of a [[tab's|WTab]] [[label|WDecoratedLabel]].
 
 When the WTabSet outputs a tab set the [[tab openers|WTab]] are grouped into an element with a [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist). The tab content is output into a container with a [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel).
 
-## Usability issues with tab sets and accordions
+Keyboard navigation between [[tab openers|WTab]] in a WTabSet is outlined in [[this section of the WTab documentation|WTab#keyboard-activation-and-navigation]].
 
+## Usability issues with tab sets and accordions
 A WTabSet allows content to be hidden from the user. If this content includes data input controls then it is possible that those controls will not be seen. As a general rule one should attempt to avoid placing data input controls in a tabbed interface.
 
 ### Mandatory Fields
-
 A user interface should **never** have mandatory fields in a tab which is closed when the page loads. This means that you should not design an interface that has mandatory fields on more than one tab of a tab set.
 
 In modern user agents a failure to complete a mandatory field may block form submission with a user-agent generated error message. If the mandatory field is in a closed tab then the user-agent generated message will not be visible to the user and the submission will appear to have silently failed for no reason.
 
-## UI Properties
+### Dependant processes
+A user interface should not use tabs to split up a set of dependent processes, i.e. any set of interactions in which the data, flow or controls of one are dependent on the state of another. Tabs may be accessed by the user in any order so are not an appropriate mechanism to control flow through a set of steps. Progressively enabling tabs is rather silly.
 
+### Suggested uses
+WTabSet is not as good a UI tool as some seem to think but it is not totally worthless. If you are reading this on GitHub take a look up the top of this page: the GitHub UI is based on a tab set. This is because each segment of the UI is an independent process and a user is only expected to interact with one at a time.
+
+Simple message: 
+* if the user can choose to interact with the contents of _every_ tab in the tab set in _any_ order; **and**
+* interacting with one tab has no impact on the use of any other tab; **and**
+* the non-use of any tab does not cause a block in the flow of use of the processes in any other tab
+then you may have a candidate for a tab set.
+
+Even more simple:
+* If your application flow causes **any** cross-dependencies between the process of interacting with **any** tab in **any** order then it is **not** a good tab set.
+
+## UI Properties
 The following are the properties of WTabSet which are available for manipulation within an application and which have a UI consequence.
 
 ### The type property
-
 This property determines the UI widget (tab set or accordion) and the positioning of the tabs in a tab set. Available settings are:
 
 * TOP (default) which produces a tab set and places the tabs above the content
@@ -59,29 +71,24 @@ This property determines the UI widget (tab set or accordion) and the positionin
   ![example type ACCORDION](img/WTabSet-accordion.png)
 
 ### The contentHeight property
-
 This property may be used to set a fixed height for the content panel(s) of the WTabSet. If the content of the tab exceeds the set height the tab will be internally scrollable.
 
   ![example with contentHeight set](img/WTabSet-contentheight.png)
 
 ### The disabled property
-
 A WTabSet may be disabled on page load. When disabled the WTabSet will not respond to user input or interaction. No [[WTab]] in the WTabSet will respond to user interaction. Form controls in the content of open tab(s) are not automatically disabled by disabling the WTabSet.
 
-This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
+This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. Individual [[WTab]]s may also be disabled and it is hard to make an argument for disabling a complete WTabSet. This property is, therefore, under review.
 
 ### The single property
-
-This is a boolean property which may only be set on an accordion. When set the accordion will only open one tab at a time.
+This is a boolean property which applies only to accordions. When set the accordion will only open one tab at a time.
 
 ## Related Components
-
 * [[WTab]]
 * [[WPanel]]
 * [[WCollapsible]]
 
 ## Further information
-
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTabSet.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/tabset_xsd.html);
 * [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist);
