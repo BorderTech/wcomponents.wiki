@@ -68,7 +68,7 @@ The following are tab interactions which have been proposed but are not yet impl
 
 Drag-and-drop re-ordering must be keyboard driveable and adding/removing must use the key combinations specified in the [WAI-ARIA authoring practices](http://www.w3.org/TR/wai-aria-practices/#tabpanel).
 
-If anyone wants to take one or other of these on 9raise an enhancement issue](https://github.com/BorderTech/wcomponents/issues) and go for it!
+If anyone wants to take one or other of these on [raise an enhancement issue](https://github.com/BorderTech/wcomponents/issues) and go for it!
 
 ## Related Components
 * [[WTabSet]]
