@@ -32,6 +32,8 @@ Keyboard interactions of tabs are generally as outlined in [the WAI-ARIA authori
 
 WComponents does not, at this time, activate tabs when navigating through them with the keys. This is due to continuing support of [[mode `SERVER`|Ajax modes]]. This mode is deprecated and once it is removed activate on navigation will be turned on.
 
+CTRL + UP, CTRL + PAGE_UP and CTRL + PAGE_DOWN are _currently_ implemented as described in [the WAI-ARIA authoring practices](http://www.w3.org/TR/wai-aria-practices/#tabpanel). These are rather controversial and the benefits of support should be weighed against any possible accessibility problems they may cause. It is unlikely that these keystrokes would cause a user to be unable to use their tabbed browser but it is a possibility. Therefore we _may_ remove this support: your input into this is welcome.
+
 ## Usability issues with WTab
 If a WTab contains mandatory fields and does not have its open property set "true" then the user may not be aware that the tab contains required fields. This can lead to input errors. When a [[WValidationErrors]] component is sued to display input errors the fields in closed tabs are not able to be accessed from the error list.
 
