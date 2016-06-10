@@ -73,7 +73,7 @@ Type.TREE is being phased out in favour of [[WTree]]<a href="#user-content-n1" n
 
 A menu of type `TREE` displays as a vertical menu. Each [[WSubMenu]] added to the menu is indented relative to its parent. Each [[WMenuItem]] and [[WSubMenu]] opener control occupies the full width available to the menu.
 
-A WMenu of type `TREE` may have any number of [[WSubMenus]] open at any time though a nested [[WSubMenu]] may only be open if its parent [[WSubMenu]] is open. In this type of menu one or more [[WSubMenu]] may be open on page load.
+A WMenu of type `TREE` may have any number of [[WSubMenu]]s open at any time though a nested [[WSubMenu]] may only be open if its parent [[WSubMenu]] is open. In this type of menu one or more [[WSubMenu]] may be open on page load.
 
 #### Type COLUMN
 
