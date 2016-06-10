@@ -1,6 +1,9 @@
 ## WComponents by content type
 
-The following lists the allowed content types for container WComponents.
+The following lists the allowed content types for container WComponents. For information about content types see
+
+* [Content model definition on WHATWG](https://html.spec.whatwg.org/#content-models)
+* [Content categories on WHATWG](https://html.spec.whatwg.org/#content-categories)
 
 ### Any content
 
