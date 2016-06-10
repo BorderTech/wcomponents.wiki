@@ -97,8 +97,13 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 
 A WMenu may be hidden on page load. When hidden the WMenu is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WMenu is hidden all of its content is hidden.
 
-## Related Components
+## Style quirks and undocumented magic
 
+If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of type `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
+
+If a WMenu of Type BAR is in a [[WPanel]] of Type `HEADER` _and_ the WMenu has more than one child (either [[WMenuItem]] or [[WSubMenu]]) it will collapse to a single item associated with a (theme-dependent) "hamburger" icon.
+
+## Related Components
 * [[WButton]]
 * [[WMenuItem]]
 * [[WSubMenu]]
