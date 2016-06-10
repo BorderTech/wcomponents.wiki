@@ -16,7 +16,7 @@ We are aware that this restriction on a WDefinitionList term is extremely restri
 
 The data elements of each term may contain any WComponent. There may be layout implications if large or complex component sets are added to data elements with some layouts (as determined by the `type` property). A data component _should not_ consist solely of one or any combination of [[WComponents without UI artefacts]] and any term **must never** have all of its data components be any one or combination of [[WComponents without UI artefacts]].
 
-If your definition list contains WComponents which output [[interactive form components|WComponents form controls]] you may be better served using a [[WFieldLayout]] rather than a WDefinitionList.
+If your definition list contains WComponents which output [[interactive form components|WComponent form controls]] you may be better served using a [[WFieldLayout]] rather than a WDefinitionList.
 
 ### Data components
 Since the data element can contain other WComponents it is possible to style the data's text using [[WStyledText]].
@@ -27,7 +27,7 @@ WDefinitionList is a [[marginable|Margin]] component.
 
 ## Using WDefinitionList
 
-A WDefinitionList is only appropriate for laying out none-interactive read-only content. If your application design includes editable and read-only versions of [[input components|WComponents form controls]] these should be specified using the interactive versions of the relevant WComponents within a [[WFieldLayout]]. The read-only version of this form segment can then be indicated by setting the `readOnly` property of each interactive WComponent in the [[WFieldLayout]].
+A WDefinitionList is only appropriate for laying out none-interactive read-only content. If your application design includes editable and read-only versions of [[input components|WComponent form controls]] these should be specified using the interactive versions of the relevant WComponents within a [[WFieldLayout]]. The read-only version of this form segment can then be indicated by setting the `readOnly` property of each interactive WComponent in the [[WFieldLayout]].
 
 ### Read only and editable version of form segments
 Specifying read-only versions of editable form segments in this way will provide application developers with the most efficient mechanism for developing the UI in a reusable and easily maintainable way and ensure your application's edit and view screens have the least possible probability of getting out of sync.
