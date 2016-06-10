@@ -108,7 +108,7 @@ Complex form controls with their own automatic fieldset have a frameless propert
 
 ### WFieldSet and compound form components
 
-Some single WComponents output several form-bound controls. Each of these components use a HTML fieldset element as their root output element. This has the following implications:
+Some single WComponents output [[several form-bound controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]. Each of these components use a HTML fieldset element as their root output element. This has the following implications:
 
 * you should not use a WFieldSet as a container for exactly one of these components: the fieldset is part of the component; and
 * if the content of a WFieldSet includes one or more of these components in conjunction with other components you will have a nested fieldsets which may cause issues for some users.
@@ -126,17 +126,15 @@ It is advised that a fieldset ought to consist of at least two form controls whi
 ### When not to use a WFieldSet
 
 * If you group all of your components and you end up with a single fieldset then you probably do not need to use one.
-* If you have a single fieldset and the fieldset forms the only content of a WSection, WPanel of Type CHROME, WPanel of Type ACTION or a section of content headed by a WHeading then you should not use the WFieldSet.
-* Do not use a WFieldSet as a wrapper if the field set content would consist of exactly one WComponent which outputs a complex form control.
+* If you have a single fieldset and the fieldset forms the only content of a WSection, WPanel of Type CHROME, WPanel of Type ACTION or a section of content headed by a WHeading then you probably do not need the WFieldSet.
+* Do not use a WFieldSet as a wrapper if the fieldset content would consist of exactly one [[WComponent which outputs a complex form control||WComponent form controls#wcomponents-which-output-complex-form-controls]].
 * Do not use a WFieldSet as a container for controls which are not form controls or are form controls in a read-only state.
 
 ## Related components
-
 * [[WFieldLayout]]
 * [[WComponent form controls]]
 
 ## Further information
-
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldSet.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/fieldSet_xsd.html);
 * [[List of WComponents]].
