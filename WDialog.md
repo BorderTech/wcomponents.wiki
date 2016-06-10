@@ -48,7 +48,7 @@ A modal dialog will attempt to prevent a user interacting with the underlying pa
 
 The dialog's content forms part of the underlying form. The dialog is merely a positioned and styled container for that content. If a user changes a field in the dialog then that value will be returned to the server as part of the form payload. If a user interacts with a [[WButton]], [[WCancelButton|WButton]], [[WConfirmButton|WButton]], [[WMenuItem]] or any item which is set to submit on change then the content of the dialog and the content of the underlying form will be submitted. If the user interacts with a [[WLink]] which does not open a pop up window then the whole page will navigate, not just the dialog content.
 
-[[WInternalLink]] cannot be used to access specific parts of a dialog's content as the whole dialog is removed from the page flow. A link to the top of the page may cause scrolling of the underlying page but will not move the focus point to the top of the dialog content.
+[[WInternalLink|WLink]] cannot be used to access specific parts of a dialog's content as the whole dialog is removed from the page flow. A link to the top of the page may cause scrolling of the underlying page but will not move the focus point to the top of the dialog content.
 
 ### Closing a dialog
 
