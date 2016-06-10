@@ -62,7 +62,7 @@ A WCollapsibleToggle will only act on WCollapsibles explicitly added to its grou
 
 * [[WPanel]]
 * [[WSection]]
-* [[WCollapsbileToggle]]
+* [[WCollapsibleToggle]]
 
 ## Further information
 
