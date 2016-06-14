@@ -1,12 +1,4 @@
-WButton is a component for making buttons. Buttons are useful.
-
-## HTML output
-
-WButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) of [type submit](https://html.spec.whatwg.org/multipage/forms.html#attr-button-type).
-
-### Screen shot of a typical use
-
-![Screen shot of a button element in Chrome 46 OS X](img/WButton1.png)
+WButton is a component for making buttons. Buttons are useful but **must** be [[accessible|WButton accessibility]].
 
 ## WButton interactions
 
@@ -19,6 +11,25 @@ A WButton will always POST the form without confirmation _unless_:
 2. it has a `msg` attribute set, in which case it will _always_ require confirmation; or
 3. it is a child of a [[WDialog]] in which case it will launch the dialog but **never** POST the form; or
 4. it is an [[AJAX trigger|WAjaxControl]], in which case it will fire the AJAX request.
+
+## Accessibility
+
+WButton will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final button.
+
+``` java
+WButton saveButton = new WButton("Save");
+```
+
+For detailed information and methods to ensure your WButtons are always accessible see [[WBUtton accessibility]].
+
+
+## HTML output
+
+WButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) of [type submit](https://html.spec.whatwg.org/multipage/forms.html#attr-button-type).
+
+### Screen shot of a typical use
+
+![Screen shot of a button element in Chrome 46 OS X](img/WButton1.png)
 
 ## UI-related Properties
 
@@ -39,7 +50,6 @@ linkLikeButton.setRenderAsLink(true);
 // to remove the LINK type:
 linkLikeButton.setRenderAsLink(false); // duh!
 ```
-
 ### The imageUrl property
 
 This property is used to set an image as the content of the button. Any image may be used and it is output as a [HTML image element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element). If this property is specified without an `imagePosition` property then the image will be the only content of the button. In this case the string value of the WButton is used as the 'alt' attribute of the image and **must be specified**.  For details of how to create one of these see Accessible "image" buttons.
