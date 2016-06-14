@@ -88,7 +88,6 @@ The pages which have been created may not contain all expected images and exampl
 
 These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
 
-* [[BeanContainer]];
 * [[FatalErrorPage]];
 * [[ProfileContainer]];
 * [[WBeanComponent]];
