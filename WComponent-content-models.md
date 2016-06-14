@@ -38,8 +38,10 @@ The following WComponents are able to accept other components as content but whi
 
 * the [[title component|WDecoratedLabel]] of a WSubMenu;
 * the [[title component|WDecoratedLabel]] of a WMenuItem;
-* the [[title component|WDecoratedLabel]] of a WTab;
+* the [[title component|WDecoratedLabel]] of a [[WTab]] before v1.1.9;
 * [[WLabel]] (with some exceptions which are harder to implement than not).
+
+In addition it is stringly recommended that the [[title component|WDecoratedLabel]] of a [[WTab]] and the [[title component|WDecoratedLabel]] of a [[WCollapsible]] _should not_ contain interactive components.
 
 ## WComponents by category
 
@@ -51,7 +53,7 @@ These WComponents are stand-alone components which output only phrasing content 
 
 * [[WAbbrText]];
 * [[WContentLink|WLink]];
-* [[WDecoratedLabel]] unless it is the titling element of a [[WSection]] or a column in a [[WTable]];
+* [[WDecoratedLabel]] unless it is the titling element of a [[WSection]], the title component of a [[WTab]] (from 1.1.9) or a column in a [[WTable]];
 * [[WImage]];
 * [[WInternaLink|WLink]];
 * [[WLabel]];
