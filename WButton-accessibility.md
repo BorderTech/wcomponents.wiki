@@ -2,6 +2,8 @@
 
 When this is done the WButton **must** still contain some "alternate" text: the text equivalent of the image which describes the purpose of the button.
 
+The following methods describe a way to make an accessible button which contains only an image such as: ![button containing an image](img/WButton_image_only.png).
+
 ## Using hidden text
 The easiest **and best** way to ensure the [[WButton]] contains an accesssible text equivalent is to instantiate the [[WButton]] with a string as if it was not going to have an image. THe following code snippet show an example of this.
 
