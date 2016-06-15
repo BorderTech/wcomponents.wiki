@@ -16,7 +16,7 @@ The internal configuration searches for property files in the working directory 
 
 2. Application properties
 
-    The next set of properties files which are loaded are application properties from files named "wcomponents_app.properties". Applications wishing to configure WComponents using the internal configuration mechanism should place their WComponents properties in these files.
+    The next set of properties files which are loaded are application properties from files named "wcomponents-app.properties". Applications wishing to configure WComponents using the internal configuration mechanism should place their WComponents properties in these files.
 
 3. Developer/environment properties
 
