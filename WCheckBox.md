@@ -2,7 +2,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 
 ## Creating a WCheckBox
 
-WCheckBox is a simple input control and is created by calling one of its constructors. A WCheckBox should normally be associated with a [[WLabel]]. This is usually done using `[[WFieldLayout]].addField`.
+WCheckBox is a simple input control and is created by calling one of its constructors. A WCheckBox should normally be associated with a [[WLabel]]. This is usually done using [[WFieldLayout]]'s `.addField` methods.
 
 ``` java
 // A simple checkbox
@@ -10,7 +10,6 @@ WCheckBox cb = new WCheckBox();
 // ...
 // add the checkbox to the UI using WFieldLayout 'layout'
 layout.addField("I agree", cb);
-
 
 // A check box which is initially selected
 WCheckBox cbSelected = new WCheckBox(true);
