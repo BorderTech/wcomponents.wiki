@@ -18,10 +18,9 @@ WCheckBox cbSelected = new WCheckBox(true);
 layout.addField("Send me spam", cbSelected);
 ```
 
-`[[WFieldLayout]].addField` ensures the label always appears in the correct position relative to the check box.
+[[WFieldLayout]]'s `.addField` methods ensure the label always appears in the correct position relative to the check box.
 
 ## HTML output
-
 A WCheckBox will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) in the checkbox state.
 
 ![A check box with its label](img/WCheckBox.png)
@@ -31,7 +30,6 @@ When a WCheckBox is in a read-only state the output is a span element decorated 
 ![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
 ## Labeling a WCheckBox
-
 All WCheckBoxes in a UI must be associated with a label. This may be done using (in order of preference):
 
 * [[WLabel]] or by using the WCheckBox in a [[WField]] (preferred) this is required if the label must be visible in the
