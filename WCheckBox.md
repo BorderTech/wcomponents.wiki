@@ -98,6 +98,9 @@ A WCheckBox may be disabled on page load. When disabled the WCheckBox will not r
 
 ![WCheckBoxes in the disabled state](img/WCheckBox_disabled.png)
 
+#### UI designer note
+A disabled check box has no rational checked state: a checked, disabeld check box is the same as an unchecked disabled check box and **both** may be considered unchecked.
+
 ### The hidden property
 A WCheckBox may be hidden on page load. When hidden the WCheckBox is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WCheckBox is hidden a [[WLabel]] associated with it is also hidden.
 
