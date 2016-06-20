@@ -1,27 +1,19 @@
-WFileWidget is a component for creating file upload fields.
-
-WMultiFileWidget is a component for creating a multi file upload tool and their associated file management list.
-
-All of this documentation applies to both except where explicitly stated otherwise.
+**WFileWidget** is a component for creating file upload fields. **WMultiFileWidget** is a component for creating a multi file upload tool and their associated file management list. All of this documentation applies to both except where explicitly stated otherwise.
 
 ## HTML output
-
 WFileWidget outputs a HTML input element of type="file".
 
 WMultiFileWidget outputs a HTML fieldset element containing form-related interactive content and must not be used in any context which forbids this content category.
 
 ### Read only mode
-
 When in read-only mode the WFileWidget will output a HTML span element.
 
 When in read-only mode the WMultiFileWidget will output a HTML div element containing one or more lists of the uploaded files (if any) as determined by the `useThumbnails` property. This is non-phrasing content.
 
 ## UI Properties
-
 The following are the properties of WFileWidget which are available for manipulation within an application and which have a UI or interaction consequence.
 
 ### The acceptedMimeTypes property
-
 This is a list of all MIME types which may be uploaded using the WFileWidget. This is an optional property with no default. If nothing is specified then any file type may be uploaded. If your application is required to limited the types of files uploaded then this must be explicitly specified for each WFileWidget.
 
 Valid values for this property are:
