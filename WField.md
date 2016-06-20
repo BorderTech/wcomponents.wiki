@@ -14,7 +14,7 @@ The following are the properties of WField which are available for manipulation 
 
 ### The inputWidth property
 
-This property may be used to adjust the width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout]]'s `labelWidth` property. If this property is used at all then it is almost always set to 100 to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` 100 and neither [[WTextFields]] has a predetermined size.
+This property may be used to adjust the width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout]]'s `labelWidth` property. If this property is used at all then it is almost always set to 100 to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` 100 and neither [[WTextField]] has a predetermined size.
 
 ![Comparison of two WTextFields the first is in a WField with inputWidth 100](img/WField-inputWidth.png)
 
