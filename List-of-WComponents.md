@@ -79,6 +79,7 @@ The pages which have been created may not contain all expected images and exampl
 * [[WText]];
 * [[WTextArea]];
 * [[WTextField]];
+* [[WTimeoutWarning]];
 * [[WTree]];
 * [[WValidationErrors]];
 * [[WVideo]]; and
