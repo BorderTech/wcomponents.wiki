@@ -1,10 +1,11 @@
-[[WButton]] may appear to contain _only_ an image. This is done by adding an [[image|WImage]] to the [[WButton]] but not using `setImagePosition` to describe the positional relationship between the image and the text content.
+## Image buttons
+[[WButton]] may appear to contain _only_ an image. This is _usually_ done by adding an [[image|WImage]] to the [[WButton]] but not using `setImagePosition` to describe the positional relationship between the image and the text content.
 
 When this is done the WButton **must** still contain some "alternate" text: the text equivalent of the image which describes the purpose of the button.
 
 The following methods describe a way to make an accessible button which contains only an image such as: ![button containing an image](img/WButton_image_only.png).
 
-## Using hidden text
+### Using hidden text
 The easiest **and best** way to ensure the [[WButton]] contains an accesssible text equivalent is to instantiate the [[WButton]] with a string as if it was not going to have an image. THe following code snippet show an example of this.
 
 ``` java
@@ -12,7 +13,7 @@ WButton button = new WButton("Mark as OK");
 button.setImage("/image/tick.png");
 ```
 
-## Using the button's title attribute
+### Using the button's title attribute
 The HTML title attribute of the button may be used to provide the text equivalent and retain WCAG 2.0 compliance. This may be sub-optimal for some combinations of browser and assistive technology but is generally supported. The advantage of this method is that the text is exposed to mouse users on hover as well as to users reliant on certain AT. This is done using the `setToolTip` method.
 
 ``` java
@@ -21,7 +22,7 @@ button.setImage("/image/tick.png");
 button.setToolTip("Mark as OK");
 ```
 
-## Using "Accessible Text"
+### Using "Accessible Text"
 Using `setAccessibleText` the transformed button element will have an aria-label attribute. This is technically WCAG compliant but is not universally supported. This _may_ be better than using `setToolTip` for some use cases and support for aria-label is improving.
 
 ``` java
@@ -30,14 +31,44 @@ button.setImage("/image/tick.png");
 button.setAccessibleText("Mark as OK");
 ```
 
-## Using WImage description
-
+### Using WImage description
 The image on a [[WButton]] may be set using a [[WImage]] rather than a string reference to a resource. In this case the [[WImage]] should have a dscription which describes the purpose of the button rather than the appearance of the image. The only reason one would do this is to use a specific [[WImage]] (separately) in different contexts or have it instantiated in a separate class and then accessed by the WButton. The need to describe the WImage based on its final intent rather than based on its image content makes this potentially problematic.
 
 ``` java
 WButton button = new WButton();
 WImage buttonImage = new WImage("/image/tick.png", "Mark as OK");
 button.setImage(buttonImage.getImage());
+```
+
+### Using a theme icon
+From WComponents 1.2.0 [[WButton]] will be able to use theme icons. By default these are the icons from the [Font Awesome](http://fontawesome.io/icons/) icon library. This is a little more involved than using an image but has several benefits:
+* less traffic over the wire - no need to load an image;
+* icons will _always_ fit in yout button - no need to worry about dimensions;
+* icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
+* icons will be consistent with your theme.
+
+To add a font-awesome icon to a [[WButton]] one has to set HTML class attribute values. If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
+
+```java
+// A Wbutton with a Font Awesome question mark 'help' icon before the word "Help"
+WButton helpButton = new WButton("Help");
+// There is a new general-use class name "wc-icon"
+// The font awesome icon name is fa-question-circle
+helpButton.setHtmlClass("wc-icon fa-question-circle");
+
+// A WButton containing only an icon and no visible text.
+// \u200b is a zero-width space
+WButton iconHelpButton = new WButton("\u200b");
+// To have an accessible button we need to setToolTip or setAccessibleText
+iconHelpButton.setToolTip("help");
+// add the classes as above
+iconHelpButton.setHtmlClass("wc-icon fa-question-circle");
+
+// A WButton with the icon to the right of the text
+WButton helpButtonIconAfter = new WButton("Help");
+// There is a new general-use class name "wc-icon-after"
+// which puts an icon after the text of the button
+helpButtonIconAfter.setHtmlClass("wc-icon-after fa-question-circle");
 ```
 
 ## Opening a WPopup
