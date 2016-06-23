@@ -48,13 +48,13 @@ button.setImage(buttonImage.getImage());
 ```
 
 ## Buttons using a theme icon
-From WComponents 1.2.0 [[WButton]] will be able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome](http://fontawesome.io/icons/) icon library. This is a little more involved than using an image but has several benefits:
+From WComponents 1.2.0 [[WButton]] will be able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome](http://fontawesome.io/) icon library. This is a little more involved than using an image but has several benefits:
 * less traffic over the wire - no need to load an image;
 * icons will _always_ fit in yout button - no need to worry about dimensions;
 * icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
 * icons will be consistent with your theme.
 
-To add a font-awesome icon to a [[WButton]] one has to set HTML class attribute values. If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
+To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
 
 ```java
 // A Wbutton with a Font Awesome question mark 'help' icon before the word "Help"
