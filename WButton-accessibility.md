@@ -40,8 +40,8 @@ WImage buttonImage = new WImage("/image/tick.png", "Mark as OK");
 button.setImage(buttonImage.getImage());
 ```
 
-### Using a theme icon
-From WComponents 1.2.0 [[WButton]] will be able to use theme icons. By default these are the icons from the [Font Awesome](http://fontawesome.io/icons/) icon library. This is a little more involved than using an image but has several benefits:
+## Buttons using a theme icon
+From WComponents 1.2.0 [[WButton]] will be able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome](http://fontawesome.io/icons/) icon library. This is a little more involved than using an image but has several benefits:
 * less traffic over the wire - no need to load an image;
 * icons will _always_ fit in yout button - no need to worry about dimensions;
 * icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
