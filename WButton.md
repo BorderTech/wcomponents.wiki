@@ -103,7 +103,7 @@ A WButton may be hidden on page load. When hidden the WButton is not available t
 See [[toolTip|WComponents toolTip property]].
 
 ### The popup property
-This Boolean property will, if true, merely set a flag on the button to indicate that it will cause a pop up to open. This allows applications to open a [[WPopup]] on the next screen load without contravening WCAG 2.0 level A requirements.
+This Boolean property will, if true, merely set a flag on the button to indicate that it will cause a pop up to open. This allows applications to open a [[WPopup]] on the next screen load without contravening WCAG 2.0 level A requirements. For details about the use of this property see [[WBUtton accessibility]].
 
 ### The cancel property
 This is a Boolean property. If set true then the WButton will act as a cancel button and the user will receive an unsaved changes warning if:
