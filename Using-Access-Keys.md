@@ -54,7 +54,7 @@ When the [[WLabel]] is for a WComponent which outputs a complex form control the
 
 The following WComponents have an accessKey property which applies directly to the component without the intercession of a [[WLabel]]:
 
-* WButton
+* [[WButton]]
 * [[WCancelButton|WButton]]
 * [[WConfirmButton|WButton]]
 * [[WContentLink|WLink]]
