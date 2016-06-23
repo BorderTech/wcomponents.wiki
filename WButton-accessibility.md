@@ -41,7 +41,7 @@ button.setImage(buttonImage.getImage());
 ```
 
 ## Opening a WPopup
-If a control opens a new window or other pop-up mechanism (such as a [[WDialog]]) this must be made known to the user. This is done using the atribute `aria-haspopup` with the value `true`.
+If a control opens a new window or other pop-up mechanism (such as a [[WDialog]]) this must be made known to the user. This is done using the attribute `aria-haspopup` with the value `true`.
 
 If a [[WButton]]'s Action will open a [[WPopup]] on the next page load or within the content of an Ajax action then the existance of this pop-up is not apparent to the client code and therefore WButton **must** be flagged as opening a popup. This is done using `setPopupTrigger(true)`.
 
