@@ -1,4 +1,4 @@
-## Image buttons
+## Buttons showing only an image
 [[WButton]] may appear to contain _only_ an image. This is _usually_ done by adding an [[image|WImage]] to the [[WButton]] but not using `setImagePosition` to describe the positional relationship between the image and the text content.
 
 When this is done the WButton **must** still contain some "alternate" text: the text equivalent of the image which describes the purpose of the button.
