@@ -1,3 +1,10 @@
+This page discusses some methods which may be used to ensure a [[WButton]] is most likely accessible. It is not exhaustive but covers many of the most common issues
+
+## Contents
+* [Buttons showing only an image](#buttons-showing-only-an-image)
+* [Buttons using a theme icon](#buttons-using-a-theme-icon)
+* [Opening a WPopup](#opening-a-wpopup)
+
 ## Buttons showing only an image
 [[WButton]] may appear to contain _only_ an image. This is _usually_ done by adding an [[image|WImage]] to the [[WButton]] but not using `setImagePosition` to describe the positional relationship between the image and the text content.
 
