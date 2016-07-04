@@ -4,7 +4,7 @@ Many components, such as [[WCollapsible]] and [[WTable]], support different oper
 
 ``` java
 public static enum CollapsibleMode {
-   SERVER, LAZY, CLIENT, DYNAMIC, EAGER
+   LAZY, CLIENT, DYNAMIC, EAGER
 };
 
 public void setMode(final CollapsibleMode mode)
@@ -70,5 +70,5 @@ In this mode the content is fetched by the client via AJAX immediately after the
     * `DYNAMIC`, `LAZY` or `CLIENT` for row expansion;
     * `DYNAMIC` or `CLIENT` for pagination;
 * [[WTab]];
-* [[WPanel]], [[WFigure]] and [[WSection]] support `LAZY` and `EAGER, though `LAZY` is only useful if the component is initially hidden then shown using a [[WSubordinateControl]];
+* [[WPanel]], [[WFigure]] and [[WSection]] support `LAZY` and `EAGER`, though `LAZY` is only useful if the component is initially hidden then shown using a [[WSubordinateControl]];
 * [[WTree]] supports `DYNAMIC`, `LAZY` and `CLIENT` for expansion.
