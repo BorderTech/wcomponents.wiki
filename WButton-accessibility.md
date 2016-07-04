@@ -78,6 +78,10 @@ WButton helpButtonIconAfter = new WButton("Help");
 helpButtonIconAfter.setHtmlClass("wc-icon-after fa-question-circle");
 ```
 
+The screenshot below shows three buttons each with an icon.
+
+![Screen shot of buttons with icons on Firefox 47 OS X](img/WButton_icons.png)
+
 #### Note on using Font Awesome classes
 It may seem redundant to have class name `wc-icon` when [Font Awesome](http://fontawesome.io/) has its own mechanism using class name `fa`. Using `fa` on a [[WButton]] (or [[WLink]]) will apply the [Font Awesome](http://fontawesome.io/) font metrics to the whole button. This means that if your button contains visible text as well as the icon the text **will** be visually different from other button text. Using `wc-icon` overcomes this by applying the [Font Awesome](http://fontawesome.io/) styles only to the `before` pseudo-element of the button.
 
