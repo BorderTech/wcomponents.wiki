@@ -19,6 +19,7 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 	- [The required property](#the-required-property)
 	- [The min property](#the-min-property)
 	- [The max property](#the-max-property)
+	- [The htmlClass property](#the-htmlclass-property)
 - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
 - [Related components](#related-components)
 - [Alternative multi selection components](#alternative-multi-selection-components)

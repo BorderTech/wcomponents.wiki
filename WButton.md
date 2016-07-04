@@ -17,6 +17,7 @@ WButton is a component for making buttons. Buttons are useful but **must** be [[
 	- [The popup property](#the-popup-property)
 	- [The cancel property](#the-cancel-property)
 	- [The msg property](#the-msg-property)
+	- [The htmlClass property](#the-htmlclass-property)
 - [Access Keys](#access-keys)
 - [Related components](#related-components)
 - [Further information](#further-information)

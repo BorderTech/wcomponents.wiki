@@ -3,6 +3,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 ## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Creating a WCheckBox](#creating-a-wcheckbox)
 - [HTML output](#html-output)
 - [Labeling a WCheckBox](#labeling-a-wcheckbox)
@@ -18,6 +19,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 	- [The mandatory property](#the-mandatory-property)
 	- [The buttonId property](#the-buttonid-property)
 	- [Default focus](#default-focus)
+	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
