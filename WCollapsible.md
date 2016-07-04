@@ -37,7 +37,8 @@ The WCollapsible may also be created with a specified [[Mode|Ajax modes]].
 // container may be added to later.
 WContainer collapsibleContent = new WContainer();
 // lazy mode is useful if we expect the probability the collapsible will be opened is low.
-WCollapsible collapsible = new WCollapsible(collapsibleContent, "Further details", CollapsibleMode.LAZY);
+WCollapsible collapsible = new WCollapsible(collapsibleContent, "Further details",
+    CollapsibleMode.LAZY);
 ```
 
 If the view contains a [[CollapsibleGroup]] then the WCollapsible may be added to it during construction.
@@ -50,7 +51,8 @@ CollapsibleGroup group = new CollapsibleGroup();
 // container may be added to later.
 WContainer collapsibleContent = new WContainer();
 // lazy mode is useful if we expect the probability the collapsible will be opened is low.
-WCollapsible collapsible = new WCollapsible(collapsibleContent, "Further details", CollapsibleMode.LAZY, group);
+WCollapsible collapsible = new WCollapsible(collapsibleContent, "Further details",
+    CollapsibleMode.LAZY, group);
 ```
 
 ## Appearance
@@ -98,7 +100,9 @@ collapsible.setCollapsed(false);
 To determine the open state of a WCollapsible:
 ``` java
 // given a WCollapsible collapsible
-collapsible.isCollapsed() ? /* do something if not open */ : /* do something if  open */;
+collapsible.isCollapsed()
+    ? /* do something if not open */
+	: /* do something if open */;
 ```
 
 #### Screenshots
