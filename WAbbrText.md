@@ -1,6 +1,23 @@
 WAbbrText is a component used to create abbreviations and acronyms. WAbbrText should be used for _the first use of_ an abbreviation or acronym in any view where that abbreviation may not be familiar to users without expansion. It is optional for other instances of the same abbreviation in the same view or for common abbreviations.
 
-**NOTE:** It is common to use an [abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) to expand human-readable dates in an unambiguous format. This may harm the accessibility of your application and, therefore, is considered a poor practice; the use of WAbbrText for this purpose is discouraged.
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [HTML Output](#html-output)
+	- [Screen shot of a typical use](#screen-shot-of-a-typical-use)
+- [UI-related Properties](#ui-related-properties)
+	- [The toolTip property](#the-tooltip-property)
+- [Where WAbbrText may be used](#where-wabbrtext-may-be-used)
+- [Example](#example)
+- [Lists of abbreviations](#lists-of-abbreviations)
+- [Related Components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
+## Accessibility
+WAbbrText should _always_ have a description/expansion text. This is not _currently_ enforced in the Java API but this may change.
+
+It is common to use an [abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) to expand human-readable dates in an unambiguous format. This may harm the accessibility of your application and, therefore, is considered a poor practice; the use of WAbbrText for this purpose is discouraged.
 
 ## HTML Output
 WAbbrText outputs:

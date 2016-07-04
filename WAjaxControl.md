@@ -1,14 +1,17 @@
 WAjaxControl provides a mechanism to link a UI control to an asynchronous server request. WAjaxControl does not have a UI artefact itself, it is used to tell the UI that a particular component will trigger an AJAX action and which UI component(s) are the AJAX action's target(s).
 
 A WAjaxControl is associated with a single trigger component but may have one or more target components.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-## Contents
-* [Example](#example)
-* [AJAX Triggers](#trigger-components)
-* [Allowed targets](#target-components)
-* [Intrinsic Ajax controllers](#intrinsic-ajax-controllers)
-  * [[Ajax modes]]
-* [Setting focus](#setting-focus)
+- [Example](#example)
+- [Trigger components](#trigger-components)
+- [Target components](#target-components)
+- [Intrinsic Ajax controllers](#intrinsic-ajax-controllers)
+- [Setting focus](#setting-focus)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 
 ## Example
 

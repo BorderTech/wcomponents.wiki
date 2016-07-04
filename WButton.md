@@ -1,6 +1,6 @@
 WButton is a component for making buttons. Buttons are useful but **must** be [[accessible|WButton accessibility]].
 
-<!-- TOC depthFrom:1 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [WButton interactions](#wbutton-interactions)
 - [Accessibility](#accessibility)

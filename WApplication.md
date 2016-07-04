@@ -1,5 +1,15 @@
 WApplication is the fundamental WComponent of each application. All WComponents in an application are added to WApplication or a descendant of WApplication. WApplication is not able to be specified or manipulated directly. It does, however, have some properties which have an impact on interaction.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [HTML output](#html-output)
+- [UI-related Properties](#ui-related-properties)
+	- [The unsavedChanges property](#the-unsavedchanges-property)
+	- [The defaultFocusId property](#the-defaultfocusid-property)
+		- [Setting default focus](#setting-default-focus)
+		- [Specifying default focus](#specifying-default-focus)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 ## HTML output
 
 WApplication outputs a [HTML form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).

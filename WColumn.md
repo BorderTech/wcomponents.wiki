@@ -1,5 +1,17 @@
 WColumn is a required component of a [[WRow]]. Each WColumn holds content, the [[WRow]] holds the columns.
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Screenshot of a typical implementation](#screenshot-of-a-typical-implementation)
+- [HTML output](#html-output)
+- [UI-related Properties](#ui-related-properties)
+	- [The align property](#the-align-property)
+	- [The width property](#the-width-property)
+	- [The htmlClass property](#the-htmlclass-property)
+- [Diagram information](#diagram-information)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 ## Screenshot of a typical implementation
 ![Screen shot of WColumn](img/WRow.png)
 

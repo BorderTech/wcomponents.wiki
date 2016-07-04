@@ -1,5 +1,14 @@
 WCollapsibleToggle is a component which outputs a tool used to expand or collapse a group of [[WCollapsibles|WCollapsible]].
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Screenshot of a typical implementation](#screenshot-of-a-typical-implementation)
+- [HTML output](#html-output)
+- [Positioning WCollapsibleToggle](#positioning-wcollapsibletoggle)
+- [Using WCollapsibleToggle](#using-wcollapsibletoggle)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 ## Screenshot of a typical implementation
 ![Screen shot of WCollapsibleToggle](img/WCollapsibleToggle.png)
 

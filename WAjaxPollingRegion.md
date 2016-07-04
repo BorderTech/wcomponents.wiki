@@ -4,10 +4,18 @@ The purpose of this is to provide a quick-and-**dirty** implementation of a cont
 
 * continual update of live data; or
 * access to slow or unreliable web services without delaying the rest of the UI.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Accessibility](#accessibility)
+- [Example](#example)
+- [Problems with WAjaxPollingRegion](#problems-with-wajaxpollingregion)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 ## Accessibility
 
-Any polling or continually updating UI artefact must meet WCAG guidelines. [Conformance Requirement 5: Non-Interference](https://www.w3.org/TR/2008/REC-WCAG20-20081211/#cc5) is the general principle which **must always** be observed when planning, designing or implementing polling regions. In particular special note should be made of guidelines [2.2](https://www.w3.org/WAI/WCAG20/quickref/#time-limits) and [2.3](https://www.w3.org/WAI/WCAG20/quickref/#seizure). 
+Any polling or continually updating UI artefact must meet WCAG guidelines. [Conformance Requirement 5: Non-Interference](https://www.w3.org/TR/2008/REC-WCAG20-20081211/#cc5) is the general principle which **must always** be observed when planning, designing or implementing polling regions. In particular special note should be made of guidelines [2.2](https://www.w3.org/WAI/WCAG20/quickref/#time-limits) and [2.3](https://www.w3.org/WAI/WCAG20/quickref/#seizure).
 
 With respect to [2.3.1](https://www.w3.org/WAI/WCAG20/quickref/#seizure-does-not-violate), for example, the poll time should not be less than 334ms if the container's content between reloads is such that it exceeds the [general flash or red flash thresholds](https://www.w3.org/TR/UNDERSTANDING-WCAG20/seizure-does-not-violate.html#general-thresholddef).
 
@@ -50,7 +58,7 @@ For these reasons it may be more appropriate and better practice to construct cu
 * [[WAjaxControl]];
 * [[WPanel]].
 
-## Further information 
+## Further information
 
 * [[Ajax modes]];
 * [WCAG quick guide](https://www.w3.org/WAI/WCAG20/quickref/);

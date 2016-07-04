@@ -1,5 +1,18 @@
 WAudio is a component for creating audio output controls.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Accessibility](#accessibility)
+- [HTML output](#html-output)
+	- [Legacy support](#legacy-support)
+	- [Screen shot of a typical use](#screen-shot-of-a-typical-use)
+- [UI-related Properties](#ui-related-properties)
+	- [The autoplay property](#the-autoplay-property)
+	- [The loop property](#the-loop-property)
+	- [The toolTip property](#the-tooltip-property)
+- [Related Components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 ## Accessibility
 Every use of WAudio **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/). The WCAG quick references pertinent to WAudio can be found at
 [Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv), [Guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133#visual-audio-contrast-dis-audio) and [Guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio).

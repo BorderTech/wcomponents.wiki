@@ -1,5 +1,28 @@
 WCheckBox is a component used to make a checkbox form control. A CheckBox is a binary selection control which is able to be both selected and deselected by the user independent of any other control in the view.
 
+## Contents
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Creating a WCheckBox](#creating-a-wcheckbox)
+- [HTML output](#html-output)
+- [Labeling a WCheckBox](#labeling-a-wcheckbox)
+- [Grouping WCheckBoxes](#grouping-wcheckboxes)
+	- [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
+- [UI-related Properties](#ui-related-properties)
+	- [Note for Developers](#note-for-developers)
+	- [The selected property](#the-selected-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The readOnly property](#the-readonly-property)
+	- [The mandatory property](#the-mandatory-property)
+	- [The buttonId property](#the-buttonid-property)
+	- [Default focus](#default-focus)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## Creating a WCheckBox
 
 WCheckBox is a simple input control and is created by calling one of its constructors. A WCheckBox should normally be associated with a [[WLabel]]. This is usually done using [[WFieldLayout]]'s `.addField` methods.

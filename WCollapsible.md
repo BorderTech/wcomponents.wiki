@@ -1,5 +1,20 @@
 WCollapsible is a component for adding a section of content which is able to be collapsed down to a label.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [HTML output](#html-output)
+	- [Labelling element restrictions](#labelling-element-restrictions)
+- [Usability Issues with Collapsible Sections](#usability-issues-with-collapsible-sections)
+- [UI-related Properties](#ui-related-properties)
+	- [The open property](#the-open-property)
+	- [The hidden property](#the-hidden-property)
+	- [The HeadingLevel property](#the-headinglevel-property)
+	- [The mode property](#the-mode-property)
+- [Grouping WCollapsibles](#grouping-wcollapsibles)
+	- [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 ## HTML output
 WCollapsible outputs a [HTML details element](https://html.spec.whatwg.org/multipage/forms.html#the-details-element). The WCollapsible's labelling element outputs a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
 

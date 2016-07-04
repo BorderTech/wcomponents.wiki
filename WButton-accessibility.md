@@ -1,9 +1,20 @@
 This page discusses some methods which may be used to ensure a [[WButton]] is most likely accessible. It is not exhaustive but covers many of the most common issues
 
 ## Contents
-* [Buttons showing only an image](#buttons-showing-only-an-image)
-* [Buttons using a theme icon](#buttons-using-a-theme-icon)
-* [Opening a WPopup](#opening-a-wpopup)
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
+- [Buttons showing only an image](#buttons-showing-only-an-image)
+	- [Using hidden text](#using-hidden-text)
+	- [Using the button's title attribute](#using-the-buttons-title-attribute)
+	- [Using "Accessible Text"](#using-accessible-text)
+	- [Using WImage description](#using-wimage-description)
+- [Buttons using a theme icon](#buttons-using-a-theme-icon)
+	- [Note on using Font Awesome classes](#note-on-using-font-awesome-classes)
+- [Opening a WPopup](#opening-a-wpopup)
+- [See also](#see-also)
+
+<!-- /TOC -->
 
 ## Buttons showing only an image
 [[WButton]] may appear to contain _only_ an image. This is _usually_ done by adding an [[image|WImage]] to the [[WButton]] but not using `setImagePosition` to describe the positional relationship between the image and the text content.
@@ -82,7 +93,7 @@ The screenshot below shows three buttons each with an icon.
 
 ![Screen shot of buttons with icons on Firefox 47 OS X](img/WButton_icons.png)
 
-#### Note on using Font Awesome classes
+### Note on using Font Awesome classes
 It may seem redundant to have class name `wc-icon` when [Font Awesome](http://fontawesome.io/) has its own mechanism using class name `fa`. Using `fa` on a [[WButton]] (or [[WLink]]) will apply the [Font Awesome](http://fontawesome.io/) font metrics to the whole button. This means that if your button contains visible text as well as the icon the text **will** be visually different from other button text. Using `wc-icon` overcomes this by applying the [Font Awesome](http://fontawesome.io/) styles only to the `before` pseudo-element of the button.
 
 ## Opening a WPopup
