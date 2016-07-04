@@ -38,7 +38,7 @@ The following are the properties of WButton which are available for manipulation
 
 This property is used to alter the appearance of the button. It is an optional property which, if not set, assumes type of `BUTTON`. Available values for this property are:
 
-* `BUTTON`: (the default) the button will take on the appearance of a button as determined by the user agent. This should be used for almost all cases. A typical button of this type may look like: ![Screen shot of an WButton of Type BUTTON in Chrome 46 OS X](img/WButton1.png). Note, however, that ion order to present a more consistent appearance on OS X the wcomponents-default theme applies a set of CSS rules to buttons to make them inherit font metrics.
+* `BUTTON`: (the default) the button will take on the appearance of a button as determined by the user agent. This should be used for almost all cases. A typical button of this type may look like: ![Screen shot of an WButton of Type BUTTON in Firefox 47 OS X](img/WButton1.png). Note, however, that ion order to present a more consistent appearance on OS X the wcomponents-default theme applies a set of CSS rules to buttons to make them inherit font metrics.
 * `LINK`: the button will look like a link but still act as a button. These buttons are still buttons and you may create a usability issue by implementing this type. A typical button of this type may look like: ![Screen shot of an WButton of Type LINK in Chrome 46 OS X](img/WButton2.png).
 
 To implement this property one would use the method `setRenderAsLink(boolean isLink)`:
