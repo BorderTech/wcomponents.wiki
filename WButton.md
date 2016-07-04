@@ -1,5 +1,28 @@
 WButton is a component for making buttons. Buttons are useful but **must** be [[accessible|WButton accessibility]].
 
+<!-- TOC depthFrom:1 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [WButton interactions](#wbutton-interactions)
+- [Accessibility](#accessibility)
+- [HTML output](#html-output)
+	- [Screen shot of a typical use](#screen-shot-of-a-typical-use)
+- [UI-related Properties](#ui-related-properties)
+	- [The Type property](#the-type-property)
+	- [The imageUrl property](#the-imageurl-property)
+	- [The imagePosition property](#the-imageposition-property)
+	- [The validates property](#the-validates-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The popup property](#the-popup-property)
+	- [The cancel property](#the-cancel-property)
+	- [The msg property](#the-msg-property)
+- [Access Keys](#access-keys)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## WButton interactions
 
 A WButton will always POST the form without confirmation _unless_:
