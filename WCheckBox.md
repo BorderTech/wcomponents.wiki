@@ -152,6 +152,16 @@ A WCheckBox may be associated with a [[WButton]] in a way that if the user hits 
 ### Default focus
 A WCheckBox may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
 
+### The htmlClass property
+
+This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
+``` java
+WCheckBox cb = new WCheckBox();
+// to set class attribute values on the HTML output
+cb.setHtmlClass("myMagicClass anotherMagicClass");
+```
+
 ## Related components
 * [[WCheckBoxSelect]]
 * [[WRadioButton]]

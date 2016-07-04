@@ -138,6 +138,16 @@ This property may be used with the `msg` property to present customised warnings
 ### The msg property
 This property is set to create a custom confirmation message for the WButton. If set the user will have to confirm that they wish to undertake the action. If the cancel property is set true then this message will only appear if there are unsaved changes.
 
+### The htmlClass property
+
+This property allows one or more values to be added to the components fieldset element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
+``` java
+WButton imgButton = new WButton("Help");
+// to set class attribute values on the HTML output
+cbSelect.setHtmlClass("wc-icon-after fa-question-circle");
+```
+
 ## Access Keys
 A WButton may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 

@@ -139,7 +139,6 @@ cbSelect.setButtonColumns(3);
 ```
 ![WCheckBoxSelect with layout COLUMNS and columnCount 3](img/WCheckBoxSelect_columns.png)
 
-
 ### The frameless property
 
 This property is used to remove the default border and styling from the fieldset which holds the check boxes. This is commonly used if the WCheckBoxSelect is added to a [[WFieldLayout]].
@@ -147,6 +146,12 @@ This property is used to remove the default border and styling from the fieldset
 ![WCheckBoxSelect with frameless](img/WCheckBoxSelect_frameless.png)
 
 The frameless property is useful when the WCheckBoxSelect is rendered in a WFieldLayout as shown below where the second example has the frameless property set true.
+
+``` java
+WCheckBoxSelect cbSelect = new WCheckBoxSelect();
+// to set frameless
+cbSelect.setFrameless(true);
+```
 
 ![WCheckBoxSelect with a WLabel in a WFieldLayout](img/WCheckBoxSelect_fieldLayout_frame.png)
 ![Frameless WCheckBoxSelect with a WLabel in a WFieldLayout](img/WCheckBoxSelect_fieldLayout.png)
@@ -174,7 +179,6 @@ The readOnly property changes the output rendering of the WCheckBoxSelect so tha
 * A WCheckBoxSelect in the read only state with many selected options and column layout:
   ![WCheckBoxSelect in the read only state with many selected options and column layout](img/WCheckBoxSelect_readOnly_columns.png)
 
-
 A WCheckBoxSelect in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
 
 ### The toolTip property
@@ -198,6 +202,17 @@ Setting a min will not automatically make the component mandatory. The min is va
 This property is an integer and is used to set a maximum number of options which may be selected. Whilst undertaking selection the user may select more than max so long as no more than max is selected at the time of form submission. This allows a user to, for example, use a WSelectToggle to select all options then deselect those which are not required. This makes selection quicker if more than half of the available options are to be selected.
 
 If this property is set then an indication of the maximum number of allowed selections should be given to the user within the associated [[WLabel]].
+
+### The htmlClass property
+
+This property allows one or more values to be added to the component's fieldset element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
+``` java
+WCheckBoxSelect cbSelect = new WCheckBoxSelect();
+// to set class attribute values on the HTML output
+cbSelect.setHtmlClass("myMagicClass anotherMagicClass");
+```
+
 
 ## Compared with a group of WCheckBox components
 
