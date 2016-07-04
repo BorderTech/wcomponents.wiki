@@ -10,23 +10,7 @@ WHeading outputs non-phrasing content and must not be placed in WComponents whic
 
 ## The HeadingLevel
 
-The [[HeadingLevel]] is used to indicate the level of the heading within the section hierarchy. This is a required property and has no default. You must explicitly specify the HeadingLevel of all WHeadings used in an application.
-
-### Specifying the HeadingLevel
-
-Headings must be sequential within a piece of sectioning content. For example within any section a WHeading of [[HeadingLevel]].H3 (equivalent to h3) must be within the content scope of a WHeading of HeadingLevel.H2 (h2) and any WHeading subordinate to a WHeading of HeadingLevel.H2 (h2) must be a WHeading of [[HeadingLevel]].H3 (h3).
-
-The sections within a WComponents application are:
-
-* WApplication
-* WPanel of type ACTION;
-* WPanel of type CHROME;
-* WSection; and
-* WDialog.
-
-[[WPanel]] of type ACTION, [[WPanel]] of type CHROME, [[WSection]] and [[WDialog]] have a default default heading which is a H1 element and so the top level heading within the component's content should be WHeading of [[HeadingLevel]].H2.
-
-[[WApplication]] must contain a WHeading of [[HeadingLevel]].H1 which is **not** nested within another section. In effect this means that only a [[WPanel]] of `type` `HEADER` should ever contain a WHeading of [[HeadingLevel]].H1 since this is normally the first content container within a [[WApplication]].
+The [[HeadingLevel]] is used to indicate the level of the heading within the section hierarchy. This is a required property and has no default. You must explicitly specify the [[HeadingLevel]] of all WHeadings used in an application. For more information see [[specifying the HeadingLevel||HeadingLevel#specifying-the-headinglevel]].
 
 ## WComponents which are not headings
 
