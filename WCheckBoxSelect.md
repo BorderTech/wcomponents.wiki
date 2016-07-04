@@ -57,12 +57,12 @@ Other variations on the appearance are illustrated along withe the UI property w
 
 ## HTML output
 
-WCheckBoxSelect outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The check boxes are then placed inside this fieldset in lists. The arrangement of the check boxes within the fieldset is determined by the layout and layoutColumnCount properties.
+WCheckBoxSelect is a [[compound form controlWComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The check boxes are then placed inside this fieldset. The arrangement of the check boxes within the fieldset is determined by the layout and layoutColumnCount properties.
 
-If the readOnly property is set `true` then  the WCheckBoxSelect will output HTML dependent upon the number of selected options.
+If the readOnly property is set `true` then  the WCheckBoxSelect will output HTML dependent upon the number of selected options:
 
-* When the number of selected options is zero or one the WCheckBoxSelect will output a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) which (if exactly one option is selected) will contain the text equivalent of the selected option.
-* When the number of selected options is greater than one the WCheckBoxSelect will output a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) containing one or more  [unordered lists](https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element) of the selected options. In this case WCheckBoxSelect outputs non-phrasing content.
+* when the number of selected options is zero or one the WCheckBoxSelect will output a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) which (if exactly one option is selected) will contain the text equivalent of the selected option;
+* when the number of selected options is greater than one the WCheckBoxSelect will output a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) containing one or more  [unordered lists](https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element) of the selected options and in this case WCheckBoxSelect outputs non-phrasing content.
 
 Unlike [[WCheckBox]] no graphic marker is used to indicate the selected state of the read-only options. This is because only the selected option(s) are output and the label for each check box is inextricably linked with the check box.
 

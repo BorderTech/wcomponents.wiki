@@ -26,15 +26,15 @@ The sections within a WComponents application are:
 
 [[WPanel]] of type ACTION, [[WPanel]] of type CHROME, [[WSection]] and [[WDialog]] have a default default heading which is a H1 element and so the top level heading within the component's content should be WHeading of [[HeadingLevel]].H2.
 
-[[WApplication]] must contain a WHeading of HeadingLevel.H1 which is **not** nested within another section. In effect this means that only a WPanel of `type` `HEADER` should ever contain a WHeading of tHeadingLevel.H1 since this is normally the first content container within a [[WApplication]].
+[[WApplication]] must contain a WHeading of [[HeadingLevel]].H1 which is **not** nested within another section. In effect this means that only a [[WPanel]] of `type` `HEADER` should ever contain a WHeading of [[HeadingLevel]].H1 since this is normally the first content container within a [[WApplication]].
 
 ## WComponents which are not headings
 
 Some WComponents contain labeling elements which may appear similar to headings. No WComponent outputs a h2...h6 element other than WHeading. Only those components which output a default heading output a H1 element. The components which are most commonly confused with WHeadings are:
 
-* the summary element of a [[WCollapsible]];
+* the summary element of a [[WCollapsible]] (unless the headingLevel property s set);
 * the legend of a [[WFieldSet]]; and
-* a [[WLabel]] associated with a WComponent which outputs a compound form control.
+* a [[WLabel]] associated with a WComponent which outputs a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 
 ## Margins
 

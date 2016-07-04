@@ -126,7 +126,7 @@ It is advised that a fieldset ought to consist of at least two form controls whi
 ### When not to use a WFieldSet
 
 * If you group all of your components and you end up with a single fieldset then you probably do not need to use one.
-* If you have a single fieldset and the fieldset forms the only content of a WSection, WPanel of Type CHROME, WPanel of Type ACTION or a section of content headed by a WHeading then you probably do not need the WFieldSet.
+* If you have a single fieldset and the fieldset forms the only content of a [[WSection]], [[WPanel]] of Type `CHROME`, [[WPanel]] of Type `ACTION` or a block of content headed by a [[WHeading]] then you probably do not need the WFieldSet.
 * Do not use a WFieldSet as a wrapper if the fieldset content would consist of exactly one [[WComponent which outputs a complex form control|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 * Do not use a WFieldSet as a container for controls which are not form controls or are form controls in a read-only state.
 
