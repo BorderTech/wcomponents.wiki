@@ -1,6 +1,6 @@
 WAjaxPollingRegion is a utility class which provides a [[WPanel]] containing a [[WAjaxControl]]. The [[WAjaxControl]] targets its containing panel and has a delay set as part of constructing the WAjaxPollingRegion.
 
-The purpose of this is to provide a quick-and-dirty implementation of a container component which can continually poll the application every `n` milliseconds until it is disabled. This allows, for example:
+The purpose of this is to provide a quick-and-**dirty** implementation of a container component which can continually poll the application every `n` milliseconds until it is disabled. This allows, for example:
 
 * continual update of live data; or
 * access to slow or unreliable web services without delaying the rest of the UI.
