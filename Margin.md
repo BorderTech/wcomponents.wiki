@@ -19,6 +19,8 @@ For this reason it may be more appropriate to specify common inter-block margins
 * [[Adding custom CSS]]; and
 * [[Creating a theme]].
 
+This issue will be alleviated to a degree in WCompoennts 1.2.0.
+
 ## Components which are marginable
 
 * [[WCollapsible]]

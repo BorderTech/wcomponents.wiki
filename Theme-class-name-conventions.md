@@ -1,20 +1,27 @@
 ## tl;dr
 This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here should you ever want to build [[application-level CSS|Adding custom CSS]] (not recommended) and can't be bothered with attribute selectors.
 
+**NOTE:** This will be modified significantly in WComponents 1.2.0 and all class names will be rationalised. This update _should_ then allow for future expansion without further significant changes.
+
+
 ## Contents
-* [Default class names](#default-class-names)
-  * [UI components](#ui-components)
-     * [Classes based on properties](#classes-based-on-properties)
-  * [Sub-components](#sub-components)
-  * [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
-    * [Common classes](#common-classes)
-    * [Utility classes](#utility-classes)
-      * [Included libraries](#included-libraries)
-    * [Other class values](#other-classes)
-* [Use in CSS](#use-in-css)
-* [Use in JavaScript](#use-in-javascript)
-* [Related topics](#related-topics)
-* [Notes](#notes)
+<!-- TOC depthFrom:1 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+- [Default class names](#default-class-names)
+	- [UI components](#ui-components)
+		- [Classes based on properties](#classes-based-on-properties)
+			- [Example using properties](#example-using-properties)
+	- [Sub-components](#sub-components)
+	- [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
+		- [Common classes](#common-classes)
+		- [Utility classes](#utility-classes)
+			- [Included libraries](#included-libraries)
+		- [Other classes](#other-classes)
+- [Use in CSS](#use-in-css)
+- [Use in JavaScript](#use-in-javascript)
+- [Related topics](#related-topics)
+- [Notes](#notes)
+
+<!-- /TOC -->
 
 # Default class names
 **New in WComponents 1.1.0**

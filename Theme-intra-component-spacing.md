@@ -2,6 +2,8 @@ Many WComponents create structures which create many HTML elements. Others are l
 
 In both of these cases there are rules for separating HTML elements or content components within the structure.
 
+**NOTE:** This will be updated to include [[Margin]] in WComponents 1.2.0
+
 ## Spacing in the Java API
 Some components allow the space between content components to be specified within the application. This is normally done using properties `hgap` (for horizontal spacing) and `vgap` (for vertical spacing).
 
@@ -23,8 +25,9 @@ The `hgap`/`vgap` is be applied as follows:
 2. An arbitrary but coherent theme-determined value of `hgap` is deemed to mean:
   * a small value (default  <= 4 being approx. 0.25rem) is a small gap;
   * a medium value (default <= 8 being approx. 0.5rem) is a medium gap; and
-  * a large value  (default > 8) is a large gap.
-3. Each of the three gap types is indicated as a class name on the parent element of the items to be spaced. In a [[ColumnLayout|WPanel ColumnLayout]], for example, `vgap` class names are applied to the ColumnLayout root as these apply to the rows in the layout whereas the hgap class is applied to the rows in the [[ColumnLayout|WPanel ColumnLayout]] as the `hgap` applies to the columns. This allows nested layouts without CSS selector cascade issues.
+  * a large value  (default <= 16) is a large gap.
+  * a very large value (default > 16) is an extra-large gap.
+3. Each of the gap types is indicated as a class name on the parent element of the items to be spaced. In a [[ColumnLayout|WPanel ColumnLayout]], for example, `vgap` class names are applied to the ColumnLayout root as these apply to the rows in the layout whereas the hgap class is applied to the rows in the [[ColumnLayout|WPanel ColumnLayout]] as the `hgap` applies to the columns. This allows nested layouts without CSS selector cascade issues.
 4. The CSS then uses these class names to set a coherent and consistent gap based on the applied design standards.
 
 The class attribute values for `hgap` are (from small to large):
@@ -32,12 +35,14 @@ The class attribute values for `hgap` are (from small to large):
 * `wc_hgap_sm`
 * `wc_hgap_med`
 * `wc_hgap_lg`
+* `wc_hgap_xl`
 
 The class attribute values for `vgap` are (from small to large):
 
 * `wc_vgap_sm`
 * `wc_vgap_med`
 * `wc_vgap_lg`
+* `wc_vgap_xl`
 
 ## Spacing in a WComponents theme
 Some compound components which are not containers (for example [[WCheckBoxSelect]]) have spacing between components. This is an instrinsic part of the theme and should be created to meet the design standards for the applications being built using that theme. A typical example of this is the space between [[WField]]s within a [[WFieldLayout]]. It is **strongly recommended** that individual consuming applications **do not** change these spaces: they are there for a reason.
