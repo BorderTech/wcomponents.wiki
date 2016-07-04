@@ -1,7 +1,7 @@
 ## Some start pages
 
-* [Maven Site / API Documentation](http://bordertech.github.io/wcomponents/)
-* [[Contributing]] to WComponents
-* [[Branches]] (don't pull to Master)
+* [API Documentation](http://bordertech.github.io/wcomponents/)
+* [[Contributing]]
+* [[Branches]]
 * [[Technical overview]]
 * [[List of WComponents]]
