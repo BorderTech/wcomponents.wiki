@@ -1,21 +1,20 @@
 ## tl;dr
 This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here should you ever want to build [[application-level CSS|Adding custom CSS]] (not recommended) and can't be bothered with attribute selectors.
 
-**NOTE:** This will be modified significantly in WComponents 1.2.0 and all class names will be rationalised. This update _should_ then allow for future expansion without further significant changes.
-
+**NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
 
 ## Contents
-<!-- TOC depthFrom:1 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
 - [Default class names](#default-class-names)
 	- [UI components](#ui-components)
-		- [Classes based on properties](#classes-based-on-properties)
-			- [Example using properties](#example-using-properties)
+	- [Classes based on properties](#classes-based-on-properties)
 	- [Sub-components](#sub-components)
-	- [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
-		- [Common classes](#common-classes)
-		- [Utility classes](#utility-classes)
-			- [Included libraries](#included-libraries)
-		- [Other classes](#other-classes)
+- [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
+	- [Common classes](#common-classes)
+	- [Utility classes](#utility-classes)
+	- [Included libraries](#included-libraries)
+	- [Other classes](#other-classes)
 - [Use in CSS](#use-in-css)
 - [Use in JavaScript](#use-in-javascript)
 - [Related topics](#related-topics)
@@ -23,109 +22,107 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 
 <!-- /TOC -->
 
-# Default class names
-**New in WComponents 1.1.0**
-
+## Default class names
 This is a map of WComponents to html class attribute values where a particular component is _expected_ to have the class attribute on its _outermost_ element **and** that attribute will include the associated class name. Unless otherwise indicated **none** of this applies to version 1.0.4 or before.
 
-## UI components
+### UI components
 Most UI components have an XML schema which defines the output element for that component. The transformed HTML outer element will then contain a class attribute which will contain the value as indicated in the table below. **NOTE** that this is _recommended_ but may be over-ridden and changed completely in any given theme as the WComponents core maintainers are _not_ able (or willing) to prevent XSLT or renderer overrides.
 
-| WComponent                     | Class value          |v1.0.4- class value|
-|--------------------------------|----------------------|-------------------|
-|[[WAbbrText]]                   |`wc-abbr`             |`abbr`             |
-|[[WApplication]]                |`wc-application `     |n/a                |
-|[[WAudio]]                      |`wc-audio`            |n/a                |
-|[[WButton]]                     |`wc-button`           |`button`           |
-|[[WCheckBox]]                   |`wc-checkbox`         |`checkBox`         |
-|[[WCheckBoxSelect]]             |`wc-checkboxselect`   |`checkBoxSelect`   |
-|[[WCollapsible]]                |`wc-collapsible`      |`collapsible`      |
-|[[WCollapsibleToggle]]          |`wc-collapsibletoggle`|`expandCollapseAll`|
-|[[WColumn]]                     |`wc-column`           |`column`           |
-|[[WDateField]]                  |`wc-datefield`        |`dateField`        |
-|[[WDecoratedLabel]]             |`wc-decoratedlabel`   |`decoratedLabel`   |
-|[[WDefinitionList]]             |`wc-definitionlist`   |`definitionList`   |
-|[[WDialog]]                     |`wc-dialog`           |n/a                |
-|[[WDropdown]]                   |`wc-dropdown`         |`dropdown`         |
-|[[WEmailField]]                 |`wc-emailfield`       |`emailField`       |
-|[[WField]]                      |`wc-field`            |`field`            |
-|[[WFieldLayout]]                |`wc-fieldlayout`      |`fieldLayout`      |
-|[[WFigure]]                     |`wc-figure`           |`figure`           |
-|[[WFileWidget]]                 |`wc-fileupload`       |`fileUpload`       |
-|[[WHeading]]                    |`wc-heading`          |`heading`          |
-|[[WHorizontalRule]]             | n/a use hr element   |n/a                |
-|[[WImage]]                      |`wc-image`            |`image`            |
-|[[WLabel]]                      |`wc-label`            |n/a - `label` only reliably applied to faux-labels|
-|[[WLink]]                       |`wc-link`             |n/a                |
-|[[WMenu]]                       |`wc-menu`             |`menu`             |
-|[[WMenuItem]]                   |`wc-menuitem`         |`menuItem`         |
-|[[WMessageBox]]                 |`wc-messagebox`       |`messageBox`       |
-|[[WMultiDropdown]]              |`wc-multidropdown`    |n/a                |
-|[[WMultiFileWidget|WFileWidget]]|`wc-fileupload`       |`fileUpload`       |
-|[[WMultiSelect| WSingleSelect]] |`wc-listbox`          |`listBox`          |
-|[[WMultiSelectPair]]            |`wc-multiselectpair`  |`multiSelectPair`  |
-|[[WMultiTextField]]             |`wc-multitextfield`   |n/a                |
-|[[WNumberField]]                |`wc-numberfield`      |`numberField`      |
-|[[WPanel]]                      |`wc-panel`            |`panel`            |
-|[[WPartialDateField]]           |`wc-datefield`        |`dateField`        |
-|[[WPasswordField]]              |`wc-passwordfield`    |`passwordField`    |
-|[[WPhoneNumberField]]           |`wc-phonenumberfield` |`phoneNumberField` |
-|[[WPrintButton]]                |`wc-printbutton`      |`printButton`      |
-|[[WProgressBar]]                |`wc-progressbar`      |n/a                |
-|[[WRadioButton]]                |`wc-radiobutton`      |n/a                |
-|[[WRadioButtonSelect]]          |`wc-radiobuttonselect`|`radioButtonSelect`|
-|[[WRow]]                        |`wc-row`              |`row`              |
-|[[WSection]]                    |`wc-section`          |`section`          |
-|[[WSelectToggle]]               |`wc-selecttoggle`     |`selectToggle`     |
-|[[WSeparator]]                  |`wc-separator`        |n/a                |
-|[[WShuffler]]                   |`wc-shuffler`         |`shuffler`         |
-|[[WSingleSelect]]               |`wc-listbox`          |`listBox`          |
-|[[WSkipLinks]]                  |`wc-skiplinks`        |`skipLinks`        |
-|[[WStyledText]]                 |`wc-text`             |n/a                |
-|[[WSubMenu]]                    |`wc-submenu`          |`submenu`          |
-|[[WTab]]                        |`wc-tab`              |`tab`              |
-|[[WTable]]                      |`wc-table`            |`table`            |
-|[[WTabSet]]                     |`wc-tabset`           |`tabset`           |
-|[[WTextArea]]                   |`wc-textarea`         |`textArea`         |
-|[[WTextField]]                  |`wc-textfield`        |`textField`        |
-|[[WValidationErrors]]           |`wc-validationerrors` |n/a                |
-|[[WVideo]]                      |`wc-video`            |n/a                |
+| WComponent                     | Class value          |
+|--------------------------------|----------------------|
+|[[WAbbrText]]                   |`wc-abbr`             |
+|[[WApplication]]                |`wc-application `     |
+|[[WAudio]]                      |`wc-audio`            |
+|[[WButton]]                     |`wc-button`           |
+|[[WCheckBox]]                   |`wc-checkbox`         |
+|[[WCheckBoxSelect]]             |`wc-checkboxselect`   |
+|[[WCollapsible]]                |`wc-collapsible`      |
+|[[WCollapsibleToggle]]          |`wc-collapsibletoggle`|
+|[[WColumn]]                     |`wc-column`           |
+|[[WDateField]]                  |`wc-datefield`        |
+|[[WDecoratedLabel]]             |`wc-decoratedlabel`   |
+|[[WDefinitionList]]             |`wc-definitionlist`   |
+|[[WDialog]]                     |`wc-dialog`           |
+|[[WDropdown]]                   |`wc-dropdown`         |
+|[[WEmailField]]                 |`wc-emailfield`       |
+|[[WField]]                      |`wc-field`            |
+|[[WFieldLayout]]                |`wc-fieldlayout`      |
+|[[WFigure]]                     |`wc-figure`           |
+|[[WFileWidget]]                 |`wc-fileupload`       |
+|[[WHeading]]                    |`wc-heading`          |
+|[[WHorizontalRule]]             | n/a use hr element   |
+|[[WImage]]                      |`wc-image`            |
+|[[WLabel]]                      |`wc-label`            |
+|[[WLink]]                       |`wc-link`             |
+|[[WMenu]]                       |`wc-menu`             |
+|[[WMenuItem]]                   |`wc-menuitem`         |
+|[[WMessageBox]]                 |`wc-messagebox`       |
+|[[WMultiDropdown]]              |`wc-multidropdown`    |
+|[[WMultiFileWidget|WFileWidget]]|`wc-fileupload`       |
+|[[WMultiSelect| WSingleSelect]] |`wc-listbox`          |
+|[[WMultiSelectPair]]            |`wc-multiselectpair`  |
+|[[WMultiTextField]]             |`wc-multitextfield`   |
+|[[WNumberField]]                |`wc-numberfield`      |
+|[[WPanel]]                      |`wc-panel`            |
+|[[WPartialDateField]]           |`wc-datefield`        |
+|[[WPasswordField]]              |`wc-passwordfield`    |
+|[[WPhoneNumberField]]           |`wc-phonenumberfield` |
+|[[WPrintButton]]                |`wc-printbutton`      |
+|[[WProgressBar]]                |`wc-progressbar`      |
+|[[WRadioButton]]                |`wc-radiobutton`      |
+|[[WRadioButtonSelect]]          |`wc-radiobuttonselect`|
+|[[WRow]]                        |`wc-row`              |
+|[[WSection]]                    |`wc-section`          |
+|[[WSelectToggle]]               |`wc-selecttoggle`     |
+|[[WSeparator]]                  |`wc-separator`        |
+|[[WShuffler]]                   |`wc-shuffler`         |
+|[[WSingleSelect]]               |`wc-listbox`          |
+|[[WSkipLinks]]                  |`wc-skiplinks`        |
+|[[WStyledText]]                 |`wc-text`             |
+|[[WSubMenu]]                    |`wc-submenu`          |
+|[[WTab]]                        |`wc-tab`              |
+|[[WTable]]                      |`wc-table`            |
+|[[WTabSet]]                     |`wc-tabset`           |
+|[[WTextArea]]                   |`wc-textarea`         |
+|[[WTextField]]                  |`wc-textfield`        |
+|[[WValidationErrors]]           |`wc-validationerrors` |
+|[[WVideo]]                      |`wc-video`            |
 
 ### Classes based on properties
-Some UI components have an value in the HTML class attribute of the outer element based on the value of a component property. This is in _addition_ to the class value based on the component as outlined above. The possible values values of this class are provided by the XML schema for the component. The property will have a token restriction in the schema and each enumeration value of that restriction will be a possible value. These values may be prefixed and eventually all will be prefixed to prevent ambiguity or overflow with other libraries.
+Some UI components have an value in the HTML class attribute of the outer element based on the value of a component property. This is in _addition_ to the class value based on the component as outlined above. The possible values values of this class are provided by the XML schema for the component. The property will have a token restriction in the schema and each enumeration value of that restriction will be a possible value. These values are prefixed.
 
 If the schema property has a default value then that value is _not_ guaranteed to form part of the class attribute's value as it may not appear in the XML.
 
 Note that in the table below the Java property is a private member of the WComponent's class unless prefixed by the type; for example `renderAsLink` is private on [[WButton]] but `WPanel.Type` is public on [[WPanel]].
 
-|WComponent / sub-component |property                      |schema attribute|Prefix|Exceptions|
-|---------------------------|------------------------------|----------------|------|----------|
-|[[WButton]]                |`renderAsLink`                |`@type`         |`wc_btn_`|if `false` `@type` not set <a href="#user-content-n1" name="a1"><sup>1</sup></a> |
-|[[WCheckBoxSelect]]        |`WCheckBoxSelect.Layout`      |`@layout`       | |none      |
-|[[WColumn]]                |`WColumn.Alignment`           |`@align`        | |`WColumn.Alignment.LEFT` <a href="#user-content-n2" name="a2"><sup>2</sup></a> |
-|[[WDefinitionList]]        |`WDefinitionList.Type`        |`@type`         | |`WDefinitionList.Type.NORMAL` |
-|[[WFieldLayout]]           |`layoutType`                  |`@layout`       |`wc_fl_`|none      |
-|[[WLink]]                  |`renderAsButton`              |`@type`         | |if `false` `@type` not set <a href="#user-content-n3" name="a3"><sup>3</sup></a> |
-|[[WList|WPanel ListLayout]]|`WList.Alignment`             |`@align`        | |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
-|[[WList|WPanel ListLayout]]|`WList.Type`                  |`@type`         |`wc_ll_`| none     |
-|[[WList|WPanel ListLayout]]|`WList.Separator`             |`@separator`    |`wc_ll_`|`WList.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
-|[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc_mn_` |none      |
-|[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>| |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
-|[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        | |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
-|[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wc_ll_`|none      |
-|[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc_ll_`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
-|[[WMessageBox]]            |`WMessageBox.Type`            |`@type`         | |none      |
-|[[WPanel]]                 |`WPanel.Type`                 |`@type`         |`wc_pnl_` |`WPanel.Type.PLAIN` |
-|[[WProgressBar]]           |`WProgressBar.ProgressBarType`|`@type`         | |`WProgressBar.ProgressBarType.NORMAL` |
-|[[WRadioButtonSelect]]     |`WRadioButtonSelect.Layout`   |`@layout`       | |none      |
-|[[WStyledText]]            |`WStyledText.Type`            |`@type`         | | `WStyledText.Type.PLAIN` |
-|[[WTable]]                 |`WTable.Type`                 |`@type`         | | `WTable.Type.TABLE` |
-|[[WTabSet]]                |`WTabSet.TabSetType`          |`@type`         |`wc_` | none      |
+|WComponent / sub-component |property                      |schema attribute|Prefix           |Exceptions|
+|---------------------------|------------------------------|----------------|-----------------|----------|
+|[[WButton]]                |`renderAsLink`                |`@type`         |`wc-button-type-`|if `false` `@type` not set <a href="#user-content-n1" name="a1"><sup>1</sup></a> |
+|[[WCheckBoxSelect]]        |`WCheckBoxSelect.Layout`      |`@layout`       |`wc-layout-`     |none      |
+|[[WColumn]]                |`WColumn.Alignment`           |`@align`        |`wc-align-`      |none      |
+|[[WDefinitionList]]        |`WDefinitionList.Type`        |`@type`         |`wc-definitionlist-type-`|`WDefinitionList.Type.NORMAL` |
+|[[WFieldLayout]]           |`layoutType`                  |`@layout`       |`wc-layout-`     |none      |
+|[[WLink]]                  |`renderAsButton`              |`@type`         |`wc-link-type-`  |if `false` `@type` not set <a href="#user-content-n3" name="a3"><sup>3</sup></a> |
+|[[WList|WPanel ListLayout]]|`WList.Alignment`             |`@align`        |`wc-align-`      |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
+|[[WList|WPanel ListLayout]]|`WList.Type`                  |`@type`         |`wc-listlayout-type-`| none     |
+|[[WList|WPanel ListLayout]]|`WList.Separator`             |`@separator`    |`wc-listlayout-separator-`|`WList.Separator.NONE` @separator not set but has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
+|[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc-menu-type`  |none      |
+|[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>|`wc-align-`      |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
+|[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        |`wc-align-`      |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
+|[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wwc-listlayout-type-`|none      |
+|[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc-listlayout-separator-`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
+|[[WMessageBox]]            |`WMessageBox.Type`            |`@type`         |`wc-messagebox-type-`|none      |
+|[[WPanel]]                 |`WPanel.Type`                 |`@type`         |`wc-panel-type-` |`WPanel.Type.PLAIN` |
+|[[WProgressBar]]           |`WProgressBar.ProgressBarType`|`@type`         |`wc-progressbar-type-`|`WProgressBar.ProgressBarType.NORMAL` |
+|[[WRadioButtonSelect]]     |`WRadioButtonSelect.Layout`   |`@layout`       |`wc-layout-`     |none      |
+|[[WStyledText]]            |`WStyledText.Type`            |`@type`         |`wc-text-type-`  |none      |
+|[[WTable]]                 |`WTable.Type`                 |`@type`         |`wc-table-type-` |`WTable.Type.TABLE` |
+|[[WTabSet]]                |`WTabSet.TabSetType`          |`@type`         |`wc-tabset-type` |none      |
 
 #### Example using properties
-An example of this is [[WPanel]] which has a `Type` property. If the `Type` is set to `WPanel.Type.CHROME` then the [[WPanel]]'s outer element will have a class attribute which contains _at least_ `wc-panel wc_pnl_chrome`; if, however, the `Type` is `WPanel.Type.PLAIN` the schema does not provide a token for that type and the panel's class attribute will be at least `wc-panel`.
+An example of this is [[WPanel]] which has a `Type` property. If the `Type` is set to `WPanel.Type.CHROME` then the [[WPanel]]'s outer element will have a class attribute which contains _at least_ `wc-panel wc-panel-type-chrome`; if, however, the `Type` is `WPanel.Type.PLAIN` the schema does not provide a token for that type and the panel's class attribute will be at least `wc-panel`.
 
-## Sub-components
+### Sub-components
 These are parts of a WComponent UI component which are not directly addressable in the Java API but which have a consistent output in the Java renderers. This includes such constructs as the layouts of [[WPanel]] (such as [[FlowLayout|WPanel FlowLayout]]).
 
 | Sub-component                                 | Class value     |
@@ -140,10 +137,39 @@ These are parts of a WComponent UI component which are not directly addressable 
 |[[WPanel FlowLayout]]                          |`wc-flowlayout`  |
 |[[WPanel GridLayout]]                          |`wc-gridlayout`  |
 |[[WPanel ListLayout]]                          |`wc-listlayout`  |
-|Wrapper for components added to [[WPanel ColumnLayout]], [[WPanel FlowLayout]] and [[WPanel GridLayout]]|`wc-cell`        |
+|Wrapper for components added to [[WPanel ColumnLayout]], [[WPanel FlowLayout]] and [[WPanel GridLayout]]|`wc-cell`|
+
+#### Margins
+If a [[Margin]] is applied to a WComponent it is exposed as a class value with the prefix as listed in the table below and a suffix determined by the margin size.
+
+|Margin type |class prefix    |
+|------------|----------------|
+|`all`       |`wc-margin-all-`|
+|`north`     |`wc-margin-n-`  |
+|`east`      |`wc-margin-e-`  |
+|`south`     |`wc-margin-s-`  |
+|`west`      |`wc-margin-w-`  |
+
+The suffix is one of four values where an integer value for margin is converted to a class in order to enforce UI consistency and design standards. This uses the same size determination as `vgap` and `hgap` as outlined in [[Theme intra component spacing]].
+
+* `sm` for a small margin;
+* `med` for a medium margin;
+* `lg` for a large margin; and
+* `xl` for a very large margin.
+
+The actual cut-off points and sizes of these margins are theme dependent. In the default theme the cut offs are as shown in the table below remembering that a margin of zero pixels is no margin.
+
+|suffix|[[Margin]] int|margin size applied|
+|------|--------------|-------------------|
+|`sm`  | <= 4         | 0.25rem           |
+|`med` | <= 8         | 0.5rem            |
+|`lg`  | <= 16        | 1rem              |
+|`xl`  | > 16         | 1.5rem            |
 
 ## Class names not based on the XML schema
-There are class values which are not based on element or attribute names from the XML schema. These values are generally not reliable as they do not derive from a part of the WComponents public API. It is intended that in the wcomponent-default theme, which forms the core for the transformed HTML for all other themes, these values will _always_ be prefixed `wc_` to differentiate them from the schema element based class values which are prefixed `wc-`.
+There are class values which are not based on element or attribute names from the XML schema. These class values will be prefixed with either `wc_` or `wc-`.
+
+When prefixed `wc_` these should be considered the equivalent of private members and are generally not reliable as they do not derive from a part of the WComponents public API. It is intended to form a "public" CSS API by exposing utility classes prefixed `wc-` which will not change after WComponents 1.2 **unless the major version increments** in which case any changes will form part of the API changes in the CHANGELOG.
 
 ### Common classes
 A very small number of class values are applied in certain contexts where there is a known XML element with a particular name-based class value and other HTML artefacts which are not necessarily part of the XML input stream, and which in all cases have a different element name, but which do the same job. It _should be reasonably safe_ to use these classes in your selectors but their **support is not fixed** in stone.
@@ -154,19 +180,17 @@ A very small number of class values are applied in certain contexts where there 
 | Columns            |[[WColumn]]     | each 'column' in the components listed above. |`wc-column` |
 
 ### Utility classes
-There are a small number of semi-private class values which are used to style similar artefacts. These differ from the above set as they do not get the class value based on a root element. It is _probably_ OK to use these classes for application-level styling.
+The following lists the first cut of the "public" CSS API. These classes are expected to remain constant. Any of the classes used in [[HtmlClassUtil]] can be relied upon to remain constant. Refer to [[HtmlClassUtil]] for information regarding the utility class values it exposes.
 
 |Types of component                     |HTML class attribute value|
 |---------------------------------------|--------------------------|
-|Lists with no bullet                   |`wc_list_nb`              |
-|Buttons without a button appearance    |`wc_btn_nada`             |
-|Buttons which have an iconic appearance|`wc_btn_icon`             |
-|Buttons with a link appearance<a href="#user-content-n1"><sup>1</sup></a><a href="#user-content-n3"><sup>3</sup></a>|`wc_btn_link`|
-|Controls which display an "invitation" |`wc_invite`               |
+|Buttons without a button appearance    |`wc-nobutton`             |
+|Buttons with a link appearance<a href="#user-content-n1"><sup>1</sup></a><a href="#user-content-n3"><sup>3</sup></a>|`wc-linkbutton`|
+|Controls which display an "invitation" |`wc-invite`               |
 |Containers/layouts with `vgap`         |see [[Theme intra component spacing]]|
 |Containers/layouts with `hgap`         |see [[Theme intra component spacing]]|
 
-#### Included libraries
+### Included libraries
 WComponents version 1.1.0 and later will ship with [Font Awesome](http://fontawesome.io) compatibility. Therefore all classes exposed by [Font Awesome](http://fontawesome.io) may be used. We recommend using [[WStyledText]] with `setHtmlClass("fa fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
 
 We will add any other libraries here as support is added. Of course one can add any other library using [[WApplication]]`.setCssUrl(String url)`. So to use a CDN version of [Unsemantic](http://unsemantic.com) grid system (for example) one could:
@@ -179,18 +203,9 @@ application.addCssUrl("https://cdnjs.cloudflare.com/ajax/libs/unsemantic/1.0.3/u
 Then use a [[WTemplate]] to set up your screen architecture and plonk WComponents' accessible UI controls into that layout.
 
 ### Other classes
-There is a second group of class values which are applied to Components which have a common core of appearance or functionality. These values are used internally for styling or function and _we do not recommend_ relying on them for application-level customisation.
-
-| Types of component                                    | WComponents | HTML class attribute value |
-|-------------------------------------------------------|-------------|----------------------------|
-| All input and selection controls in a read-only state | See [[form controls|WComponent form controls#wcomponents which output labelable elements]] and [[complex controls|WComponent form controls#wcomponents which output complex form controls]] | `wc_ro` |
-| Single checkable controls in a read-only state        |[[WCheckBox]] and WRadioButton | `wc_ro_sel` |
-| 'Multi' fields                                        |[[WMultiDropdown]], [[WMultiTextField]] | `wc_mfc`|
-| Grouped checkable components                          |[[WCheckBoxSelect]], [[WRadioButtonSelect]] | `wc_chkgrp` |
-
 There are a large number of class values we make up as we go along which constitute a more-or-less 'private' member equivalence. These all start `wc_` and **should not** be relied upon as part of application level customisations of CSS or JavaScript unless you have absolutely no other option.
 
-# Use in CSS
+## Use in CSS
 You should note that WComponents only uses classes in CSS where a WAI-ARIA attribute is not available or leads to ambiguity or _excessive_ nesting. Therefore a simple class selector may not be sufficient to override some inbuilt CSS.
 
 Where custom CSS is being used to add new rules then a simple class selector will suffice.
@@ -209,7 +224,7 @@ Where custom CSS is being used to add new rules then a simple class selector wil
 }
 ```
 
-# Use in JavaScript
+## Use in JavaScript
 WComponents UI control JavaScript is based on WAI-ARIA attributes where available. In the unlikely case that theme functionality is to be overridden in a specific application the control in question should, where possible, be obtained by requiring the theme controller class and using its getWidget() method. The custom behaviour may then be applied by using this Widget directly or, where the new functionality is only to be applied to a specific instance of the component, by extending this Widget with the custom class attribute value. A rather empty example of this is shown below:
 
 ``` javascript
@@ -237,16 +252,17 @@ define(["wc/ui/controller"],
 );
 ```
 
-# Related topics
+## Related topics
 * [[Adding custom CSS]]
-* [[WComponents HTML class property]]]]
+* [[WComponents HTML class property]]
+* [[HtmlClassUtil]]
 
-# Notes
-1. <a name="n1">When</a> [[WButton]] has `renderAsLink == true` then the class value output includes `wc_btn_link`. <a href="#user-content-a1">Back to WButton properties</a>.
-2. <a name="n2">When</a> a container supports an Alignment and the `@align` attribute is not set in the XML then the default alignment of the theme locale is used. In wcomponents-theme this is `left` and the value `left` is included in the container's outer element's class attribute.
+## Notes
+1. <a name="n1">When</a> [[WButton]] has `renderAsLink == true` then the class value output includes `wc-linkbutton`. <a href="#user-content-a1">Back to WButton properties</a>.
+2. <a name="n2">When</a> a container supports an Alignment and the `@align` attribute is not set in the XML then the default alignment of the theme locale is used. In wcomponents-theme this is `left` and the value `wc-align-left` is included in the container's outer element's class attribute.
   * <a href="#user-content-a2">Back to WColumn properties</a>
   * <a href="#user-content-a4">Back to WList properties</a>
   * <a href="#user-content-a5">Back to ColumnLayout properties</a>.
   * <a href="#user-content-a7">Back to ListLayout properties</a>.
-3. <a name="n3">When</a> [[WLink]] has `renderAsButton == true` the output element is a button and no additional class is used. When [[WLink]] has `renderAsButton == false` but the output element is a button element for other reasons then the class value output includes `wc_btn_link`. <a href="#user-content-a3">Back to WLink properties</a>.
-4. <a name="n4">The</a> [[WPanel ColumnLayout]] @align attribute is attached to the column sub-components. <a href="#user-content-a6">Back to ColumnLayout properties</a>.
+3. <a name="n3">When</a> [[WLink]] has `renderAsButton == true` the output element is a button and no additional class is used. When [[WLink]] has `renderAsButton == false` but the output element is a button element for other reasons then the class value output includes `wc-linkbutton`. <a href="#user-content-a3">Back to WLink properties</a>.
+4. <a name="n4">The</a> [[WPanel ColumnLayout]] `@align` attribute is attached to the column sub-components. <a href="#user-content-a6">Back to ColumnLayout properties</a>.

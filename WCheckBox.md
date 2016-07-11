@@ -93,7 +93,7 @@ If a group of WCheckBoxes must be used then they must be grouped in the UI as de
 
 The following are the properties of WCheckBox which are available for manipulation within an application and which have a UI consequence. The following descriptions are, therefore, mostly for the consumption of those who need to specify a UI design.
 
-###Note for Developers
+### Note for Developers
 
 The default state of most of these properties may be set explicitly using the usual accessor syntax. It would, of course, be more usual to set the state based on underlying data, for example a Bean value rather than setting it explicitly. To take the selected state as an example:
 ``` java
@@ -121,7 +121,7 @@ When this property is `true` the check box will be checked on load. This propert
 ### The disabled property
 A WCheckBox may be disabled on page load. When disabled the WCheckBox will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] to enable or disable content without making another server call. In this case the state is managed by the [[WSubordinateControl]] and does not have to be set explicitly. The disabled state is ignored if the WCheckBox is also in a readOnly state.
 
-![WCheckBoxes in the disabled state](img/WCheckBox_disabled.png)
+![WCheckBox in the disabled state](img/WCheckBox_disabled.png)
 
 #### UI designer note
 A disabled check box has no rational checked state: a checked, disabeld check box is the same as an unchecked disabled check box and **both** may be considered unchecked.

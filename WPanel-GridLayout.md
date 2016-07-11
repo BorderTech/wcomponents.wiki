@@ -1,6 +1,23 @@
-GridLayout is used to arrange content in a [[WPanel]] into a grid. The number of rows and/or columns in the grid is specified and each WComponent added to the GridLayout occupies one cell in the grid.
+GridLayout is used to arrange content in a [[WPanel]] into a grid. The number of rows and/or columns in the grid is specified and each WComponent added to the GridLayout occupies one cell in the grid. The width of cells in the grid is determined by the number of columns in the grid and each cell will have the same width.
 
-The width of cells in the grid is determined by the number of columns in the grid and each cell will have the same width.
+## Contents
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Diagram information](#diagram-information)
+- [Calculating the grid](#calculating-the-grid)
+- [Default layout GridLayout](#default-layout-gridlayout)
+	- [Column width](#column-width)
+	- [Concerning GridLayout spacing](#concerning-gridlayout-spacing)
+- [UI Properties](#ui-properties)
+	- [The hgap property](#the-hgap-property)
+	- [The vgap property](#the-vgap-property)
+- [Empty Cells](#empty-cells)
+- [HTML output](#html-output)
+	- [Example HTML](#example-html)
+- [Related Components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 
 **NOTE**, though, that GridLayout was originally designed as an emulation of a Java AWT or Swing GridLayout without any attempt to normalise the row height (though this can be done within a consuming application on a case by case basis). It is important that one **does not** confuse [[WPanel]]'s GridLayout with a generic layout grid system like [960gs](http://960.gs/) and its more modern offshoots. If we were able to design this from scratch rather than inheriting an 11 year-old Swing-like API we would not have this layout.
 
@@ -22,7 +39,7 @@ GridLayout is a rigid predetermined content layout mechanism, therefore it has f
 ### Column width
 The grid is divided into rows and columns but each column is the same width (see [[Wpanel ColumnLayout]] if you need columns with different width and alignment).
 
-When there are 12 or fewer columns in the grid the column width is set using a class attribute value on the GridLayout root element (normally a `div`). If there are 6 columns in the grid, for example, the GridLayout's `div` root will have a class attribute which includes `wc_col_6`.
+When there are 12 or fewer columns in the grid the column width is set using a class attribute value on the GridLayout root element (normally a `div`). If there are 6 columns in the grid, for example, the GridLayout's `div` root will have a class attribute which includes `wc-gridlayout-col-6`.
 
 When there are more than 12 columns in the grid the column width is set using inline-styling on each cell. This obviously makes for far more HTML sent to the client and for more difficulty in producing sensible or easily manilpulated rules for responsive grids.
 
@@ -64,56 +81,45 @@ In this case the cell will be output to the UI and will have the appropriate wid
 ![Empty content cells creating spaces in the GridLayout](img/GridLayout-emptyCells.png)
 
 ## HTML output
-GridLayout is always a child of [[WPanel]] and so will exist within the root element of that component. The root of a GridLayout is a `div` element. This element _will not_ have an `id` attribute but will have the `class` attribute with value `wc-gridlayout`.
+GridLayout is always a child of [[WPanel]] and so will exist within the root element of that component. The root of a GridLayout is a `div` element. This wrapper `div` _will not_ have an `id` attribute but will have the `class` attribute with value `wc-gridlayout`.
 
-When the number of columns in the grid is no more than 12 the `div` will also have a `class` attribute value indicating the number of columns:
+When the number of columns in the grid is no more than 12 the wrapper `div` will also have a `class` attribute value indicating the number of columns:
 
-* `wc_col_1` for 1 column
-* `wc_col_2` for 2 columns
-* `wc_col_3` for 3 columns
-* `wc_col_4` for 4 columns
-* `wc_col_5` for 5 columns
-* `wc_col_6` for 6 columns
-* `wc_col_7` for 7 columns
-* `wc_col_8` for 8 columns
-* `wc_col_9` for 9 columns
-* `wc_col_10` for 10 columns
-* `wc_col_11` for 11 columns
-* `wc_col_12` for 12 columns
+* `wc-gridlayout-col-1` for 1 column
+* `wc-gridlayout-col-2` for 2 columns
+* `wc-gridlayout-col-3` for 3 columns
+* `wc-gridlayout-col-4` for 4 columns
+* `wc-gridlayout-col-5` for 5 columns
+* `wc-gridlayout-col-6` for 6 columns
+* `wc-gridlayout-col-7` for 7 columns
+* `wc-gridlayout-col-8` for 8 columns
+* `wc-gridlayout-col-9` for 9 columns
+* `wc-gridlayout-col-10` for 10 columns
+* `wc-gridlayout-col-11` for 11 columns
+* `wc-gridlayout-col-12` for 12 columns
 
-When the Grid has more than 12 columns the `div` does not have a `class` value indicating the number of columns.
+When the Grid has more than 12 columns the wrapper `div` does not have a `class` value indicating the number of columns. Instead each cell will have its width set as an inline style.
 
-When the GridLayout has a `hgap` each row's `div` will have a `class` value indicating the expected gap type:
-* `wc_hgap_sm` for a small gap
-* `wc_hgap_med` for a medium gap
-* `wc_hgap_lg` for a large gap
-
-When the GridLayout has a `vgap` the `div` will have a `class` value indicating the expected gap type:
-* `wc_vgap_sm` for a small gap
-* `wc_vgap_med` for a medium gap
-* `wc_vgap_lg` for a large gap
+When the GridLayout has a `vgap` the wrapper `div` will have a `class` value indicating the expected gap type as described in [[Theme intra component spacing]].
 
 When there are more than one column in the layout (which _should_ be always) then the grid will consist of rows and columns.
 
-* Each row in the grid is a `div` element. This element will not have an `id` but will have a `class` value `wc-row`.
-* Each cell in the grid is a `div` element. This element will not have an `id` but will have a `class` value `wc-cell`.
+Each row in the grid is a `div` element. When the GridLayout has a `hgap` each row's `div` will have a `class` value indicating the expected gap type as described in [[Theme intra component spacing]]. When there is exactly one column in the GridLayout (use a different layout) then there will not be any row wrapper divs.
 
-When there is exactly one column in the GridLayout (use a different layout) then there will not be any row wrapper divs. Each cell of the GridLayout is output as a div element. This element will not have an `id` but will have a `class` value `wc-cell`.
-
-If the grid has more than 12 columns then the `div` output by each cell in the grid will have inline CSS to set its width.
+Each cell in the grid is a `div` element. This element will not have an `id` but will have a `class` value `wc-cell`. If the grid has more than 12 columns then the `div` output by each cell in the grid will have inline CSS to set its width.
 
 ### Example HTML
 The following is typical output for a GridLayout. In this example the grid has 3 columns, a small `hgap` and a medium `vgap`.
 ``` html
-<div class='wc-gridlayout wc_col_3 wc_vgap_med'>
-	<div class='wc-row wc_hgap_sm'>
-		<div class='wc-cell wc-column'>
+<div class='wc-gridlayout wc-gridlayout-col-3 wc-vgap-med'>
+	<div class='wc_gl_row wc-hgap-sm'>
+		<div class='wc-cell'>
 			<!-- CONTENT HERE -->
 		</div>
-		<div class='wc-cell wc-column'>
+		<div class='wc-cell'>
 			<!-- CONTENT HERE -->
 		</div>
-		<div class='wc-cell wc-column'>
+		<div class='wc-cell'>
 			<!-- CONTENT HERE -->
 		</div>
 	</div>

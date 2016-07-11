@@ -1,4 +1,6 @@
 WCollapsible is a component for adding a section of content which is able to be collapsed down to a label.
+
+## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCollapsible](#creating-a-wcollapsible)
@@ -138,7 +140,7 @@ The default theme styles all heading levels so that they appear exactly as a WCo
 WCollapsible has a `mode` property which indicates how the WCollapsible's content is loaded, including [[Ajax modes]]. This is important in ensuring optimal performance of your applications and the mode should be explicitly specified for every WCollapsible. All modes outlined in [[Ajax modes]] are available to WCollapsible.
 
 ## Grouping WCollapsibles
-WCollapsibles may be grouped so that they can be controlled by a [[WCollapsibleToggle]]. This is done by adding each WCollapsible to a WComponentGroup. The important part of this for UI analysts and designers is that if a [[WCollapsibleToggle]] is included in your UI you must indicate every WCollapsible included in the group.
+WCollapsibles may be grouped so that they can be controlled by a [[WCollapsibleToggle]]. This is done by adding each WCollapsible to a [[CollapsibleGroup]]. The important part of this for UI analysts and designers is that if a [[WCollapsibleToggle]] is included in your UI you must indicate every WCollapsible included in the group. For more information see [[CollapsibleGroup]].
 
 A WCollapsible may be grouped by:
 
@@ -148,7 +150,8 @@ A WCollapsible may be grouped by:
 // a WDecoratedLabel or String label
 // a CollapsibleMode mode
 // and a CollapsibleGroup group
-WCollapsible collapsible = new WCollapsible(collapsibleContent, label, mode, group);
+WCollapsible collapsible = new WCollapsible(collapsibleContent,
+    label, mode, group);
   ```
 * Setting the CollapsibleGroup on the WCollapsible;
   ``` java
@@ -170,12 +173,13 @@ group.addCollapsible(collapsible);
   ```
 
 ### Grouped behaviour for nested WCollapsibles
-A WCollapsibleToggle will only act on WCollapsibles explicitly added to its group. If a WCollapsible in a group has WCollapsibles in its content they will not be affected by the [[WCollapsibleToggle]] unless they are also in the same group.
+A WCollapsibleToggle will only act on WCollapsibles explicitly added to its group. If a WCollapsible in a [[CollapsibleGroup]] has WCollapsibles in its content they will not be affected by the [[WCollapsibleToggle]] unless they are also in the same group.
 
 ## Related components
 * [[WPanel]]
 * [[WSection]]
 * [[WCollapsibleToggle]]
+* [[CollapsibleGroup]]
 * [[WTabSet]] which can be rendered as an `ACCORDION` which has intrinsic "groupiness".
 
 ## Further information

@@ -7,17 +7,15 @@ WList is a special purpose WComponent for making lists from a repeated component
 A WList repeated component may be any WComponent with a UI artefact. It **must never** consist solely of one or any combination of [[WComponents without UI artefacts]].
 
 ## Defining the layout's appearance
-The properties of a ListLayout which effect the rendering are the `Type` property, spacing properties `hgap` and `vgap`, and the `alignment` property.
+The properties of a ListLayout which effect the rendering are the `Type` property, the `gap` property, and the `alignment` property.
 
 The `ordered` property is used to create an ordered list. This is a semantic rather than stylistic property: an ordered list should be used only (and whenever) the order of items in a list is meaningful and incremental.
 
 ### Concerning ListLayout spacing
-ListLayout supports two properties which are used to put space between components in the list. These are outlined in the `hgap` property and the `vgap` property below. To place space around the ListLayout use its containing [[WPanel]] [[Margin]].
+ListLayout supports a `gap` property which is used to put space between components in the list. This is outlined in the `gap` property [below](#the-gap-property). To place space around the ListLayout use its containing [[WPanel]] [[Margin]].
 
 The default space between list items depends upon the list `type` and `alignment` and is determined by the user agent for vertical lists and the theme for `FLAT` lists. Any alteration to the default spaces must be specified in the UI specification.
 
-### Stylistic interactions with WPanel Type
-ListLayout is a layout style for [[WPanel]] and can, therefore, be applied to a [[WPanel]] of any type. Since the [[WPanel]] type property has style implications there are some combinations of these properties which result in the list markers appearing outside of the styled panel. This is the normal behaviour of a list with markers. Examples of these are provided in the appendix to this page.
 
 ## UI Properties
 The following are the properties of ListLayout which are available for manipulation within an application and which have a UI consequence.
@@ -102,37 +100,23 @@ When the list is ordered and the type is FLAT and the separator is not NONE then
 
   ![Flat ordered list](img/ListLayout-ordered-flat.png)
 
-### Spacing properties
-ListLayout has two properties used to specify the space between elements. Only one of these will apply to any given layout: if the layout produces a flat list then hgap is used; otherwise vgap is used.
-
-These properties are specified in pixels. For commonly used spacing and the spacing which is part of the theme see Common layout spacing.
-
-#### The hgap property
-This property specifies the space between components within the ListLayout and has effect only if the `type` property is `FLAT`. The `hgap` is applied to the left of each component cell in the list excluding the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this.
+### The gap property
+This property specifies the space between components within the ListLayout. When the layout is `FLAT` the `gap` is applied to the left of each component cell in the list excluding the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this.
 
 ![ListLayout with hgap](img/ListLayout-hgap.png)
 
-##### Calculating hgap
-From WComponents 1.1.4 onwards the `hgap` will be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the ListLayout root element (`ul` or `ol`). In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels as inline CSS on _every cell_ in the list except the first.
-
-This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
-
-#### The vgap property
-This property specifies the space between components within the ListLayout and has effect only if the `type` property is **not** `FLAT`. The `vgap` is applied as a margin to the top of each component cell in the list excluding the first.
+If the layout is not `FLAT` the `gap` is applied as a margin to the top of each component cell in the list excluding the first.
 
 ![ListLayout with vgap](img/ListLayout-vgap.png)
 
-##### Calculating vgap
-From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the ListLayout root element (`ul` or `ol`). In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each cell in the list other than the first.
-
-This change was made because by moving `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+See [[Theme intra component spacing]] for details of how gaps are applied.
 
 ## Empty Cells and hidden components
 A ListLayout may contain empty cells. These cells are produced when a WComponent is added to a ListLayout but that WComponent has no output into the XML. This may be because the WComponent has no UI consequence or because it is or yet available to the UI.
 
 If the WComponent is not yet available to the UI then the cell is not output into the list and has no UI consequence.
 
-If the WComponent is present in the XML but [[does not have a UI consequence|WComponents without UI artefacts]] (such as an [[WAjaxControl]] or [[WSubordinateControl]]) or is in a hidden state then the item for that component will be present in the list. The cell will be empty but will have a marker (unless separator is `NONE`) and any `hgap` or `vgap` will be applied. In this case the the empty list items:
+If the WComponent is present in the XML but [[does not have a UI consequence|WComponents without UI artefacts]] (such as an [[WAjaxControl]] or [[WSubordinateControl]]) or is in a hidden state then the item for that component will be present in the list. The cell will be empty but will have a marker (unless separator is `NONE`) and any `gap` will be applied. In this case the the empty list items:
 
 * may cause unusual or erroneous layout issues; and
 * _will_ have a marker unless Separator.NONE is specified; and
@@ -141,24 +125,16 @@ If the WComponent is present in the XML but [[does not have a UI consequence|WCo
 If you specify a ListLayout or WList you should check the markers and spacing between components to ensure that the this has not occurred.
 
 ## HTML output
-ListLayout is always a child of [[WPanel]] and WList outputs the same XML; so they will exist within the root element of that component. The root is an `ol` element if the list is ordered otherwise a `ul` element. This element _will not_ have an `id` attribute but will have the `class` attribute with value `wc-listlayout` (same for WList).
+ListLayout is always a child of [[WPanel]] and WList outputs the same XML so they will exist within the root element of a [[WPanel]]. The ListLayout root is an `ol` element if the list is ordered otherwise a `ul` element. This element _will not_ have an `id` attribute but will have the `class` attribute with value `wc-listlayout` (same for WList).
 
-When the ListLayout has a `hgap` (and type is `FLAT`) the root element will have a `class` value indicating the expected gap type:
-* `wc_hgap_sm` for a small gap
-* `wc_hgap_med` for a medium gap
-* `wc_hgap_lg` for a large gap
-
-When the ListLayout has a `vgap` (and type is not `FLAT`) the root element will have a `class` value indicating the expected gap type:
-* `wc_vgap_sm` for a small gap
-* `wc_vgap_med` for a medium gap
-* `wc_vgap_lg` for a large gap
+When the ListLayout has a `gap` the root element will have a `class` value indicating the expected gap type as described in [[Theme intra component spacing]]. This will be applied as either a vertical or horizontal gap depending on the `layout`.
 
 Each cell in the list is a `li` element. This element will not have an `id` but will have a `class` value `wc-cell`.
 
 ### Example HTML
 The following is typical output for a ListLayout. In this example the list os not oredered, has type `FLAT`, separator `BAR` 3 items and a large `hgap`.
 ``` html
-<ul class='wc-listlayout wc_ll_flat wc_hgap_lg wc_ll_bar'>
+<ul class='wc-listlayout wc-layout-flat wc-hgap-lg wc-listlayout-separator-bar'>
 	<li class='wc-cell'>
 		<!-- CONTENT HERE -->
 	</li>

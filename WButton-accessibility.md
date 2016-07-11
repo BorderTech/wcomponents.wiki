@@ -61,11 +61,13 @@ button.setImage(buttonImage.getImage());
 ## Buttons using a theme icon
 From WComponents 1.2.0 [[WButton]] will be able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome](http://fontawesome.io/) icon library. This is a little more involved than using an image but has several benefits:
 * less traffic over the wire - no need to load an image;
-* icons will _always_ fit in yout button - no need to worry about dimensions;
+* icons will _always_ fit in your button - no need to worry about dimensions;
 * icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
 * icons will be consistent with your theme.
 
-To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
+To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. A utility class [[HtmlClassUtil]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content.
+
+If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
 
 ```java
 // A Wbutton with a Font Awesome question mark 'help' icon before the word "Help"
@@ -73,6 +75,8 @@ WButton helpButton = new WButton("Help");
 // There is a new general-use class name "wc-icon"
 // The font awesome icon name is fa-question-circle
 helpButton.setHtmlClass("wc-icon fa-question-circle");
+// alternately use HtmlClassUtil
+iconHelpButton.setHtmlClass(HtmlClassUtil.ICON_HELP_BEFORE);
 
 // A WButton containing only an icon and no visible text.
 // \u200b is a zero-width space
@@ -81,15 +85,19 @@ WButton iconHelpButton = new WButton("\u200b");
 iconHelpButton.setToolTip("help");
 // add the classes as above
 iconHelpButton.setHtmlClass("wc-icon fa-question-circle");
+// alternately use HtmlClassUtil
+iconHelpButton.setHtmlClass(HtmlClassUtil.ICON_HELP);
 
 // A WButton with the icon to the right of the text
 WButton helpButtonIconAfter = new WButton("Help");
 // There is a new general-use class name "wc-icon-after"
 // which puts an icon after the text of the button
 helpButtonIconAfter.setHtmlClass("wc-icon-after fa-question-circle");
+// alternately use HtmlClassUtil
+iconHelpButton.setHtmlClass(HtmlClassUtil.ICON_HELP_AFTER);
 ```
 
-The screenshot below shows three buttons each with an icon.
+The screenshot below shows three buttons each with a (different) icon.
 
 ![Screen shot of buttons with icons on Firefox 47 OS X](img/WButton_icons.png)
 

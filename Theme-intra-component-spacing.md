@@ -32,17 +32,17 @@ The `hgap`/`vgap` is be applied as follows:
 
 The class attribute values for `hgap` are (from small to large):
 
-* `wc_hgap_sm`
-* `wc_hgap_med`
-* `wc_hgap_lg`
-* `wc_hgap_xl`
+* `wc-hgap-sm`
+* `wc-hgap-med`
+* `wc-hgap-lg`
+* `wc-hgap-xl`
 
 The class attribute values for `vgap` are (from small to large):
 
-* `wc_vgap_sm`
-* `wc_vgap_med`
-* `wc_vgap_lg`
-* `wc_vgap_xl`
+* `wc-vgap-sm`
+* `wc-vgap-med`
+* `wc-vgap-lg`
+* `wc-vgap-xl`
 
 ## Spacing in a WComponents theme
 Some compound components which are not containers (for example [[WCheckBoxSelect]]) have spacing between components. This is an instrinsic part of the theme and should be created to meet the design standards for the applications being built using that theme. A typical example of this is the space between [[WField]]s within a [[WFieldLayout]]. It is **strongly recommended** that individual consuming applications **do not** change these spaces: they are there for a reason.

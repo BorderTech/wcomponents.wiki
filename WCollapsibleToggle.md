@@ -1,4 +1,4 @@
-WCollapsibleToggle is a component which outputs a tool used to expand or collapse a group of [[WCollapsibles|WCollapsible]].
+WCollapsibleToggle is a component which outputs a tool used to expand or collapse a [[group|CollapsibleGroup]] of [[WCollapsibles|WCollapsible]] or [[accordions|WTabSet]].
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Screenshot of a typical implementation](#screenshot-of-a-typical-implementation)
@@ -22,11 +22,12 @@ A WCollapsibleToggle **should** appear before the controlled [[WCollapsibles|WCo
 
 ## Using WCollapsibleToggle
 
-A WCollapsibleToggle should only be specified when a group of [[WCollapsibles|WCollapsible]] exists on a single screen and it is reasonable for the user to expand (or collapse) them all. You should probably avoid specifying a WCollapsibleToggle if the group consists of only a single [[WCollapsible]] or if it is not desirable or reasonable for the user to expand all [[WCollapsibles|WCollapsible]] at once.
+A WCollapsibleToggle should _only_ be specified when a group of [[WCollapsibles|WCollapsible]] exists on a single screen and it is reasonable for the user to expand (or collapse) them all. You should probably avoid specifying a WCollapsibleToggle if the group consists of only a single [[WCollapsible]] or if it is not desirable or reasonable for the user to expand all [[WCollapsibles|WCollapsible]] at once.
 
 ## Related components
 
 * [[WCollapsible]]
+* [[CollapsibleGroup]]
 
 ## Further information
 

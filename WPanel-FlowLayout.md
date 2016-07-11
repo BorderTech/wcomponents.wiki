@@ -8,12 +8,12 @@ In horizontal flows a component will shrink horizontally to its smallest wrap po
 In the diagrams illustrating the various settings for FlowLayout the FlowLayout contains a set of WComponents each of which has a border; this is done to provide easy recognition of the flow boundaries. All of the added WComponents are natively block elements which should occupy the full width of the parent container. Finally a full width horizontal rule is included to indicate the bounds of the parent container.
 
 ## Concerning FlowLayout spacing
-FlowLayout supports two properties which are used to put space between components in the flow. These are outlined in the `hgap` property and the `vgap` property below. To place space around a FLowLayout use the containing [[WPanel]]'s [[Margin]].
+FlowLayout supports two properties which are used to put space between components in the flow. These are outlined in the `gap` property below. To place space around a FLowLayout use the containing [[WPanel]]'s [[Margin]].
 
 The default for any flow is to not apply any space between components. Any required space must be specified in the UI specification.
 
 ### Inconsistent spacing due to "empty" cells
-If a FlowLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are not output into the HTML and therefore have no impact on inter-component spacing determined by `hgap` or `vgap`.
+If a FlowLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are not output into the HTML and therefore have no impact on inter-component spacing determined by `gap`.
 
 If, however, any [[WComponents without UI artefacts]] are added _directly_ to the FlowLayout each of these will occupy a cell. The cell is then not empty and a wrapper element is added to the HTML output but that wrapper element will be empty. This may cause unusual or erroneous layout issues and is discussed in more detail in [[WComponents without UI artefacts]].
 
@@ -41,37 +41,26 @@ Available settings for this property are:
 
   ![FlowLayout with align CENTER](img/FlowLayout-center.png)
 
-### The hgap property
-This property specifies the space between components within the FlowLayout and has effect only if the `align` property is **not** `VERTICAL`. The `hgap` is applied to the left of each component cell in the flow excluding the first. If the FlowLayout components wrap the gap is still applied. No attempt is made to calculate wrap points and allow for this.
+### The gap property
+This property specifies the space between components within the FlowLayout. When the align is `VERTICAL` the `gap` is applied to the top of each component cell in the list excluding the first. Otherwise the gap is applied to the left of each cell other than the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this. See [[Theme intra component spacing]] for details of how gaps are applied.
 
-#### Calculating hgap
-From WComponents 1.1.4 onwards the `hgap` will be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the FlowLayout root `div`. In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels as inline CSS on _every cell_ in the flow except the first.
-
-This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
-
-#### FlowLayouts with hgap
+#### FlowLayouts with gap
 
 * align LEFT
 
-  ![FlowLayout with align LEFT and hgap](img/FlowLayout-left-hgap.png)
+  ![FlowLayout with align LEFT and gap](img/FlowLayout-left-hgap.png)
 
 * align RIGHT
 
-  ![FlowLayout with align RIGHT and hgap](img/FlowLayout-right-hgap.png)
+  ![FlowLayout with align RIGHT and gap](img/FlowLayout-right-hgap.png)
 
 * align CENTER
 
-  ![FlowLayout with align CENTER and hgap](img/FlowLayout-center-hgap.png)
+  ![FlowLayout with align CENTER and gap](img/FlowLayout-center-hgap.png)
 
-### The vgap property
-This property specifies the space between components within the FlowLayout and has effect only if the `align` property is `VERTICAL`. The vgap is applied to the top of each component cell in the flow except the first.
+* align VERTICAL
 
-![Vertical flow with vgap](img/FlowLayout-vgap.png)
-
-#### Calculating vgap
-From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the FlowLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each cell in the flow other than the first.
-
-This change was made because by moving `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+  ![FlowLayout with align VERTICAL and gap](img/FlowLayout-vgap.png)
 
 ### The valign property
 This property specifies the vertical alignment of cells relative to the parent container. This property allows for more refined layouts. This applied to all FLowLayouts but is only noticeable if the align property is not `VERTICAL`. The default vertical alignment is `TOP`. If any other vertical alignment is required it must be explicitly included in the UI specification for each FlowLayout specified.
@@ -129,12 +118,12 @@ In the illustration above the WRadioButtonSelect which outputs the radio buttons
 You cannot control overflow or cell size in a horizontal FlowLayout.
 
 ### Cells wrap at container boundaries
-The cells in a horizontal FlowLayout will wrap when they come to the edge of the parent [[WPanel]]. The wrap point is between cells and therefore is determined by the cell content. This is inter-node wrapping in HTML and cannot be prevented. When a flow wraps there is no attempt to determine the wrap point and remove the hgap from the wrapped cell. This is because we cannot address the wrap point individually and cannot pre-determine where it will be due to the limitations of the application delivery mechanism.
+The cells in a horizontal FlowLayout will wrap when they come to the edge of the parent [[WPanel]]. The wrap point is between cells and therefore is determined by the cell content. This is inter-node wrapping in HTML and cannot be prevented. When a flow wraps there is no attempt to determine the wrap point and remove the gap from the wrapped cell. This is because we cannot address the wrap point individually and cannot pre-determine where it will be due to the limitations of the application delivery mechanism.
 
-#### A (right with hgap) horizontal flow with wrapping
+#### A (right with gap) horizontal flow with wrapping
 ![Overflow and wrap in right FlowLayout](img/FlowLayout-wrap-right.png)
 
-#### A (left with hgap) horizontal flow with wrapping
+#### A (left with gap) horizontal flow with wrapping
 ![Overflow and wrap in left FlowLayout](img/FlowLayout-wrap-left.png)
 
 ### Hints for specifying FlowLayout

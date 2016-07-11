@@ -13,7 +13,7 @@ Columns are an instrinsic structural component for many web UIs and are generall
 The content of all columns is vertically aligned to the top of the column.
 
 ### Concerning ColumnLayout spacing
-ColumnLayout supports two properties which are used to put space between columns and rows. These are outlined in the hgap property for space between columns and the vgap property for space between rows. To provide spacing around the ColumnLayout its containing [[WPanel]] may have a [[Margin]].
+ColumnLayout supports two properties which are used to put space between columns and rows. These are outlined in the `hgap` property for space between columns and the `vgap` property for space between rows. To provide spacing around the ColumnLayout its containing [[WPanel]] may have a [[Margin]].
 
 The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
 
@@ -25,26 +25,16 @@ This property specifies the space between columns. Half of the `hgap` is applied
 
 ![hgap space between columns](img/ColumnLayout-hgap.png)
 
-If `hgap` is not set within the application the columns will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them.
-
-#### Calculating hgap
-From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the ColumnLayout's row `div` element(s). In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels as inline CSS on _every column_.
-
-This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+If `hgap` is not set within the application the columns will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them. See [[Theme intra component spacing]] for details of how gaps are applied.
 
 ### The vgap property
 This property specifies the space between rows in a ColumnLayout and has effect only if the number of components added to the ColumnLayout is greater than the specified number of columns. The `vgap` is applied to the top of each row of columns except the first.
 
-If `vgap` is not set within the application the rows will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them.
+If `vgap` is not set within the application the rows will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them. See [[Theme intra component spacing]] for details of how gaps are applied.
 
 ![vgap space between rows](img/ColumnLayout-vgap.png)
 
 ![A ColumnLayout with both hgap and vgap](img/ColumnLayout-hgapvgap.png)
-
-#### Calculating vgap
-From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the ColumnLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each row in the layout other than the first.
-
-This change was made because by moving `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
 ### UI Properties of columns.
 
@@ -82,7 +72,6 @@ An outer layout for an application may require three columns in a ColumnLayout b
 WPanel panel = new WPanel();
 panel.setHtmlClass("outer-columns");
 panel.setLayout(new ColumnLayout(new int[]{0, 0, 0});
-
 ```
 
 One could then use CSS such as the following to style the columns (so much easier to write in Sass!).
