@@ -25,8 +25,8 @@ This Policy may be used for custom input sanitation. One would merely override `
 ``` java
 // In this case we are processing user input from a HTML form. We will assume the
 // input data is a String but it would be easy to handle other cases.
-// For the sake of argument we are also going to asssume this data is going to be reused at
-// some time in the future and may not be escaped so NEEDS to be safe.
+// For the sake of argument we are also going to assume this data is going to be reused
+// at some time in the future and may not be escaped so NEEDS to be safe.
 @Override
 public void setData(final Object data) {
   if (data instanceof String) {
@@ -155,11 +155,11 @@ public String getDataAsString() {
     return HtmlSanitizerUtil.sanitize(dataString, true);
   } catch (PolicyException | ScanException ex) {
     // If the Sanitizer throws an error we are not able to sanitize
-	// so we have options:
-	// 1. return null;
-	// 2. throw a new Exception; or
-	// 3. be sensible and escape the String. Remember the renderer will
-	// not escape the content of this component.
+    // so we have options:
+    // 1. return null;
+    // 2. throw a new Exception; or
+    // 3. be sensible and escape the String. Remember the renderer will
+    // not escape the content of this component.
     return StringEscapeUtils.escapeXml10(dataString);
   }
 }
@@ -170,16 +170,17 @@ public String getDataAsString() {
 // just an example!
 // ...
 @Override
-public void doRender(final WComponent component, final WebXmlRenderContext renderContext) {
-	MyComponent myComponent = (MyComponent) component;
-	XmlStringBuilder xml = renderContext.getWriter();
+public void doRender(final WComponent component,
+    final WebXmlRenderContext renderContext) {
+  MyComponent myComponent = (MyComponent) component;
+  XmlStringBuilder xml = renderContext.getWriter();
 
-	String htmlString = myComponent.getDataAsString();
+  String htmlString = myComponent.getDataAsString();
 
-	if (htmlString != null) {
-		// If we are outputting unencoded content it must still be XML valid.
-		xml.print(StringEscapeHTMLToXMLUtil.unescapeToXML(htmlString));
-	}
+  if (htmlString != null) {
+    // If we are outputting unencoded content it must still be XML valid.
+    xml.print(StringEscapeHTMLToXMLUtil.unescapeToXML(htmlString));
+  }
 }
 ```
 
