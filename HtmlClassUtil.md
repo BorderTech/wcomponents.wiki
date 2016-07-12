@@ -1,4 +1,4 @@
-HtmlClassUtil is a utility class which supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass(String)` (see [[WComponents HTML class property]]). These values are exposed as an enum `HtmlClassUtil.HtmlClassName`.
+HtmlClassUtil is a utility class which supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass` (see [[WComponents HTML class property]]). These values are exposed as an enum `HtmlClassUtil.HtmlClassName`.
 
 ## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
