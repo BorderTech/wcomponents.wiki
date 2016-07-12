@@ -211,6 +211,6 @@ It is possible to add a bunch of "words" to the class attribute using `setHtmlCl
 
 * [[Creating a theme]]
 * [[WComponents ID property]]
-* [[WComponents HTML class property]]]]
+* [[WComponents HTML class property]]
 * [[Adding custom JavaScript]]
 * [[Theme class name conventions]]
