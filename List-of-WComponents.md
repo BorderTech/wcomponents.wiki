@@ -1,9 +1,18 @@
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [UI controls and features](#ui-controls-and-features)
+- [Non-UI components](#non-ui-components)
+- [Other UI constructs](#other-ui-constructs)
+	- [WPanel layouts](#wpanel-layouts)
+	- [HTML output categories](#html-output-categories)
+	- [Generic properties](#generic-properties)
+
+<!-- /TOC -->
 The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is a work in progress. Please feel free to help!
 
 The pages which have been created may not contain all expected images and examples and mostly do not contain expected code samples - so if you want to help feel free!
 
 ## UI controls and features
-
 * [[WAbbrText]];
 * [[WAjaxControl]];
 * [[WAjaxPollingRegion]];
@@ -86,7 +95,6 @@ The pages which have been created may not contain all expected images and exampl
 * [[WWindow]].
 
 ## Non-UI components
-
 These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
 
 * [[FatalErrorPage]];
@@ -97,8 +105,7 @@ These components are involved in server-side processing and data management. The
 * [[WNamingContext]]; and
 * [[WRepeater]].
 
-## UI constructs which are not specific WComponents
-
+## Other UI constructs
 These UI constructs are entities which are parts of other WComponents.
 
 * [[HeadingLevel]];
@@ -107,8 +114,7 @@ These UI constructs are entities which are parts of other WComponents.
 * [[HtmlClassUtil]];
 * [[HtmlIconClassUtil]].
 
-### [[WPanel]] layouts
-
+### WPanel layouts
 [[WPanel]] may contain a generic `Content` element or exactly one of the following:
 
 * [[BorderLayout|WPanel BorderLayout]];
@@ -117,18 +123,17 @@ These UI constructs are entities which are parts of other WComponents.
 * [[GridLayout|WPanel GridLayout]]; and
 * [[ListLayout|WPanel ListLayout]].
 
-## WComponents HTML output
-
+### HTML output categories
 * [[WComponent form controls]]
 * [[WComponent content models]]
 * [[WComponents which have no in-situ UI artefact|WComponents without UI artefacts]]
 
-## Generic properties
-
+### Generic properties
 These are properties that are common to many components.
 
-* [[HTML class|WComponents HTML class property]];
 * [[ID and idName|WComponents ID property]];
-* [[toolTip|WComponents toolTip property]].
+* [[HTML class|WComponents HTML class property]];
+* [[toolTip|WComponents toolTip property]];
+* [[accessibleText|WComponents accessibleText property]].
 
 (**to be continued**)
