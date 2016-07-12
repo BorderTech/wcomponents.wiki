@@ -2,6 +2,16 @@ CollapsibleGroup is a grouping component for [[WCollapsible]] and [[WTabSet]]. N
 
 The purpose of a CollapsibleGroup is to define those collapsible components which are to be controlled by a [[WCollapsibleToggle]].
 
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Creating a CollapsibleGroup](#creating-a-collapsiblegroup)
+- [Associating a WCollapsibleToggle](#associating-a-wcollapsibletoggle)
+- [Adding collapsible components](#adding-collapsible-components)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## Creating a CollapsibleGroup
 ``` java
 CollapsibleGroup group = new CollapsibleGroup();
