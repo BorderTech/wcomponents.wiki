@@ -4,7 +4,7 @@ Some [[form control components|WComponent form controls]] _may_ be able to use a
 
 Use of accessibleText is _controversial_ as it may be seen to discriminate against some users. The accessibleText property is output as the `aria-label` attribute on the input control. This attribute is not exposed to many users and is not fully supported by even advanced assistive technologies. If the accessibleText property is used the purpose of the control must be apparent to users without access to this attribute.
 
-In some circumstances it _may_ be more appropriate to use the [toolTip property|WComponents toolTip property] and it is **almost always** better to label a form control with a [[WLabel]].
+In some circumstances it _may_ be more appropriate to use the [[toolTip property|WComponents toolTip property]] and it is **almost always** better to label a form control with a [[WLabel]].
 
 As a general rule of thumb the accessibleText property _should not_ contain information vital to the understanding of the function or use of a control. It should, rather, be used to provide additional context to users who may have trouble determining all aspects of the function by sight. A reasonable use of accessibleText could be in providing row-context to a column of input controls in a [[WTable]].
 
