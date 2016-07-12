@@ -1,3 +1,11 @@
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [AMD modules](#amd-modules)
+	- [What's that pointless `define` JSDoc which is always ignored?](#whats-that-pointless-define-jsdoc-which-is-always-ignored)
+- [Functions](#functions)
+- [Properties](#properties)
+
+<!-- /TOC -->
 JavaScript should be commented with [JSDoc 3](http://usejsdoc.org/). This is still a work in progress but new code _may_ not be accepted if it is not appropriately documented. Appropriate documentation is that at a minimum the public members of a module are fully documented.
 
 ## AMD modules

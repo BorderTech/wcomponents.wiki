@@ -1,6 +1,5 @@
 GridLayout is used to arrange content in a [[WPanel]] into a grid. The number of rows and/or columns in the grid is specified and each WComponent added to the GridLayout occupies one cell in the grid. The width of cells in the grid is determined by the number of columns in the grid and each cell will have the same width.
 
-## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Diagram information](#diagram-information)

@@ -2,6 +2,19 @@ Many WComponents support the use of an access key to provide rapid keyboard acce
 
 It is unfortunate but true that assigning access keys to controls may, under some quite common circumstances, actually **reduce the accessibility** of your application. There are a number of issues with assigning access keys to controls which combine to make choosing access keys rather complex.
 
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Background information](#background-information)
+- [What is an access key?](#what-is-an-access-key)
+- [Accessibility and usability](#accessibility-and-usability)
+	- [Uniqueness](#uniqueness)
+	- [Hidden controls](#hidden-controls)
+	- [Browser variations](#browser-variations)
+- [How to apply an access key](#how-to-apply-an-access-key)
+- [When `accessKey` goes bad](#when-accesskey-goes-bad)
+
+<!-- /TOC -->
+
 ## Background information
 
 In discussing the `accessKey` property and access keys we assume some knowledge of WComponents and HTML. In this discussion the following should get you by:

@@ -1,6 +1,5 @@
 WCollapsible is a component for adding a section of content which is able to be collapsed down to a label.
 
-## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCollapsible](#creating-a-wcollapsible)

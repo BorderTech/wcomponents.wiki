@@ -97,7 +97,7 @@ Since WRadioButton has accessible required properties intrinsic to the control i
 
 ### The buttonId property
 
-A WRadioButton may be associated with a [[WButton]] in a way that if the user hits the <ENTER> key whilst the WRadioButton has focus then the nominated WButton will be deemed to be the control which submits the form to the server. This setting is not used if the WRadioButton is also a [[WAjaxControl]].
+A WRadioButton may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WRadioButton has focus then the nominated WButton will be deemed to be the control which submits the form to the server. This setting is not used if the WRadioButton is also a [[WAjaxControl]].
 
 ## Related components
 

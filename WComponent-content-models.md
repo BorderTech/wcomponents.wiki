@@ -1,3 +1,19 @@
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [WComponents by content type](#wcomponents-by-content-type)
+	- [Any content](#any-content)
+	- [Components which require phrasing content](#components-which-require-phrasing-content)
+	- [Components which must not include interactive controls](#components-which-must-not-include-interactive-controls)
+- [WComponents by category](#wcomponents-by-category)
+	- [Phrasing content](#phrasing-content)
+	- [Flow content which is not phrasing content](#flow-content-which-is-not-phrasing-content)
+	- [Sectioning content](#sectioning-content)
+	- [form-bound controls](#form-bound-controls)
+	- [No output](#no-output)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## WComponents by content type
 
 The following lists the allowed content types for container WComponents. For information about content types see
@@ -61,8 +77,8 @@ These WComponents are stand-alone components which output only phrasing content 
 * [[WProgressBar]];
 * [[WStyledText]] unless the `whiteSpace` property is `PARAGRAPH` or `PRESERVE`;
 * [[WText]];
-* WComponents which output [[labelable elements|WComponent form controls]] except [[WDateField]] and [[WPartialDateField]] note that these components may not be used where interactive components are forbidden;
-* WComponents which output [[labelable elements|WComponent form controls]] if the `readOnly` property is `true`.
+* WComponents which output [[labelable elements|WComponent form controls]] except [[WDateField]], [[WPartialDateField]] and [[WTextArea]] in rich-text mode - note that these components may not be used where interactive components are forbidden;
+* WComponents which output [[labelable elements|WComponent form controls]] if the `readOnly` property is `true` except [[WTextArea]] in rich-text mode which outputs non-phrasing content and _may_ output form-bound controls.
 
 ### Flow content which is not phrasing content
 
@@ -95,7 +111,7 @@ The following WComponents are those which are stand-alone components so can be p
 * [[WTree]];
 * [[WValidationErrors]];
 * [[WVideo]];
-* All WComponents which output [[complex form controls|WComponent form controls]].
+* All WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 
 ### Sectioning content
 

@@ -3,9 +3,9 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 
 **NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
 
-## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [tl;dr](#tldr)
 - [Default class names](#default-class-names)
 	- [UI components](#ui-components)
 	- [Classes based on properties](#classes-based-on-properties)
@@ -256,6 +256,7 @@ define(["wc/ui/controller"],
 * [[Adding custom CSS]]
 * [[WComponents HTML class property]]
 * [[HtmlClassUtil]]
+* [[HtmlIconClassUtil]]
 
 ## Notes
 1. <a name="n1">When</a> [[WButton]] has `renderAsLink == true` then the class value output includes `wc-linkbutton`. <a href="#user-content-a1">Back to WButton properties</a>.

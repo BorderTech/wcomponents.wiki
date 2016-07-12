@@ -1,6 +1,24 @@
 ##tl;dr
 
 The list of WComponents below: don't add them by themselves or stuff could look weird.
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [tl;dr](#tldr)
+- [List of WComponents](#list-of-wcomponents)
+- [What it is all about](#what-it-is-all-about)
+- ["Empty" sub-component containers](#empty-sub-component-containers)
+	- [How to add these components](#how-to-add-these-components)
+- [WComponents with "empty" content](#wcomponents-with-empty-content)
+	- [Avoiding this issue](#avoiding-this-issue)
+- ["Empty" repeated controls](#empty-repeated-controls)
+	- [Avoiding empty repeated controls](#avoiding-empty-repeated-controls)
+- [Hint: use WContainer](#hint-use-wcontainer)
+- [Special conditions for WLabel](#special-conditions-for-wlabel)
+- [Hidden components](#hidden-components)
+- [Difference between imperceptible and no in-situ artefact](#difference-between-imperceptible-and-no-in-situ-artefact)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 
 ## List of WComponents
 
@@ -10,7 +28,7 @@ The list of WComponents below: don't add them by themselves or stuff could look 
 * [[WLabel]] which is hidden using `WLabel.setHidden(true)` (<a href="#user-content-special-conditions-for-wlabel">see below</a>);
 * [[WMessages]] when no messages are available for display;
 * [[WPopup]];
-* [[WSubordinateControl]]; 
+* [[WSubordinateControl]];
 * any WComponent in a hidden state (though <a href="#user-content-hidden-components">see below</a>); and
 * [[WContainer]] containing any combination of one or more of these components without containing any other UI component which is _not_ in this list.
 
@@ -92,7 +110,7 @@ When a [[WLabel]] is `for` a [[labellable component|WComponent form controls]] a
 
 ## Hidden components
 
-Any WComponent in a hidden state (except [[WLabel]] as <a href="#user-content-special-conditions-for-wlabel">described above</a>) will have the same UI consequence as any component with no UI artefact **whilst in the hidden state**. If the hidden WComponent is subsequently shown using a [[WSubordinateControl]] then the component will no longer have this UI impact. This obviously has ramifications when the WComponent is added to a [[WPanel]] layout etc. but these ramifications are not _necessarily_ a cause of error. 
+Any WComponent in a hidden state (except [[WLabel]] as <a href="#user-content-special-conditions-for-wlabel">described above</a>) will have the same UI consequence as any component with no UI artefact **whilst in the hidden state**. If the hidden WComponent is subsequently shown using a [[WSubordinateControl]] then the component will no longer have this UI impact. This obviously has ramifications when the WComponent is added to a [[WPanel]] layout etc. but these ramifications are not _necessarily_ a cause of error.
 
 If a WComponent in a hidden state is the sole content of another WComponent then that outer WComponent may suffer from being empty and _may_ be causing an accessibility error in the application.
 

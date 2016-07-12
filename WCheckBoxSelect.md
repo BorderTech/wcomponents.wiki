@@ -1,6 +1,5 @@
 WCheckBoxSelect is a component for creating a set of related [check boxes](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) based on a list of options. The checkboxes then form a single multiple selection (0...n of n) component with support for [[implicit null selection|WComponents null selection]].
 
-## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCheckBoxSelect](#creating-a-wcheckboxselect)
@@ -58,7 +57,7 @@ Other variations on the appearance are illustrated along withe the UI property w
 
 ## HTML output
 
-WCheckBoxSelect is a [[compound form controlWComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The check boxes are then placed inside this fieldset. The arrangement of the check boxes within the fieldset is determined by the layout and layoutColumnCount properties.
+WCheckBoxSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The check boxes are then placed inside this fieldset. The arrangement of the check boxes within the fieldset is determined by the layout and layoutColumnCount properties.
 
 If the readOnly property is set `true` then  the WCheckBoxSelect will output HTML dependent upon the number of selected options:
 
@@ -78,7 +77,7 @@ All WCheckBoxSelects in a UI must be associated with a label. This may be done u
 * [[WLabel]] or by using the WCheckBoxSelect in a [[WField]] (preferred) this is required if the label must be visible in the
 UI; or
 * using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-* using the accessibleText property.
+* using the [[accessibleText|WComponents accessibleText property]] property.
 
 If the WCheckBoxSelect has a visible label and _is not_ in a [[WField]] then the [[WLabel]] should be added to the UI **immediately** before the WCheckBoxSelect.
 

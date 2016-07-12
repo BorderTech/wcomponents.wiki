@@ -1,5 +1,18 @@
 The WComponents listed on this page will output at least one HTML element which has a category including form-associated.
 
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [interactive state](#interactive-state)
+- [WComponents which output labelable elements](#wcomponents-which-output-labelable-elements)
+- [WComponents which output complex form controls](#wcomponents-which-output-complex-form-controls)
+- [WComponents which must not include interactive form controls](#wcomponents-which-must-not-include-interactive-form-controls)
+- [Selection components](#selection-components)
+	- [Single select controls](#single-select-controls)
+	- [Multi-select controls](#multi-select-controls)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ##interactive state
 
 Most WComponents which output a form control have a `readOnly` property. If this property is set true then the output will be a static, non-interactive rendering of the content of that component. These alternate renderings are explained in each component's documentation.
@@ -24,7 +37,7 @@ Any use of any of the components in this list must be accompanied by an associat
 * [[WProgressBar]] for making progress indicators
 * [[WNumberField]] for making numeric input fields
 * [[WPhoneNumberField]] for making telephone number specific input fields
-* [[WTextArea]] for making multi line text input fields
+* [[WTextArea]] for making multi line text input fields (unless in rich-text mode)
 
 ## WComponents which output complex form controls
 
@@ -38,6 +51,7 @@ The following components output a HTML tree which includes form controls at some
 * [[WMultiSelectPair]] is a multiple select tool for selecting 0..n of n components from a list using two side-by-side list boxes. This component also has options for the user to be able to change the order of the selected options.
 * [[WPartialDateField]] for making a control to select any combination of a date, month and year without constraining the user to entering an actual date.
 * [[WShuffler]] is a tool for user determined ordering of a list of options.
+* [[WTextArea]] in rich text mode is a tool for entering complex text (HTML) content.
 * [[WTree]] is a selection tool which may be single _or_ multi-select. It should not be associated with a [[WLabel]] but it _may_ be the only form control inside a [[WFieldSet]]. It _may_ be the sole content beneath a [[WHeading]] or be the only content of a [[WSection]].
 
 ## WComponents which must not include interactive form controls

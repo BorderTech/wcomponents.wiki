@@ -1,3 +1,12 @@
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Implicit null selection](#implicit-null-selection)
+- [Selection components which support implicit null selection](#selection-components-which-support-implicit-null-selection)
+- [Selection components which never support implicit null selection](#selection-components-which-never-support-implicit-null-selection)
+- [Indeterminate selection with radio buttons](#indeterminate-selection-with-radio-buttons)
+- [Related components](#related-components)
+
+<!-- /TOC -->
 Several data input components provide a means to select one or more options from a list. Some of these provide a way for the user to implicitly make no selection: that is, if no options are selected by default and the user does not interact with the control then no selection is implied. Others do not support this notion of "implicit null selection". This is an important consideration when deciding which selection control is appropriate for a given situation.
 
 ## Implicit null selection

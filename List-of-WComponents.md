@@ -104,7 +104,8 @@ These UI constructs are entities which are parts of other WComponents.
 * [[HeadingLevel]];
 * [[Margin]];
 * [[Naming context|WNamingContext]];
-* [[HtmlClassUtil]].
+* [[HtmlClassUtil]];
+* [[HtmlIconClassUtil]].
 
 ### [[WPanel]] layouts
 

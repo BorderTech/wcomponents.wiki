@@ -1,9 +1,7 @@
 This page discusses some methods which may be used to ensure a [[WButton]] is most likely accessible. It is not exhaustive but covers many of the most common issues
 
-## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
 - [Buttons showing only an image](#buttons-showing-only-an-image)
 	- [Using hidden text](#using-hidden-text)
 	- [Using the button's title attribute](#using-the-buttons-title-attribute)
@@ -65,7 +63,7 @@ From WComponents 1.2.0 [[WButton]] will be able to use theme icons (instead of a
 * icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
 * icons will be consistent with your theme.
 
-To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. A utility class [[HtmlClassUtil]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content.
+To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. A utility class [[HtmlClassUtil]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconClassUtil]].
 
 If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
 
@@ -118,4 +116,6 @@ button.setPopupTrigger(true);
 ## See also
 * [[Accessibility]]
 * [[WButton]]
+* [[HtmlClassUtil]]
+* [[HtmlIconClassUtil]]
 * [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG20/)

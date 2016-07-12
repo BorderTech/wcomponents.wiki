@@ -1,9 +1,7 @@
 WCheckBox is a component used to make a checkbox form control. A CheckBox is a binary selection control which is able to be both selected and deselected by the user independent of any other control in the view.
 
-## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
 - [Creating a WCheckBox](#creating-a-wcheckbox)
 - [HTML output](#html-output)
 - [Labeling a WCheckBox](#labeling-a-wcheckbox)
@@ -55,12 +53,12 @@ When a WCheckBox is in a read-only state the output is a span element decorated 
 ![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
 ## Labeling a WCheckBox
-All WCheckBoxes in a UI must be associated with a label. This may be done using (in order of preference):
+All WCheckBoxes in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
 * [[WLabel]] or by using the WCheckBox in a [[WField]] (preferred) this is required if the label must be visible in the
 UI; or
 * using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-* using the assistiveText property of WCheckBox.
+* using the [[accessibleText|WComponents accessibleText property]] property of WCheckBox.
 
 When designing a UI containing a WCheckBox the [[WLabel]] **must** be placed immediately **after** the checkbox:
 
@@ -149,7 +147,7 @@ If a WCheckBox is marked as required then its only valid state which will allow 
 To indicate that a group of WCheckBox components is required (ie at least one WCheckBox must be selected) the group must be placed into a [[WFieldSet]]. The [[WFieldSet]] then has its required property set which indicates that at least one control within that [[WFieldSet]] must be complete.
 
 ### The buttonId property
-A WCheckBox may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WCheckBox has focus then the nominated [[WButton]] will be deemed to be the control which submits the form to the server. This setting is not used if the WCheckBox is also an AJAX controller.
+A WCheckBox may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WCheckBox has focus then the nominated [[WButton]] will be deemed to be the control which submits the form to the server. This setting is not used if the WCheckBox is also an [[AJAX controller|WAjaxControl]].
 
 ### Default focus
 A WCheckBox may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.

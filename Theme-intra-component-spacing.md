@@ -1,3 +1,11 @@
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Spacing in the Java API](#spacing-in-the-java-api)
+	- [Calculating hgap and vgap](#calculating-hgap-and-vgap)
+- [Spacing in a WComponents theme](#spacing-in-a-wcomponents-theme)
+	- [Theme development](#theme-development)
+
+<!-- /TOC -->
 Many WComponents create structures which create many HTML elements. Others are layout components which allow simple layouts to be created in Java.
 
 In both of these cases there are rules for separating HTML elements or content components within the structure.

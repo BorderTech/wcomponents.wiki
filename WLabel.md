@@ -1,17 +1,28 @@
 WLabel is a component used for adding labels to [[WComponents which output form controls|WComponent form controls]]. It is notionally possible to associate a WLabel with any WComponent but not all components produce labellable elements, therefore WLabel will output the correct HTML element dependent upon the component being labeled.
 
-## Contents
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-* [Creating WLabel](#creating-wlabel)
-* [HTML output](#html-output)
-* [Positioning labels](#positioning-labels)
-* [Label content](#label-content)
-  * [Nesting WComponents](#nesting-wcomponents)
-  * [Writing a label](#writing-a-label)
-* [UI Properties](#ui-properties)
-* [Long labels](#long-labels)
-* [Related components](#Rrelated-components)
-* [Further information](#further-information)
+- [Creating WLabel](#creating-wlabel)
+- [HTML output](#html-output)
+	- [Examples](#examples)
+- [Positioning labels](#positioning-labels)
+- [Label content](#label-content)
+	- [Nesting WComponents](#nesting-wcomponents)
+	- [Writing a label](#writing-a-label)
+- [UI Properties](#ui-properties)
+	- [The hidden property](#the-hidden-property)
+	- [The hint property](#the-hint-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The accessKey property](#the-accesskey-property)
+- [Mandatory field indicators](#mandatory-field-indicators)
+- [Long labels](#long-labels)
+	- [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
+	- [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
+	- [Using the label hint](#using-the-label-hint)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 
 ## Creating WLabel
 

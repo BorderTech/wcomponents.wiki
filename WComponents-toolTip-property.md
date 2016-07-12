@@ -6,7 +6,15 @@ As a general rule of thumb a toolTip _should not_ contain information vital to t
 
 ``` java
 // Given a WComponent (let us assume a WButton)
-WTextField givenNameField = new WButton("Reload");
+WButton reloadButton = new WButton("Reload");
 // The tooltip can give further context to the button.
 givenNameField.setToolTip("Reloads the user details section.");
 ```
+
+## Further information
+* [[Accessibility]]
+* [[WLabel]]
+* [[WFieldLayout]]
+* [[WComponent form controls]]
+* [[WComponents accessibleText property]]
+* [[List of WComponents]]

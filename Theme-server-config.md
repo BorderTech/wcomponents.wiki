@@ -1,3 +1,11 @@
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Assumptions for web server config](#assumptions-for-web-server-config)
+	- [Content Types](#content-types)
+	- [Cache Control](#cache-control)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 The WComponents client side framework (a.k.a. the "themes") is critically dependent on the correct configuration of your
 webserver. Incorrect configuration on the server will result in two major negative impacts:
 
