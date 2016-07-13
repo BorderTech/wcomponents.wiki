@@ -180,7 +180,7 @@ A very small number of class values are applied in certain contexts where there 
 | Columns            |[[WColumn]]     | each 'column' in the components listed above. |`wc-column` |
 
 ### Utility classes
-The following lists the first cut of the "public" CSS API. These classes are expected to remain constant. Any of the classes used in [[HtmlClassProperties]] can be relied upon to remain constant. Refer to [[HtmlClassProperties]] for information regarding the utility class values it exposes.
+The following lists the first cut of the "public" CSS API. These classes are expected to remain constant. Any of the classes used in [[HtmlClassUtil]] can be relied upon to remain constant. Refer to [[HtmlClassUtil]] for information regarding the utility class values it exposes.
 
 |Types of component                     |HTML class attribute value|
 |---------------------------------------|--------------------------|
@@ -255,8 +255,8 @@ define(["wc/ui/controller"],
 ## Related topics
 * [[Adding custom CSS]]
 * [[WComponents HTML class property]]
-* [[HtmlClassProperties]]
-* [[HtmlIconUtil]]
+* [[HtmlClassUtil]]
+* [[HtmlIconClassUtil]]
 
 ## Notes
 1. <a name="n1">When</a> [[WButton]] has `renderAsLink == true` then the class value output includes `wc-linkbutton`. <a href="#user-content-a1">Back to WButton properties</a>.

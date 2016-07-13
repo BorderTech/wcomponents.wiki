@@ -63,7 +63,7 @@ From WComponents 1.2.0 [[WButton]] will be able to use theme icons (instead of a
 * icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
 * icons will be consistent with your theme.
 
-To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. A utility enum [[HtmlClassProperties]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconUtil]].
+To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. A utility class [[HtmlClassUtil]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconClassUtil]].
 
 If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
 
@@ -73,8 +73,8 @@ WButton helpButton = new WButton("Help");
 // There is a new general-use class name "wc-icon"
 // The font awesome icon name is fa-question-circle
 helpButton.setHtmlClass("wc-icon fa-question-circle");
-// alternately use HtmlClassProperties
-iconHelpButton.setHtmlClass(HtmlClassProperties.ICON_HELP_BEFORE);
+// alternately use HtmlClassUtil
+iconHelpButton.setHtmlClass(HtmlClassUtil.ICON_HELP_BEFORE);
 
 // A WButton containing only an icon and no visible text.
 // \u200b is a zero-width space
@@ -83,16 +83,16 @@ WButton iconHelpButton = new WButton("\u200b");
 iconHelpButton.setToolTip("help");
 // add the classes as above
 iconHelpButton.setHtmlClass("wc-icon fa-question-circle");
-// alternately use HtmlClassProperties
-iconHelpButton.setHtmlClass(HtmlClassProperties.ICON_HELP);
+// alternately use HtmlClassUtil
+iconHelpButton.setHtmlClass(HtmlClassUtil.ICON_HELP);
 
 // A WButton with the icon to the right of the text
 WButton helpButtonIconAfter = new WButton("Help");
 // There is a new general-use class name "wc-icon-after"
 // which puts an icon after the text of the button
 helpButtonIconAfter.setHtmlClass("wc-icon-after fa-question-circle");
-// alternately use HtmlClassProperties
-iconHelpButton.setHtmlClass(HtmlClassProperties.ICON_HELP_AFTER);
+// alternately use HtmlClassUtil
+iconHelpButton.setHtmlClass(HtmlClassUtil.ICON_HELP_AFTER);
 ```
 
 The screenshot below shows three buttons each with a (different) icon.
@@ -116,6 +116,6 @@ button.setPopupTrigger(true);
 ## See also
 * [[Accessibility]]
 * [[WButton]]
-* [[HtmlClassProperties]]
-* [[HtmlIconUtil]]
+* [[HtmlClassUtil]]
+* [[HtmlIconClassUtil]]
 * [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG20/)
