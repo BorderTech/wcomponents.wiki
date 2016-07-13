@@ -1,5 +1,11 @@
 Building is done using Maven and a normal Maven invocation. This document is not designed to teach you Maven ([that is better done by Apache](http://maven.apache.org/guides/)) but provides some hints and tips for specific build scenarios which may occur whilst working _on_ WComponents rather than _with_ WComponents.
 
+## Building Java without running Selenium tests
+
+The Selenium test suite in `wcomponents-examples` takes more time than the rest of the build combined.
+If you want to run the build without the Selenium test suite, you can ignore the optional tests with a Maven flag:
+`-DskipOptionalTests=true`
+
 ## Building Java without building the theme
 
 Building wcomponent-parent will build all modules. This may be unnecessary for some use cases. The theme build is rather long as it uses Maven to launch ANT and then launches various sub-processes from ANT. For a framework Java developer it can be frustrating building the theme when no changes have been made. 
