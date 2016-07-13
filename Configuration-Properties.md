@@ -376,6 +376,80 @@ bordertech.wcomponents.factory.impl.com.github.bordertech.wcomponents.util.Looku
 </tbody>
 </table>
 
+### Selenium configuration
+
+<table>
+<thead>
+<th>Parameter key</th><th>Description</th><th>Default value</th>
+</thead>
+<tbody>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;pageReadyTimeout</td>
+<td>Use this parameter to change the maximum number of seconds Selenium will wait for the WComponent page to be ready, including Ajax.</td>
+<td>10</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;pageReadyPollInterval</td>
+<td>Use this parameter to change the number of milliseconds between poll attempts for the 'page ready' check</td>
+<td>50</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;implicitWait</td>
+<td>Use this parameter to change the the number of seconds to wait for a component to appear on the page if it was not found.</td>
+<td>5</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;screenWidth</td>
+<td>Use this parameter to change the width of the screen in pixels</td>
+<td>1920</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;screenHeight</td>
+<td>Use this parameter to change the height of the screen in pixels</td>
+<td>1080</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;driverTypes</td>
+<td>Used by the JUnit MultiBrowserRunner to configure which WebDriver types to run the annotate test against.</td>
+<td>com.github.bordertech.&#8203;wcomponents.test.&#8203;selenium.driver.&#8203;PhantomJSWebDriverType</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;runParallel</td>
+<td>Used by the JUnit MultiBrowserRunner to configure whether different WebDriver types should test in parallel</td>
+<td>false</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;launchServer</td>
+<td>Used by the WComponentSeleniumTestCase to determine whether to launch the LDE during start-up.
+Configurable on a per-test basis by appending the test class name to the end of the parameter, e.g.: bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;launchServer.&#8203;com.site.MyTest=&#8203;true
+</td>
+<td>false</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;serverUrl</td>
+<td>Used by the WComponentSeleniumTestCase to configure a non-LDE URL during start-up. Will be ignored if launchServer is set to true. Configurable on a per-test basis by appending the test class name to the end of the parameter, e.g.: bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;serverUrl.&#8203;com.site.MyTest=&#8203;http://localhost/app</td>
+<td>null</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;webdriver</td>
+<td>Used by ParameterizedWebDriverType to set which WebDriver implementation to use.
+Configurable on a per-test basis by appending the test class name to the end of the parameter, e.g.: bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;webdriver.&#8203;com.site.MyTest=&#8203;com.openqa.selenium.phantomjs.PhantomJSDriver</td>
+<td>com.openqa.&#8203;selenium.phantomjs.&#8203;PhantomJSDriver</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;systemProperties</td>
+<td>Configures a list of system properties to be set prior to creating the WebDriver.</td>
+<td>null</td>
+</tr>
+<tr>
+<td>bordertech.&#8203;wcomponents.&#8203;test.&#8203;selenium.&#8203;{0}.&#8203;capabilities</td>
+<td>This parameter allows specific capabilities to be set for each WebDriverType.
+The parameter {0} is equal to the String returned by WebDriverType.getDriverTypeName()</td>
+<td>null</td>
+</tr>
+</tbody>
+</table>
+
 ### Misc.
 
 <table>
