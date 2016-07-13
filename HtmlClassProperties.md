@@ -1,19 +1,16 @@
-HtmlClassUtil is a utility class which supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass` (see [[WComponents HTML class property]]).
+HtmlClassProperties supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass` (see [[WComponents HTML class property]]).
 
-These values are exposed as an enum `HtmlClassUtil.HtmlClassName`.
+A common use of these classNames is to attach a theme-based icon to a component (such as [[WButton]], [[WLink]] or [[WMenuItem]]). To this end a set of icon helper classNames are provided and methods to get a WComponents HTML className string which can be used to apply a custom icon (one not in the icon set) to a component.
 
-A common use of these classNames is to attach a theme-based icon to a component (such as WButton, WLink or WMenuItem). To this end a set of icon helper classNames are provided and methods to get a WComponents HTML className string which can be used to apply a custom icon (one not in the icon set) to a component.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [The HtmlClassName enum](#the-htmlclassname-enum)
-	- [Available class values](#available-class-values)
+- [Available class values](#available-class-values)
 	- [Icons](#icons)
 - [Using these classNames](#using-these-classnames)
 	- [Alignments](#alignments)
-	- [HtmlClassName.HORIZONTAL_SCROLL](#htmlclassnamehorizontalscroll)
-	- [HtmlClassName.OFF_SCREEN](#htmlclassnameoffscreen)
-	- [HtmlClassName.RESPOND](#htmlclassnamerespond)
+	- [HORIZONTAL_SCROLL](#horizontalscroll)
+	- [OFF_SCREEN](#offscreen)
+	- [RESPOND](#respond)
 	- [Icons](#icons)
 - [Changing the icon appearance](#changing-the-icon-appearance)
 - [Related topics](#related-topics)
@@ -21,9 +18,8 @@ A common use of these classNames is to attach a theme-based icon to a component 
 
 <!-- /TOC -->
 
-## The HtmlClassName enum
-### Available class values
-|Purpose             |HtmlClassUtil enum value|HTML class value |
+## Available class values
+|Purpose             | enum value             |HTML class value |
 |--------------------|------------------------|-----------------|
 |centre align content|ALIGN_CENTER            |`wc-align-center`|
 |left align content  |ALIGN_LEFT              |`wc-align-left`  |
@@ -43,7 +39,7 @@ Three enum values are supplied to help attach an icon to a component. These will
 
 These three classes must be used in conjunction with a means to attach the actual icon. This is most easily undertaken by using a value from [Font Awesome](http://fontawesome.io) which ships with WComponents.
 
-HtmlClassUtil provides short-cuts to include the following icons in any of:
+HtmlClassProperties provides short-cuts to include the following icons in any of:
 * as component content (or before any other content but without a space between the icon and other content);
 * before the content with a small space between the icon and the content; or
 * after the content with a small space between the content and the icon.
@@ -71,17 +67,17 @@ The alignment classNames can be used where a layout component does not have an A
 
 It is recommended the alignment classNames not be applied to [[WComponent form controls]], especially [[compound form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 
-### HtmlClassName.HORIZONTAL_SCROLL
+### HORIZONTAL_SCROLL
 This className should be used with care as it may introduce accessibility or usability problems. It is best applied to container components such as [[WPanel]], [[WSection]] or, at a pinch, [[WTable]]. It can be used with other containers such as [[WDecoratedLabel]] and even with [[WStyledText]] but may produce little or no effect depending on the rendering of the component.
 
 It should be noted that this className will limit the width of a component and not the height.
 
 If used on a component which is then placed into a horizontal [[FlowLayout|WPanel FlowLayout]] or the `EAST` or `WEST` segments of a [[BorderLayout|WPanel BorderLayout]] the component _may_ shrink to near-zero width.
 
-### HtmlClassName.OFF_SCREEN
+### OFF_SCREEN
 This className will move the affected component out of the viewport: this means it will be invisible to many users but available to users of assistive technologies. It is most useful for applying landmark headings which can be used to navigate a complex UI. For this reason it is best applied to [[WHeading]]. This className should not be applied to [[WLabel]] which is moved out of viewport if its `hidden` property is set `true`.
 
-### HtmlClassName.RESPOND
+### RESPOND
 This className currently has an affect only on some layout components (Notably [[WRow]] and [[WPanel]] with either [[ColumnLayout|WPanel ColumnLayout]] or [[GridLayout|WPanel GridLayout]]) and [[WTable]]. It can be used in conjunction with a theme implementation or [[custom CSS|Adding custom CSS]] to apply granular responsive design.
 
 It should probably not be used on [[simple form control|WComponent form controls]] and many [[compound form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] have in-built responsive design aspects.
@@ -116,14 +112,14 @@ Each Icon supplied by this utility class has a default glyph from the [Font Awes
 * Success icon: `com.github.bordertech.wcomponents.HtmlClass.icon.success`
 * Warning icon: `com.github.bordertech.wcomponents.HtmlClass.icon.warn`
 
-For example, if the application uses a cog wheel instead of bars for a menu icon but still uses Font Awesome then the change could be made for all uses of HtmlClass.ICON_MENU\[\_BEFORE\|\_AFTER\] by setting the following:
+For example, if the application uses a cog wheel instead of bars for a menu icon but still uses Font Awesome then the change could be made for all uses of HtmlClassProperties.ICON_MENU\[\_BEFORE\|\_AFTER\] by setting the following:
 ```
 com.github.bordertech.wcomponents.HtmlClass.icon.menu=fa-cog
 ```
 
 ## Related topics
 * [[WComponents HTML class property]]
-* [[HtmlIconClassUtil]]
+* [[HtmlIconUtil]]
 * [[Theme class name conventions]]
 * [[Adding custom CSS]]
 
