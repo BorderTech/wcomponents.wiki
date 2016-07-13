@@ -1,5 +1,7 @@
 HtmlClassUtil is a utility class which supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass` (see [[WComponents HTML class property]]).
 
+<p style="word-wrap:break-word">test</p>
+
 These values are exposed as an enum `HtmlClassUtil.HtmlClassName`.
 
 A common use of these classNames is to attach a theme-based icon to a component (such as WButton, WLink or WMenuItem). To this end a set of icon helper classNames are provided and methods to get a WComponents HTML className string which can be used to apply a custom icon (one not in the icon set) to a component.
