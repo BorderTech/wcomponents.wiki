@@ -1,5 +1,5 @@
 ## tl;dr
-This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here should you ever want to build [[application-level CSS|Adding custom CSS]] (not recommended) and can't be bothered with attribute selectors.
+This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here for theme developers and those who need to build [[application-level CSS|Adding custom CSS]].
 
 **NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
 
@@ -26,7 +26,7 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 This is a map of WComponents to html class attribute values where a particular component is _expected_ to have the class attribute on its _outermost_ element **and** that attribute will include the associated class name. Unless otherwise indicated **none** of this applies to version 1.0.4 or before.
 
 ### UI components
-Most UI components have an XML schema which defines the output element for that component. The transformed HTML outer element will then contain a class attribute which will contain the value as indicated in the table below. **NOTE** that this is _recommended_ but may be over-ridden and changed completely in any given theme as the WComponents core maintainers are _not_ able (or willing) to prevent XSLT or renderer overrides.
+Most UI components have an XML schema which defines the output element for that component. The transformed HTML outer element will then contain a class attribute which will contain the value as indicated in the table below. **NOTE** that this is _recommended_ but may be over-ridden and changed completely in any given theme.
 
 | WComponent                     | Class value          |
 |--------------------------------|----------------------|
@@ -251,6 +251,7 @@ define(["wc/ui/controller"],
   }
 );
 ```
+
 
 ## Related topics
 * [[Adding custom CSS]]
