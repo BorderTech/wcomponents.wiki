@@ -157,7 +157,7 @@ bordertech.wcomponents.factory.impl.com.github.bordertech.wcomponents.util.Looku
 	<td>null</td>
 </tr>
 <tr>
-<td>bordertech.&#8203;wcomponents.&#8203;servlet.&#8203;handleErrorWithFatalErrorPageFactory</td>
+<td>bordertech.&#8203;wcomponents.&#8203;servlet.&#8203;WServlet.&#8203;handleErrorWithFatalErrorPageFactory</td>
 	<td>This flag controls whether the error page factory is used to display error pages. A value of 'false' indicates that the default error handling should be used, and 'true' will delegate the error handling to an instance of the FatalErrorPageFactory.</td>
 	<td>false</td>
 </tr>
