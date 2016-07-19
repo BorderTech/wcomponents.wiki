@@ -60,7 +60,7 @@ Three release goals are needed and you should ensure you activate the correct pr
 ### Memory
 Running a complete deploy with all tests (since the Selenium tests were reinstated) may result in a permgen outOfMemory error on some systems. There are a few ways to avoid this in the unlikely event it occurs:
 
-1. increase the permSize e.g. on UNIX-like system `export MAVEN_OPTS='-XX:MaxPermSize=256m'` then run the deployment build;
+1. increase the permSize e.g. on UNIX-like system `export MAVEN_OPTS='-XX:MaxPermSize=256m'` (256m is not required, it is an example - 128m should be plenty) then run the deployment build;
 2. skip 'optional' Selenium tests by adding `-DskipOptionalTests=true` to the command line above (not recommended);
 3. skip _all_ tests by adding -DskipTests to the command line above (**really** not recommended).
 
