@@ -60,7 +60,30 @@ HtmlClassProperties provides short-cuts to include the following icons in any of
 |menu       |ICON_MENU   |ICON_MENU_AFTER   |ICON_MENU_BEFORE   |[bars](http://fontawesome.io/icon/bars/)|
 
 ## Using these classNames
-setHtmlClass is available on all WComponents but some of these classNames are better suited to some components than others.
+The enum provided by HtmlClassProperties are used in `setHtmlClass` which is available on most WComponents but some of these classNames are better suited to some components than others. Use is quite straightforwards for a single value but gets a little more cumbersome for combinations, which is why the ICON values have several variations. [[HtmlIconUtil]] is a utility class available for attaching custom icons.
+
+```java
+// Set a value from the enum on a WButton button
+// using the help icon as an example.
+button.setHtmlClass(HtmlClassProperties.ICON_HELP);
+```
+Setting an enum value along with a custom string, or two or more enum values, requires the individual strings be space separated and is a little more convoluted, as shown below.
+
+```java
+// Assume WPanel customPanel which needs:
+// 1. a custom class,
+// 2. center alignment and
+// 3. horizontal scroll.
+// It could be built something like this:
+StringBuilder sbHtmlClass = new StringBuilder("myCustomClass ");
+// If one needed thread safety one would, of course, use
+// StringBuffer.
+sbHtmlClass.append(HtmlClassProperties.ALIGN_CENTER.toString());
+sbHtmlClass.append(" "); // a SPACE
+sbHtmlClass.append(HtmlClassProperties.HORIZONTAL_SCROLL
+    .toString());
+customPanel.setHtmlClass(sbHtmlClass.toString());
+```
 
 ### Alignments
 The alignment classNames can be used where a layout component does not have an Alignment available or where a change of alignment is required temporarily. It may be better, for example, to apply ALIGN_CENTER than to use a [[FlowLayout|WPanel FlowLayout]] with Alignment.CENTER if the container holds only a single component with a UI artefact (see [[WComponents without UI artefacts]]).

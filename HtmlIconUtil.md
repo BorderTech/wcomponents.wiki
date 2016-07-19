@@ -37,9 +37,11 @@ button.setHtmlClass(HtmlIconUtil.getIconClasses(faFilterIcon));
 
 filterButton = new WButton("Filter results");
 // put the icon before text content
-button.setHtmlClass(HtmlIconUtil.getIconClasses(faFilterIcon, HtmlIconUtil.IconPosition.BEFORE));
+button.setHtmlClass(HtmlIconUtil.getIconClasses(faFilterIcon,
+    HtmlIconUtil.IconPosition.BEFORE));
 // OR put the icon after text content
-button.setHtmlClass(HtmlIconUtil.getIconClasses(faFilterIcon, HtmlIconUtil.IconPosition.AFTER));
+button.setHtmlClass(HtmlIconUtil.getIconClasses(faFilterIcon,
+    HtmlIconUtil.IconPosition.AFTER));
 ```
 
 ## Using HtmlIconUtil
