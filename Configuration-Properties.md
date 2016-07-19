@@ -100,7 +100,7 @@ bordertech.wcomponents.factory.impl.com.github.bordertech.wcomponents.util.Looku
 ```
 
 ## Complete list of configuration options
-
+The complete list of configuration options can be found in the class `ConfigurationProperties` in wcomponents-core.
 ### Deployment configuration
 
 <table>
