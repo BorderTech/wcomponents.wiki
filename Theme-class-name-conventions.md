@@ -10,6 +10,7 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 	- [UI components](#ui-components)
 	- [Classes based on properties](#classes-based-on-properties)
 	- [Sub-components](#sub-components)
+	- [Margins](#margins)
 - [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
 	- [Common classes](#common-classes)
 	- [Utility classes](#utility-classes)
@@ -139,7 +140,7 @@ These are parts of a WComponent UI component which are not directly addressable 
 |[[WPanel ListLayout]]                          |`wc-listlayout`  |
 |Wrapper for components added to [[WPanel ColumnLayout]], [[WPanel FlowLayout]] and [[WPanel GridLayout]]|`wc-cell`|
 
-#### Margins
+### Margins
 If a [[Margin]] is applied to a WComponent it is exposed as a class value with the prefix as listed in the table below and a suffix determined by the margin size.
 
 |Margin type |class prefix    |
@@ -186,9 +187,34 @@ The following lists the first cut of the "public" CSS API. These classes are exp
 |---------------------------------------|--------------------------|
 |Buttons without a button appearance    |`wc-nobutton`             |
 |Buttons with a link appearance<a href="#user-content-n1"><sup>1</sup></a><a href="#user-content-n3"><sup>3</sup></a>|`wc-linkbutton`|
-|Controls which display an "invitation" |`wc-invite`               |
 |Containers/layouts with `vgap`         |see [[Theme intra component spacing]]|
 |Containers/layouts with `hgap`         |see [[Theme intra component spacing]]|
+
+The following lists utility classes which may be applied to any component which supports setHtmlClass or used in a WTemplate. Some of these are exposed in the Java API in [[HtmlClassProperties]] and [[HtmlIconUtil]].
+
+| Class value | Description |
+|-------------|-------------|
+|`wc-align-center`|center align the content of the element|
+|`wc-align-left`|left align the content of the element|
+|`wc-align-right`|right align the content of the element|
+|`wc-hscroll`|make the component scroll horizontally if it is wider than its container|
+|`wc-icon`|use a theme icon as the component's content|
+|`wc-icon-before`|use a theme icon before the component's content|
+|`wc-icon-after`|use a theme icon after the component's content|
+|`wc-invite`|turn on hover/focus effects for an interactive component|
+|`wc-off`|move the element out of viewport|
+|`wc-respond`|turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]]|
+|`wc-valign-baseline`|explicitly set the vertical alignment to baseline (note for many uses this is the default)|
+|`wc-valign-bottom`| set the vertical alignment to bottom|
+|`wc-valign-inherit`| set the vertical alignment to inherit|
+|`wc-valign-initial`| set the vertical alignment to initial (note: may have _unfortunate_ effects in Internet Explorer)|
+|`wc-valign-middle`| set the vertical alignment to middle|
+|`wc-valign-sub`| set the vertical alignment to sub|
+|`wc-valign-super`| set the vertical alignment to super|
+|`wc-valign-text-bottom`| set the vertical alignment to text-bottom|
+|`wc-valign-text-top`| set the vertical alignment to text-top|
+|`wc-valign-top`| set the vertical alignment to top|
+
 
 ### Included libraries
 WComponents version 1.1.0 and later will ship with [Font Awesome](http://fontawesome.io) compatibility. Therefore all classes exposed by [Font Awesome](http://fontawesome.io) may be used. We recommend using [[WStyledText]] with `setHtmlClass("fa fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
@@ -251,7 +277,6 @@ define(["wc/ui/controller"],
   }
 );
 ```
-
 
 ## Related topics
 * [[Adding custom CSS]]
