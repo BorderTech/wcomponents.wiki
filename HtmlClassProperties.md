@@ -101,7 +101,7 @@ If used on a component which is then placed into a horizontal [[FlowLayout|WPane
 This className will move the affected component out of the viewport: this means it will be invisible to many users but available to users of assistive technologies. It is most useful for applying landmark headings which can be used to navigate a complex UI. For this reason it is best applied to [[WHeading]]. This className should not be applied to [[WLabel]] which is moved out of viewport if its `hidden` property is set `true`.
 
 ### RESPOND
-This className currently has an affect only on some layout components (Notably [[WRow]] and [[WPanel]] with either [[ColumnLayout|WPanel ColumnLayout]] or [[GridLayout|WPanel GridLayout]]) and [[WTable]]. It can be used in conjunction with a theme implementation or [[custom CSS|Adding custom CSS]] to apply granular responsive design.
+This className currently has an affect only on [[WMenu]] of MenuType BAR or FLYOUT and some layout components (Notably [[WRow]] and [[WPanel]] with either [[ColumnLayout|WPanel ColumnLayout]] or [[GridLayout|WPanel GridLayout]]) and [[WTable]]. It can be used in conjunction with a theme implementation or [[custom CSS|Adding custom CSS]] to apply granular responsive design.
 
 It should probably not be used on [[simple form control|WComponent form controls]] and many [[compound form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] have in-built responsive design aspects.
 
