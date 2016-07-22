@@ -5,6 +5,34 @@ If you encounter any obstacles please report an issue.
 # Selenium
 The Selenium testing framework is made up of a few separate utility classes that can be used indepedently, and a few JUnit convenience classes that tie everything together. Either option can be used depending on the application's needs.
 
+## Quick Start
+### Extending WComponentSeleniumTestCase
+Extending from `WComponentSeleniumTestCase` is the easiest way to write a Selenium test.
+The default contructor will use a `PhantomJSWebDriver` and will launch an LDE using the `PlainLauncher` configuration.
+All you need to do is call `getDriver();` to access the Selenium `WebDriver` which will be created, launched and cached automatically.
+```
+public class MyText extends WComponentSeleniumTestCase {
+
+  @Test
+  public void testSomething() {
+    
+    getDriver().findElement(By.id("my_button_id")).click();
+    //Framework will automatically wait for page to load an AJAX to finish
+    Assert.assertFalse("Button should be disabled.", By.id("my_button_id")).isEnabled());     
+  }
+}
+```
+You can change which component is launched by setting `bordertech.wcomponents.lde.component.to.launch`.
+You can change which driver to use by calling a non-default constructor:
+`super(new ChromeWebDriverType());`
+You can also change the driver by setting the `ParameterizedWebDriverType` property:
+`bordertech.wcomponents.test.selenium.webdriver=org.openqa.selenium.chrome`
+You can point to an external server by setting `launchServer` and the `serverUrl`:
+```
+bordertech.wcomponents.test.selenium.launchServer=false
+bordertech.wcomponents.test.selenium.serverUrl=https://dev.local:8080/app
+```
+
 ## Utilities
 ### WebDriverCache
 `WebDriverCache` is a convenience class that can be used to create/cache/destroy Selenium WebDriver instances. This cache will ensure that the very heavy start-up cost of drivers is minimized when running multiple tests, and will also handle safe multi-threaded behaviour.
