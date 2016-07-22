@@ -10,13 +10,13 @@ The Selenium testing framework is made up of a few separate utility classes that
 ### Extending WComponentSeleniumTestCase
 Extending from `WComponentSeleniumTestCase` is the easiest way to write a Selenium test.
 The default contructor will use a `PhantomJSWebDriver` and will launch an LDE using the `PlainLauncher` configuration.
-All you need to do is call `getDriver();` to access the Selenium `WebDriver` which will be created, launched and cached automatically.
+All you need to do is call `getDriver();` to access the Selenium `WebDriver` which will be created, launched, cached and shutdown automatically.
 ``` java
 public class MyText extends WComponentSeleniumTestCase {
 
   @Test
   public void testSomething() {
-    
+    // Will create/launch/cache the WebDriver, and track it for shutdown at the end of the test.
     getDriver().findElement(By.id("my_button_id")).click();
     //Framework will automatically wait for page to load an AJAX to finish
     Assert.assertFalse("Button should be disabled.", By.id("my_button_id")).isEnabled());     
