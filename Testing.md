@@ -8,7 +8,7 @@ The Selenium testing framework is made up of a few separate modules that can be 
 ### Components
 **WebDriverCache** is a convenience class that can be used to create/cache/destroy Selenium WebDriver instances. This cache will ensure that the very heavy start-up cost of drivers is minimized when running multiple tests.
 
-**WComponentWebDriver** implements the Selenium WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
+**WComponentWebDriver** implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
 
 **ParameterizedWebDriverType** can be used by tests to determine the `WebDriver` implementation at runtime using `Configuration` properties. This enables tests to conveniently switch browser types.
 
