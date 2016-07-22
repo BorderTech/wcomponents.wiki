@@ -6,6 +6,7 @@ If you encounter any obstacles please report an issue.
 The Selenium testing framework is made up of a few separate utility classes that can be used indepedently, and a few JUnit convenience classes that tie everything together. Either option can be used depending on the application's needs.
 
 ## Quick Start
+
 ### Extending WComponentSeleniumTestCase
 Extending from `WComponentSeleniumTestCase` is the easiest way to write a Selenium test.
 The default contructor will use a `PhantomJSWebDriver` and will launch an LDE using the `PlainLauncher` configuration.
@@ -23,14 +24,36 @@ public class MyText extends WComponentSeleniumTestCase {
 }
 ```
 You can change which component is launched by setting `bordertech.wcomponents.lde.component.to.launch`.
+
 You can change which driver to use by calling a non-default constructor:
 `super(new ChromeWebDriverType());`
+
 You can also change the driver by setting the `ParameterizedWebDriverType` property:
 `bordertech.wcomponents.test.selenium.webdriver=org.openqa.selenium.chrome`
+
 You can point to an external server by setting `launchServer` and the `serverUrl`:
+
 ```
 bordertech.wcomponents.test.selenium.launchServer=false
 bordertech.wcomponents.test.selenium.serverUrl=https://dev.local:8080/app
+```
+
+### Manual implementation
+If you cannot, or do not want to, extend `WComponentSeleniumTestCase`, then you can still call all the existing functions.
+```
+public class MyTest extends MyAbstractTestClass {
+
+  @Test
+  public void someTest() {
+    // Will create/launch/cache the WebDriver, and track it for shutdown at the end of the test.
+    WComponentWebDriver driver = WebDriverCache.getDriver(new ChromeWebDriverType());
+    // Fetch the page, will automatically wait for the page to be ready
+    driver.get("http://localhost:8080/app");
+    // Fetch the dialog, will automatically wait for the page to be ready
+    SeleniumWDialogWebElement dialog = WComponentSeleniumUtil.getDialog(driver);
+    String title = dialog.getHeadingText();
+    Assert.assertEquals("Dialog title does not match.", "MyTitle", title);
+}
 ```
 
 ## Utilities
