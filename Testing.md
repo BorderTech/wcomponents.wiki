@@ -41,7 +41,7 @@ bordertech.wcomponents.test.selenium.serverUrl=https://dev.local:8080/app
 ```
 
 ### Manual implementation
-If you cannot, or do not want to, extend `WComponentSeleniumTestCase`, then you can still call all the existing functions.
+If you cannot, or do not want to, extend `WComponentSeleniumTestCase`, then you can still call all the utility functions.
 ```java
 public class MyTest extends MyAbstractTestClass {
 
