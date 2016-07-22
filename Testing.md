@@ -3,7 +3,25 @@ WComponents endeavors to provide first class support for automated testing.
 If you encounter any obstacles please report an issue.
 
 ## Selenium
-We are currently developing a java utility layer to facilitate interaction with WComponents widgets.
+The Selenium testing framework is made up of a few separate modules that can be used indepedently, and a few JUnit convenience classes that tie everything together. Either option can be used depending on the application's needs.
+
+### Components
+*WebDriverCache* is a convenience class that can be used to create/cache/destroy Selenium WebDriver instances. This cache will ensure that the very heavy start-up cost of drivers is minimized when running multiple tests.
+
+*WComponentWebDriver* implements the Selenium WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
+
+*ParameterizedWebDriverType* can be used by tests to determine the `WebDriver` implementation at runtime using `Configuration` properties. This enables tests to conveniently switch browser types.
+
+*WComponentSeleniumUtil* is a static utility class that provides the implementation of all special WComponents functions, such as the wait condition for the page to be ready.
+
+### In-JVM Components
+The below components are supplied to speed-up development of Selenium tests, but they should be avoided if possible. Using these components requires the test class and the server (LDE) to run in the same JVM. As such using these components will prevent the test from being run against non-dev environments.
+
+*ByWComponent | ByWComponentPath* are WComponent specific implementations of Selenium's `By` interface to search for element. These classes require the `LdeLauncher` to be a subclass of `SeleniumLauncher`
+
+*SeleniumLauncher* is an `LdeLauncher` subclass of `PlainLauncher` that keeps track of the UIContext so that `ByWComponent` and `ByWcomponentPath` can be used to find elements.
+
+*DynamicLauncher* is an `LdeLauncher` subclass of `SeleniumLauncher` that can dynamically set the launched component at runtime using `setComponentToLaunch();`. This launcher is useful if you want to test different sub-components in a test suite without re-launching the server.
 
 ## Other Tools
 
