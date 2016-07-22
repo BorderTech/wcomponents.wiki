@@ -11,7 +11,7 @@ The Selenium testing framework is made up of a few separate utility classes that
 Extending from `WComponentSeleniumTestCase` is the easiest way to write a Selenium test.
 The default contructor will use a `PhantomJSWebDriver` and will launch an LDE using the `PlainLauncher` configuration.
 All you need to do is call `getDriver();` to access the Selenium `WebDriver` which will be created, launched and cached automatically.
-```
+``` java
 public class MyText extends WComponentSeleniumTestCase {
 
   @Test
@@ -26,7 +26,9 @@ public class MyText extends WComponentSeleniumTestCase {
 You can change which component is launched by setting `bordertech.wcomponents.lde.component.to.launch`.
 
 You can change which driver to use by calling a non-default constructor:
-`super(new ChromeWebDriverType());`
+```java
+super(new ChromeWebDriverType());
+```
 
 You can also change the driver by setting the `ParameterizedWebDriverType` property:
 `bordertech.wcomponents.test.selenium.webdriver=org.openqa.selenium.chrome`
@@ -40,7 +42,7 @@ bordertech.wcomponents.test.selenium.serverUrl=https://dev.local:8080/app
 
 ### Manual implementation
 If you cannot, or do not want to, extend `WComponentSeleniumTestCase`, then you can still call all the existing functions.
-```
+```java
 public class MyTest extends MyAbstractTestClass {
 
   @Test
