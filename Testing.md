@@ -58,6 +58,9 @@ public class MyTest extends MyAbstractTestClass {
 }
 ```
 
+## Configuration
+The full list of configuration properties are available at [Configuration#selenium-configuration](https://github.com/BorderTech/wcomponents/wiki/Configuration-Properties#selenium-configuration)
+
 ## Utilities
 ### WebDriverCache
 `WebDriverCache` is a convenience class that can be used to create/cache/destroy Selenium WebDriver instances. This cache will ensure that the very heavy start-up cost of drivers is minimized when running multiple tests, and will also handle safe multi-threaded behaviour.
