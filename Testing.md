@@ -6,7 +6,7 @@ If you encounter any obstacles please report an issue.
 The Selenium testing framework is made up of a few separate modules that can be used indepedently, and a few JUnit convenience classes that tie everything together. Either option can be used depending on the application's needs.
 
 ### Components
-**WebDriverCache** is a convenience class that can be used to create/cache/destroy Selenium WebDriver instances. This cache will ensure that the very heavy start-up cost of drivers is minimized when running multiple tests.
+**WebDriverCache** is a convenience class that can be used to create/cache/destroy Selenium WebDriver instances. This cache will ensure that the very heavy start-up cost of drivers is minimized when running multiple tests, and will also handle safe multi-threaded behaviour.
 
 **WComponentWebDriver** implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
 
@@ -22,6 +22,20 @@ The below components are supplied to speed-up development of Selenium tests, but
 **SeleniumLauncher** is an `LdeLauncher` subclass of `PlainLauncher` that keeps track of the UIContext so that `ByWComponent` and `ByWcomponentPath` can be used to find elements.
 
 **DynamicLauncher** is an `LdeLauncher` subclass of `SeleniumLauncher` that can dynamically set the launched component at runtime using `setComponentToLaunch();`. This launcher is useful if you want to test different sub-components in a test suite without re-launching the server.
+
+**ServerCache** is a caching utility class that will launch the LDE server and keep it running between tests. This works like `WebDriverCache` to ensure the significant start-up delay only occurs once. Ideally all tests will use the `ServerCache` when running in LDE mode, but will defer to an external server if configured to point to a URL. See `WComponentSeleniumTestCase` for an example of how this could work.
+
+### JUnit classes
+There are a few JUnit specific classes that bring all the Selenium components together to simplify the testing process.
+These components can be used for JUnit tests, or otherwise can be used as an example of how to do it.
+
+**WComponentSeleniumTestCase** is an abstract class for Selenium testing - extending this class is the easiest way to test WComponents with Selenium.
+The parameterized constructors can be used to define a particular driver instance (e.g. PhantomJS or Chrome), and optionally a target URL (for an already running server).
+The boolean property `bordertech.wcomponents.test.selenium.launchServer` is used to determine whether to launch a new LDE at start-up, while the String property `bordertech.wcomponents.test.selenium.serverUrl` can be used to point to an existing server.
+The method `getDriver()` will create, launch and cache the configured driver automatically. The session will automatically be reset between tests.
+
+**MultiBrowserRunner** is a custom JUnit test runner that will execute the test multiple times for each `WebDriver` defined in the property `bordertech.wcomponents.test.selenium.driverTypes`. The property `bordertech.wcomponents.test.selenium.runParallel` can be set to run the different driver tests in parallel. The `WebDriverCache` used by the `MultiBrowserRunner` will ensure thread-safe behaviour between threads.
+
 
 ## Other Tools
 
