@@ -48,11 +48,11 @@ public class MyTest extends MyAbstractTestClass {
   @Test
   public void someTest() {
     // Will create/launch/cache the WebDriver, and track it for shutdown at the end of the test.
-    WComponentWebDriver driver = WebDriverCache.getDriver(new ChromeWebDriverType());
+    SeleniumWComponentsWebDriver driver = WebDriverCache.getDriver(new ChromeWebDriverType());
     // Fetch the page, will automatically wait for the page to be ready
     driver.get("http://localhost:8080/app");
     // Fetch the dialog, will automatically wait for the page to be ready
-    SeleniumWDialogWebElement dialog = WComponentSeleniumUtil.getDialog(driver);
+    SeleniumWDialogWebElement dialog = SeleniumWComponentsUtil.getDialog(driver);
     String title = dialog.getHeadingText();
     Assert.assertEquals("Dialog title does not match.", "MyTitle", title);
 }
@@ -68,11 +68,11 @@ The full list of configuration properties are available at [Configuration#seleni
 ### ParameterizedWebDriverType
 `ParameterizedWebDriverType` can be used by tests to determine the `WebDriver` implementation at runtime using `Configuration` properties. This enables tests to conveniently switch browser types.
 
-### WComponentSeleniumUtil
-`WComponentSeleniumUtil` is a static utility class that provides the implementation of all special WComponents functions, such as the wait condition for the page to be ready.
+### SeleniumWComponentsUtil
+`SeleniumWComponentsUtil` is a static utility class that provides the implementation of all special WComponents functions, such as the wait condition for the page to be ready.
 
-### WComponentWebDriver
-`WComponentWebDriver` implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
+### SeleniumWComponentsWebDriver
+`SeleniumWComponentsWebDriver` implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
 
 ### WComponent Element Wrappers
 There are a number of wrapper classes for Selenium `WebElement` to wrap WComponent functionality. For example, `SeleniumWTableWebElement` provides an API to access pagination controls, cell content, table headers etc. The library of `WebElement` wrappers will continue to grow and can be found in the package `com.github.bordertech.wcomponents.test.selenium.element`.
@@ -105,7 +105,7 @@ These components can be used for JUnit tests, or otherwise can be used as an exa
 
 **WebDriver** The method `getDriver()` will create, launch and cache the configured driver automatically. The session will automatically be reset between tests.
 
-###MultiBrowserRunner
+### MultiBrowserRunner
 `MultiBrowserRunner` is a custom JUnit test runner that will execute the test multiple times for each `WebDriver` defined in the property `bordertech.wcomponents.test.selenium.driverTypes`. The property `bordertech.wcomponents.test.selenium.runParallel` can be set to run the different driver tests in parallel. The `WebDriverCache` used by the `MultiBrowserRunner` will ensure thread-safe behaviour between threads.
 
 # Other Tools
