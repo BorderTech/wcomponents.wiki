@@ -12,7 +12,7 @@ WMenu is a component for creating menus. It has a number of styled outputs deter
 	- [The selectMode property](#the-selectmode-property)
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
-- [Style quirks and undocumented magic](#style-quirks-and-undocumented-magic)
+- [Style quirks](#style-quirks)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -56,33 +56,40 @@ WMenus must not be nested.
 The following are the properties of WMenu which are available for manipulation within an application and which have a UI or interaction consequence.
 
 ### The type property
-This property determines the appearance and interaction model of a WMenu. Available settings for this property are
+This property determines the appearance and interaction model of a WMenu. It is implemented using the  `WMenu.MenuType` enum. Available settings for this property are:
 * `BAR`;
 * `FLYOUT`;
 * `TREE`; and
 * `COLUMN`.
 
-#### Type BAR
+A WMenu type is set in the constructor and may not be reset.
+
+``` java
+// MenuType.BAR
+WMenu menuBar = new WMenu(WMenu.MenuType.BAR);
+```
+
+#### MenuType BAR
 Type `BAR` outputs a horizontal menu bar which is intended to emulate a typical desktop application menu bar. A menu of type `BAR` will appear to fill the horizontal space available to it. Each [[WMenuItem]] and/or [[WSubMenu]] added directly to the WMenu will appear as an interactive control and will occupy only the amount of space required to display its labeling element's content. There may be a section of inactive menu bar after the last [[WMenuItem]] or [[WSubMenu]] has been rendered. A WMenu of type `BAR` will be the height of the largest label of any [[WMenuItem]] or [[WSubMenu]] added directly to it.
 
 A WMenu of type `BAR` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
 
-#### Type FLYOUT
+#### MenuType COLUMN
+WMenu of type `COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a [[ColumnLayout|WPanel ColumnLayout]].
+
+If a WMenu of type `COLUMN` has sub menus then each [[WSubMenu]] will open to the side of the column positioned beside its opener button. This is similar to nested [[WSubMenu]]s of types `BAR` and `FLYOUT`. Each sub menu is transient and will flow over other content. If a submenu overflows the right edge of the viewport then it will attempt to open to the left instead of to the right. A WMenu of type `COLUMN` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
+
+#### MenuType FLYOUT
 Type `FLYOUT` outputs a horizontal menu bar which will fill only enough horizontal space to output the label components of the [[WMenuItem]] and [[WSubMenu]] components added directly to it. Each [[WMenuItem]] and/or [[WSubMenu]] added directly to the WMenu will appear as an interactive control and will occupy only the amount of space required to display its labeling element's content. A WMenu of type `FLYOUT` will be the height of the largest label of any [[WMenuItem]] or [[WSubMenu]] added directly to it. The labeling element's content may wrap. If this is unwanted you must specify that any soft wrap point (such as white space) be adjusted to attempt to prevent wrapping. You should not that only single white space characters can be changed to a character entity which can be guaranteed to not cause a soft wrap point in all user agents.
 
 A WMenu of type `FLYOUT` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
 
-#### Type TREE
+#### MenuType TREE
 A menu of type `TREE` displays as a vertical menu. Each [[WSubMenu]] added to the menu is indented relative to its parent. Each [[WMenuItem]] and [[WSubMenu]] opener control occupies the full width available to the menu.
 
 A WMenu of type `TREE` may have any number of [[WSubMenu]]s open at any time though a nested [[WSubMenu]] may only be open if its parent [[WSubMenu]] is open. In this type of menu one or more [[WSubMenu]] may be open on page load.
 
-It should be noted that WMenu of type TREE is still a menu and is exposed as such. It is **not** a tree widget. If an application requires a tree widget (which is a complex selection tool) then [[WTree]] is the approporiate component.
-
-#### Type COLUMN
-WMenu of type `COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a [[ColumnLayout|WPanel ColumnLayout]].
-
-If a WMenu of type `COLUMN` has sub menus then each [[WSubMenu]] will open to the side of the column positioned beside its opener button. This is similar to nested [[WSubMenu]]s of types `BAR` and `FLYOUT`. Each sub menu is transient and will flow over other content. If a submenu overflows the right edge of the viewport then it will attempt to open to the left instead of to the right. A WMenu of type `COLUMN` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
+It should be noted that WMenu of type TREE is still a menu and is exposed as such. It is **not** a tree widget. If an application requires a tree widget (which is a complex selection tool) then [[WTree]] is the appropriate component.
 
 ### The selectMode property
 Menus allow selection of [[WMenuItem]]s. This property, if specified, indicates the menu item selection model for [[WMenuItem]]s which are added directly to the WMenu. [[WMenuItem]]s added to [[WSubMenu]]s take their selection model from the [[WSubMenu]] selectMode property if it is set, otherwise from this property.
@@ -95,7 +102,7 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 ### The hidden property
 A WMenu may be hidden on page load. When hidden the WMenu is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WMenu is hidden all of its content is hidden.
 
-## Style quirks and undocumented magic
+## Style quirks
 If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of type `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
 
 If a WMenu of Type BAR is in a [[WPanel]] of Type `HEADER` _and_ the WMenu has more than one child (either [[WMenuItem]] or [[WSubMenu]]) it will collapse to a single item associated with a (theme-dependent) "hamburger" icon.

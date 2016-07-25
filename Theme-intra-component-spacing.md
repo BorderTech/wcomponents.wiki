@@ -53,7 +53,7 @@ The class attribute values for `vgap` are (from small to large):
 * `wc-vgap-xl`
 
 ## Spacing in a WComponents theme
-Some compound components which are not containers (for example [[WCheckBoxSelect]]) have spacing between components. This is an instrinsic part of the theme and should be created to meet the design standards for the applications being built using that theme. A typical example of this is the space between [[WField]]s within a [[WFieldLayout]]. It is **strongly recommended** that individual consuming applications **do not** change these spaces: they are there for a reason.
+Some compound components which are not containers (for example [[WCheckBoxSelect]]) have spacing between components. This is an instrinsic part of the theme and should be created to meet the design standards for the applications being built using that theme. A typical example of this is the space between [[WField]]s within a [[WFieldLayout]]. It is **strongly recommended** that individual consuming applications **do not** change these spaces: they are there for a reason. Containers are usually [[Marginable|Margin]] so may have space put around them.
 
 ### Theme development
 The spaces internal to the default theme are set in a set of Sass variables. The easiest and most consistent manner to change spaces is to change the value of one or more of these variables. It is a simple matter to add new variables for re-usable spaces. It is suggested one ought avoid specifying an explicit space size within a component's Sass but there is nothing to stop one doing this.

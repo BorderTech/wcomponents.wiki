@@ -141,31 +141,7 @@ These are parts of a WComponent UI component which are not directly addressable 
 |Wrapper for components added to [[WPanel ColumnLayout]], [[WPanel FlowLayout]] and [[WPanel GridLayout]]|`wc-cell`|
 
 ### Margins
-If a [[Margin]] is applied to a WComponent it is exposed as a class value with the prefix as listed in the table below and a suffix determined by the margin size.
-
-|Margin type |class prefix    |
-|------------|----------------|
-|`all`       |`wc-margin-all-`|
-|`north`     |`wc-margin-n-`  |
-|`east`      |`wc-margin-e-`  |
-|`south`     |`wc-margin-s-`  |
-|`west`      |`wc-margin-w-`  |
-
-The suffix is one of four values where an integer value for margin is converted to a class in order to enforce UI consistency and design standards. This uses the same size determination as `vgap` and `hgap` as outlined in [[Theme intra component spacing]].
-
-* `sm` for a small margin;
-* `med` for a medium margin;
-* `lg` for a large margin; and
-* `xl` for a very large margin.
-
-The actual cut-off points and sizes of these margins are theme dependent. In the default theme the cut offs are as shown in the table below remembering that a margin of zero pixels is no margin.
-
-|suffix|[[Margin]] int|margin size applied|
-|------|--------------|-------------------|
-|`sm`  | <= 4         | 0.25rem           |
-|`med` | <= 8         | 0.5rem            |
-|`lg`  | <= 16        | 1rem              |
-|`xl`  | > 16         | 1.5rem            |
+If a [[Margin]] is applied to a WComponent it is exposed as a class value with the prefix as listed in the documentation of [[Margin|Mrgin#margin-sizes]].
 
 ## Class names not based on the XML schema
 There are class values which are not based on element or attribute names from the XML schema. These class values will be prefixed with either `wc_` or `wc-`.
