@@ -27,6 +27,5 @@ A WSelectToggle may be disabled on page load. When disabled the WSelectToggle wi
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSelectToggle.html);
-* [JSDoc](http://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_selectToggle.html);
 * [SchemaDoc](http://bordertech.github.io/wcomponents/schema/selectToggle_xsd.html);
 * [[List of WComponents]].

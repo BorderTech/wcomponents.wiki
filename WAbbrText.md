@@ -15,16 +15,12 @@ WAbbrText is a component used to create abbreviations and acronyms. WAbbrText sh
 <!-- /TOC -->
 
 ## Accessibility
-WAbbrText should _always_ have a description/expansion text. This is not _currently_ enforced in the Java API but this may change.
+WAbbrText should have a description/expansion text.
 
-It is common to use an [abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) to expand human-readable dates in an unambiguous format. This may harm the accessibility of your application and, therefore, is considered a poor practice; the use of WAbbrText for this purpose is discouraged.
+It is common to use an [abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) to expand human-readable dates in an unambiguous format. This may harm the accessibility of your application and, therefore, is considered a poor practice; the use of WAbbrText for this purpose is discouraged. Dates should be implemented using [[WDateField]] which, when read-only, uses a [time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) for this purpose.
 
 ## HTML Output
-WAbbrText outputs:
-
-* a [HTML abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) if it has content and a `toolTip`;
-* a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) if it has content but no `toolTip`; or
-* nothing if it has no text content.
+WAbbrText outputs a [HTML abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element).
 
 ### Screen shot of a typical use
 

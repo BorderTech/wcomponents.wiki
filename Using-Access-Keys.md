@@ -22,11 +22,11 @@ In discussing the `accessKey` property and access keys we assume some knowledge 
 * You specify access key, it is applied as `accessKey` in Java and is used as `accesskey` in HTML (simple eh?);
 * `accessKey` (with an upper case K) is a property of a WComponent (most commonly [[WLabel]] or [[WButton]]);
 * `accesskey` (no upper case K) is an attribute of a HTML element;
-* access key is used to refer to the concept of access keys (where it make no sense to differentiate the HTML attribute and the WComponent property), or to the key used by an end user to invoke the HTML `accesskey` attribute's behaviour, or as a reference to the HTML `accesskey` attribute where there may be ambiguity with the accessKey property due to typography and proximity;
+* access key is used to refer to the concept of access keys (where it make no sense to differentiate the HTML attribute and the WComponent property), or to the key used by an end user to invoke the HTML `accesskey` attribute's behaviour, or as a reference to the HTML `accesskey` attribute where there may be ambiguity with the `accessKey` property due to typography and proximity;
 * a component or WComponent is part of the WComponent tool set in Java;
 * a control is the HTML which is the output of the component and is that with which the end user interacts;
 * an access key targets a control independent of where it is applied;
-* a [[WLabel]] is a specific WComponent which is used to apply a description to another WComponent, usually by labelling a single instance of WComponents which output form controls;
+* a [[WLabel]] is a specific WComponent which is used to apply a description to another WComponent, usually by labelling a single instance of [[WComponents which output form controls|WComponent form controls]];
 * a [[WLabel]] will target (be for) another WComponent and that WComponent will be associated with a [[WLabel]];
 an element is a single HTML entity;
 * a label is a HTML label element which is for a specific single HTML form input control and a single input control is labelled by a label;
@@ -47,7 +47,7 @@ Access keys must be unique within a view. If an access key is given to more than
 
 The `accessKey` applied to a [[WLabel]] for a simple input component (other than buttons) is applied to the label output by the [[WLabel]]. This means that an access key will be active but non-functional if the component is in its disabled state; therefore controls must not share `accessKey` values even if all but one are disabled. This limitation does not apply to components in their read-only state but if such a component is replaced with an editable (or editable and disabled) version of itself using AJAX then the `accessKey` may be applied to the label for the now active control.
 
-*The take-home message is do not re-use accessKey values within any single view.*
+The take-home message is **do not re-use `accessKey` values within any single view.**
 
 ### Hidden controls
 

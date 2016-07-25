@@ -122,6 +122,5 @@ See [[WApplication]] for information regarding setting default focus on page loa
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
-* [JSDoc](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_ajaxRegion.html);
 * [[Ajax modes]];
 * [[List of WComponents]].

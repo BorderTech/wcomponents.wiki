@@ -91,8 +91,6 @@ This property allows the image to co-exist with text content. It has four availa
 * `SOUTH` - the image will appear centred below the button text; and
 * `WEST` - the image will appear to the left of the button text.
 
-#### Buttons with imageUrl and imagePosition
-
 ``` java
 WButton imgButton = new WButton("Save");
 imgButton.setImage("/path/to/save_icon.png");
@@ -161,7 +159,5 @@ A WButton may be given an [[access key|Using Access Keys]] to provide rapid keyb
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WButton.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/button_xsd.html);
-* [JsDoc for WButton with msg property](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_confirm.html);
-* [JSDoc for Wbutton with cancel property](https://bordertech.github.io/wcomponents/jsdoc/module-wc_ui_cancelButton.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
 * [[List of WComponents]].

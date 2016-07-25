@@ -3,10 +3,11 @@ WCollapsible is a component for adding a section of content which is able to be 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCollapsible](#creating-a-wcollapsible)
+- [Accessibility](#accessibility)
+- [Usability](#usability)
 - [Appearance](#appearance)
 - [HTML output](#html-output)
 	- [Labelling element restrictions](#labelling-element-restrictions)
-- [Usability Issues with Collapsible Sections](#usability-issues-with-collapsible-sections)
 - [UI-related Properties](#ui-related-properties)
 	- [The open property](#the-open-property)
 	- [The hidden property](#the-hidden-property)
@@ -55,6 +56,17 @@ WContainer collapsibleContent = new WContainer();
 WCollapsible collapsible = new WCollapsible(collapsibleContent, "Further details",
     CollapsibleMode.LAZY, group);
 ```
+## Accessibility
+The open state of a WCollapsible may be toggled from the keyboard using the SPACE bar. The summary element has a role of `button` if the user agent has no native support for details/summary.
+
+The summary content may be exposed as a heading using the [`headingLevel` property](#the-headinglevel-property) which may help some user agents and assistive technologies provide landmarks and navigation cues for complex interfaces.
+
+The summary is generated from WDecoratedLabel so _could_ contain complex content. This should be avoided and the summary content must comply with the content model of the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element). More importantly: the summary should stand as a brief and meaningful summation of the WCollapsible's content.
+
+##  Usability
+You should refrain from putting _mandatory_ form controls into the content of a WCollapsible which is not open by default. All input controls _should_ be perceivable by the user. If a section of a UI is optional then it _may_ be a candidate to inclusion in a WCollapsible but it also _may_ be a candidate for removal.
+
+A view which has several or nested WCollapsibles may be too complex and be a candidate for redesign. Any view which contains nested WCollapsibles or more than approximately 3-5 WCollapsibles should undergo further user testing.
 
 ## Appearance
 The default appearance of a WCollapsible is very simple to allow for themeing.
@@ -75,11 +87,6 @@ The WCollapsible's labelling element must comply with the following requirements
 * the content must be suitable for a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
 
 It is recommended that the labelling element should not contain any interactive content as this may lead to usability problems when the interactions with the labelling element which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
-
-##  Usability Issues with Collapsible Sections
-You should refrain from putting _mandatory_ form controls into the content of a WCollapsible which is not open by default. All input controls _should_ be perceivable by the user. If a section of a UI is optional then it _may_ be a candidate to inclusion in a WCollapsible but it also _may_ be a candidate for removal.
-
-A view which has several or nested WCollapsibles may be too complex and be a candidate for redesign. Any view which contains nested WCollapsibles or more than approximately 3-5 WCollapsibles should undergo further user testing.
 
 ## UI-related Properties
 
