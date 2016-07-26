@@ -19,6 +19,7 @@ Your settings.xml file should look a little something like this:
 			<properties>
 				<gpg.keyname>539ED197</gpg.keyname>
 				<gpg.passphrase>*********</gpg.passphrase>
+				<!-- The below is optional extra configuration for older GPG installs. -->
 				<gpg.defaultKeyring>false</gpg.defaultKeyring>
 				<!-- <gpg.executable>/usr/local/bin/gpg</gpg.executable> -->
 				<gpg.useagent>true</gpg.useagent>
@@ -26,6 +27,7 @@ Your settings.xml file should look a little something like this:
 				<gpg.homedir>/home/banana/.gnupg</gpg.homedir>
 				<gpg.publicKeyring>/home/banana/.gnupg/pubring.gpg</gpg.publicKeyring>
 				<gpg.secretKeyring>/home/banana/.gnupg/secring.gpg</gpg.secretKeyring>
+				<!-- This is the configuration for newer GPG installs. Mutually exclusive. -->
 			</properties>
 		</profile>
 	</profiles>
