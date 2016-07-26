@@ -27,7 +27,6 @@ Your settings.xml file should look a little something like this:
 				<gpg.homedir>/home/banana/.gnupg</gpg.homedir>
 				<gpg.publicKeyring>/home/banana/.gnupg/pubring.gpg</gpg.publicKeyring>
 				<gpg.secretKeyring>/home/banana/.gnupg/secring.gpg</gpg.secretKeyring>
-				<!-- This is the configuration for newer GPG installs. Mutually exclusive. -->
 			</properties>
 		</profile>
 	</profiles>
