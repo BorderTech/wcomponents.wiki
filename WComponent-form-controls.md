@@ -22,37 +22,40 @@ Most WComponents which output a form control have a `readOnly` property. If this
 Any use of any of the components in this list must be accompanied by an associated label unless indicated otherwise. A label is associated with a WComponent through the use of [[WLabel]] (preferred) or the component's `toolTip` property.
 
 * WComponents which output buttons (none of these should be associated with a [[WLabel]] as they are self-labelling)
-    * [[WButton]] for creating submit buttons or AJAX triggers.
-    * [[WCancelButton|WButton]] for creating cancel buttons with customisable warning messages if the current screen or server process has uncommitted changes.
-   * [[WConfirmButton|Wbutton]] for creating submit buttons (or AJAX triggers) with a customisable message to allow the user to confirm or cancel the action.
-   * [[WPrintButton]] for creating print buttons.
-* [[WCheckBox]] for making check boxes
-* [[WFileWidget]] for making a single file upload tool
-* [[WDropdown]] for making a single select dropdown selection component
-* [[WSingleSelect]] is for making a single select list box with a height (in rows)
-* [[WMultiSelect|WSingleSelect]] is for making a multiple select list box with a height (in rows)
-* [[WTextField]] for making simple single line text input fields
-* [[WEmailField]] for making email address specific input fields
-* [[WPasswordField]] for making password fields
-* [[WProgressBar]] for making progress indicators
-* [[WNumberField]] for making numeric input fields
-* [[WPhoneNumberField]] for making telephone number specific input fields
-* [[WTextArea]] for making multi line text input fields (unless in rich-text mode)
+  * [[WButton]]
+  * [[WCancelButton|WButton]]
+  * [[WConfirmButton|Wbutton]]
+  * [[WPrintButton]]
+  * [[WToggleButton]]
+* [[WCheckBox]]
+* [[WFileWidget]]
+* [[WDropdown]]
+* [[WSingleSelect]]
+* [[WMultiSelect|WSingleSelect]]
+* [[WTextField]]
+* [[WEmailField]]
+* [[WPasswordField]]
+* [[WProgressBar]]
+* [[WNumberField]]
+* [[WPhoneNumberField]]
+* [[WTextArea]] (unless in rich-text mode)
 
 ## WComponents which output complex form controls
 
 The following components output a HTML tree which includes form controls at some level of nesting. All of these components also output a HTML element which is not phrasing content, usually as the root of the output tree. Therefore none of these components may be used in situations where only phrasing content is permitted. Although these WComponents do not output a labelable element they must still be associated with a [[WLabel]] (unless specified otherwise below) and the framework takes care of ensuring the correct semantic HTML is used and accessibility requirements are met.
 
-* [[WCheckBoxSelect]] for making a group of check boxes from a list of options.
-* [[WDateField]] for making a date input field and its associated calendar picker.
-* [[WMultiFileWidget|WFileWidget]] for making a multi-file upload tool.
-* [[WMultiDropdown]] is for making a group of associated drop down single select components which can be used to select 1..n of n options.
-* [[WMultiTextField]] is for making a group of text inputs which are dynamically added to the UI by the user as new inputs are needed.
-* [[WMultiSelectPair]] is a multiple select tool for selecting 0..n of n components from a list using two side-by-side list boxes. This component also has options for the user to be able to change the order of the selected options.
-* [[WPartialDateField]] for making a control to select any combination of a date, month and year without constraining the user to entering an actual date.
-* [[WShuffler]] is a tool for user determined ordering of a list of options.
-* [[WTextArea]] in rich text mode is a tool for entering complex text (HTML) content.
-* [[WTree]] is a selection tool which may be single _or_ multi-select. It should not be associated with a [[WLabel]] but it _may_ be the only form control inside a [[WFieldSet]]. It _may_ be the sole content beneath a [[WHeading]] or be the only content of a [[WSection]].
+* [[WCheckBoxSelect]]
+* [[WDateField]]
+* [[WMultiFileWidget|WFileWidget]]
+* [[WMultiDropdown]]
+* [[WMultiTextField]]
+* [[WMultiSelectPair]]
+* [[WPartialDateField]]
+* [[WShuffler]]
+* [[WTextArea]] (in rich text mode)
+* [[WTree]]
+
+**Note** that [[WTree]] should not be associated with a [[WLabel]] but it _may_ be the only form control inside a [[WFieldSet]]. It _may_ be the sole content beneath a [[WHeading]] or be the only content of a [[WSection]].
 
 ## WComponents which must not include interactive form controls
 
@@ -74,8 +77,9 @@ These WComponents are used to select 1 of n options. Some may allow [[implicit n
 * [[WDropdown]];
 * [[WSingleSelect]] (supports [[implicit null selection|WComponents null selection]]);
 * [[WRadioButtonSelect]] (supports [[implicit null selection|WComponents null selection]] unless the user interacts with the [[WRadioButtonSelect]]);
-* a group of [[WRadioButton]]s (supports [[implicit null selection|WComponents null selection]] unless the user interacts with any individual [[WRadioButton]]); and
-* [[WTree]] when not multi-selectable (supports [[implicit null selection|WComponents null selection]]).
+* a group of [[WRadioButton]]s (supports [[implicit null selection|WComponents null selection]] unless the user interacts with any individual [[WRadioButton]]);
+* [[WTree]] when not multi-selectable (supports [[implicit null selection|WComponents null selection]]); and
+* [[WToggleButton]].
 
 ### Multi-select controls
 
