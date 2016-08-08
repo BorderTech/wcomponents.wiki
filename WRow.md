@@ -15,6 +15,20 @@ From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Them
 
 This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
+## Responsive design
+WRow and [[WColumn]] are used to create a row with columns. This may result in sub-optimal rendering on small screens. There are two ways to overcome this.
+
+### Using in-built responsive design
+FOr simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `setHtmlClass(HtmlClassProperties)` method:
+
+``` java
+// given WRow row
+row.setHtmlClass(HtmlClassProperties.RESPOND);
+```
+
+### Custom responsive design
+Customising the responsive design for one's particular interface will almost always give best results. This can be achieved by writing custom CSS and giving the WRow and each of its [[WColumn]]s a custom HTML class name value _or_ fixed id. For more information see [[Adding custom CSS]].
+
 ## Related components
 * [[ColumnLayout|WPanel ColumnLayout]]
 * [[WColumn]]
