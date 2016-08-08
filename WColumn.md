@@ -8,8 +8,10 @@ WColumn is a required component of a [[WRow]]. Each WColumn holds content, the [
 	- [The align property](#the-align-property)
 	- [The width property](#the-width-property)
 	- [The htmlClass property](#the-htmlclass-property)
+- [Responsive design](#responsive-design)
 - [Related components](#related-components)
 - [Further information](#further-information)
+
 
 <!-- /TOC -->
 
@@ -61,6 +63,9 @@ column.setHtmlClass("responsive-col-25"); // could mean anything.
 
 ### The htmlClass property
 See [[WComponents HTML class property]].
+
+## Repsonsive design
+Information about responsive design and WCOlumn can be found at [[WRow responsive design|WRow#responsive-design]]
 
 ## Related components
 * [[WRow]]
