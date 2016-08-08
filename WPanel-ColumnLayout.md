@@ -112,6 +112,20 @@ In this case the column produced by the cell will exist in the UI and will have 
 
 ![Empty content cells creating spaces in columns](img/ColumnLayout-emptyCells.png)
 
+## Responsive design
+ColumnLayout is used to create a row with columns. This may result in sub-optimal rendering on small screens. There are two ways to overcome this.
+
+### Using in-built responsive design
+FOr simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `setHtmlClass(HtmlClassProperties)` method:
+
+``` java
+// given WPanel panel
+panel.setHtmlClass(HtmlClassProperties.RESPOND);
+```
+
+### Custom responsive design
+Customising the responsive design for one's particular interface will almost always give best results. This can be achieved by writing custom CSS and giving the WPanel a custom HTML class name value _or_ fixed id. For more information see [[Adding custom CSS]] and [[Theme class name conventions]].
+
 ## Related Components
 
 * [[WPanel]]
