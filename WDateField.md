@@ -38,7 +38,7 @@ The displayed value of the custom control is theme dependent. The default is an 
 
 ### Read-only
 
-When read-only the date is output in a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) which provides for a machine-readable form of the date. **Note** [[WAbbreviatedText]] must not be used to provide machine-readable dates.
+When read-only the date is output in a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) which provides for a machine-readable form of the date. **Note** [[WAbbrText]] must not be used to provide machine-readable dates.
 
 
 ### Labeling a WDateField
