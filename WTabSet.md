@@ -1,7 +1,25 @@
 WTabSet is a component used to create tabbed or accordion interfaces. Each tab is created from a [[WTab]].
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [UI components created from WTabSet](#ui-components-created-from-wtabset)
+- [Accessibility of tab sets and accordions](#accessibility-of-tab-sets-and-accordions)
+- [Usability issues with tab sets and accordions](#usability-issues-with-tab-sets-and-accordions)
+	- [Mandatory Fields](#mandatory-fields)
+	- [Dependant processes](#dependant-processes)
+	- [Suggested uses](#suggested-uses)
+- [UI Properties](#ui-properties)
+	- [The type property](#the-type-property)
+	- [The contentHeight property](#the-contentheight-property)
+	- [The disabled property](#the-disabled-property)
+	- [The single property](#the-single-property)
+- [Responsive design](#responsive-design)
+	- [Custom responsive design](#custom-responsive-design)
+- [Related Components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 
 ## UI components created from WTabSet
-
 WTabSet can create two separate but related UI components as determined by the type property:
 
 * A tab set
@@ -41,7 +59,7 @@ A user interface should not use tabs to split up a set of dependent processes, i
 ### Suggested uses
 WTabSet is not as good a UI tool as some seem to think but it is not totally worthless. If you are reading this on GitHub take a look up the top of this page: the GitHub UI is based on a tab set. This is because each segment of the UI is an independent process and a user is only expected to interact with one at a time.
 
-Simple message: 
+Simple message:
 * if the user can choose to interact with the contents of _every_ tab in the tab set in _any_ order; **and**
 * interacting with one tab has no impact on the use of any other tab; **and**
 * the non-use of any tab does not cause a block in the flow of use of the processes in any other tab
@@ -82,6 +100,16 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 
 ### The single property
 This is a boolean property which applies only to accordions. When set the accordion will only open one tab at a time.
+d style to a suite of applications.
+
+## Responsive design
+The arrangement of [[tabs|WTab]] in a tabset may result in sub-optimal rendering on small screens if the WTabSet [type](#the-type-property) is not `ACCORDION`. To overcome this the following responsive design aspects are built in to WComponents but may be overridden using [application level CSS|Adding custom CSS]].
+
+* When the viewport width is 1000px or below [types](#the-type-property) `LEFT` and `RIGHT` are renders with the tabs on top of the content as per [type](#the-type-property) `TOP`.
+* When the viewport width is 773px or below then **all** [types](#the-type-property) are rendered as accordions. WTabSets which are not of [type](#the-type-property) `ACCORDION` are restored to their former [type](#the-type-property) if the viewport width subsequently returns to greater than 773px.
+
+### Custom responsive design
+Customising the responsive design for one's particular interface may give better results. This can be achieved by writing custom CSS and giving the WTabSet and each of its [[WTab]]s a custom HTML class name value _or_ fixed id. For more information see [[Adding custom CSS]].
 
 ## Related Components
 * [[WTab]]
@@ -95,4 +123,5 @@ This is a boolean property which applies only to accordions. When set the accord
 * [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel);
 * [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
 * [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
+* [[Responsive design]];
 * [[List of WComponents]].

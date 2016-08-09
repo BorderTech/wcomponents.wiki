@@ -89,7 +89,6 @@ The pages which have been created may not contain all expected images and exampl
 * [[WTextArea]];
 * [[WTextField]];
 * [[WTimeoutWarning]];
-* [[WToggleButton]]
 * [[WTree]];
 * [[WValidationErrors]];
 * [[WVideo]]; and

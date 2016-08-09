@@ -91,4 +91,5 @@ In general it is poor practice to add any content other than a single image and 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubMenu.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/submenu_xsd.html);
+* [[Responsive design]];
 * [[List of WComponents]].

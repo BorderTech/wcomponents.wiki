@@ -36,4 +36,5 @@ Customising the responsive design for one's particular interface will almost alw
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRow.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/row_xsd.html);
+* [[Responsive design]];
 * [[List of WComponents]].

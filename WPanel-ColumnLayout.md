@@ -2,6 +2,24 @@ ColumnLayout is used to arrange content in a [[WPanel]] into a set of columns. T
 
 If your UI design requires mutable columns then [[WRow]] and [[WColumn]] must be used.
 
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Diagram information](#diagram-information)
+- [Using ColumnLayout](#using-columnlayout)
+	- [Concerning ColumnLayout spacing](#concerning-columnlayout-spacing)
+- [UI Properties](#ui-properties)
+	- [The hgap property](#the-hgap-property)
+	- [The vgap property](#the-vgap-property)
+	- [UI Properties of columns.](#ui-properties-of-columns)
+- [Empty Cells](#empty-cells)
+- [Responsive design](#responsive-design)
+	- [Using in-built responsive design](#using-in-built-responsive-design)
+	- [Custom responsive design](#custom-responsive-design)
+- [Related Components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## Diagram information
 In the diagrams illustrating the various settings for ColumnLayout the ColumnLayout content is [[WPanel]]s each of which has a border (Type.BOX); this is done to provide easy recognition of the column boundaries.
 
@@ -138,4 +156,5 @@ Customising the responsive design for one's particular interface will almost alw
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ColumnLayout.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/panel_xsd.html);
+* [[Responsive design]];
 * [[List of WComponents]].

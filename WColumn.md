@@ -12,7 +12,6 @@ WColumn is a required component of a [[WRow]]. Each WColumn holds content, the [
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-
 <!-- /TOC -->
 
 ## HTML output
@@ -74,4 +73,5 @@ Information about responsive design and WCOlumn can be found at [[WRow responsiv
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WColumn.html);
 * [SchemaDoc](http://bordertech.github.io/wcomponents/schema/row_xsd.html#row_column);
+* [[Responsive design]];
 * [[List of WComponents]].

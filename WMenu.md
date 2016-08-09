@@ -122,4 +122,5 @@ If a WMenu of Type BAR is in a [[WPanel]] of Type `HEADER` _and_ the WMenu has m
 * [WAI-ARIA menu menuitemcheckbox](http://www.w3.org/TR/wai-aria/roles#menuitemcheckbox);
 * [WAI-ARIA menu menuitemradio](http://www.w3.org/TR/wai-aria/roles#menuitemradio);
 * [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu);
+* [[Responsive design]];
 * [[List of WComponents]].
