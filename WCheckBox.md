@@ -1,6 +1,5 @@
 WCheckBox is a component used to make a checkbox form control. A CheckBox is a binary selection control which is able to be both selected and deselected by the user independent of any other control in the view.
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCheckBox](#creating-a-wcheckbox)
 - [HTML output](#html-output)
@@ -11,6 +10,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 	- [Note for Developers](#note-for-developers)
 	- [The selected property](#the-selected-property)
 	- [The disabled property](#the-disabled-property)
+		- [UI designer note](#ui-designer-note)
 	- [The hidden property](#the-hidden-property)
 	- [The toolTip property](#the-tooltip-property)
 	- [The readOnly property](#the-readonly-property)
@@ -24,7 +24,6 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 <!-- /TOC -->
 
 ## Creating a WCheckBox
-
 WCheckBox is a simple input control and is created by calling one of its constructors. A WCheckBox should normally be associated with a [[WLabel]]. This is usually done using [[WFieldLayout]]'s `addField` methods.
 
 ``` java
@@ -88,11 +87,9 @@ Logical groups of check boxes should be usually implemented using a [[WCheckBoxS
 If a group of WCheckBoxes must be used then they must be grouped in the UI as described above.
 
 ## UI-related Properties
-
 The following are the properties of WCheckBox which are available for manipulation within an application and which have a UI consequence. The following descriptions are, therefore, mostly for the consumption of those who need to specify a UI design.
 
 ### Note for Developers
-
 The default state of most of these properties may be set explicitly using the usual accessor syntax. It would, of course, be more usual to set the state based on underlying data, for example a Bean value rather than setting it explicitly. To take the selected state as an example:
 ``` java
 // Creating a WCheckBox selected by default:
@@ -122,7 +119,7 @@ A WCheckBox may be disabled on page load. When disabled the WCheckBox will not r
 ![WCheckBox in the disabled state](img/WCheckBox_disabled.png)
 
 #### UI designer note
-A disabled check box has no rational checked state: a checked, disabled check box is the same as an unchecked disabled check box and **both** may be considered unchecked.
+A disabled check box has no rational checked state: a checked, disabled check box is the same as an unchecked disabled check box and **both** will be considered unchecked.
 
 ### The hidden property
 A WCheckBox may be hidden on page load. When hidden the WCheckBox is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WCheckBox is hidden a [[WLabel]] associated with it is also hidden.
@@ -153,7 +150,6 @@ A WCheckBox may be associated with a [[WButton]] in a way that if the user hits 
 A WCheckBox may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
 
 ### The htmlClass property
-
 This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
 
 ``` java
@@ -169,7 +165,6 @@ cb.setHtmlClass("myMagicClass anotherMagicClass");
 * [[WComponent form controls]]
 
 ## Further information
-
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
 * [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkBox_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
