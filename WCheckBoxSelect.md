@@ -13,6 +13,7 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 - [UI-related Properties](#ui-related-properties)
 	- [The layout property](#the-layout-property)
 	- [The layoutColumnCount property](#the-layoutcolumncount-property)
+		- [Responsive design](#responsive-design)
 	- [The frameless property](#the-frameless-property)
 	- [The disabled property](#the-disabled-property)
 		- [UI designer note](#ui-designer-note)
@@ -140,6 +141,9 @@ cbSelect.setButtonLayout(WCheckBoxSelect.Layout.FLAT);
 This property is used to split the check boxes into sub-groups and arrange them in this many columns if [`layout`](#the-layout-property) is `COLUMN`. The number of options in each column is the ceiling of the number of options divided by the number of columns. If the number of options is not a multiple of the number of columns then the last column will have fewer options than the other columns.
 
 If this property is not specified then the check boxes will be arranged in a single column. The property is set using the Java method `setButtonColumns(int)` and will apply only if the layout is set to Layout.COLUMN.
+
+#### Responsive design
+When viewed on a narrow viewport the layoutColumnCount property is ignored and all checkbox/label pairs are displayed in a single column.
 
 ``` java
 // How to set three columns.

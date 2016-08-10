@@ -64,7 +64,7 @@ column.setHtmlClass("responsive-col-25"); // could mean anything.
 See [[WComponents HTML class property]].
 
 ## Responsive design
-Information about responsive design and WCOlumn can be found at [[WRow responsive design|WRow#responsive-design]]
+Information about responsive design and WColumn can be found at [[WRow responsive design|WRow#responsive-design]]
 
 ## Related components
 * [[WRow]]
