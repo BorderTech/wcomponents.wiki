@@ -7,6 +7,7 @@ WDateField is a component for creating a date input field or reporting a date.
 	- [Read-only](#read-only)
 	- [Labeling a WDateField](#labeling-a-wdatefield)
 - [Creating a WDateField](#creating-a-wdatefield)
+- [Sample screen captures](#sample-screen-captures)
 - [HTML output](#html-output)
 - [Supported date formats](#supported-date-formats)
 - [UI Properties](#ui-properties)
