@@ -61,7 +61,7 @@ The images in this document show how WDateField is rendered in Google Chrome on 
 
 * Editable with no content: ![Screen shot of WDateField with no content](img/WDateField.png)
 * Editable with content: ![Screen shot of WDateField with content](img/WDateField-filled.png)
-* Read only with content: ![Screen shot of read-only WDateField with content](img/WDateField-readOnly.png)
+* Read only with content: ![Screen shot of read-only WDateField with content](img/WDateField-readonly.png)
 * Editable, no content, focussed: ![Screen shot of focussed WDateField with no content](img/WDateField-focus.png)
 * Editable, no content, calendar date picker open: ![Screen shot of open WDateField with no content](img/WDateField-open.png)
 
