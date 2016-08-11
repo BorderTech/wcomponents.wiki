@@ -72,3 +72,29 @@ http://central.sonatype.org/pages/releasing-the-deployment.html
 
 ## TODO
 Maybe this would be useful: http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html
+
+## Dealing with failure
+If your release build fails (for a reason other than you did not test it first and your code is broken) the best thing to do is delete your feature branch (you did create a new feature branch for this build didn't you?), do some manual clean-up and start again.
+
+### Clean up steps
+You may not have to do all of these: it depends how far through the process the failure occurred.
+
+1. Delete your branch and sync so your origin is clean.
+2. Remove all pom.xml.releaseBackup files (one per module).
+3. Remove release.properties (in wcomponents-parent).
+4. Delete the tag wcomponents-parent-[RELEASE_NUMBER] For example to delete a failed build 0.0.1 the commands would be
+   * `git tag -d wcomponents-parent-0.0.1`
+   * `git push origin :refs/tags/wcomponents-parent-0.0.1`
+   * `git push remote :refs/tags/wcomponents-parent-0.0.1` (just in case it got this far)
+5. Delete the deployment tag from GitHub (in the Code > Releases > Tags [view](https://github.com/BorderTech/wcomponents/tags)).
+
+This should get you back to where you started. You probably want to re-sync everything _then_ create a new feature branch ready to start again.
+
+### Some common gotchas
+The following have caused failures in the past:
+* not setting up GPG correctly;
+* not setting up the release profile correctly (see above);
+* forgetting to use the release profile;
+* running out of permgen space;
+* network failure;
+* proxy issues.
