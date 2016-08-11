@@ -80,8 +80,8 @@ If your release build fails (for a reason other than you did not test it first a
 You may not have to do all of these: it depends how far through the process the failure occurred.
 
 1. Delete your branch and sync so your origin is clean.
-2. Remove all pom.xml.releaseBackup files (one per module).
-3. Remove release.properties (in wcomponents-parent).
+2. Remove all `pom.xml.releaseBackup` files (one per module).
+3. Remove `release.properties` (in wcomponents-parent).
 4. Delete the tag wcomponents-parent-[RELEASE_NUMBER] For example to delete a failed build 0.0.1 the commands would be
    * `git tag -d wcomponents-parent-0.0.1`
    * `git push origin :refs/tags/wcomponents-parent-0.0.1`
