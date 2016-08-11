@@ -27,7 +27,7 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 This is a map of WComponents to html class attribute values where a particular component is _expected_ to have the class attribute on its _outermost_ element **and** that attribute will include the associated class name. Unless otherwise indicated **none** of this applies to version 1.0.4 or before.
 
 ### UI components
-Most UI components have an XML schema which defines the output element for that component. The transformed HTML outer element will then contain a class attribute which will contain the value as indicated in the table below. **NOTE** that this is _recommended_ but may be over-ridden and changed completely in any given theme.
+Most UI components have an XML schema which defines the output element for that component. The transformed HTML outer element will then contain a class attribute which will contain the value as indicated in the table below. **NOTE** that this is _recommended_ but may be over-ridden and changed completely in any given theme. For some elements we recommend **not** using the XML element generated class name even if it exists as this may result in inconsistencies in the UI. These are marked in the third column of the following table.
 
 | WComponent                     | Class value          |
 |--------------------------------|----------------------|
