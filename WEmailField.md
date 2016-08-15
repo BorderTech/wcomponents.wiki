@@ -8,7 +8,7 @@ A WEmailField will output a HTML input element in the email state. This is an in
 If the readOnly property is set then the output will be a HTML `a` element containing the text value of the component as a `mailto:` protocol link.
 
 ## UI Properties
-WEmailField supports the same properties as [[WTextField]] except the [[`pattern` property|WTextField#the-pattern-property]] is not applied.
+WEmailField supports the same properties as [[WTextField]] except the [[pattern property|WTextField#the-pattern-property]] is not applied.
 
 ## Related components
 * [[WTextField]]
