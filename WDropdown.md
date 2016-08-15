@@ -64,7 +64,7 @@ The images in this document show how WDropdown is rendered in Safari on OS X.
   ![Screen shot of open WDropdown with many options](img/WDropdown_big_open.png)
 
 ## Performance optimisation
-The performance of WDropdowns which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]]. If the WDropdown has many options (for example a list of countries) then it is _usually_ worth caching the [[DataList]] as even a single subsequent load will have improved performance.
+The performance of WDropdowns which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]]. If the WDropdown has many options (for example a list of countries) then it is _usually_ worth caching the [[data list|DataLists]] as even a single subsequent load will have improved performance.
 
 ![Screen shot of open WDropdown with many options](img/WDropdown_big_open.png)
 
