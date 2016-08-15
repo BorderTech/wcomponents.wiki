@@ -5,7 +5,7 @@ WDropdown _may_ be used to create combo-boxes but this is better implemented usi
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [HTML output and restrictions](#html-output-and-restrictions)
-- [The size of a WDropdown](#the-size-of-a-wdropdown)
+	- [The size of a WDropdown](#the-size-of-a-wdropdown)
 - [Performance optimisation](#performance-optimisation)
 - [UI properties of WDropdown](#ui-properties-of-wdropdown)
 	- [The type property](#the-type-property)
