@@ -1,5 +1,52 @@
 WTable is used to create tables. Tables must only be used to layout **tabular data**. It is generally an error to use a table to lay out a navigation system (see [[WMenu]] or [[ListLayout|WPanel ListLayout]]) or form controls (see [[WFieldLayout]]).
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [A screenshot of a WTable](#a-screenshot-of-a-wtable)
+- [HTML output](#html-output)
+- [Positioning a table](#positioning-a-table)
+- [Margins](#margins)
+- [Table column and row headings](#table-column-and-row-headings)
+	- [Hiding column headings](#hiding-column-headings)
+- [Optional functional aspects of WTable](#optional-functional-aspects-of-wtable)
+	- [Table row selection](#table-row-selection)
+		- [Single selection](#single-selection)
+		- [Multiple selection](#multiple-selection)
+		- [Select all/none controls](#select-allnone-controls)
+		- [Reflecting the state of row selection](#reflecting-the-state-of-row-selection)
+		- [Select all/none acts only on rows](#select-allnone-acts-only-on-rows)
+		- [Local select all/none controls for "nested" rows](#local-select-allnone-controls-for-nested-rows)
+	- [Row expansion](#row-expansion)
+		- [Modes for row expansion](#modes-for-row-expansion)
+		- [Expand/Collapse all controls](#expandcollapse-all-controls)
+	- [Table pagination](#table-pagination)
+		- [Modes for pagination](#modes-for-pagination)
+		- [User selectable rows per page](#user-selectable-rows-per-page)
+		- [Positioning the pagination controls](#positioning-the-pagination-controls)
+	- [Table data sorting](#table-data-sorting)
+		- [Specify sort order for all data tables](#specify-sort-order-for-all-data-tables)
+		- [Modes for sorting](#modes-for-sorting)
+	- [Table actions](#table-actions)
+		- [Table actions illustrative example](#table-actions-illustrative-example)
+- [UI Properties](#ui-properties)
+	- [The caption property](#the-caption-property)
+	- [The striping property](#the-striping-property)
+	- [The separators property](#the-separators-property)
+		- [Table borders](#table-borders)
+	- [The type property](#the-type-property)
+	- [The hidden property](#the-hidden-property)
+- [UI Properties of columns](#ui-properties-of-columns)
+	- [The width property](#the-width-property)
+	- [The align property](#the-align-property)
+	- [The sortable property](#the-sortable-property)
+- [UI Properties of rows](#ui-properties-of-rows)
+	- [The unselectable property](#the-unselectable-property)
+	- [The selected property](#the-selected-property)
+- [Related Components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## A screenshot of a WTable
 
 The following screenshot is of a simple WTable:
