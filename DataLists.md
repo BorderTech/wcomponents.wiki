@@ -1,5 +1,4 @@
-Complex user interfaces may have lists which contain hundreds of items. Furthermore, these lists may be repeated
-within a single section of the interface. 
+Complex user interfaces may have lists which contain hundreds of items. Furthermore, these lists may be repeated within a single section of the interface.
 
 DataLists allow for significantly reduced network usage and some in-client performance optimisation for any application which uses a specific list of selectable options more than once in the entire application flow. It is especially useful if the list appears more than once in any given screen. This optimization comes from separating the loading of the option list from the loading of the underlying page and allows the option list to be cached by the browser. The list is then injected wherever it is needed without any additional download.
 
@@ -8,7 +7,7 @@ Large and/or repeated lists may account for the bulk of XML and will waste a lot
 ## Illustrative example
 A typical example of this is a country code list. Take, for example, the case of a screen which includes a country of birth list for several people (such as all members of a family group). This country of birth list can be specified to be implemented using a DataList and the list of countries (over 300) would only be dowloaded once.
 
-Even for a single person it is common for screen to include a particular list several times. An application may, for example, provide lists for country of birth, country of citizenship and country of passport. 
+Even for a single person it is common for screen to include a particular list several times. An application may, for example, provide lists for country of birth, country of citizenship and country of passport.
 
 These may be different lists and not an immediate candidate for data list. If, however, the application includes a review screen (as required to attain WCAG 2.0 compliance for a legally binding or financial transaction - [section 3.3.4 Error Prevention (Legal, Financial, Data)](http://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-reversible.html)) then the three lists, which will each be rather lengthy with a large number of options and some options being long strings, will be repeated within the same application flow and using a DataList for these options will measurably improve performance.
 
@@ -29,7 +28,6 @@ must be set to the fully qualified name of the class in #2.
 4. The theme in use must support client-side caching, though it would be _extremely_ unusual for one to not offer this support. Note: When using a theme which does not support client-side caching, developers can globally turn off caching by setting the configuration parameter `bordertech.wcomponents.dataListCaching.enabled` to `false` instead of modifying application code.
 
 ### Implementing a LookupTable
-
 Only one `LookupTable` implementation is used per application, and is determined by the configuration parameter `bordertech.wcomponents.factory.impl.com.github.bordertech.wcomponents.util.LookupTable`. There is no default implementation of this interface, but the `ExampleLookupTable` class in the wcomponents-examples contains an example implementation which caches certain tables on the client.
 
 When writing a `LookupTable` implementation, the following methods are responsible for retrieving and interpreting table
@@ -57,7 +55,6 @@ The `getCacheKey` method is responsible for serializing the table identifier int
 The `getCachedTable` method is called to retrieve a table based on its cache key. Applications may wish to just deserialize the key and delegate to the `getTable` method.
 
 ## Implementing Components
-
 The following WComponents may implement a cacheable data list:
 
 * [[WDropdown]]

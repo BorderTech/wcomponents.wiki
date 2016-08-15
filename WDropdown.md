@@ -1,6 +1,27 @@
 WDropdown is a component used to make a space-limited (usually single line) single-select component. WDropdown does not support [[implicit null selection|WComponents null selection]]. If your application requires a null selection to be returned from WDropdown you must provide an explicit null option.
 
-There are three fundamental types of WDropdown, determined by the type property. The interactions of these types is similar.
+WDropdown _may_ be used to create combo-boxes but this is better implemented using [[WTextField]] with [[WSuggestions]].
+
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [HTML output and restrictions](#html-output-and-restrictions)
+- [The size of a WDropdown](#the-size-of-a-wdropdown)
+- [Performance optimisation](#performance-optimisation)
+- [UI properties of WDropdown](#ui-properties-of-wdropdown)
+	- [The type property](#the-type-property)
+	- [The optionWidth property](#the-optionwidth-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The required property](#the-required-property)
+	- [The readOnly property](#the-readonly-property)
+	- [The toolTip property](#the-tooltip-property)
+- [Access Keys](#access-keys)
+- [SubmitOnChange](#submitonchange)
+- [Related components](#related-components)
+	- [Alternate single selection components](#alternate-single-selection-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
 
 ## HTML output and restrictions
 
@@ -11,13 +32,17 @@ The HTML output of WDropdown is determined by its type property but the followin
   * a WDropdown with no type will output a HTML select element;
   * a WDropdown with type set will a HTML div element with complex content which is non-phrasing content and must, therefore, not be added to any component with a content model which precludes this.
 
-## The size of a WDropdown
+### The size of a WDropdown
 
 A WDropdown will occupy a content box with height determined by the user agent but which is usually slightly larger than the content box of a line of text. The baseline and text-top of a line of text in a SELECT element correspond with the baseline and text-top of text content in the same line and block.
 
 The width of a WDropdown with no type is determined by the width of the longest option in that WDropdown and the widget set of the user agent displaying the dropdown. In modern browsers this width is limited to the width of the parent container's content box. This is not possible in Internet Explorer before version 9 due to creating significant usability flaws.
 
-The width of a WDropdown of type COMBO is determined by its optionWidth property.
+The width of a WDropdown of type COMBO is determined by its `optionWidth` property.
+
+## Performance optimisation
+
+The performance of WDropdowns which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
 
 ## UI properties of WDropdown
 
@@ -35,7 +60,7 @@ This type will produce a compound widget which corresponds to the WAI-ARIA role 
 
 ### The optionWidth property
 
-This feature is deprecated. This property applies only to WDropdowns of type COMBO and is used to specify the wrap point within the options and width of the compound control. It is an integer value and the dropdown emulator and options will be this width in ems.
+This feature is deprecated. This property applies only to WDropdowns of type COMBO and is used to specify the wrap point within the options and width of the compound control.
 
 ### The disabled property
 
@@ -51,7 +76,7 @@ A WDropdown may be hidden on page load. When hidden the WDropdown is not availab
 
 This property marks a WDropdown as being a mandatory field in the UI. The primary indicator of this is the presence of the required attribute on the HTML select element. The [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory as a secondary indicator.
 
-### Required state and null options
+#### Required state and null options
 
 WDropdown does not support [[implicit null selection|WComponents null selection]] therefore it is not practical to determine 'incompleteness' unless the type is COMBO. It is, therefore, an error to specify a WDropdown other than of type COMBO, as being mandatory as a selection is always implied, even when no explicit selection has been made.
 
@@ -71,13 +96,9 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 
 A [[WLabel]] for a WDropdown may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
-## Cacheable options and performance of WDropdown
-
-The performance of WDropdowns which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
-
 ## SubmitOnChange
 
-If set then changing the selected state of the WDropdown will cause a form submission unless the WDropdown is also a trigger of a [[WAjaxControl]]. This can cause a significant accessibility failure. You should consult the Submit on change documentation for more information before specifying this property be set.
+If set then changing the selected state of the WDropdown will cause a form submission unless the WDropdown is also a trigger of a [[WAjaxControl]]. This can cause a significant accessibility failure. You should consult the Submit on change documentation for more information before specifying this property be set. This is under review and _may_ be deleted without notice.
 
 ## Related components
 
