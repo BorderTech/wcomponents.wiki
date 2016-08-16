@@ -81,7 +81,7 @@ If a WLabel is for a WComponent which outputs a [[labelable element|WComponent f
 * if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
 * in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
 
-WComponents which output [[complex form controls}|WComponent form controls]] should be associated with a WLabel but if these form controls are _not_ in a [[WFieldLayout]] then the WLabel's output may simply be sitting around the UI looking silly (the WLabel transforms to a span and for a11y purposes the WLabel's content is also output in an out-of-viewport legend element). In this case it is probably (though not always) best to:
+WComponents which output [[complex form controls|WComponent form controls]] should be associated with a WLabel but if these form controls are _not_ in a [[WFieldLayout]] then the WLabel's output may simply be sitting around the UI looking silly (the WLabel transforms to a span and for a11y purposes the WLabel's content is also output in an out-of-viewport legend element). In this case it is probably (though not always) best to:
 
 * ensure the WLabel is placed immediately before the component being labelled; and/or
 * set the WLabel's hidden property to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
