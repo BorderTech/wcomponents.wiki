@@ -15,25 +15,23 @@
 <!-- /TOC -->
 
 ## WComponents by content type
-
 The following lists the allowed content types for container WComponents. For information about content types see
 
 * [Content model definition on WHATWG](https://html.spec.whatwg.org/#content-models)
 * [Content categories on WHATWG](https://html.spec.whatwg.org/#content-categories)
 
 ### Any content
-
 These WComponents may contain any content including form-bound controls:
 
 * [[WCollapsible]];
 * [[WContainer]];
 * [[WPanel]] (and therefore [[WAjaxPollingRegion]];
 * [[WFieldSet]];
+* [[WFigure]];
 * [[WSection]];
 * [[WDecoratedLabel]] if it  is the title component of a [[WSection]], the description of a [[WFigure]] or a column header in a [[WTable]].
 
 ### Components which require phrasing content
-
 The WComponents below may have other WComponents added to them but may not contain any of the WComponents which output content which is not phrasing content (see below)
 
 * [[WDecoratedLabel]] including:
@@ -49,7 +47,6 @@ The WComponents below may have other WComponents added to them but may not conta
 * [[WLabel]].
 
 ### Components which must not include interactive controls
-
 The following WComponents are able to accept other components as content but which may not contain any of the form bound controls listed on [[this page|WComponent form controls]].
 
 * the [[title component|WDecoratedLabel]] of a WSubMenu;
@@ -60,11 +57,9 @@ The following WComponents are able to accept other components as content but whi
 In addition it is stringly recommended that the [[title component|WDecoratedLabel]] of a [[WTab]] and the [[title component|WDecoratedLabel]] of a [[WCollapsible]] _should not_ contain interactive components.
 
 ## WComponents by category
-
 The following lists WComponents by their category. You should also consult the list of [[WComponent form controls]].
 
 ### Phrasing content
-
 These WComponents are stand-alone components which output only phrasing content and may, therefore be used anywhere where phrasing content is permitted.
 
 * [[WAbbrText]];
@@ -81,7 +76,6 @@ These WComponents are stand-alone components which output only phrasing content 
 * WComponents which output [[labelable elements|WComponent form controls]] if the `readOnly` property is `true` except [[WTextArea]] in rich-text mode which outputs non-phrasing content and _may_ output form-bound controls.
 
 ### Flow content which is not phrasing content
-
 The following WComponents are those which are stand-alone components so can be placed anywhere in the Java tree but output HTML which contains one or more elements which are incompatible with a phrasing content content model. None of these elements may be used where phrasing content is required.
 
 * [[WAjaxPollingRegion]]
@@ -114,14 +108,12 @@ The following WComponents are those which are stand-alone components so can be p
 * All WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 
 ### Sectioning content
-
 The following components will output sectioning content:
 
 * [[WPanel]] (and therefore [[WAjaxPollingRegion]]) if the `Type` property is `ACTION` or `CHROME`;
 * [[WSection]].
 
 #### Sectioning roots
-
 The following WComponents will output a sectioning root.
 
 * [[WCollapsible]];
@@ -130,11 +122,9 @@ The following WComponents will output a sectioning root.
 * [[WFigure]].
 
 ### form-bound controls
-
 * See [[WComponent form controls]].
 
 ### No output
-
 [[WComponents without UI artefacts]] (except WComponents in a `hidden` state) do not output HTML at the point in the output tree equivalent to their point in the component tree.
 
 For most purposes they can be considered empty and any WComponent or (or sub-component which outputs a wrapper element) which contains **only** one or more of these components suffers from being empty.
@@ -142,7 +132,6 @@ For most purposes they can be considered empty and any WComponent or (or sub-com
 A WComponent which contains only [[WComponents without UI artefacts]] (including WComponents in a `hidden` state) does not have [palpable content](https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2) which _may_ create an accessibility issue.
 
 ## Further information
-
 * [[List of WComponents]]
 * [[WComponent form controls]]
 * [[WComponents without UI artefacts]]
