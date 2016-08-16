@@ -63,12 +63,12 @@ The actual rendering may depend upon the context of the label. A WLabel for a WC
 
 ### Examples
 
-* A sample WLabel 'for' a WTextField:<br>
+* A sample WLabel 'for' a [[WTextField]]:<br>
    ![A label next to a text input](img/wlabel_input.png)
-* A sample WLabel 'for' a WCheckBox:<br>
+* A sample WLabel 'for' a [[WCheckBoxSelect]]:<br>
    ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
    In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is set as aria-hidden so that AT do not read the content twice as the real labelling component is the legend.
-* A sample label 'for' a WCheckBox:<br>
+* A sample label 'for' a [[WCheckBox]]:<br>
    ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
    When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
 * A sample showing a hidden WLabel:<br>
@@ -76,7 +76,6 @@ The actual rendering may depend upon the context of the label. A WLabel for a WC
    In this example the second [[WTextField]] is associated with a WLabel which is hidden.
 
 ## Positioning labels
-
 If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position **must** be:
 
 * if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
