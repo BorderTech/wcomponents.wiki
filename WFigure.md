@@ -84,6 +84,11 @@ The following [Ajax modes]] are supported:
 
 For more information about Modes, performance implications, and determining the correct mode to specify see [[Ajax modes]].
 
+``` java
+// set EAGER mode on WFigure `figure`
+figure.setMode(FigureMode.EAGER);
+```
+
 ## Margins
 WFigure is a [[marginable|Margin]] component.
 
