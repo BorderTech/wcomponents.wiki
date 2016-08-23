@@ -1,4 +1,24 @@
 There are several ways to add custom CSS to one's WComponents application. Under most circumstances this _should_ be unnecessary as the theme _should_ provide a common look and feel for the application suite.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Some reasons for custom CSS](#some-reasons-for-custom-css)
+- [Order of precedence](#order-of-precedence)
+- [Adding a cacheable stylesheet](#adding-a-cacheable-stylesheet)
+	- [Using `WApplication`](#using-wapplication)
+	- [Using `Headers`](#using-headers)
+	- [Using WText to add a link to a stylesheet](#using-wtext-to-add-a-link-to-a-stylesheet)
+	- [Using a template](#using-a-template)
+- [Adding inline CSS](#adding-inline-css)
+- [Building CSS selectors](#building-css-selectors)
+	- [ID selectors](#id-selectors)
+		- [Trying to determine ID selectors from static component IDs](#trying-to-determine-id-selectors-from-static-component-ids)
+	- [Attribute selectors](#attribute-selectors)
+	- [Class selectors](#class-selectors)
+		- [Inbuilt classes](#inbuilt-classes)
+		- [Adding a custom class](#adding-a-custom-class)
+- [Related topics](#related-topics)
+
+<!-- /TOC -->
 
 ## Some reasons for custom CSS
 
@@ -194,21 +214,17 @@ WComponents default theme uses a _lot_ of attribute selectors. Many of these sel
 Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
 
 ### Class selectors
-
-Class selectors should only be used to add _additional_ styles to a component to which a class attribute value has been added using `setHtmlClass(String className)` Class selectors are much easier to deal with than ID selectors but are much less specific. One may have to use some cunning to get a selector specific enough to override theme determined styles. Knowledge of the CSS selectors used in the default WComponents theme may (should) help but these are not _strictly_ enforceable in any application theme as the rendering is done in XSLT which is itself part of the theme and may be overridden.
+Class selectors should only be used to add _additional_ styles to a component. Class selectors are much easier to deal with than ID selectors but are much less specific. One may have to use some cunning to get a selector specific enough to override theme determined styles. Knowledge of the CSS selectors used in the default WComponents theme may (should) help but these are not _strictly_ enforceable in any application theme as the rendering is done in XSLT which is itself part of the theme and may be overridden.
 
 #### Inbuilt classes
-
 There are a few groups of inbuilt classes; these are discussed _at some length_ in [[Theme class name conventions]]. It must be noted that there is no guarantee _your_ theme will support any of these, even support for the first is _recommended_ and never _enforced_.
 
 #### Adding a custom class
+WComponents which extend `AbstractWComponent` have methods `setHtmlClass(String htmlClass)` and `addHtmlClass(String className)` to add a value to the class attribute of the root output element. [[More information may be found here|WComponents HTML class property]].
 
-WComponents which extend `AbstractWComponent` have a method `setHtmlClass(String htmlClass)` to add value(s) to the class attribute of the root output element. [[More information may be found here|WComponents HTML class property]].
-
-It is possible to add a bunch of "words" to the class attribute using `setHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
+It is possible to add several values the class attribute using `addHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
 
 ## Related topics
-
 * [[Creating a theme]]
 * [[WComponents ID property]]
 * [[WComponents HTML class property]]

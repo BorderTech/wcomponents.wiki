@@ -1,31 +1,87 @@
 WHeading is a component for creating headings.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Accessibility](#accessibility)
+- [Appearance](#appearance)
+- [HTML output](#html-output)
+- [Creating a WHeading](#creating-a-wheading)
+- [The HeadingLevel](#the-headinglevel)
+- [Unescaped text content](#unescaped-text-content)
+- [Margins](#margins)
+- [WComponents which are not headings](#wcomponents-which-are-not-headings)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
+## Accessibility
+All WHeadings must have palpable content and should _preferably_ have text content. The content of the heading should be appropriate for a section heading and not usually contain meta-data. Headings should be brief but descriptive. Within any given section (actual or virtual) heading should be unique. It is preferred that all headings in any screen be unique.
+
+All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the HTML specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) and its [semantics of headings ad sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections).
+
+WHeading outputs non-phrasing content and **must not** be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]]. The content model of WHeading is phrase content and so must **only** contain text or components which outputs [[phrasing content|WComponent content models#phrasing-content]]. It could be deemed inappropriate to add form controls or similar interactive components since it is difficult to argue that a control forms part of a heading. This construct is not enforced, however, so long as the components are of the correct content category.
+
+## Appearance
+The default wcomponents-theme applies a very simple appearance to headings which is designed to be easily overrideable and easy to add on to in an implementation. The screen shot below shows WHeadings at each [[HeadingLevel]].
+
+![WHeadings at each heading level](img/WHeading.png)
 
 ## HTML output
+WHeading outputs an element dependent upon its [[HeadingLevel]] property. These are [h1, h2, h3, h4, h5 or h6](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) elements.
 
-WHeading outputs an element dependent upon its HeadingLevel property. These are h1, h2, h3, h4, h5 or h6 elements.
+## Creating a WHeading
+A WHeading may be constructed using one of two constructors. Each accepts a [[HeadingLevel]] argument. One takes a String; the other a [[WDecoratedLabel]].
 
-Any Wcomponent may be added to a WHeading, though it may be inappropriate to add form controls or similar interactive elements since it is difficult to argue that a control forms part of a heading.
-
-WHeading outputs non-phrasing content and must not be placed in WComponents which must only contain phrasing content.
+``` java
+// build with a String
+WHeading simpleHeading = new WHeading(HeadingLevel.H2, "Your details");
+// build with a String i18n token `I18N_HEADING`
+WHeading internationalisableHeading = new WHeading(HeadingLevel.H2, I18N_HEADING);
+// or, give a WDecoratedLabel headingLabel:
+WHeading containerHeading = new WHeading(HeadingLevel.H2, headingLabel);
+```
 
 ## The HeadingLevel
+The [[HeadingLevel]] is used to indicate the level of the heading within the section hierarchy. This is a required property and has no default. You must explicitly specify the [[HeadingLevel]] of all WHeadings used in an application. For more information see [[specifying the HeadingLevel|HeadingLevel#specifying-the-headinglevel]].
 
-The [[HeadingLevel]] is used to indicate the level of the heading within the section hierarchy. This is a required property and has no default. You must explicitly specify the [[HeadingLevel]] of all WHeadings used in an application. For more information see [[specifying the HeadingLevel||HeadingLevel#specifying-the-headinglevel]].
+The heading level can be set in a constructor or using a setter.
+
+``` java
+// Set a HeadingLevel in a constructor
+WHeading mainHeading = new WHeading(HeadingLevel.H1, HEADING_TEXT);
+// ...
+// It may be necessary to reset the heading level dependent on context
+mainHeading.setHeadingLevel(HeadingLevel.H2);
+```
+
+## Unescaped text content
+WHeading supports unescaped content. This means it is possible to have raw HTML in a WComponent. This is best avoided, for example the following option for creating a coloured heading is usually a **very bad idea**:
+
+```java
+WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "<span style='color:red'>Red H3 (unescaped text)</span>");
+unescapedHeading.setEncodeText(false);
+```
+
+If a heading contains punctuation enescaped content may be appropriate:
+
+```java
+WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "The User&lsquo;s Details");
+// if not unescaped would output "The User&lsquo;s Details"
+unescapedHeading.setEncodeText(false);
+// will now output "The User’s Details"
+```
+
+## Margins
+WHeading is a [[marginable|Margin]] component. If a [[Margin]] is not defined for a WHeading then the margin is determined by the theme or the client user agent.
 
 ## WComponents which are not headings
-
 Some WComponents contain labeling elements which may appear similar to headings. No WComponent outputs a h2...h6 element other than WHeading. Only those components which output a default heading output a H1 element. The components which are most commonly confused with WHeadings are:
 
-* the summary element of a [[WCollapsible]] (unless the headingLevel property s set);
+* the summary element of a [[WCollapsible]] (unless the [[HeadingLevel]] property is set);
 * the legend of a [[WFieldSet]]; and
 * a [[WLabel]] associated with a WComponent which outputs a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 
-## Margins
-
-WHeading is a [[marginable|Margin]] component. If a [[Margin]] is not defined for a WHeading then the margin is determined by the theme or the client user agent.
-
 ## Further information
-
+* [[HeadingLevel]]
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHeading.html);
 * [SchemaDoc](http://bordertech.github.io/wcomponents/schema/heading_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);

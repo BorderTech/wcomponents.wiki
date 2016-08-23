@@ -1,17 +1,22 @@
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Setting a custom class value](#setting-a-custom-class-value)
+- [Setting multiple class values](#setting-multiple-class-values)
+- [Getting the list of added classes](#getting-the-list-of-added-classes)
+- [Removing a custom class value](#removing-a-custom-class-value)
 - [Inbuilt classes](#inbuilt-classes)
 - [Using custom class values](#using-custom-class-values)
 	- [Accessibility](#accessibility)
 - [Further information](#further-information)
 
 <!-- /TOC -->
-The htmlClass property is an optional String property which may be used to add extra value(s) to the class attribute of the outermost element in the components's rendered HTML. It may then be used to apply styling or functionality which is custom to a particular application rather than built into a WComponents theme. Any WComponent which outputs a UI artefact may have a custom class applied to it.
 
-This string property may include whitespace in which case each 'word' becomes a class. If, for example, the method is called thus: `setHtmlClass("foo bar")` then the output element will have a class attribute which includes " foo bar" and a CSS selector `.foo.bar` may be used. If to take the example further the WComponent is a [[WButton]] (has a default class value of `wc-button`) then the CSS selector _could_ be `.wc-button.foo.bar`
+The htmlClass property is an optional property which may be used to add extra value(s) to the class attribute of the outermost element in the components's rendered HTML. It may then be used to apply styling or functionality which is custom to a particular application rather than built into a WComponents theme. Any WComponent which outputs a UI artefact may have a custom class applied to it.
 
-The method `getHtmlClass()` returns the value as set. It _does not_ return a CSS selector. The possibility of adding a method to access CSS selectors for components is under consideration and your views are welcome.
+The method `getHtmlClass()` returns the String value of the property. It _does not_ return a CSS selector. The possibility of adding a method to access CSS selectors for components is under consideration and your views are welcome.
 
+## Setting a custom class value
+To set a custom HTML class attribute value on a component use the method `setHtmlClass(String)` or `setHtmlClass(HtmlClassProperties)`.
 ``` java
 // Given a WComponent (let us assume a WTextField)
 WTextField givenNameField = new WTextField();
@@ -35,6 +40,44 @@ button.setHtmlClass(HtmlClassProperties.ICON_SEARCH_BEFORE);
 ```
 
 For more information about attaching CSS to an application and inbuilt HTML class names see [[Adding custom CSS]].
+
+## Setting multiple class values
+**WComponents 1.2.5 and later**. To set more than one value use the method `addHtmlClass(String)` or `addHtmlClass(HtmlClassProperties)`. These methods may be used if one is not certain if a component already has a custom htmlClassName set.
+
+``` java
+// Given a WComponent givenNameField
+// set a class value
+givenNameField.setHtmlClass("mycustomclass");
+// add another value
+givenNameField.addHtmlClass("anothercustomclass");
+
+// To get the classes
+givenNameField.getHtmlClass();
+// returns "mycustomclass anothercustomclass"
+```
+
+## Getting the list of added classes
+**WComponents 1.2.5 and later**. To get the class Collection use `getHtmlClasses()`. The Collection is returned as a HashSet.
+
+``` java
+// Given a WComponent givenNameField
+// ... add class names as above.
+// To get the classes as a Set
+givenNameField.getHtmlClasses();
+// returns a HashSet with items keyed on the added strings.
+```
+
+## Removing a custom class value
+**WComponents 1.2.5 and later**. Any custom class which has been added may be removed using `removeHtmlClass(String)` or `removeHtmlClass(HtmlClassProperties)`.
+
+``` java
+// Given a WComponent givenNameField
+// set a class value
+givenNameField.setHtmlClass("mycustomclass");
+// remove the value
+givenNameField.removeHtmlClass("mycustomclass");
+givenNameField.getHtmlClass(); // returns null
+```
 
 ## Inbuilt classes
 Most WComponents HTML output already contains a class attribute containing one or more values as outlined in [[Theme class name conventions]]. Commonly used (or requested) values are exposed using [[HtmlClassProperties]].

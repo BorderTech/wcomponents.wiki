@@ -20,6 +20,7 @@ The list of WComponents below: don't add them by themselves or stuff could look 
 <!-- /TOC -->
 
 ## List of WComponents
+These components do not have any in-situ UI artefacts:
 * [[WAjaxControl]];
 * [[WContent]];
 * [[WDialog]];

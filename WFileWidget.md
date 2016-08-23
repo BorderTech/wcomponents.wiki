@@ -1,5 +1,29 @@
 **WFileWidget** is a component for creating file upload fields. **WMultiFileWidget** is a component for creating a multi file upload tool and their associated file management list. All of this documentation applies to both except where explicitly stated otherwise.
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [HTML output](#html-output)
+	- [Read only mode](#read-only-mode)
+- [UI Properties](#ui-properties)
+	- [The acceptedMimeTypes property](#the-acceptedmimetypes-property)
+	- [The maxFileSize property](#the-maxfilesize-property)
+	- [The maxFiles property](#the-maxfiles-property)
+		- [Potential point of failure](#potential-point-of-failure)
+	- [The useThumbnails property](#the-usethumbnails-property)
+	- [The thumbnailSize property](#the-thumbnailsize-property)
+	- [The dropzone property](#the-dropzone-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The readOnly property](#the-readonly-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The required property](#the-required-property)
+- [Access Keys](#access-keys)
+- [Dropping files to upload](#dropping-files-to-upload)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## HTML output
 WFileWidget outputs a HTML input element of type="file".
 

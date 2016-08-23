@@ -1,4 +1,4 @@
-HtmlClassProperties supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass` (see [[WComponents HTML class property]]).
+HtmlClassProperties supplies a set of commonly used HTML class attribute values which can be used in conjunction with `setHtmlClass` or `addHtmlClass` (see [[WComponents HTML class property]]).
 
 A common use of these classNames is to attach a theme-based icon to a component (such as [[WButton]], [[WLink]] or [[WMenuItem]]). To this end a set of icon helper classNames are provided and methods to get a WComponents HTML className string which can be used to apply a custom icon (one not in the icon set) to a component.
 
@@ -46,28 +46,29 @@ HtmlClassProperties provides short-cuts to include the following icons in any of
 
 |Icon type  |enum value  |"after" value     |"before" value     |Example|
 |-----------|------------|------------------|-------------------|-------|
-|help       |ICON_HELP   |ICON_HELP_AFTER   |ICON_HELP_BEFORE   |[question-circle](http://fontawesome.io/icon/question-circle)|
-|information|ICON_INFO   |ICON_INFO_AFTER   |ICON_INFO_BEFORE   |[info-circle](http://fontawesome.io/icon/info-circle/)|
-|warning    |ICON_WARN   |ICON_WARN_AFTER   |ICON_WARN_BEFORE   |[exclamation-triangle](http://fontawesome.io/icon/exclamation-triangle/)|
-|error      |ICON_ERROR  |ICON_ERROR_AFTER  |ICON_ERROR_BEFORE  |[minus-circle](http://fontawesome.io/icon/minus-circle/)|
-|success    |ICON_SUCCESS|ICON_SUCCESS_AFTER|ICON_SUCCESS_BEFORE|[check-circle](http://fontawesome.io/icon/check-circle/)|
 |add        |ICON_ADD    |ICON_ADD_AFTER    |ICON_ADD_BEFORE    |[plus-square](http://fontawesome.io/icon/plus-square/)|
+|cancel     |ICON_CANCEL |ICON_CANCEL_AFTER |ICON_CANCEL_BEFORE |[ban](http://fontawesome.io/icon/ban/)|
 |delete     |ICON_DELETE |ICON_DELETE_AFTER |ICON_DELETE_BEFORE |[minus-square](http://fontawesome.io/icon/minus-square/)|
 |edit       |ICON_EDIT   |ICON_EDIT_AFTER   |ICON_EDIT_BEFORE   |[pencil](http://fontawesome.io/icon/pencil/)|
+|error      |ICON_ERROR  |ICON_ERROR_AFTER  |ICON_ERROR_BEFORE  |[minus-circle](http://fontawesome.io/icon/minus-circle/)|
+|help       |ICON_HELP   |ICON_HELP_AFTER   |ICON_HELP_BEFORE   |[question-circle](http://fontawesome.io/icon/question-circle)|
+|information|ICON_INFO   |ICON_INFO_AFTER   |ICON_INFO_BEFORE   |[info-circle](http://fontawesome.io/icon/info-circle/)|
+|menu       |ICON_MENU   |ICON_MENU_AFTER   |ICON_MENU_BEFORE   |[bars](http://fontawesome.io/icon/bars/)|
+|print      |ICON_PRINT  |ICON_PRINT_AFTER  |ICON_PRINT_BEFORE  |[print](http://fontawesome.io/icon/print/)|
 |save       |ICON_SAVE   |ICON_SAVE_AFTER   |ICON_SAVE_BEFORE   |[floppy-o](http://fontawesome.io/icon/floppy-o/)|
 |search     |ICON_SEARCH |ICON_SEARCH_AFTER |ICON_SEARCH_BEFORE |[search](http://fontawesome.io/icon/search/)|
-|cancel     |ICON_CANCEL |ICON_CANCEL_AFTER |ICON_CANCEL_BEFORE |[ban](http://fontawesome.io/icon/ban/)|
-|menu       |ICON_MENU   |ICON_MENU_AFTER   |ICON_MENU_BEFORE   |[bars](http://fontawesome.io/icon/bars/)|
+|success    |ICON_SUCCESS|ICON_SUCCESS_AFTER|ICON_SUCCESS_BEFORE|[check-circle](http://fontawesome.io/icon/check-circle/)|
+|warning    |ICON_WARN   |ICON_WARN_AFTER   |ICON_WARN_BEFORE   |[exclamation-triangle](http://fontawesome.io/icon/exclamation-triangle/)|
 
 ## Using these classNames
-The enum provided by HtmlClassProperties are used in `setHtmlClass` which is available on most WComponents but some of these classNames are better suited to some components than others. Use is quite straightforwards for a single value but gets a little more cumbersome for combinations, which is why the ICON values have several variations. [[HtmlIconUtil]] is a utility class available for attaching custom icons.
+The enum provided by HtmlClassProperties are used in `setHtmlClass` or `addHtmlClass` which is available on most WComponents but some of these classNames are better suited to some components than others. Use is quite straightforwards for a single value but gets a little more cumbersome for combinations, which is why the ICON values have several variations. [[HtmlIconUtil]] is a utility class available for attaching custom icons.
 
 ```java
 // Set a value from the enum on a WButton button
 // using the help icon as an example.
 button.setHtmlClass(HtmlClassProperties.ICON_HELP);
 ```
-Setting an enum value along with a custom string, or two or more enum values, requires the individual strings be space separated and is a little more convoluted, as shown below.
+Setting an enum value along with a custom string, or two or more enum values, requires the individual values be added using `addHtmlClass`.
 
 ```java
 // Assume WPanel customPanel which needs:
@@ -75,14 +76,9 @@ Setting an enum value along with a custom string, or two or more enum values, re
 // 2. center alignment and
 // 3. horizontal scroll.
 // It could be built something like this:
-StringBuilder sbHtmlClass = new StringBuilder("myCustomClass ");
-// If one needed thread safety one would, of course, use
-// StringBuffer.
-sbHtmlClass.append(HtmlClassProperties.ALIGN_CENTER.toString());
-sbHtmlClass.append(" "); // a SPACE
-sbHtmlClass.append(HtmlClassProperties.HORIZONTAL_SCROLL
-    .toString());
-customPanel.setHtmlClass(sbHtmlClass.toString());
+customPanel.setHtmlClass("myCustomClass");
+customPanel.addHtmlClass(HtmlClassProperties.ALIGN_CENTER);
+customPanel.addHtmlClass(HtmlClassProperties.HORIZONTAL_SCROLL);
 ```
 
 ### Alignments
@@ -130,6 +126,7 @@ Each Icon supplied by this utility class has a default glyph from the [Font Awes
 * Help icon: `com.github.bordertech.wcomponents.HtmlClass.icon.help`
 * Info icon: `com.github.bordertech.wcomponents.HtmlClass.icon.info`
 * Menu icon: `com.github.bordertech.wcomponents.HtmlClass.icon.menu`
+* Print icon: `com.github.bordertech.wcomponents.HtmlClass.icon.print`
 * Save icon: `com.github.bordertech.wcomponents.HtmlClass.icon.save`
 * Search icon: `com.github.bordertech.wcomponents.HtmlClass.icon.search`
 * Success icon: `com.github.bordertech.wcomponents.HtmlClass.icon.success`

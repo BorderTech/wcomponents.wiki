@@ -2,6 +2,16 @@ It is possible to add application-specific JavaScript to a WComponents applicati
 
 1. the functionality one is trying to implement is already available in the theme; and
 2. if not then should it be added to the theme?
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Adding a cacheable JavaScript file](#adding-a-cacheable-javascript-file)
+	- [Using `WApplication`](#using-wapplication)
+	- [Using `Headers`](#using-headers)
+- [Adding inline script using WText](#adding-inline-script-using-wtext)
+- [Using templates](#using-templates)
+- [Related topics](#related-topics)
+
+<!-- /TOC -->
 
 ## Adding a cacheable JavaScript file
 

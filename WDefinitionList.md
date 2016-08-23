@@ -1,8 +1,25 @@
 WDefinitionList is a component for creating a read-only list of key:value(s) pairs. This is a one-to-one match with a HTML dl element in which the terms become the HTML dt elements and the data becomes the HTML dd elements.
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [HTML output](#html-output)
+- [The definition list terms](#the-definition-list-terms)
+	- [Term content restriction](#term-content-restriction)
+- [The definition list data](#the-definition-list-data)
+	- [Data components](#data-components)
+- [Margins](#margins)
+- [Using WDefinitionList](#using-wdefinitionlist)
+	- [Read only and editable version of form segments](#read-only-and-editable-version-of-form-segments)
+- [UI Properties](#ui-properties)
+	- [The type property](#the-type-property)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
 ## HTML output
 
-A WDefinitionList outputs a HTML Ddl element. A definition list is non-phrasing content and must not be used in any context which forbids this content category.
+A WDefinitionList outputs a HTML dl element. A definition list is non-phrasing content and must not be used in any context which forbids this content category.
 
 ## The definition list terms
 
