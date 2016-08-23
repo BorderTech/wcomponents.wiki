@@ -16,7 +16,7 @@ WHeading is a component for creating headings.
 ## Accessibility
 All WHeadings must have palpable content and should _preferably_ have text content. The content of the heading should be appropriate for a section heading and not usually contain meta-data. Headings should be brief but descriptive. Within any given section (actual or virtual) heading should be unique. It is preferred that all headings in any screen be unique.
 
-All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the HTML specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) and its [semantics of headings ad sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections).
+All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the HTML specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) and its [semantics of headings and sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections).
 
 WHeading outputs non-phrasing content and **must not** be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]]. The content model of WHeading is phrase content and so must **only** contain text or components which outputs [[phrasing content|WComponent content models#phrasing-content]]. It could be deemed inappropriate to add form controls or similar interactive components since it is difficult to argue that a control forms part of a heading. This construct is not enforced, however, so long as the components are of the correct content category.
 
