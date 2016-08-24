@@ -51,10 +51,10 @@ The following WComponents are able to accept other components as content but whi
 
 * the [[title component|WDecoratedLabel]] of a WSubMenu;
 * the [[title component|WDecoratedLabel]] of a WMenuItem;
-* the [[title component|WDecoratedLabel]] of a [[WTab]] before v1.2x;
+* the [[title component|WDecoratedLabel]] of a [[WTab]] before v1.2.3;
 * [[WLabel]] (with some exceptions which are harder to implement than not).
 
-In addition it is stringly recommended that the [[title component|WDecoratedLabel]] of a [[WTab]] and the [[title component|WDecoratedLabel]] of a [[WCollapsible]] _should not_ contain interactive components.
+In addition it is strongly recommended that the [[title component|WDecoratedLabel]] of a [[WTab]] and the [[title component|WDecoratedLabel]] of a [[WCollapsible]] _should not_ contain interactive components.
 
 ## WComponents by category
 The following lists WComponents by their category. You should also consult the list of [[WComponent form controls]].
