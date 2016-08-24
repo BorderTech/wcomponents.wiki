@@ -1,6 +1,6 @@
 **WFileWidget** is a component for creating file upload fields. **WMultiFileWidget** is a component for creating a multi file upload tool and their associated file management list. All of this documentation applies to both except where explicitly stated otherwise.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [WMultiFileWidget](#wmultifilewidget)
 	- [Advantages of WMultiFileWidget](#advantages-of-wmultifilewidget)
@@ -13,7 +13,6 @@
 	- [The acceptedMimeTypes property](#the-acceptedmimetypes-property)
 	- [The maxFileSize property](#the-maxfilesize-property)
 	- [The maxFiles property](#the-maxfiles-property)
-		- [Potential point of failure](#potential-point-of-failure)
 	- [The columns property](#the-columns-property)
 	- [The useThumbnails property](#the-usethumbnails-property)
 	- [The thumbnailSize property](#the-thumbnailsize-property)
