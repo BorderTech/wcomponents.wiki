@@ -4,7 +4,8 @@
 
 - [WMultiFileWidget](#wmultifilewidget)
 	- [Advantages of WMultiFileWidget](#advantages-of-wmultifilewidget)
-- [Labeling a file upload](#labeling-a-file-upload)
+- [Accessibility](#accessibility)
+	- [Labeling a file upload](#labeling-a-file-upload)
 - [Appearance](#appearance)
 - [HTML output](#html-output)
 	- [Read only mode](#read-only-mode)
@@ -23,7 +24,6 @@
 	- [The toolTip property](#the-tooltip-property)
 	- [The required property](#the-required-property)
 - [Access Keys](#access-keys)
-- [Dropping files to upload](#dropping-files-to-upload)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
