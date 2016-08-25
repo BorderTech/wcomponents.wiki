@@ -89,7 +89,7 @@ An outer layout for an application may require three columns in a ColumnLayout b
 // Set up a 3 column ColumnLayout with 'undefined' column widths.
 WPanel panel = new WPanel();
 panel.setHtmlClass("outer-columns");
-panel.setLayout(new ColumnLayout(new int[]{0, 0, 0});
+panel.setLayout(new ColumnLayout(new int[]{0, 0, 0}));
 ```
 
 One could then use CSS such as the following to style the columns (so much easier to write in Sass!).
