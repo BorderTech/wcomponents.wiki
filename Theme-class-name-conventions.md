@@ -170,26 +170,31 @@ The following lists utility classes which may be applied to any component which 
 
 | Class value | Description |
 |-------------|-------------|
-|`wc-align-center`|center align the content of the element|
-|`wc-align-left`|left align the content of the element|
-|`wc-align-right`|right align the content of the element|
-|`wc-hscroll`|make the component scroll horizontally if it is wider than its container|
-|`wc-icon`|use a theme icon as the component's content|
-|`wc-icon-before`|use a theme icon before the component's content|
-|`wc-icon-after`|use a theme icon after the component's content|
-|`wc-invite`|turn on hover/focus effects for an interactive component|
-|`wc-off`|move the element out of viewport|
-|`wc-respond`|turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]]|
-|`wc-valign-baseline`|explicitly set the vertical alignment to baseline (note for many uses this is the default)|
-|`wc-valign-bottom`| set the vertical alignment to bottom|
-|`wc-valign-inherit`| set the vertical alignment to inherit|
-|`wc-valign-initial`| set the vertical alignment to initial (note: may have _unfortunate_ effects in Internet Explorer)|
-|`wc-valign-middle`| set the vertical alignment to middle|
-|`wc-valign-sub`| set the vertical alignment to sub|
-|`wc-valign-super`| set the vertical alignment to super|
-|`wc-valign-text-bottom`| set the vertical alignment to text-bottom|
-|`wc-valign-text-top`| set the vertical alignment to text-top|
-|`wc-valign-top`| set the vertical alignment to top|
+|`wc-align-center`|Center align the content of the element.|
+|`wc-align-left`|Left align the content of the element.|
+|`wc-align-right`|Right align the content of the element.|
+|`wc-hscroll`|Make the component scroll horizontally if it is wider than its container.|
+|`wc-icon`|Use a theme icon as the component's content.|
+|`wc-icon-before`|Use a theme icon before the component's content.|
+|`wc-icon-after`|Use a theme icon after the component's content.|
+|`wc-invite`|Turn on hover/focus effects for an interactive component. Components will have this class if required but it may be added to [[WButton]] under some controlled circumstances - see [[WButton styles|WButton#wbutton-styles]]|
+|`wc-off`|M the element out of viewport.|
+|`wc-respond`|Turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]].|
+
+The classes in the following table are used to set vertical alignment. Some or all be turned off for a theme by setting a Sass variable.
+
+| Class value | Description |
+|-------------|-------------|
+|`wc-valign-baseline`|Explicitly set the vertical alignment to baseline (note for many uses this is the default).|
+|`wc-valign-bottom`|Set the vertical alignment to bottom.|
+|`wc-valign-inherit`|Set the vertical alignment to inherit.|
+|`wc-valign-initial`|Set the vertical alignment to initial (note: may have _unfortunate_ effects in Internet Explorer).|
+|`wc-valign-middle`|Set the vertical alignment to middle.|
+|`wc-valign-sub`|Set the vertical alignment to sub.|
+|`wc-valign-super`|Set the vertical alignment to super.|
+|`wc-valign-text-bottom`|Set the vertical alignment to text-bottom.|
+|`wc-valign-text-top`|Set the vertical alignment to text-top.|
+|`wc-valign-top`|Set the vertical alignment to top.|
 
 
 ### Included libraries

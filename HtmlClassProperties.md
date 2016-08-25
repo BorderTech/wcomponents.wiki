@@ -21,21 +21,21 @@ A common use of these classNames is to attach a theme-based icon to a component 
 ## Available class values
 |Purpose             | enum value             |HTML class value |
 |--------------------|------------------------|-----------------|
-|centre align content|ALIGN_CENTER            |`wc-align-center`|
-|left align content  |ALIGN_LEFT              |`wc-align-left`  |
-|right align content |ALIGN_RIGHT             |`wc-align-right` |
-|horizontal scrolling|HORIZONTAL_SCROLL       |`wc-hscroll`     |
-|move out of viewport|OFF_SCREEN              |`wc-off`         |
-|use inbuilt responsive design for a component (where this is opt-in)|RESPOND|`wc-respond`|
+|Centre align content|ALIGN_CENTER            |`wc-align-center`|
+|Left align content  |ALIGN_LEFT              |`wc-align-left`  |
+|Right align content |ALIGN_RIGHT             |`wc-align-right` |
+|Horizontal scrolling|HORIZONTAL_SCROLL       |`wc-hscroll`     |
+|Move out of viewport|OFF_SCREEN              |`wc-off`         |
+|Use inbuilt responsive design for a component (where this is opt-in)|RESPOND|`wc-respond`|
 
 ### Icons
 Three enum values are supplied to help attach an icon to a component. These will not have any effect on components which output simple form controls. They are best used with [[WButton]], [[WLink]], [[WMenuItem]], [[WStyledText]] or [[WDecoratedLabel]].
 
 |Purpose                                        |enum value |HTML class value|
 |-----------------------------------------------|-----------|----------------|
-|use a theme icon as the component's content    |ICON       |`wc-icon`       |
-|use a theme icon before the component's content|ICON_BEFORE|`wc-icon-before`|
-|use a theme icon after the component's content |ICON_AFTER |`wc-icon-after` |
+|Use a theme icon as the component's content    |ICON       |`wc-icon`       |
+|Use a theme icon before the component's content|ICON_BEFORE|`wc-icon-before`|
+|Use a theme icon after the component's content |ICON_AFTER |`wc-icon-after` |
 
 These three classes must be used in conjunction with a means to attach the actual icon. This is most easily undertaken by using a value from [Font Awesome](http://fontawesome.io) which ships with WComponents.
 
