@@ -86,7 +86,7 @@ The WCollapsible's labelling element must comply with the following requirements
 * the content must contain only phrasing content;
 * the content must be suitable for a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
 
-It is recommended that the [[labelling element|WDecoratedLabel]] should not contain any [[interactive content|WComponent content model#interactive-components]] as this may lead to usability problems when the interactions with the [[labelling element|WDecoratedLabel]] which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
+It is recommended that the [[labelling element|WDecoratedLabel]] should not contain any [[interactive content|WComponent content models#interactive-components]] as this may lead to usability problems when the interactions with the [[labelling element|WDecoratedLabel]] which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
 
 ## UI-related Properties
 

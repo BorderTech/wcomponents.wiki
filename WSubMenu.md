@@ -1,7 +1,5 @@
 WSubMenu is a component for adding a sub menu to a menu. The appearance and interaction model of a sub menu is determined by the [[WMenu]] `type` property. WSubMenus may be nested inside other WSubMenus.
 
-A sub menu for a [[WMenu]] of type `BAR` or `FLYOUT` opens downwards if it is added directly the the [[WMenu]] or sideways (to the right unless it hits the right edge of the viewport) if it is added to another WSubMenu. A sub menu for a [[WMenu]] of type `TREE` opens downwards and the sub menu content is indented relative to the sub menu opening control. A sub menu for a [[WMenu]] of type `COLUMN` opens to the right of the previous [[WMenu]] or WSubMenu and is positioned relative to the opener button.
-
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Label content](#label-content)
@@ -21,6 +19,10 @@ A sub menu for a [[WMenu]] of type `BAR` or `FLYOUT` opens downwards if it is ad
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
+## Display
+
+A sub menu for a [[WMenu]] of type `BAR` or `FLYOUT` opens downwards if it is added directly the the [[WMenu]] or sideways (to the right unless it hits the right edge of the viewport) if it is added to another WSubMenu. A sub menu for a [[WMenu]] of type `TREE` opens downwards and the sub menu content is indented relative to the sub menu opening control. A sub menu for a [[WMenu]] of type `COLUMN` opens to the right of the previous [[WMenu]] or WSubMenu and is positioned relative to the opener button.
 
 ## Label content
 WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to provide the content of the sub-menu opening control. This opening control is a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) and the outputs an interactive control and its labeling component must comply with:

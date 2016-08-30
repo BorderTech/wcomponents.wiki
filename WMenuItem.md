@@ -8,7 +8,7 @@ When output as a HTML button Element WMenuItem outputs an interactive control an
 * the content must include palpable content
 * the content must include content which is available to assistive technologies, for example if the WMenuItem's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate `alt` attribute which indicates the intent and purpose of the menu item;
 * the content must contain only phrasing content which precludes all WComponents which output [[non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]];
-* the content may not contain any [[interactive content|WComponent content model#interactive-components]] or [[labels|WLabel]].
+* the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]].
 
 ## UI Properties
 The following are the properties of WMenuItem which are available for manipulation within an application and which have a UI or interaction consequence.
