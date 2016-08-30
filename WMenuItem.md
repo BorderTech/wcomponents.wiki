@@ -41,7 +41,7 @@ The following are the properties of WMenuItem which are available for manipulati
 This is an optional property which will turn the WMenuItem into a link.
 
 ### The targetWindow property
-This property is only used if the `URL` property is set and the WMnuItem does not have an Action. If set the link will open in a new window or user agent tab (as determined by the user and/or user agent).
+This property is only used if the `URL` property is set and the WMenuItem does not have an Action. If set the link will open in a new window or user agent tab (as determined by the user and/or user agent).
 
 ### The submit property
 This property is set `true` if the WMenuItem has an `Action`. If this property is `true` the menu item will cause a form submission (unless the WMenuItem is also a trigger for a [[WAjaxControl]]). If the `URL` property is set this property is ignored.
