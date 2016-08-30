@@ -80,7 +80,7 @@ This property allows the image to co-exist with text content. It has four availa
 
 WLink with the imagePosition property set has appearance identical to [[WButton|WButton#the-imageposition-property]].
 
-![Link with image to the west](img/WLink-image-west.png)
+![Link with image to the west](img/Wlink-image-west.png)
 
 ### The disabled property
 A WLink may be disabled on page load. When disabled the WLink will not respond to user input or interaction.
@@ -91,7 +91,7 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 HTML a elements do not support a disabled state. The WComponents framework does allow links to be disabled and uses the `aria-disabled` state. A WLink which outputs a button element and is in a disabled state is in a HTML disabled state whether is it styled as a link or as a button.
 
 * disabled link: ![Disabled link](img/WLink-disabled.png)
-* with [renderAsButton](#renderasbutton) `true`: ![Disabled Link with button style](img/WLink-button-disabled.png)
+* with [renderAsButton](#renderasbutton) `true`: ![Disabled Link with button style](img/Wlink-button-disabled.png)
 
 ### The hidden property
 A WLink may be hidden on page load. When hidden the WLink is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]].
