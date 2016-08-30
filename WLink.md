@@ -60,7 +60,7 @@ The appropriate tool for undertaking a client side action is a HTML button eleme
 The following are the properties of WLink which are available for manipulation within an application and which have a UI consequence.
 
 ### renderAsButton
-This property is used as part of the determination of the element which is output and is the sole determinant of the style applied to that element. If this is `true` then the rendered component will output a button element and it will appear as a button; otherwise it will output an element determined as described above but which will, if a button element, be styled as a link.
+This property is used as part of the determination of the element which is output and is the sole determinant of the style applied to that element. If this is `true` then the rendered component will output a button element and it will appear as a button; otherwise it will output an element determined as described above but which will, if a button element, be styled as a link (see [[WButton renderAsLink property|WButton#the-renderaslink-property]] for visual samples of this).
 
 ![WLink with renderAsButton true](img/WLink-button.png)
 
