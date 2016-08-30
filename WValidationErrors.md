@@ -8,7 +8,7 @@ WValidationErrors causes two UI artefacts.
 
   ![A screenshot of a WValidationErrors message box](img/WValidationErrors.png)
 
-2. The second UI artifact is an in context error message attached to the WComponent which is in an error state. This repeats the error message without it being wrapped in a link. This message is a block element is placed in one of three places:
+2. The second UI artifact is an in context error message attached to the WComponent which is in an error state. This repeats the error message without it being wrapped in a link. This message is a span element is placed in one of three places:
   * for [[WComponents which output a compound form control|WComponent form controls]], [[WFieldSet]], [[WMenu]] or [[WTable]] the error message is placed as the last item within the components outer wrapper element;
   * for [[WCheckBox]] and [[WRadioButton]] the error message is placed immediately after the component's [[WLabel]]; and
   * for all other WComponents which may be in an error state the error message is placed immediately after the form control.
@@ -19,11 +19,11 @@ WValidationErrors causes two UI artefacts.
 
 ## WValidationErrors error message
 
-The automatic validation error message for a component in an invalid state is available for mandatory components which have not been completed. This error message uses the text content of the WLabel associated with the form input component and is of the form:
+The automatic validation error message for a component in an invalid state is available for mandatory components which have not been completed. This error message uses the text content of the [[WLabel]] associated with the form input component and is of the form:
 
-> [label text content] must be completed.
+> Please enter [label text content]
 
-If a custom error message is required, or if input validation other than simple completion is required (for example if a WNumberField must be within a certain range) then the error message must be explicitly specified for each such component.
+If a custom error message is required, or if input validation other than simple completion is required (for example if a [[WNumberField]] must be within a certain range) then the error message must be explicitly specified for each such component.
 
 **The error message must be a simple text string to meet [WCAG 2.0 guideline 3.3.1 (level A)](http://www.w3.org/TR/WCAG20/#minimize-error-identified)**.
 
