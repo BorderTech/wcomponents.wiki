@@ -30,7 +30,7 @@ WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to 
 * the content must include palpable content
 * the content must include content which is available to assistive technologies, for example if the WSubMenu's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the sub menu;
 * the content must contain only phrasing content which precludes all [[WComponents which output non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]];
-* the content may not contain any [[interactive content|WComponent content model#interactive-components]] or [[labels|WLabel]].
+* the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]].
 
 ## WSubMenu content
 A WSubMenu may contain any combination of the following WComponents in any order:
