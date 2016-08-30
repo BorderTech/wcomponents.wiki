@@ -2,6 +2,7 @@ InternalResource provides access to static resources in the class path.
 
 ## Related components
 
+* [[AudioResource]]
 * [[ImageResource]]
 * [[VideoResource]]
 * [[WImage]]
