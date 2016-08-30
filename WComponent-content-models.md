@@ -9,7 +9,8 @@
 	- [Flow content which is not phrasing content](#flow-content-which-is-not-phrasing-content)
 	- [Sectioning content](#sectioning-content)
 	- [form-bound controls](#form-bound-controls)
-	- [No output](#no-output)
+- [Interactive components](#interactive-components)
+- [No output](#no-output)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -124,7 +125,20 @@ The following WComponents will output a sectioning root.
 ### form-bound controls
 * See [[WComponent form controls]].
 
-### No output
+## Interactive components
+* All [[WComponent form controls]];
+* [[WAudio]]
+* [[WContentLink|WLink]]
+* [[WDialog]]
+* [[WInternaLink|WLink]]
+* [[WLink]]
+* [[WMenu]]
+* [[WTable]] (if _any_ of sort, row expansion, row seelction or pagination are enabled);
+* [[WTabSet]]
+* [[WTree]]
+* [[WVideo]]
+
+## No output
 [[WComponents without UI artefacts]] (except WComponents in a `hidden` state) do not output HTML at the point in the output tree equivalent to their point in the component tree.
 
 For most purposes they can be considered empty and any WComponent or (or sub-component which outputs a wrapper element) which contains **only** one or more of these components suffers from being empty.

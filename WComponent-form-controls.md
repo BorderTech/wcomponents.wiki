@@ -14,11 +14,9 @@ The WComponents listed on this page will output at least one HTML element which 
 <!-- /TOC -->
 
 ##interactive state
-
 Most WComponents which output a form control have a `readOnly` property. If this property is set true then the output will be a static, non-interactive rendering of the content of that component. These alternate renderings are explained in each component's documentation.
 
 ## WComponents which output labelable elements
-
 Any use of any of the components in this list must be accompanied by an associated label unless indicated otherwise. A label is associated with a WComponent through the use of [[WLabel]] (preferred) or the component's `toolTip` property.
 
 * WComponents which output buttons (none of these should be associated with a [[WLabel]] as they are self-labelling)
@@ -71,7 +69,6 @@ In addition the [[title component|WDecoratedLabel]] of a [[WCollapsible]] and th
 ## Selection components
 
 ### Single select controls
-
 These WComponents are used to select 1 of n options. Some may allow [[implicit null selection|WComponents null selection]] and therefore are able to select 0-1 of n options.
 
 * [[WDropdown]];
@@ -82,7 +79,6 @@ These WComponents are used to select 1 of n options. Some may allow [[implicit n
 * [[WToggleButton]].
 
 ### Multi-select controls
-
 These WComponents are used to select 0..n of n options. Some may not allow [[implicit null selection|WComponents null selection]] and therefore are used to select 1..n of n options.
 
 * [[WCheckBox]] (as a group of [[WCheckBox]] components);
@@ -93,6 +89,5 @@ These WComponents are used to select 0..n of n options. Some may not allow [[imp
 * [[WTree]] when multi-selectable.
 
 ## Further information
-
 * [[List of WComponents]]
 * [[WComponent content models]]

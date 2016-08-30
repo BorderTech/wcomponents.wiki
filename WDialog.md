@@ -114,7 +114,7 @@ A WDialog outputs a HTML dialog element which holds the dialog content. An optio
 
 Any WComponent except another [[WApplication]] may be added to the content of a WDialog.
 
-The dialog element of a WDialog is appended to the form element after all other content. The opener [[WButton]] is placed in-situ at the place where the WDialog is added to the component tree. Therefore whilst any component may be added to the content of a WDialog and a WDialog without a launch button may be placed anywhere in the component tree a WDialog with a launch button may not be placed in any WComponent which cannot contain interactive content.
+The dialog element of a WDialog is appended to the form element after all other content. The opener [[WButton]] is placed in-situ at the place where the WDialog is added to the component tree. Therefore whilst any component may be added to the content of a WDialog and a WDialog without a launch button may be placed anywhere in the component tree a WDialog with a launch button may not be placed in any WComponent which cannot contain [[interactive content|WComponent content model#interactive-components]].
 
 ## Styling WDialog
 WDialog may be styled using [[application specific CSS|Adding custom CSS]] based on the dialog element or a class name. It is **strongly** recommended that you avoid this and do not attempt to style the size of a dialog.

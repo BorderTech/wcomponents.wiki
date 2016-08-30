@@ -86,17 +86,17 @@ The WCollapsible's labelling element must comply with the following requirements
 * the content must contain only phrasing content;
 * the content must be suitable for a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
 
-It is recommended that the labelling element should not contain any interactive content as this may lead to usability problems when the interactions with the labelling element which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
+It is recommended that the [[labelling element|WDecoratedLabel]] should not contain any [[interactive content|WComponent content model#interactive-components]] as this may lead to usability problems when the interactions with the [[labelling element|WDecoratedLabel]] which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
 
 ## UI-related Properties
 
 ### The open property
 This property indicates whether a WCollapsible is 'open' on page load. The default is to be closed/collapsed (i.e. not open). The open state of any WCollapsible has no impact on the open state of other WCollapsibles in the UI.
 
-
 When specifying a WCollapsible you must indicate the conditions under which it should be open on page load.
 
 This property, whilst exposed as `@open` is set in reverse using the set/isCollapsed accessors.
+
 ``` java
 // given a WComponent collapsibleContent,
 // a WDecoratedLabel or String label

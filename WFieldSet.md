@@ -33,7 +33,7 @@ The first constructor takes a String argument. This String is the content of the
 WFieldSet fset = new WFieldSet("Address");
 ```
 
-The alternate constructor takes a WComponent argument. This WComponent must be one which outputs content suitable for use in a legend element. It should have perceptible content and preferably text content. The legend **must** contain only text or phrasing content. It is recommended that this labeling element should not include any interactive controls, though this is not _currently_ an error state if contravened.
+The alternate constructor takes a WComponent argument. This WComponent must be one which outputs content suitable for use in a legend element. It should have perceptible content and preferably text content. The legend **must** contain only text or phrasing content. It is recommended that this labeling element should not include any [[interactive content|WComponent content model#interactive-components]], though this is not _currently_ an error state if contravened.
 
 ``` java
 // Create a fieldset in which the 'legend' has text content and an image.
@@ -45,7 +45,7 @@ WFieldSet fset = new WFieldSet(legend);
 ## HTML output
 WFieldSet outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). This is not able to be used in any component which can contain only phrasing content. A [fieldset](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element) will occupy the full width of the notional content box of its parent element.
 
-The [[WDecoratedLabel]] labeling component of a WFieldSet is output as the fieldset's HTML legend[HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element). It is recommended (though not enforced) that this component not include any interactive components.
+The [[WDecoratedLabel]] labeling component of a WFieldSet is output as the fieldset's HTML legend[HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element). It is recommended (though not enforced) that this component not include any [[interactive content|WComponent content model#interactive-components]].
 
 ![A Screenshot of a typical WFieldSet](img/WFieldSet.png)
 
@@ -60,7 +60,7 @@ Complex form controls with their own automatic fieldset have a frameless propert
 ### The labeling element
 The display of the legend of a WFieldSet is determined by the [`frame` property](#the-frame-property). If this property is `NO_TEXT` or `NONE` then the labeling element is moved out of the viewport; otherwise it is displayed as a fieldset legend. The normal position for a legend is in the upper left of the fieldset and inset into the frame.
 
-The legend **must** contain only text or phrasing content. It is recommended that this labeling element should not include any interactive controls, though this is not an error state if contravened.
+The legend **must** contain only text or phrasing content. It is recommended that this labeling element should not include any [[interactive content|WComponent content model#interactive-components]], though this is not (yet) an error state if contravened.
 
 If a WFieldSet has an [access key](#access-keys) then triggering this access key will cause the first focusable element in the fieldset's content to gain focus. This is default behaviour in common user agents.
 
@@ -102,7 +102,7 @@ This is best illustrated with an example. Given a set of fields to ascertain a t
 A WFieldSet may be given an access key as a keyboard shortcut to its content. When used this access key will focus the first form control within the WFieldSet. See [[Using Access Keys]] for more information.
 
 ### Interactive content in the labeling element
-If interactive content is added to the labeling element then this is part of the fieldset's content and will gain focus from using the access key, even though it is not part of the WFieldSet's content. You should note, however, that it may be a significant accessibility failure to do this.
+If [[interactive content|WComponent content model#interactive-components]] is added to the labeling element then this is part of the fieldset's content and will gain focus from using the access key, even though it is not part of the WFieldSet's content. You should note, however, that it _may_ be a significant accessibility failure to do this.
 
 ## Margins
 WFieldSet is a [[marginable|Margin]] component.
@@ -127,7 +127,7 @@ The HTML5 specification states:
 
 > The fieldset element represents a set of form controls optionally grouped under a common name.
 
-This statement implies that a fieldset should contain two or more interactive form controls (not in a read-only state). In theory, however, a set may consist of zero or more elements. A primary position in number theory is the definition of the counting numbers starting at zero which is defined as the set of all items which are not in any set. This is, indeed a set but it is a set with zero members.
+This statement implies that a fieldset should contain two or more [[interactive form controls|WComponent form controls]] (not in a read-only state). In theory, however, a set may consist of zero or more elements. A primary position in number theory is the definition of the counting numbers starting at zero which is defined as the set of all items which are not in any set. This is, indeed a set but it is a set with zero members.
 
 It is advised that a fieldset ought to consist of at least two form controls which are not in a read-only state but this advice will not be enforced.
 

@@ -18,19 +18,40 @@ WMenu is a component for creating menus. It has a number of styled outputs deter
 
 <!-- /TOC -->
 
+## Creating a WMenu
+WMenu has two constructors: the default constructor and one which accepts a [WMenu.MenuType](#the-type-property) to indicate the type of menu required.
+
+```java
+// Create a default menu
+WMenu menu = new WMenu();
+
+// Create a BAR menu
+WMenu barMenu = new WMenu(WMenu.MenuType.BAR);
+
+// Create a FLYOUT menu
+WMenu flyoutMenu = new WMenu(WMenu.MenuType.FLYOUT);
+
+// Create a COLUMN menu
+WMenu columnMenu = new WMenu(WMenu.MenuType.COLUMN);
+
+// Create a TREE menu
+WMenu treeMenu = new WMenu(WMenu.MenuType.TREE);
+```
+
 ## Usability and accessibility
-It is possible to create a WCAG 2.0 level AA compliant menu using WMenu. This does require that the individual items are created in an accessible way: if a [[WMenuItem]] or [[WSubMenu]] has text content then accessibility is guaranteed, otherwise the components used as the content of the [[WMenuItem]] or [[WSubMenu]] must be individually accessible.
+It is possible to create a WCAG 2.0 level AA compliant menu using WMenu. This does require that the individual items are created in an accessible way: if every [[WMenuItem]] and [[WSubMenu]]'s [[labelling component|WDecoratedLabel]] has text content then accessibility is pretty much guaranteed, otherwise the components used as the content of the [[WMenuItem]] or [[WSubMenu labelling component|WDecoratedLabel]] must be individually accessible.
 
 ### Access without a mouse
 All of the interactions of a menu are able to be driven from a keyboard or other device. The interactions are based on the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
 
-For keyboard users a WMenu provides a single focus point and focus within the menu is generally driven from the `ARROW` keys. In all cases pressing `TAB` will exit the menu.
+For keyboard users a WMenu provides a single focus point and focus within the menu is generally driven from the `ARROW` keys. individual items may also be accessed by pressing the first letter of their text label. In all cases pressing `TAB` will exit the menu.
 
 ### Menus or Buttons?
-A simple one level bar menu could easily be a row of [[WButton]] components. Using a menu provides to following advantages:
+A simple one level bar menu could easily be a row of [[WButton]] components. Equally a column menu could be a [[list|WPanel-ListLayout]] of [[WButton]] components. Using a menu provides to following advantages:
 
 * menus have a single focus point which makes it quicker to by-pass when using a keyboard;
-* [[WMenuItem]] allows selection which provides 'stickiness'; so the state of a menu item can be remembered between page loads;
+* when in a menu navigation can be by arrow keys or by pressing the first letter of an item's text label and does not rely on [[access key|Using Access Keys]];
+* [[WMenuItem]] allows selection which provides 'stickiness' so the state of a menu item can be remembered between page loads;
 * sets of similar functions may be placed into a [[WSubMenu]] reducing the visual clutter of a large set of buttons.
 
 On the other hand you may prefer to use a row of [[WButton]] components if:
@@ -74,22 +95,40 @@ Type `BAR` outputs a horizontal menu bar which is intended to emulate a typical 
 
 A WMenu of type `BAR` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
 
-#### MenuType COLUMN
-WMenu of type `COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a [[ColumnLayout|WPanel ColumnLayout]].
+![Closed bar menu](img/WMenu-bar.png)
 
-If a WMenu of type `COLUMN` has sub menus then each [[WSubMenu]] will open to the side of the column positioned beside its opener button. This is similar to nested [[WSubMenu]]s of types `BAR` and `FLYOUT`. Each sub menu is transient and will flow over other content. If a submenu overflows the right edge of the viewport then it will attempt to open to the left instead of to the right. A WMenu of type `COLUMN` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
+![Open bar menu](img/WMenu-bar-open.png)
+
+#### MenuType COLUMN
+WMenu of `MenuType.COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a [[ColumnLayout|WPanel ColumnLayout]].
+
+If a WMenu of `MenuType.COLUMN` has sub menus then each [[WSubMenu]] will open to the side of the column positioned beside its opener button. This is similar to nested [[WSubMenu]]s of types `BAR` and `FLYOUT`. Each sub menu is transient and will flow over other content. If a submenu overflows the right edge of the viewport then it will attempt to open to the left instead of to the right. A WMenu of `MenuType.COLUMN` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
+
+![Closed column menu](img/WMenu-column.png)
+
+![Open column menu](img/WMenu-column-open.png)
 
 #### MenuType FLYOUT
-Type `FLYOUT` outputs a horizontal menu bar which will fill only enough horizontal space to output the label components of the [[WMenuItem]] and [[WSubMenu]] components added directly to it. Each [[WMenuItem]] and/or [[WSubMenu]] added directly to the WMenu will appear as an interactive control and will occupy only the amount of space required to display its labeling element's content. A WMenu of type `FLYOUT` will be the height of the largest label of any [[WMenuItem]] or [[WSubMenu]] added directly to it. The labeling element's content may wrap. If this is unwanted you must specify that any soft wrap point (such as white space) be adjusted to attempt to prevent wrapping. You should not that only single white space characters can be changed to a character entity which can be guaranteed to not cause a soft wrap point in all user agents.
+MenuType `FLYOUT` outputs a horizontal menu bar which will fill only enough horizontal space to output the label components of the [[WMenuItem]] and [[WSubMenu]] components added directly to it. Each [[WMenuItem]] and/or [[WSubMenu]] added directly to the WMenu will appear as an interactive control and will occupy only the amount of space required to display its labeling element's content. It is suggested (though not enforced) that a WMenu of `MenuType.FLYOUT` have exactly one child element: most likely a [[WSubMenu]] but possibly a single [[WMenuItem]] (though in this case it may be better to use a [[WButton]])
 
-A WMenu of type `FLYOUT` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
+A WMenu of `MenuType.FLYOUT` will be the height of the largest label of any [[WMenuItem]] or [[WSubMenu]] added directly to it. The labeling element's content may wrap. If this is unwanted you must specify that any soft wrap point (such as white space) be adjusted to attempt to prevent wrapping. You should not that only single white space characters can be changed to a character entity which can be guaranteed to not cause a soft wrap point in all user agents.
+
+A WMenu of `MenuType.FLYOUT` may only have one [[WSubMenu]] open at any given level. No [[WSubMenu]] will be open on page load.
+
+![Closed flyout menu](img/WMenu-flyout.png)
+
+![Open flyout menu](img/WMenu-flyout-open.png)
 
 #### MenuType TREE
-A menu of type `TREE` displays as a vertical menu. Each [[WSubMenu]] added to the menu is indented relative to its parent. Each [[WMenuItem]] and [[WSubMenu]] opener control occupies the full width available to the menu.
+A menu of `MenuType.TREE` displays as a vertical menu. Each [[WSubMenu]] added to the menu is indented relative to its parent. Each [[WMenuItem]] and [[WSubMenu]] opener control occupies the full width available to the menu.
 
-A WMenu of type `TREE` may have any number of [[WSubMenu]]s open at any time though a nested [[WSubMenu]] may only be open if its parent [[WSubMenu]] is open. In this type of menu one or more [[WSubMenu]] may be open on page load.
+A WMenu of `MenuType.TREE` may have any number of [[WSubMenu]]s open at any time though a nested [[WSubMenu]] may only be open if its parent [[WSubMenu]] is open. In this type of menu one or more [[WSubMenu]] may be open on page load.
 
-It should be noted that WMenu of type TREE is still a menu and is exposed as such. It is **not** a tree widget. If an application requires a tree widget (which is a complex selection tool) then [[WTree]] is the appropriate component.
+![Closed tree menu](img/WMenu-tree.png)
+
+![Open tree menu](img/WMenu-tree-open.png)
+
+It should be noted that WMenu of `MenuType.TREE` is still a menu and is exposed as such. It is **not** a [tree widget](http://www.w3.org/TR/wai-aria/roles#tree). If an application requires a [tree widget](http://www.w3.org/TR/wai-aria/roles#tree) (which is a complex selection tool) then [[WTree]] is the appropriate component.
 
 ### The selectMode property
 Menus allow selection of [[WMenuItem]]s. This property, if specified, indicates the menu item selection model for [[WMenuItem]]s which are added directly to the WMenu. [[WMenuItem]]s added to [[WSubMenu]]s take their selection model from the [[WSubMenu]] selectMode property if it is set, otherwise from this property.
@@ -105,7 +144,23 @@ A WMenu may be hidden on page load. When hidden the WMenu is not available to an
 ## Style quirks
 If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of type `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
 
-If a WMenu of Type BAR is in a [[WPanel]] of Type `HEADER` _and_ the WMenu has more than one child (either [[WMenuItem]] or [[WSubMenu]]) it will collapse to a single item associated with a (theme-dependent) "hamburger" icon.
+## Responsive design
+The default WComponents theme has a set of simple responsive design styles which can be applied to WMenu (except `MenuType.TREE`). The in-built responsive design aspects of WMenu are:
+
+* triggered at small screen width as commonly found on phone-like devices;
+* all [[WSubMenu]]s open full-screen with larger text items which are easier to hit;
+* open [[WSubMenu]]s show a close option which contains the text content of the [[WSubMenu]] opener.
+
+In addition the WMenu itself may have additional behaviour if the [MenuType](#the-type-property) is `BAR` or `FLYOUT` and the WMenu contains more than one child element. This is invoked by setting the [[HTML class attribute|WComponents HTML class property]] value `wc-respond` on the WMenu. This is best done using [[HtmlClassProperties]].
+
+``` java
+// given WMenu menu
+menu.setHtmlClass(HtmlClassProperties.RESPOND);
+```
+
+If the [MenuType](#the-type-property) is `BAR` or `FLYOUT` and the WMenu contains more than one child element then the menu will be collapsed to a single item. This item with a commonly used icon display. This item will then behave as a [[WSubMenu]].
+
+See [[Responsive Design]] for more information about responsive design built in to WComponents.
 
 ## Related Components
 * [[WButton]]

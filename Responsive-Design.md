@@ -4,9 +4,7 @@ It is possible to create a responsive UI using WComponents in ways similar to an
 
 Some components have in-built responsiveness. These are often form controls which may have sub-optimal appearance on small screens. There is still **much more** to be done with this.
 
-
 ## Components with in-built responsive design
-
 Some components which produce complex artefacts or multi-column input sets have basic responsive design built in. This may be overridden using [[application level CSS|Adding custom CSS]] but this is complex and should not usually be necessary.
 
 The following components have in built responsive design which is invoked when the viewport falls below 774px (as of WComponents v1.2) unless stated otherwise.

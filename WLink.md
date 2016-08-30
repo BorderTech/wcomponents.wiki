@@ -68,7 +68,6 @@ The appropriate tool for undertaking a client side action is a HTML button eleme
 WLink can be created using a constructor or a [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html).
 
 ### Examples using constructors
-
 ``` java
 // a WLink which will have its URL and text set separately.
 WLink aLink = new WLink();
@@ -81,7 +80,6 @@ WLink attributeLink = new WLink("http://www.example.com",
     "example.com", attrib);
 ```
 ### Examples using Builder
-
 ``` java
 WLink buiderLink = new WLink.Builder("example dot com",
     "http://www.example.com")

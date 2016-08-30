@@ -22,10 +22,10 @@ The following WComponents have a WComponent as a label element. In most cases WD
 * [[WFieldSet]];
 * [[WFigure]];
 * [[WHeading]];
-* [[WMenuItem]] the WDecoratedLabel must not include interactive elements if the WMenuItem has either its url property set or its submit property set to "true";
+* [[WMenuItem]] the WDecoratedLabel must not include [[interactive content|WComponent content model#interactive-components]] if the [[WMenuItem]] has either its `url` property set or its `submit` property set to `true`;
 * [[WSection]] the WDecoratedLabel outputs a heading element. The labelHead and labelTail output div elements and may contain any other WComponent appropriate to a heading, the labelBody outputs a HTML h1 element and must contain only text or WComponents which output phrasing content and which are appropriate to a heading.
-* [[WSubMenu]] the WDecoratedLabel is placed inside a button element and must not include interactive components;
-* [[WTab]] the WDecoratedLabel ought not include interactive elements;
+* [[WSubMenu]] the WDecoratedLabel is placed inside a button element and must not include [[interactive content|WComponent content model#interactive-components]];
+* [[WTab]] the WDecoratedLabel ought not include [[interactive content|WComponent content model#interactive-components]];
 * The column headings of a [[WTable]] the WDecoratedLabel outputs a HTML div element which is a flow element and may contain any other WComponent appropriate to a column heading;
 
 ## Specifying WDecoratedLabel

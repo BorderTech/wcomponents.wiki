@@ -14,8 +14,8 @@ The following rules are mandatory for a tab opener control:
 
 * the content must include [palpable content](https://html.spec.whatwg.org/#palpable-content-2);
 * the content must include content which is available to assistive technologies, for example if the tab's [[WDecoratedLabel]] contains only an image then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the tab controller;
-* the content must contain only [phrasing content](https://html.spec.whatwg.org/#phrasing-content-2) which precludes all WComponents which output [[non-phrasing content|WComponent content models]] (this will change in release 1.2 to allow flow content);
-* the content may not contain any interactive content or [[labels|WLabel]] (this will change in release 1.2 but it is **strongly** recommended that a tab should not include interactive content as this may cause unexpected event propagation or reduced usability).
+* the content must contain only [phrasing content](https://html.spec.whatwg.org/#phrasing-content-2) which precludes all WComponents which output [[non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]] (this will change in release 1.2 to allow flow content);
+* the content may not contain any [[interactive content|WComponent content model#interactive-components]] or [[labels|WLabel]] (this will change in release 1.2 but it is **strongly** recommended that a tab should not include [[interactive content|WComponent content model#interactive-components]] as this may cause unexpected event propagation or reduced usability).
 
 ### The tab content
 The tab content is output inside a HTML div element, therefore it is able to accept any other components (except, of course, another [[WApplication]] or HTML form). It is possible to nest tabsets but this may cause usability problems. If your UI requires nested tabsets there _may_ be a problem with the UI design.
@@ -28,7 +28,7 @@ The tablist for a [[WTabSet]] with the type ACCORDION has the WAI-ARIA property 
 All styling and controller actions are then determined by these WAI-ARIA roles and properties and set and reflect WAI-ARIA states appropriate to the role. An open tab, for example, is predicated solely on its state as reflected in appropriate WAI-ARIA states. An open tab in an ACCORDION has the state aria-expanded="true" and an open tab in a tab set has the state aria-selected="true". This is the sole determinant of the appearance and interaction model of the tab.
 
 ### Keyboard activation and navigation
-Keyboard interactions of tabs are generally as outlined in [the WAI-ARIA authoring practices](http://www.w3.org/TR/wai-aria-practices/#tabpanel). Most notably for new users unfamiliar with keyboard driving a web application one navigates through a tab list using the arrow keys whereas the TAB key moves out of the tab list. 
+Keyboard interactions of tabs are generally as outlined in [the WAI-ARIA authoring practices](http://www.w3.org/TR/wai-aria-practices/#tabpanel). Most notably for new users unfamiliar with keyboard driving a web application one navigates through a tab list using the arrow keys whereas the TAB key moves out of the tab list.
 
 WComponents does not, at this time, activate tabs when navigating through them with the keys. This is due to continuing support of [[mode `SERVER`|Ajax modes]]. This mode is deprecated and once it is removed activate on navigation will be turned on.
 
