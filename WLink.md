@@ -10,8 +10,8 @@ WLink is a component for creating links to other resources. WInternalLink is a c
 	- [Link styles](#link-styles)
 	- [Why we use buttons](#why-we-use-buttons)
 - [Creating a link](#creating-a-link)
-	- [Examples of using constructors](#examples-of-using-constructors)
-	- [Examples of using Builder](#examples-of-using-builder)
+	- [Examples using constructors](#examples-using-constructors)
+	- [Examples using Builder](#examples-using-builder)
 - [UI Properties](#ui-properties)
 	- [renderAsButton](#renderasbutton)
 - [The imageUrl property](#the-imageurl-property)
@@ -67,7 +67,7 @@ The appropriate tool for undertaking a client side action is a HTML button eleme
 ## Creating a link
 WLink can be created using a constructor or a [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html).
 
-### Examples of using constructors
+### Examples using constructors
 
 ``` java
 // a WLink which will have its URL and text set separately.
@@ -80,7 +80,7 @@ WLink aLink = new WLink("http://www.example.com", "example.com");
 WLink attributeLink = new WLink("http://www.example.com",
     "example.com", attrib);
 ```
-### Examples of using Builder
+### Examples using Builder
 
 ``` java
 WLink buiderLink = new WLink.Builder("example dot com",
