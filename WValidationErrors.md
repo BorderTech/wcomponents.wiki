@@ -4,7 +4,7 @@ WValidationErrors is a component for reporting input errors to users. The errors
 
 WValidationErrors causes two UI artefacts.
 
-1. A message box containing all of the error messages as links to the components in an error state is output. This is output at the point at which the WValidationErrors component is added to the UI. This should generally be at the top of the main input section or the part of the form being validated. This is visually and structurally identical to a [[WMessageBox]] of type `ERROR`. It outputs non-phrasing content so must not be placed in [[WComponents which must only contain phrasing content|WComponent content model]].
+1. A message box containing all of the error messages as links to the components in an error state is output. This is output at the point at which the WValidationErrors component is added to the UI. This should generally be at the top of the main input section or the part of the form being validated. This is visually and structurally identical to a [[WMessageBox]] of type `ERROR`. It outputs non-phrasing content so must not be placed in [[WComponents which must only contain phrasing content|WComponent content models#components-which-must-not-include-interactive-controls]].
 
   ![A screenshot of a WValidationErrors message box](img/WValidationErrors.png)
 
@@ -48,6 +48,7 @@ If your design requires this type of validation then the validation scenario and
 ## Related Components
 
 * [[WMessageBox]]
+* [[WMessages]]
 
 ## Further information
 
