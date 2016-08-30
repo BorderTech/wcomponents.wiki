@@ -8,7 +8,7 @@ InternalResource provides access to static resources in the class path.
 * [[WApplication]]
 * [[WContent]]
 * [[WImage]]
-* [[WMultiFileWidget]]
+* [[WMultiFileWidget|WFileWidget]]
 * [[WTree]]
 
 ## Further information
