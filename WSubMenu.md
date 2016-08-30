@@ -21,11 +21,10 @@ WSubMenu is a component for adding a sub menu to a menu. The appearance and inte
 <!-- /TOC -->
 
 ## Display
-
 A sub menu for a [[WMenu]] of type `BAR` or `FLYOUT` opens downwards if it is added directly the the [[WMenu]] or sideways (to the right unless it hits the right edge of the viewport) if it is added to another WSubMenu. A sub menu for a [[WMenu]] of type `TREE` opens downwards and the sub menu content is indented relative to the sub menu opening control. A sub menu for a [[WMenu]] of type `COLUMN` opens to the right of the previous [[WMenu]] or WSubMenu and is positioned relative to the opener button.
 
 ## Label content
-WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to provide the content of the sub-menu opening control. This opening control is a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) and the outputs an interactive control and its labeling component must comply with:
+WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to provide the content of the sub-menu opening control. This opening control is a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) and its labeling component must comply with:
 
 * the content must include palpable content
 * the content must include content which is available to assistive technologies, for example if the WSubMenu's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the sub menu;
