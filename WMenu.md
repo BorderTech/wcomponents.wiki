@@ -2,6 +2,7 @@ WMenu is a component for creating menus. It has a number of styled outputs deter
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Creating a WMenu](#creating-a-wmenu)
 - [Usability and accessibility](#usability-and-accessibility)
 	- [Access without a mouse](#access-without-a-mouse)
 	- [Menus or Buttons?](#menus-or-buttons)
@@ -13,6 +14,7 @@ WMenu is a component for creating menus. It has a number of styled outputs deter
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
 - [Style quirks](#style-quirks)
+- [Responsive design](#responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
