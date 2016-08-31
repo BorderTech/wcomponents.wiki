@@ -2,12 +2,14 @@ WMessages is the component used to add each message to a WMessageBox.
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Using WMessages](#using-wmessages)
-- [Arrangement of messages](#arrangement-of-messages)
-- [WPanel properties](#wpanel-properties)
-- [HTML output](#html-output)
-- [Related Components](#related-components)
-- [Further information](#further-information)
+  - [Using WMessages](#using-wmessages)
+    - [Adding messages](#adding-messages)
+  - [Arrangement of messages](#arrangement-of-messages)
+  - [WPanel properties](#wpanel-properties)
+  - [Accessing a message box](#accessing-a-message-box)
+  - [HTML output](#html-output)
+  - [Related Components](#related-components)
+  - [Further information](#further-information)
 
 <!-- /TOC -->
 
@@ -82,11 +84,11 @@ The [[WMessageBox]] wrappers are themselves in a [[WPanel]].
 
 ## Related Components
 
-* [[WMessageBox]]
-* [[WValidationErrors]]
+  - [[WMessageBox]]
+  - [[WValidationErrors]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/messageBox_xsd.html#messageBox_message);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html);
+  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/messageBox_xsd.html#messageBox_message);
+  - [[List of WComponents]].
