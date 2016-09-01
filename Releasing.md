@@ -87,7 +87,7 @@ You may not have to do all of these: it depends how far through the process the 
    * `git tag -d wcomponents-parent-0.0.1`
    * `git push origin :refs/tags/wcomponents-parent-0.0.1`
    * `git push remote :refs/tags/wcomponents-parent-0.0.1` (just in case it got this far)
-6. Delete the deployment tag from GitHub (in the Code > Releases > Tags [view](https://github.com/BorderTech/wcomponents/tags)).
+6. Delete the deployment [tag from GitHub](https://github.com/BorderTech/wcomponents/tags).
 
 This should get you back to where you started. You probably want to re-sync everything _then_ create a new feature branch ready to start again.
 
