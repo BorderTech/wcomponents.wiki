@@ -80,13 +80,14 @@ If your release build fails (for a reason other than you did not test it first a
 You may not have to do all of these: it depends how far through the process the failure occurred.
 
 1. Delete your branch and sync so your origin is clean.
-2. Remove all `pom.xml.releaseBackup` files (one per module).
-3. Remove `release.properties` (in wcomponents-parent).
-4. Delete the tag wcomponents-parent-[RELEASE_NUMBER] For example to delete a failed build 0.0.1 the commands would be
+2. If the branch made it as far as upstream (so only deployment failed) also delete the [branch fromGitHub](https://github.com/BorderTech/wcomponents/branches).
+3. Remove all `pom.xml.releaseBackup` files (one per module).
+4. Remove `release.properties` (in wcomponents-parent).
+5. Delete the tag wcomponents-parent-[RELEASE_NUMBER] For example to delete a failed build 0.0.1 the commands would be
    * `git tag -d wcomponents-parent-0.0.1`
    * `git push origin :refs/tags/wcomponents-parent-0.0.1`
    * `git push remote :refs/tags/wcomponents-parent-0.0.1` (just in case it got this far)
-5. Delete the deployment tag from GitHub (in the Code > Releases > Tags [view](https://github.com/BorderTech/wcomponents/tags)).
+6. Delete the deployment tag from GitHub (in the Code > Releases > Tags [view](https://github.com/BorderTech/wcomponents/tags)).
 
 This should get you back to where you started. You probably want to re-sync everything _then_ create a new feature branch ready to start again.
 
