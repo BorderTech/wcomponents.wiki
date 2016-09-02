@@ -24,56 +24,35 @@ The internal configuration searches for property files in the working directory 
 
 ## Integrating WComponents configuration with your application's using the Config class
 
-The util.Config class is used to read or modify the current configuration. One-off initialisation should be done as early as possible - before any WComponents are created. The easiest place to do this is in the static initializer of your WServlet class, as shown in the code below.
+The util.Config class uses the java ServiceLoader API to look for additional configuration on instantiation.
+In order to add your own custom configuration class to the WComponents Config, you will need to do the following:
+### Implement the interface used by the Service Loader:
 
-``` java
-public class MyAppServlet extends WServlet {
-    static {
-        // Perform 1-time configuration of WComponents
-        MyAppWComponentConfigBridge.configureWComponents();
+```java
+import com.github.bordertech.wcomponents.util.ConfigurationLoader;
+
+public class MyConfigBridge implements ConfigurationLoader
+{
+    /** {@inheritDoc}. */
+    public Configuration getConfiguration()
+    {
+        return MyConfig.getInstance();
     }
-
-    // etc
 }
 ```
-
-The "MyAppWComponentConfigBridge" should act as a bridge between how your application is configured, and the
-WComponents configuration. An example implementation is shown below. It uses the CompositeConfiguration class to create a Configuration which is a composite of the application's configuration and the internal WComponents configuration. Any parameters set in the application's configuration will automatically override those in the default WComponents configuration.
-
-``` java
-import java.util.*;
-
-import org.apache.commons.configuration.CompositeConfiguration;
-import org.apache.commons.configuration.Configuration;
-import org.apache.commons.configuration.MapConfiguration;
-
-import com.github.bordertech.wcomponents.util.Config;
-
-public final class MyAppWComponentConfigBridge {
-   private static boolean initialized = false;
-
-   public static synchronized void configureWComponents() {
-      if (!initialized) {
-         // Read your application properties and wrap them in a configuration
-         Properties myApplicationProperties = MyApplicationUtil.readProperties();
-         Configuration myApplicationConfig = new MapConfiguration(myApplicationProperties);
-
-         // The composite configuration is created using a MapConfig as the top-level, to
-         // protect against WComponents modifying the config which is used by the rest of your application.
-         CompositeConfiguration config = new CompositeConfiguration(new MapConfiguration(new HashMap<String, Object>()));
-
-         config.addConfiguration(myApplicationConfig); // Application config first
-         config.addConfiguration(Config.getInstance()); // Internal WComponents config next
-
-         // Now set the WComponents config to the composite configuration.
-         Config.setConfiguration(config);
-
-         initialized = true;
-      }
-   }
-}
+### Creating the `META-INF/service` JAR content
+The JAR file must contain the file `META-INF/service/com.github.bordertech.wcomponents.util.ConfigurationLoader` with the following content:
+```
+com.mypackage.MyConfigBridge
 ```
 
+#### Maven
+If you are using Maven to build your project, create the service file at `src/main/resources/META-INF/services/` and it will be correctly included in the JAR.
+
+#### Auto-service Annotation
+The auto-service project https://github.com/google/auto/tree/master/service has an annotation to auto-generate the correct file.
+
+## Testing
 The following methods in the Config class are useful for unit testing:
 
 * `reset()` - will restore the default WComponents internal configuration.
