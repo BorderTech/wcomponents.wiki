@@ -38,7 +38,7 @@ Customizations are achieved by:
 
 * excluding resources from `wcomponents-theme`
 * adding additional resources not present in `wcomponents-theme`
-* overriding resources and properties in `wcomponents-theme`
+* overriding resources in `wcomponents-theme`
 
 An implementation is created simply by mirroring the directory structure of the common theme source code, a picture tells a thousand words, see below. NOTE: you may choose to mirror all of the directories but you only _need_ to create those you will use.
 
@@ -52,7 +52,6 @@ myimplementation <-- THE NAME OF THE IMPLEMENTATION
   |-- main
   |   |-- images
   |   |-- js
-  |   |-- properties
   |   |-- resource
   |   |-- sass
   |   '-- xslt
@@ -101,7 +100,7 @@ The files in your theme implementation must use the appropriate file extension t
 * add the appropriate file extension.
 
 ### Example
-Let us take a look at naming an implementation over-ride file for WSelectToggle. WSelectToggle is a WComponent which produces user interface controls. Its XML output is an element name `<ui:selecttoggle\>`. The common files associated with this component are `wc.ui.selectToggle.*`.
+Let us take a look at naming an implementation over-ride file for WSelectToggle. WSelectToggle is a WComponent which produces user interface controls. Its XML output is an element name `ui:selecttoggle`. The common files associated with this component are `wc.ui.selectToggle.*`.
 
 If we have a implementation named "corporate" we may decide to use a file prefix of 'corp'. Then our override files for WSelectToggle's theme _may_ be:
 * corp.ui.selectToggle.css
