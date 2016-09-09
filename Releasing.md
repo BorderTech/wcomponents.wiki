@@ -56,16 +56,10 @@ Please ensure you are building using the correct versions of Java and Maven. For
 
 Three release goals are needed and you should ensure you activate the correct profile in your settings.xml. For example if your profile is `sonatype-oss-release`.
 
-`mvn release:clean release:prepare release:perform -Psonatype-oss-release`
+`mvn release:clean release:prepare release:perform -Psonatype-oss-release -DskipTests=true`
 
-### Memory
-Running a complete deploy with all tests (since the Selenium tests were reinstated) may result in a permgen outOfMemory error on some systems. There are a few ways to avoid this in the unlikely event it occurs:
-
-1. increase the permSize e.g. on UNIX-like system `export MAVEN_OPTS='-XX:MaxPermSize=256m'` (256m is not required, it is an example - 128m should be plenty) then run the deployment build;
-2. skip 'optional' Selenium tests by adding `-DskipOptionalTests=true` to the command line above (not recommended);
-3. skip _all_ tests by adding -DskipTests to the command line above (**really** not recommended).
-
-You should only resort to the second or third options above if you are very short of memory _and_ have done a full build of wcomponents-parent with all tests prior to running the deploy.
+Tests can be skipped because they are run prior to any pull request being merged.
+The release process clones WComponents from GitHub to ensure that the clean code is being released, ensuring the tests have been run.
 
 ## Releasing
 http://central.sonatype.org/pages/releasing-the-deployment.html
