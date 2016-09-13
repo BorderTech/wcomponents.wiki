@@ -13,7 +13,8 @@ WMenu is a component for creating menus, navigators and toolbars.
 	- [The selectMode property](#the-selectmode-property)
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
-- [Style quirks](#style-quirks)
+- ['Docking' menu bars](#docking-menu-bars)
+	- [Forcing the 'docking' style](#forcing-the-docking-style)
 - [Responsive design](#responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
@@ -158,13 +159,30 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 
 A WMenu may be hidden on page load. When hidden the WMenu is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WMenu is hidden all of its content is hidden.
 
-## Style quirks
+## 'Docking' menu bars
 
-If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of type `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
+If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of [[Type|WPanel#the-type-property]] `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
 
-Sometimes it may not be practical to ensure the WMenu is the first child of a WPanel with no layout therefore this same style can be applied to a WMenu of Type.BAR manually using the HTML class value `wc-neg-margin`. Using this value will _always_ apply the 'docking' style to the WMenu so it is incumbent on the UI developer to ensure it is appropriate to use this setting. It **must only** be applied to a WMenu of `MenuType.BAR` when that WMenu is the first **visible** component in a [[WSection]]'s content or the content of a [[WPanel]] of Type `ACTION` or `CHROME`. This applies from WComponents 1.2.7 onwards.
+  - [[WSection]] with docked menu:
 
-### Example
+  ![WSection with a docked WMenu](img/WMenu-docked.png)
+
+  - [[WPanel Type.ACTION|WPanel#typeaction]] with docked menu:
+
+  - ![WPanel Type.ACTION with a docked WMenu](img/WPanel-action-docked-menu.png)
+
+  - [[WPanel Type.CHROME|WPanel#typechrome]] with docked menu:
+
+  - ![WPanel Type.CHROME with a docked WMenu](img/WPanel-chrome-docked-menu.png)
+
+
+By way of comparison, if the menubar did not 'dock' it would appear as shown below:
+
+![WSection with an undocked WMenu](img/WMenu-undocked.png)
+
+### Forcing the 'docking' style
+
+Sometimes it may not be practical to ensure the WMenu is the first child of a [[WPanel]] with no layout therefore this same style can be applied to a WMenu of Type.BAR manually using the [[HTML class|WComponents HTML class property]] value `wc-neg-margin`. Using this value will _always_ apply the 'docking' style to the WMenu so it is incumbent on the UI developer to ensure it is appropriate to use this setting. It **must only** be applied to a WMenu of `MenuType.BAR` when that WMenu is the first **visible** component in a [[WSection]]'s content or the content of a [[WPanel]] of Type `ACTION` or `CHROME`. This applies from WComponents 1.2.7 onwards.
 
 To apply the "docking" style to a WMenu:
 
