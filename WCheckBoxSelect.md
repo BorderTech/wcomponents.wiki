@@ -50,7 +50,8 @@ cbSelect = new WCheckBoxSelect(table);
 The output of the WCheckBoxSelect limits each option to a simple String which is XML escaped. The options are used to report what values were selected by the user and to produce the label for each individual checkbox. The options may not contain markup. If your UI has a requirement for labels which contain HTML markup (for example to add an image) then a group of [[WCheckBox]] components should be used wrapped in a [[WFieldSet]] (see [compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components) below).
 
 ## Appearance
-WCheckBoxSelect will render a group of checkboxes and their labels. The actual appearance of the checkboxes is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout property](#the-layout-property). The group of checkboxes are wrapped in a fieldset element. The fieldset border can be turned on and off using [the layout property](#the-layout-property).
+
+WCheckBoxSelect will render a group of checkboxes and their labels. The actual appearance of the checkboxes is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout property](#the-layout-property). The group of checkboxes are wrapped in a fieldset element. The fieldset border can be turned on and off using [the frameless property](#the-frameless-property).
 
 The illustration below shows a typical output on OS X.
 
