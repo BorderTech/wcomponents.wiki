@@ -1,3 +1,5 @@
+[[WPanel]] of `Type.CHROME `is a special use WPanel and is being phased out in favour of [[WSection]]. It is **strongly recommended** that this Type of [[WPanel]] is no longer used.
+
 Throughout this document a [[WPanel]] with the [[type property|WPanel#the-type-property]] of `CHROME` is referred to as a `CHROME` panel.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
@@ -11,6 +13,8 @@ Throughout this document a [[WPanel]] with the [[type property|WPanel#the-type-p
 <!-- /TOC -->
 
 ## The purpose of Type.CHROME
+
+**Note**: for **almost all** purposes it is better to use [[WSection]] than [[WPanel]] `Type.CHROME`.
 
 The `CHROME` panel is used to delineate a major section of an application and is interchangeable with [[WSection]]. In most cases it is more appropriate to use a [[WSection]].
 
@@ -46,8 +50,13 @@ Under some circumstances a [[WMenu]] of [[`MenuType.BAR`|WMenu#the-type-property
 
 For more details see [[WMenu - docking menu bars|WMenu#docking-menu-bars]].
 
+## HeadingLevels in content
+
+If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed into the [[WPanel]] it should have a [[HeadingLevel]] set appropriately. The highest level of heading **must** use `HeadingLevel.H2`. The [[WPanel title|WPanel#the-title-property]] produces a [h1 element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) which provides the context for the [h2](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
+
 ## Further information
 
 * [[WPanel]];
+* [[WPanel Type ACTION]];
 * [[WSection]];
 * [[List of WComponents]].

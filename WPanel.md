@@ -71,43 +71,33 @@ The following constitutes a description of WPanel properties which are able to b
 
 The Type property determines how the container will appear and it is used to determine the HTML element output into the web page. It is the single most important property for determining the appearance of a section of content contained in a WPanel. The following types are supported:
 
-#### Type.PLAIN
-
-The panel is a block container with no specified UI impact. In effect this is a plain HTML div element. This is the default type if no `WPanel.Type` is specified.
-
 #### Type.ACTION
 
-The WPanel `Type.ACTION` is a decorated panel with an exposed title as part of its decoration. In this respect it is similar to a WPanel of [`Type.CHROME`](#typechrome). For most purposes a [[WSection]] should be used rather than a WPanel of `Type.ACTION`.
+This `Type` is deprecated in favour of [[WSection]].
 
-The title of the panel is part of the panel decoration and it is a HTML H1 Element. A WPanel of `Type.ACTION` is sectioning content.
+> An action panel is similar to [CHROME](#typechrome) but with a different appearance. It is intended to be used once per screen to highlight the main area of activity.
 
-![WPanel type ACTION](img/WPanel-action.png)
-
-When a WPanel is of `Type.ACTION `then the [title property](#the-title-property) is **mandatory**. If it is not set then a placeholder title will be output.
-
-![WPanel of Type ACTION with no title](img/WPanel-action-notitle.png)
-
-A [[menu bar|WMenu]] may "dock" to the title bar of a WPanel of `Type.ACTION`. For more details see [[WMenu - docking menu bars|WMenu#docking-menu-bars]].
-
-![WPanel Type.ACTION with a docked WMenu](img/WPanel-action-docked-menu.png)
-
-This WPanel `Type` is deemed superfluous and _may_ be removed.
+For more information see [[WPanel Type ACTION]].
 
 #### Type.BANNER
 
-This `WPanel.Type` is not currently implemented in the default WComponents theme.
+This `Type` is deprecated in favour of [[WSection]]. This `WPanel.Type` is not currently implemented in the default WComponents theme.
 
-This `Type` is deemed superfluous and _may_ be removed.
+> A titled panel which is similar to [CHROME](#typechrome) but with a fancier border.
 
 #### Type.BLOCK
 
-A 'block' type panel has padding around the edges. The padding is fixed and is determined by the theme in line with any available design standards. The 'border' in the illustration below is a [[WHorizontalRule]] the same width as the WPanel to demonstrate the padding.
+This `Type` is deprecated in favour of [Type.PLAIN](#typeplain) and [[Margin]].
 
-This `Type` is deemed superfluous and _may_ be removed.
+> A 'block' type panel has padding around the edges.
+
+The padding is fixed and is determined by the theme in line with any available design standards. The 'border' in the illustration below is a [[WHorizontalRule]] the same width as the WPanel to demonstrate the padding.
 
 ![WPanel type BLOCK](img/WPanel-block.png)
 
 #### Type.BOX
+
+> A box panel has a border.
 
 A box panel has a border and an internal pad to keep the content off of the border. The border style is determined by the theme in line with any available design standards.
 
@@ -115,40 +105,41 @@ A box panel has a border and an internal pad to keep the content off of the bord
 
 #### Type.CHROME
 
-A WPanel with this type is (according to the JavaDoc) a panel with a title displayed and a border. The title of the panel is part of the panel decoration and it is a HTML H1 Element. A WPanel of `Type.CHROME` is sectioning content.
+This `Type` is deprecated in favour of [[WSection]].
 
-WPanels with `Type.CHROME` should be used **only** to delineate significant sections of UI. For more information see [[WPanel Type CHROME]].
+> A panel with a title displayed in a border.
 
-![WPanel type CHROME](img/WPanel-chrome.png)
-
-When a WPanel is of `Type.CHROME `then the [title property](#the-title-property) is **mandatory**. If it is not set then a placeholder title will be output.
-
-![WPanel of Type CHROME with no title](img/WPanel-chrome-notitle.png)
-
-
-A [[menu bar|WMenu]] may "dock" to the title bar of a WPanel of T`ype.CHROME`. For more details see [[WMenu - docking menu bars|WMenu#docking-menu-bars]].
-
-![WPanel Type.CHROME with a docked WMenu](img/WPanel-chrome-docked-menu.png)
-
-For most purposes [[WSection]] is a better component than WPanel of `Type.CHROME`. This WPanel `Type` is deemed superfluous and _may_ be removed.
+For more information see [[WPanel Type CHROME]].
 
 #### Type.FEATURE
 
-The feature panel is highlighted by a background colour and border. An internal pad is used to move the content off of the border.
+> The feature panel is highlighted by a background colour and border.
+
+Internal padding is used to move the content off of the border.
 
 ![WPanel type FEATER](img/WPanel-feature.png)
 
 #### Type.FOOTER
 
-The footer panel outputs a HTML footer element and is only intended for use at the very bottom of an application.
+> The footer panel is only intended for use at the very bottom of an application.
+
+The footer panel outputs a [HTML footer element](https://html.spec.whatwg.org/multipage/semantics.html#the-footer-element).
 
 ![WPanel type FOOTER](img/WPanel-footer.png)
 
 #### Type.HEADER
 
-`Type.HEADER` outputs a HTML HEADER element with a role of "banner" and is only intended for use at the very top of an application.
+> The header panel is only intended for use at the very top of an application.
+
+`Type.HEADER` outputs a [HTML header element](https://html.spec.whatwg.org/multipage/semantics.html#the-header-element) with a role of "banner" and is only intended for use at the very top of an application.
 
 ![WPanel type HEADER](img/WPanel-header.png)
+
+#### Type.PLAIN
+
+> A plain panel.
+
+The panel is a block container with no specified UI impact. In effect this is a plain [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element). This is the default type if no `Type` is specified.
 
 ### The hidden property
 
