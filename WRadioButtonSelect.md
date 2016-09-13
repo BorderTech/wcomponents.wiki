@@ -88,6 +88,8 @@ The WRadioButtonSelect, if not read-only, must itself be labelled. This represen
 
 If the WRadioButtonSelect has a visible label and _is not_ in a [[WField]] then the [[WLabel]] should be added to the UI **immediately before or above** the WRadioButtonSelect.
 
+A WRadioButtonSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 ``` java
 WCheckBoxSelect rbSelect = new WRadioButtonSelect();
 WLabel rbSelectLabel = new WLabel("Select something", rbSelect);
@@ -108,9 +110,9 @@ WRadioButtonSelect is the preferred tool for creating a single coherent set of r
 
 These two restrictions mean that sometimes it is necessary to use a group of [[WRadioButton]] components instead of a WRadioButtonSelect. Some situations where you may need to do this are:
 
-* the radio buttons are dispersed in the UI **note**, however, that this will cause usability and accessibility issues which need to be carefully managed;
-* individual radio buttons in the group need to be hidden or disabled;
-* the label for one or more radio buttons must contain other than text content, such as an image or an abbreviation.
+  - the radio buttons are dispersed in the UI **note**, however, that this will cause usability and accessibility issues which need to be carefully managed;
+  - individual radio buttons in the group need to be hidden or disabled;
+  - the label for one or more radio buttons must contain other than text content, such as an image or an abbreviation.
 
 ## UI Properties
 
@@ -120,14 +122,14 @@ The following are the properties of WRadioButtonSelect which are available for m
 
 This property determines the manner in which the radio buttons are laid out. Supported options are:
 
-* `FLAT` in which the options are laid out horizontally
+  - `FLAT` in which the options are laid out horizontally
 
   ![A flat WRadioButtonSelect](img/WRadioButtonSelect-flat.png)
-* `STACKED` in which the options are laid out vertically
+  - `STACKED` in which the options are laid out vertically
 
   ![A stacked WRadioButtonSelect](img/WRadioButtonSelect.png)
 
-* `COLUMN` in which the options are laid out in one or more columns according to the layoutColumnCount property.
+  - `COLUMN` in which the options are laid out in one or more columns according to the layoutColumnCount property.
 
   ![A columnar WRadioButtonSelect](img/WRadioButtonSelect-columns.png)
 
@@ -157,10 +159,10 @@ WRadioButtonSelect rbSelect = new WRadioButtonSelect();
 rbSelect.setFrameless(true);
 ```
 
-* A WRadioButtonSelect with a frame
+  - A WRadioButtonSelect with a frame
 
   ![A framed WRadioButtonSelect](img/WRadioButtonSelect-frame.png)
-* A frameless WRadioButtonSelect
+  - A frameless WRadioButtonSelect
 
   ![A frameless WRadioButtonSelect](img/WRadioButtonSelect-frameless.png)
 
@@ -207,18 +209,18 @@ If the [layout property](#the-layout-property) is `COLUMN`, when viewed on a nar
 
 ## Related components
 
-* [[WRadioButton]]
-* [[WCheckBoxSelect]]
-* [[WComponent form controls]]
+  - [[WRadioButton]]
+  - [[WCheckBoxSelect]]
+  - [[WComponent form controls]]
 
 ## Alternative single select components
 
-* [[WDropdown]]
-* [[WSingleSelect]]
-* [[WTree]]
+  - [[WDropdown]]
+  - [[WSingleSelect]]
+  - [[WTree]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButtonSelect.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/radioButtonSelect_xsd.html);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButtonSelect.html);
+  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/radioButtonSelect_xsd.html);
+  - [[List of WComponents]].

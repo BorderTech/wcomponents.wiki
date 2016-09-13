@@ -45,6 +45,8 @@ All WMultiTextField in a UI must be associated with a label. This may be done us
 
 When designing a UI containing a WMultiTextField the [[WLabel]] **must** be placed immediately **above** the control unless the control is in a [[WFieldLayout]] with layout `FLAT` in which case it should be immediately **before** the control.
 
+A WMultiTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 ## UI Properties
 
 The following are the properties of WMultiTextField which are available for manipulation within an application and which have a UI or interaction consequence.

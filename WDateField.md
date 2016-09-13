@@ -26,6 +26,7 @@ WDateField is a component for creating a date input field or reporting a date.
 <!-- /TOC -->
 
 ## Accessibility
+
 When in an interactive mode WDateField will use the browser's native date input where possible. When not in a [read-only mode](#the-readonly-property) the WDateField **must** be labelled (see [below](#labeling-a-wdatefield)).
 
 ### Custom control
@@ -34,17 +35,21 @@ If the browser does not provide a native input a custom control set is provided 
 The displayed value of the custom control is theme dependent. The default is an internationalised unambiguous format.
 
 ### Read-only
+
 When [read-only](#the-readonly-property) the date is output in a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) which provides for a machine-readable form of the date. **Note** [[WAbbrText]] must not be used to provide machine-readable dates.
 
 ### Labeling a WDateField
+
 All WDateFields in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-* [[WLabel]] or by using the WDateField in a [[WField]] (preferred) this is required if the label must be visible in the
+  - [[WLabel]] or by using the WDateField in a [[WField]] (preferred) this is required if the label must be visible in the
 UI; or
-* using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-* using the [[accessibleText|WComponents accessibleText property]] property of WDateField.
+  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+  - using the [[accessibleText|WComponents accessibleText property]] property of WDateField.
 
 When designing a UI containing a WDateField the [[WLabel]] **must** be placed immediately **before or above** the control.
+
+A WDateField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
 ## Creating a WDateField
 There are two constructors for WDateField. A date is not set in either constructor.
@@ -59,19 +64,19 @@ dateField = new WDateField(true);
 ## Sample screen captures
 The images in this document show how WDateField is rendered in Google Chrome on OS X.
 
-* Editable with no content:
+  - Editable with no content:
 
   ![Screen shot of WDateField with no content](img/WDateField.png)
-* Editable with content:
+  - Editable with content:
 
   ![Screen shot of WDateField with content](img/WDateField-filled.png)
-* Read only with content:
+  - Read only with content:
 
   ![Screen shot of read-only WDateField with content](img/WDateField-readonly.png)
-* Editable, no content, focussed:
+  - Editable, no content, focussed:
 
   ![Screen shot of focussed WDateField with no content](img/WDateField-focus.png)
-* Editable, no content, calendar date picker open:
+  - Editable, no content, calendar date picker open:
 
   ![Screen shot of open WDateField with no content](img/WDateField-open.png)
 
@@ -87,30 +92,30 @@ If the user agent supports input elements in the date state then the date format
 
 If the user agent does not support the date state then the formats for Date entry and display are dependent on the language being used and dates are displayed in the unambiguous format `dd MON yyyy`. In English entry formats for full dates are:
 
-* d M yy,
-* M d yy,
-* d M yyyy,
-* M d yyyy,
-* d MON yy,
-* d MON yyyy,
-* dd MON yy,
-* dd MON yyyy,
-* dMyy,
-* ddMMyyyy,
-* ddMMyy,
-* ddMMyyyy,
-* dMONyy,
-* dMONyyyy,
-* yyyy-MM-dd,
-* yyyyMMdd,
-* d/M/yy,
-* d/M/yyyy,
-* M/d/yy,
-* M/d/yyyy,
-* MMddyy,
-* MMddyyyy,
-* Mdyy,
-* Mdyyyy
+  - d M yy,
+  - M d yy,
+  - d M yyyy,
+  - M d yyyy,
+  - d MON yy,
+  - d MON yyyy,
+  - dd MON yy,
+  - dd MON yyyy,
+  - dMyy,
+  - ddMMyyyy,
+  - ddMMyy,
+  - ddMMyyyy,
+  - dMONyy,
+  - dMONyyyy,
+  - yyyy-MM-dd,
+  - yyyyMMdd,
+  - d/M/yy,
+  - d/M/yyyy,
+  - M/d/yy,
+  - M/d/yyyy,
+  - MMddyy,
+  - MMddyyyy,
+  - Mdyy,
+  - Mdyyyy
 
 The input field provides suggestions on user input. These suggestions are made using all of the [supported date formats](#supported-date-formats) which apply to the entered content. Upon leaving the input field the user entered date is converted to an unambiguous format if it matches a date using any of those [supported formats](#supported-date-formats).
 
@@ -156,11 +161,11 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 This property is used to create a relationship between the WDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WDateField is also a [[WAjaxControl]]. This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
 
 ## Related components
-* [[WPartialDateField]]
-* [[WComponent form controls]]
+  - [[WPartialDateField]]
+  - [[WComponent form controls]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDateField.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/dateField_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDateField.html);
+  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/dateField_xsd.html);
+  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+  - [[List of WComponents]].

@@ -23,9 +23,11 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 <!-- /TOC -->
 
 ## Using WTextArea
+
 For most purposes WTextArea is a simple multi-line text input control. It has options to set upper and lower limits on the content entered into it along with default validation rules. The content entered in to WTextArea retains its white-space, unlike [[WTextField]] for example.
 
 ### Creating a WTextArea
+
 WTextArea has a simple constructor.
 
 ```java
@@ -51,6 +53,7 @@ layout.addField(taLabel, textarea);
 For more information about alternative ways to ensure a WTextArea is accessible see [Labeling a WTextArea](#labeling-a-wtextarea).
 
 ### Using Rich Text
+
 WTextArea has an option to output a rich-text (actually HTML) input using [tinyMCE](https://www.tinymce.com/).
 
 ``` java
@@ -74,13 +77,16 @@ taRichText.setSanitizeOnOutput(true);
 ```
 
 ## Labeling a WTextArea
+
 All WTextAreas in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-* [[WLabel]] or by using the WTextArea in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
-* using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-* using the [[accessibleText|WComponents accessibleText property]] property.
+  - [[WLabel]] or by using the WTextArea in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
+  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+  - using the [[accessibleText|WComponents accessibleText property]] property.
 
 When designing a UI containing a WTextArea and a visible label the [[WLabel]] **must** be placed immediately **before** the WTextArea. This is done automatically by [[WField]].
+
+A WTextArea which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
 ## HTML output
 ### Text mode
@@ -100,9 +106,9 @@ When in read-only mode a rich-text WTextArea will output a div element and the H
 ## UI Properties
 WTextArea supports the same properties as [[WTextField]] with the following variations:
 
-* the `maxLength` property is implemented differently in some user agents;
-* the `size` property is not supported;
-* the `buttonId` has no impact as a textarea does not cause a form submission when the user presses the `ENTER` key.
+  - the `maxLength` property is implemented differently in some user agents;
+  - the `size` property is not supported;
+  - the `buttonId` has no impact as a textarea does not cause a form submission when the user presses the `ENTER` key.
 
 ### The maxLength property
 The maxLength property indicates the maximum number of characters which are acceptable in the WTextArea.
@@ -152,11 +158,11 @@ This is used to indicate that the WTextArea should provide a means for the user 
 A [[WLabel]] for a WTextArea may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
 ## Related components
-* [[WComponent form controls]]
-* [[WTextField]]
-* [[HtmlSanitizerUtil]]
+  - [[WComponent form controls]]
+  - [[WTextField]]
+  - [[HtmlSanitizerUtil]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textArea_xsd.html);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
+  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textArea_xsd.html);
+  - [[List of WComponents]].

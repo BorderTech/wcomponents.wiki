@@ -32,11 +32,11 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 
 ## Related components
 
-* [[WMultiSelectPair]]
-* [[WComponent form controls]]
+  - [[WMultiSelectPair]]
+  - [[WComponent form controls]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WShuffler.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/shuffler_xsd.html);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WShuffler.html);
+  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/shuffler_xsd.html);
+  - [[List of WComponents]].

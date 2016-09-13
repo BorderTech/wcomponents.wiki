@@ -3,19 +3,23 @@ WEmailField is a component for creating a text input field with specific constra
 For further information see [[WTextField]]; the remainder of this document is concerned with differences between WEmailField and [[WTextField]].
 
 ## HTML output
+
 A WEmailField will output a HTML input element in the email state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
 
 If the readOnly property is set then the output will be a HTML `a` element containing the text value of the component as a `mailto:` protocol link.
 
 ## UI Properties
+
 WEmailField supports the same properties as [[WTextField]] except the [[pattern property|WTextField#the-pattern-property]] is not applied.
 
 ## Related components
-* [[WTextField]]
-* [[WComponent form controls]]
+
+  - [[WTextField]]
+  - [[WComponent form controls]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WEmailField.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/emailField_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
-* [[List of WComponents]].
+
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WEmailField.html);
+  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/emailField_xsd.html);
+  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+  - [[List of WComponents]].

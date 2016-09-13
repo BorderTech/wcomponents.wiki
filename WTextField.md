@@ -22,20 +22,25 @@ WTextField is a component for creating a text input field.
 <!-- /TOC -->
 
 ## HTML output
+
 A WTextField will output a HTML input element in the text state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
 
 If the readOnly property is set then the output will be a HTML span element containing the text value of the component.
 
 ## Labeling a WTextField
+
 All WTextField in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-* [[WLabel]] or by using the WTextField in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
-* using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-* using the [[accessibleText|WComponents accessibleText property]] property.
+  - [[WLabel]] or by using the WTextField in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
+  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+  - using the [[accessibleText|WComponents accessibleText property]] property.
 
 When designing a UI containing a WTextField and a visible label the [[WLabel]] **must** be placed immediately **before** the WTextField. This is done automatically by [[WFieldLayout]].
 
+A WTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 ## UI Properties of WTextField
+
 The following are the properties of WTextField which are available for manipulation within an application and which have a UI or user input consequence.
 
 ### The size property
@@ -83,18 +88,18 @@ This property is used to create a relationship between the WTextField and a WBut
 A [[WLabel]] for a WTextField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
 ## Related components
-* [[WComponent form controls]]
-* [[WDateField]]
-* [[WEmailField]]
-* [[WMultiTextField]]
-* [[WNumberField]]
-* [[WPartialDateField]]
-* [[WPasswordField]]
-* [[WPhoneNumberField]]
-* [[WTextArea]]
+  - [[WComponent form controls]]
+  - [[WDateField]]
+  - [[WEmailField]]
+  - [[WMultiTextField]]
+  - [[WNumberField]]
+  - [[WPartialDateField]]
+  - [[WPasswordField]]
+  - [[WPhoneNumberField]]
+  - [[WTextArea]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextField.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textField_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextField.html);
+  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textField_xsd.html);
+  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+  - [[List of WComponents]].

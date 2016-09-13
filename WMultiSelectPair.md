@@ -63,6 +63,8 @@ All WMultiSelectPair in a UI must be associated with a label. This may be done u
 
 The [[WLabel]] should be added to the UI before the WMultiSelectPair. The best way to add a WMultiSelectPair and its [[WLabel]] to a UI is to add it to a [[WFieldLayout]].
 
+A WMultiSelectPair which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 ### Labelling the option lists
 
 The two option lists are labelled using the [`fromListName` and `toListName` properties](#the-fromlistname-and-tolistnames-properties). If these are set they must have a value which adequately describes the purpose of the list.

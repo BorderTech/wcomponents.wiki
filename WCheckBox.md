@@ -52,6 +52,7 @@ When a WCheckBox is in a read-only state the output is a span element decorated 
 ![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
 ## Labeling a WCheckBox
+
 All WCheckBoxes in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
 * [[WLabel]] or by using the WCheckBox in a [[WField]] (preferred) this is required if the label must be visible in the
@@ -62,6 +63,8 @@ UI; or
 When designing a UI containing a WCheckBox the [[WLabel]] **must** be placed immediately **after** the checkbox:
 
 ![A selected check box with its label](img/WCheckBox_checked.png)
+
+A WCheckBox which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
 ## Grouping WCheckBoxes
 A WCheckBox may be placed into a group. A Group of WCheckBoxes is a multi-selection (0...n of n options) tool which supports [[implicit null selection|WComponents null selection]]. Check boxes would be grouped because:

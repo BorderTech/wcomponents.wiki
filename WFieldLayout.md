@@ -4,13 +4,15 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
 
 - [Creating a WFieldLayout](#creating-a-wfieldlayout)
 - [Accessibility](#accessibility)
+	- [Choosing an appropriate layout](#choosing-an-appropriate-layout)
+- [Adding fields](#adding-fields)
 - [Properties of WFieldLayout](#properties-of-wfieldlayout)
 	- [The layout property](#the-layout-property)
 	- [The labelWidth property](#the-labelwidth-property)
 		- [Interaction of labelWidth and layout](#interaction-of-labelwidth-and-layout)
+		- [STACKED WFieldLayout with labelWidth set](#stacked-wfieldlayout-with-labelwidth-set)
 	- [The hidden property](#the-hidden-property)
-- [Choosing an appropriate layout](#choosing-an-appropriate-layout)
-	- [Mobile and small-screen layouts](#mobile-and-small-screen-layouts)
+- [Responsive design](#responsive-design)
 - [Margins](#margins)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -18,6 +20,7 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
 <!-- /TOC -->
 
 ## Creating a WFieldLayout
+
 WFieldLayout has a simple constructor and a constructor which can accept a layout.
 
 ```java
@@ -29,6 +32,7 @@ WFieldLayout stackedLayout = new WFieldLayout(WFieldLayout.LAYOUT_STACKED);
 Each [[WField]] is added to the WFieldLayout using `addField`. See [[WField]] for more information.
 
 ## Accessibility
+
 WFieldLayout helps with maintaining accessible forms by ensuring an input control, even a [[complex form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], is labelled in the most appropriate way and when the label is visible in the UI it is in the appropriate position relative to the labelled control. The label:control pairs are added in the same way for all controls and WFieldLayout determines the correct output.
 
 In the illustration below three fields are added to the WFieldLayout. They are added all in the same way and WFieldLayout correctly positions the labels dependent on the labelled component. The required field markers are also positioned variously depending on the location of the "label".
@@ -60,10 +64,46 @@ layout.addField("This is a radio button", radio);
 layout.addField("Choose a shape", rbSelect);
 ```
 
+### Choosing an appropriate layout
+
+As in all things with design the most appropriate [layout](#the-layout-property) for a WFieldLayout will be determined by the content — in this case the information architecture of the labels and form control components — and expected use cases including expected platforms (such as small screen mobile devices).
+
+If your labels are lengthy or you have numerous large multi-line text inputs or other large input controls then `STACKED` will give the cleanest layout. There are significant accessibility arguments in favour of `STACKED`, especially in the area of assisting users with certain cognitive issues.
+
+For simple forms with short labels and small controls then `FLAT` is commonly used. This is a reasonable layout with few significant accessibility barriers. `FLAT` can become unwieldy if the label content is large causing long wrapped labels as is illustrated in the following diagram:
+
+![Comparisons of layouts with a long label](img/WFieldLayout-longLabel.png)
+
+
+## Adding fields
+
+WComponents are added to a WFieldLayout using `addField`. There are three overloaded versions of this:
+
+* `addField(WButton)`
+* `addField(String, WComponent)`
+* `addField(WLabel, WComponent)`
+
+``` java
+// With WFieldLayout layout
+//...
+// addField with String label and WTextField givenName
+layout.addField("Given name", givenName);
+// addField with i18n token (String) FAMILY_NAME & WTextField familyName
+layout.addField(FAMILY_NAME, familyName);
+// addField with WLabel dobLabel & WDateField dobDate
+layout.addField(dobLabel, dobDate);
+// addField with WButton saveButton
+layout.addField(saveButton);
+```
+
+`addField` returns the [[WField]] which was added.
+
 ## Properties of WFieldLayout
+
 The following are the properties of WFieldLayout which are available for manipulation within an application and which have a UI consequence.
 
 ### The layout property
+
 The `layout` property determines the visual layout of the form controls and their labels. Available settings for this property are:
 
 * `FLAT` in which the label is in line with and before the form control
@@ -76,6 +116,7 @@ The `layout` property determines the visual layout of the form controls and thei
 **Note:** In all layouts the label for a radio button or for a check box will be placed in line with and immediately after the form control.
 
 ### The labelWidth property
+
 The `labelWidth` property determines the space available for the label for each control added to the WFieldLayout. It is an integer (0-100) and is translated as a percentage of the width of the container element's content box. The `labelWidth` is used to ensure that form controls align vertically. If the content of a [[WLabel]] exceeds the available width it will wrap. This may cause come issues with labels for some WComponents. This is discussed in detail in [[WComponents which output form controls|WComponent form controls]].
 
 If the `labelWidth` is not specified it will be determined by the theme. If your UI requires a split of any other proportion it must be explicitly stated in your UI specification for all WFieldLayouts.
@@ -87,32 +128,31 @@ layout.setLabelWidth(33);
 ```
 
 #### Interaction of labelWidth and layout
-When the `layout` property is `STACKED` the label for each control may extend across the entire available width of the parent element's content box. In this case the `labelWidth` property does not limit this width but does still indent the form controls. This allows a form segment to be predominantly `FLAT` but to have interspersed `STACKED` WFieldLayouts when the content of the [[WLabel]] is longer than can be sensibly contained within the `labelWidth`.
+
+When the [`layout` property](#the-layout-property) is `STACKED` the label for each control may extend across the entire available width of the parent element's content box. In this case the `labelWidth` property does not limit this width but does still indent the form controls. This allows a form segment to be predominantly `FLAT` but to have interspersed `STACKED` WFieldLayouts when the content of the [[WLabel]] is longer than can be sensibly contained within the `labelWidth`.
 
 #### STACKED WFieldLayout with labelWidth set
+
 This diagram shows a `FLAT` WFieldLayout and a `STACKED` WFieldLayout both with the same `labelWidth` to illustrate the indentation of the form controls in the `STACKED` WFieldLayout.
 
 ![Example showing the effect of labelWidth](img/WFieldLayout-labelWidth.png)
 
 ### The hidden property
+
 A WFieldLayout may be hidden on page load. This property is determined by a [[WSubordinateControl]]. When hidden the WFieldLayout is not available to any compliant user agent. It is present in the source and is not obscured in any way.
 
-## Choosing an appropriate layout
-As in all things with design the most appropriate layout for a WFieldLayout will be determined by the content — in this case the information architecture of the labels and form control components — and expected use cases including expected platforms (such as small screen mobile devices).
-
-If your labels are lengthy or you have numerous large multi-line text inputs or other large input controls then `STACKED` will give the cleanest layout. There are significant accessibility arguments in favour of `STACKED`, especially in the area of assisting users with certain cognitive issues.
-
-For simple forms with short labels and small controls then `FLAT` is commonly used. This is a reasonable layout with few significant accessibility barriers. `FLAT` can become unwieldy if the label content is large causing long wrapped labels as is illustrated in the following diagram:
-
-![Comparisons of layouts with a long label](img/WFieldLayout-longLabel.png)
-
 ## Responsive design
+
 When the layout is `FLAT` but the user has a narrow viewport the WFieldLayout will reflow to have an appearance identical to that of layout `STACKED` with no `labelWidth` set. The `labelWidth` property is ignored when the viewport is narrow for both `FLAT` and `STACKED` layouts. See [[Responsive Design]] for more information.
 
 ## Margins
+
 WFieldLayout is a [[marginable|Margin]] component.
 
+In some themes immediate sibling WFieldLayouts are automatically spaced so that the inter-field-layout gap is the same as the theme's intra-field-layout gaps for [[WField]]s within the WFieldLayout. This allows a mixture of WFieldLayout layouts without having to use a wrapping [[FlowLayout|WPanel FlowLayout]] and which allows the gap between WFieldLayouts to flex with viewport size if required.
+
 ## Related components
+
 * [[WField]]
 * [[WFieldSet]]
 * [[WPanel]]

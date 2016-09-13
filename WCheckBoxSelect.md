@@ -112,6 +112,8 @@ This arrangement allows the use of semantically correct and specification compli
 
 Where a WCheckBoxSelect has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and rendered out of viewport.
 
+A WCheckBoxSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 ### Selection constraints
 If the [`min` property](#the-min-property) or [`max` property](#the-max-property) are set then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 

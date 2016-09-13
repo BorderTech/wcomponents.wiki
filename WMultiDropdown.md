@@ -53,6 +53,8 @@ All WMultiDropdown in a UI must be associated with a label. This may be done usi
 
 When designing a UI containing a WMultiDropdown the [[WLabel]] **must** be placed immediately **above** the control unless the control is in a [[WFieldLayout]] with layout `FLAT` in which case it should be immediately **before** the control.
 
+A WMultiDropdown which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 ## Performance
 
 The performance of WMultiDropdown can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
