@@ -157,14 +157,14 @@ cbSelect.setButtonLayout(WCheckBoxSelect.Layout.FLAT);
 
 This property is used to split the check boxes into sub-groups and arrange them in this many columns if [`layout`](#the-layout-property) is `COLUMN`. The number of options in each column is the ceiling of the number of options divided by the number of columns. If the number of options is not a multiple of the number of columns then the last column will have fewer options than the other columns.
 
-If this property is not specified then the check boxes will be arranged in a single column. The property is set using the Java method `setButtonColumns(int)` and will apply only if the layout is set to Layout.COLUMN.
+If this property is not specified then the check boxes will be arranged in a single column. The property is set using the Java method `setButtonColumns(int)` and will apply only if the [layout](#the-layout-property) is set to `COLUMN`.
 
 ### The frameless property
 This property is used to remove the default border and styling from the fieldset which holds the check boxes. This is commonly used if the WCheckBoxSelect is added to a [[WFieldLayout]].
 
 ![WCheckBoxSelect with frameless](img/WCheckBoxSelect_frameless.png)
 
-The frameless property is useful when the WCheckBoxSelect is rendered in a WFieldLayout as shown below where the second example has the frameless property set true.
+The frameless property is useful when the WCheckBoxSelect is added to a [[WFieldLayout]] as shown below where the second example has the frameless property set true.
 
 ``` java
 WCheckBoxSelect cbSelect = new WCheckBoxSelect();

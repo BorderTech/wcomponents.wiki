@@ -131,19 +131,31 @@ This property determines the manner in which the radio buttons are laid out. Sup
 
   ![A columnar WRadioButtonSelect](img/WRadioButtonSelect-columns.png)
 
-This property is required and will default to `STACKED`. If your UI design requires the radio buttons to be laid out horizontally then the layout `FLAT` must be specified in each instance.
+This property is required and will default to `STACKED`. The property is set using the Java method `setButtonLayout(WRadioButtonSelect.Layout)`.
+
+``` java
+WRadioButtonSelect rbSelect = new WRadioButtonSelect();
+// to set Layout.FLAT
+rbSelect.setButtonLayout(WRadioButtonSelect.Layout.FLAT);
+```
 
 ### The layoutColumnCount property
 
 This property is used to split the radio buttons into groups and arrange them in this many columns if `layout` is `COLUMN`. The number of options in each column is the ceiling of the number of options divided by the number of columns. If the number of options is not a multiple of the number of columns then the last column will have fewer options than the other columns.
 
-If this property is not specified then the radio buttons will be arranged in a single column.
+If this property is not specified then the check boxes will be arranged in a single column. The property is set using the Java method `setButtonColumns(int)` and will apply only if the [layout](#the-layout-property) is set to `COLUMN`
 
 ![A columnar WRadioButtonSelect with three columns](img/WRadioButtonSelect-columns.png)
 
 ### The frameless property
 
 This property is used to remove the default border and styling from the fieldset which holds the radio buttons. This is commonly used if the WRadioButtonSelect is added to a [[WFieldLayout]].
+
+``` java
+WRadioButtonSelect rbSelect = new WRadioButtonSelect();
+// to set frameless
+rbSelect.setFrameless(true);
+```
 
 * A WRadioButtonSelect with a frame
 
@@ -158,6 +170,8 @@ A WRadioButtonSelect may be disabled on page load. When disabled the WRadioButto
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. When a WRadioButtonSelect is enabled all of its radio buttons are enabled.
 
+A WRadioButtonSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [`readOnly` property](#the-readonly-property).
+
 ![A disabled WRadioButtonSelect](img/WRadioButtonSelect-disabled.png)
 
 ### The hidden property
@@ -170,6 +184,8 @@ The `readOnly` property changes the output rendering of the WRadioButtonSelect s
 
 A WRadioButtonSelect in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
 
+In the following illustration the first WRadioButtonSelect has no selection and the second has a selection. Both are in the read-only state.
+
 ![Two read-only WRadioButtonSelects](img/WRadioButtonSelect-readonly.png)
 
 ### The toolTip property
@@ -179,6 +195,11 @@ See [[toolTip|WComponents toolTip property]].
 ### The required property
 
 This property marks a WRadioButtonSelect as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. When a WRadioButtonSelect is marked as mandatory all individual radio buttons are marked as mandatory. All current, conforming user agents will ensure that if any selected radio button in a set is selected then the `required` state is met. Mandatory indicates that exactly one option from the set must be selected.
+
+``` java
+// given WRadioButtonSelect rbSelect ...
+rbSelect.setMandatory(true);
+```
 
 ## Responsive design
 
