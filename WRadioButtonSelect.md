@@ -194,6 +194,7 @@ If the [layout property](#the-layout-property) is `COLUMN`, when viewed on a nar
 
 * [[WDropdown]]
 * [[WSingleSelect]]
+* [[WTree]]
 
 ## Further information
 
