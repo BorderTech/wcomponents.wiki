@@ -19,6 +19,7 @@ WRadioButtonSelect is a component for creating a set of related radio buttons ba
 	- [The readOnly property](#the-readonly-property)
 	- [The toolTip property](#the-tooltip-property)
 	- [The required property](#the-required-property)
+- [Responsive design](#responsive-design)
 - [Related components](#related-components)
 - [Alternative single select components](#alternative-single-select-components)
 - [Further information](#further-information)
