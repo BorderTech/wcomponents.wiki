@@ -1,16 +1,18 @@
 [[WPanel]] of `Type.CHROME `is a special use WPanel and is being phased out in favour of [[WSection]]. It is **strongly recommended** that this Type of [[WPanel]] is no longer used.
 
-Throughout this document a [[WPanel]] with the [[type property|WPanel#the-type-property]] of `CHROME` is referred to as a `CHROME` panel.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [The purpose of Type.CHROME](#the-purpose-of-typechrome)
-- [The panel heading](#the-panel-heading)
 - [Appearance](#appearance)
+	- [The panel heading](#the-panel-heading)
 	- [Docking menu bars](#docking-menu-bars)
+- [HeadingLevels in content](#headinglevels-in-content)
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
+Throughout this document a [[WPanel]] with the [[type property|WPanel#the-type-property]] of `CHROME` is referred to as a `CHROME` panel.
 
 ## The purpose of Type.CHROME
 
@@ -24,7 +26,13 @@ The `CHROME` panel is sectioning content. It restarts the document tree and prov
 
 `CHROME` panels and [[WSection]]s may be nested to any depth but it is recommended that a screen have no more than three levels of these combined components.
 
-## The panel heading
+## Appearance
+
+The `CHROME` [[WPanel]] is a decorated panel which exposes a title. This is the only documentation of the appearance of WPanel Type.CHROME ever provided in the Java API. There is no indication of what this decoration is in the JAVA documentation because it is entirely in the remit of the theme.
+
+![WPanel of Type CHROME in the default theme for version 1.2.6](img/WPanel-chrome.png)
+
+### The panel heading
 
 The heading of a `CHROME` panel is set from the [[WPanel]]'s [[title property|WPanel#the-title-property]] and is a simple String. The heading cannot contain any other components and should not contain HTML. If other components are required in the heading then a [[WSection]] must be used.
 
@@ -35,12 +43,6 @@ The panel heading should provide an appropriate and meaningful title for the con
 ![WPanel of Type CHROME with no title](img/WPanel-chrome-notitle.png)
 
 If a [[WSkipLinks]] component is added to a view and the [[WPanel]] also has its [[`accessKey` property|WPanel#the-accesskey-property]] set then the [[title|WPanel#the-title-property]] is used to create a skip-link.
-
-## Appearance
-
-The `CHROME` [[WPanel]] is a decorated panel which exposes a title. This is the only documentation of the appearance of WPanel Type.CHROME ever provided in the Java API. There is no indication of what this decoration is in the JAVA documentation because it is entirely in the remit of the theme.
-
-![WPanel of Type CHROME in the default theme for version 1.2.6](img/WPanel-chrome.png)
 
 ### Docking menu bars
 

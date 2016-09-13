@@ -1,31 +1,35 @@
 [[WPanel]] of `Type.ACTION `is a special use WPanel and is being phased out in favour of [[WSection]]. It is **strongly recommended** that this Type of [[WPanel]] is no longer used.
 
-Throughout this document a [[WPanel]] with the [[`Type` property|WPanel#the-type-property]] of `ACTION` is referred to as a `ACTION` panel.
-
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [The purpose of Type.ACTION](#the-purpose-of-typeaction)
-- [The panel heading](#the-panel-heading)
 - [Appearance](#appearance)
+	- [The panel heading](#the-panel-heading)
 	- [Docking menu bars](#docking-menu-bars)
 - [HeadingLevels in content](#headinglevels-in-content)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
+Throughout this document a [[WPanel]] with the [[`Type` property|WPanel#the-type-property]] of `ACTION` is referred to as a `ACTION` panel.
+
 ## The purpose of Type.ACTION
 
 **Note**: for **almost all** purposes it is better to use [[WSection]] than [[WPanel]] `Type.ACTION`.
 
-The `ACTION` panel is used to delineate a major section of an application which includes the primary action for the current view. In most cases it is more appropriate to use a [[WSection]].
+The `ACTION` panel is used to delineate a major section of an application which includes the primary action for the current view. In most cases it is more appropriate to use a [[WSection]]. `ACTION` panels and [[WSection]]s may be nested to any depth but it is recommended that a screen have no more than three levels of these combined components and **no more than one** `ACTION` panel.
 
 The `ACTION` panel is sectioning content. It restarts the document tree and provides a section for assistive technologies. In this case the panel title is exposed as a heading and is a h1 element. This is done to make it easier to determine [[WHeading]] and [[WCollapsible]] [[HeadingLevel]] settings for parts of a complex UI where units of the UI are developed in isolation or reused.
 
 `ACTION` panels should not be used as generic containers or as a replacement for [[WFieldSet]] to group form controls. In cases where the content consists of a semantically related group of label:input pairs a [[WFieldSet]] should be used to group the content.
 
-`ACTION` panels and [[WSection]]s may be nested to any depth but it is recommended that a screen have no more than three levels of these combined components and no more than one `ACTION` panel.
+## Appearance
 
-## The panel heading
+The `ACTION` [[WPanel]] is a decorated panel which exposes a title. This is the only documentation of the appearance of [[WPanel]] `Type.ACTION` ever provided in the Java API. There is no indication of what this decoration is in the JAVA documentation because it is entirely in the remit of the theme.
+
+![WPanel of Type ACTION in the default theme for version 1.2.6](img/WPanel-action.png)
+
+### The panel heading
 
 The heading of a `ACTION` panel is set from the [[WPanel]]'s [[title property|WPanel#the-title-property]] and is a simple String. The heading cannot contain any other components and should not contain HTML. If other components are required in the heading then a [[WSection]] must be used.
 
@@ -36,12 +40,6 @@ The panel heading should provide an appropriate and meaningful title for the con
 ![WPanel of Type ACTION with no title](img/WPanel-action-notitle.png)
 
 If a [[WSkipLinks]] component is added to a view and the [[WPanel]] also has its [[`accessKey` property|WPanel#the-accesskey-property]] set then the [[title|WPanel#the-title-property]] is used to create a skip-link.
-
-## Appearance
-
-The `ACTION` [[WPanel]] is a decorated panel which exposes a title. This is the only documentation of the appearance of [[WPanel]] `Type.ACTION` ever provided in the Java API. There is no indication of what this decoration is in the JAVA documentation because it is entirely in the remit of the theme.
-
-![WPanel of Type ACTION in the default theme for version 1.2.6](img/WPanel-action.png)
 
 ### Docking menu bars
 
