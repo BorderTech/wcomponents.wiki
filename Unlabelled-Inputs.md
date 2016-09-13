@@ -10,7 +10,7 @@
 
 Any component which creates a [[labellable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (except buttons or those in a read-only state) or a fieldset (including [[WFieldSet]] and [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]) **must** have an accessible label **of some form**.
 
-This label is usually in the form of a [[WLabel]] (or [[WDecoratedLabel]] for [[WFieldSet]]). If the label should not appear in the UI then a WLabel may be moved out of view using `setHidden(true)` and the legend of a WFieldSet may be moved out of view using `setFrameType(WFieldSet.FrameType.NO_TEXT)` or `setFrameType(WFieldSet.FrameType.NONE)`.
+This label is usually in the form of a [[WLabel]] (or [[WDecoratedLabel]] for [[WFieldSet]]). If the label should not appear in the UI then it may be removed from the view but still remain accessible.
 
 ## Invisible labels
 
@@ -20,18 +20,18 @@ There are methods to ensure an application has accessible WCAG 2.0 compliant for
 
 ### Form control components
 
-A [[form control component|WComponent form controls]] _should_ be labelled with a [[WLabel]]. If the [[WLabel]] is not to appear in the UI then it can be moved out of view using its [[`hidden` property|WLabel#the-hidden-property]].
+A [[form control component|WComponent form controls]] _should_ be labelled with a [[WLabel]]. If the [[WLabel]] is not to appear in the UI then it can be moved out of view using its [[`hidden` property|WLabel#the-hidden-property]] using `setHidden(true)`.
 
 There are alternatives for [[WComponent form controls]] when the UI should not show a visible label and using [[WLabel]] is inefficient or impossible:
 
-* set the component's [[`toolTip` property|WComponents toolTip property]]; or
-* set the component's [[`accessibleText` property|WComponents accessibleText property]].
+  - set the component's [[`toolTip` property|WComponents toolTip property]]; or
+  - set the component's [[`accessibleText` property|WComponents accessibleText property]].
 
 If either of these options are used then the relevant property should, of course, be set to a reasonable value. Both of these are controversial and it is almost always better to use a [[WLabel]], even if that [[WLabel]] is then moved out of the view.
 
 ### WFieldSet
 
-If a [[WFieldSet]] should appear without its legend then the [[WFieldSet frame property|WFieldSet#the-frame-property]] should be used.
+If a [[WFieldSet]] should appear without its legend then the [[WFieldSet frame property|WFieldSet#the-frame-property]] should be used using either `setFrameType(WFieldSet.FrameType.NO_TEXT)` or `setFrameType(WFieldSet.FrameType.NONE)`.
 
 It is rather difficult to justify a fieldset without a visible legend but it _could_ be appropriate if the [[WFieldSet]] is added to a [[WFieldLayout]] as the component part of [[`addField`|WFieldLayout#adding-fields]] **and** the [[WFieldLayout]] has [[`Layout.FLAT`|WFieldLayout#the-layout-property]] **and** there is a [[WLabel]] or String label (not `null`) as part of the [[WField]].
 
@@ -55,8 +55,8 @@ The label/legend containing the warning will be forced to be on-screen even of t
 
 ## Further information
 
-* [[Accessibility]];
-* [[WLabel]];
-* [[WComponents toolTip property]];
-* [[WComponents accessibleText property]];
-* [[List of WComponents]].
+  - [[Accessibility]];
+  - [[WLabel]];
+  - [[WComponents toolTip property]];
+  - [[WComponents accessibleText property]];
+  - [[List of WComponents]].
