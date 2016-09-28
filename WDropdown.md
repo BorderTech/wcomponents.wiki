@@ -8,6 +8,7 @@ WDropdown _may_ be used to create combo-boxes but this is better implemented usi
 	- [Custom combobox control](#custom-combobox-control)
 	- [Read-only](#read-only)
 	- [Labeling a WDropdown](#labeling-a-wdropdown)
+	- [Access Keys](#access-keys)
 - [Sample screen captures](#sample-screen-captures)
 - [Performance optimisation](#performance-optimisation)
 - [No selection](#no-selection)
@@ -19,8 +20,9 @@ WDropdown _may_ be used to create combo-boxes but this is better implemented usi
 	- [The required property](#the-required-property)
 	- [The readOnly property](#the-readonly-property)
 	- [The toolTip property](#the-tooltip-property)
+	- [Default focus](#default-focus)
+	- [The htmlClass property](#the-htmlclass-property)
 - [The size of a WDropdown](#the-size-of-a-wdropdown)
-- [Access Keys](#access-keys)
 - [SubmitOnChange](#submitonchange)
 - [Related components](#related-components)
 	- [Alternate single selection components](#alternate-single-selection-components)
@@ -52,6 +54,10 @@ UI; or
 When designing a UI containing a WDropdown the [[WLabel]] **must** be placed immediately **before or above** the control.
 
 A WDropdown which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+### Access Keys
+
+A [[WLabel]] for a WDropdown may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
 ## Sample screen captures
 
@@ -110,6 +116,7 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 ![Screen shot of dusbaled WDropdown](img/WDropdown_disabled.png)
 
 ### The hidden property
+
 A WDropdown may be hidden on page load. When hidden the WDropdown is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WDropdown is hidden a [[WLabel]] associated with it is also hidden.
 
 ### The required property
@@ -126,6 +133,14 @@ A WDropdown in a readOnly state may be the target of a [[WSubordinateControl]] o
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
+### Default focus
+
+A WDropdown in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+
+### The htmlClass property
+
+This property allows one or more values to be added to the component's select element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
 ## The size of a WDropdown
 
 A WDropdown will occupy a content box with height determined by the user agent but which is usually slightly larger than the content box of a line of text. The baseline and text-top of a line of text in a SELECT element correspond with the baseline and text-top of text content in the same line and block.
@@ -133,10 +148,6 @@ A WDropdown will occupy a content box with height determined by the user agent b
 The width of a WDropdown with no type is determined by the width of the longest option in that WDropdown and the widget set of the user agent displaying the dropdown. In modern browsers this width is limited to the width of the parent container's content box. This is not possible in Internet Explorer before version 9 due to creating significant usability flaws.
 
 The width of a WDropdown of type COMBO is determined by its `optionWidth` property.
-
-## Access Keys
-
-A [[WLabel]] for a WDropdown may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
 ## SubmitOnChange
 

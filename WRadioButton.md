@@ -1,15 +1,21 @@
-WRadioButton is a component used to make a radio button form control. A radio button is a binary selection control which is able to be selected by the user but may only be deselected by selecting another radio button in the same group.
+WRadioButton is a component used to make a radio button form control. A radio button is a binary selection control which is able to be selected by the user but may only be deselected by selecting another radio button in the same group. WRadioButton is merely a UI artifact of RadioButtonGroup.
 
 A UI must **never** contain a single interactive, enabled, visible WRadioButton. A group of WRadioButtons must always contain exactly zero or at least two interactive, enabled, visible radio buttons.
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [HTML output](#html-output)
-- [Labeling a WRadioButton](#labeling-a-wradiobutton)
+- [Why use WRadioButton](#why-use-wradiobutton)
+	- [How many is small?](#how-many-is-small)
+- [Creating a WRadioButton](#creating-a-wradiobutton)
+- [Accessibility](#accessibility)
+	- [Grouping](#grouping)
+	- [Labeling a WRadioButton](#labeling-a-wradiobutton)
+	- [Required field markers](#required-field-markers)
+	- [Access Keys](#access-keys)
 - [Grouping WRadioButtons](#grouping-wradiobuttons)
-	- [When to use a group of WRadioButtons](#when-to-use-a-group-of-wradiobuttons)
 - [Default selection](#default-selection)
 - [Specifying end conditions for actions which change the number or state of WRadioButtons in a group](#specifying-end-conditions-for-actions-which-change-the-number-or-state-of-wradiobuttons-in-a-group)
+- [HTML output](#html-output)
 - [UI Properties](#ui-properties)
 	- [The selected property](#the-selected-property)
 	- [The disabled property](#the-disabled-property)
@@ -18,29 +24,93 @@ A UI must **never** contain a single interactive, enabled, visible WRadioButton.
 	- [The readOnly property](#the-readonly-property)
 	- [The required property](#the-required-property)
 	- [The buttonId property](#the-buttonid-property)
+	- [Default focus](#default-focus)
+	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
-## HTML output
+## Sample appearance
 
-A WRadioButton will output a HTML input element in the radio state.
+WRadioButton (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the radio state](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) . The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
 
-## Labeling a WRadioButton
+![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
+
+## Why use WRadioButton
+
+WRadioButton provides one optional response to a single selection in which once any selection is made there is no option to make no selections. It provides an adequate selection mechanism when the number of options is small ([see below](#how-many-is-small)). For _many_ `1 of n` selections a [[WDropdown]] or [[WSingleSelect]] may be more appropriate than a group of WRadioButtons. The main exception to this is when the selectable options are presented in a row or column of a [[WTable]].
+
+Most logical groups of [radio buttons](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) should be implemented using a [[WRadioButtonSelect]] which is a significantly lighter component for this purpose. The following circumstances are when a [[WRadioButtonSelect]] is not appropriate:
+
+  - the radio buttons are not visually grouped within a single section of the UI which can contain a [HTML Fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element), for example if the radio buttons occupy a row or column of a [[WTable]] or are dispersed in the UI; or
+  - the [[labels|WLabel]] of the [radio buttons](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) contain content other than plain text as [[WRadioButtonSelect]] allows for only plain text labels.
+
+### How many is small?
+
+As a rule of thumb a group of WRadioButtons should number less than about seven unless the WRadioButtons can be laid out in a set of [[rows|WRow]] and [[columns|WColumn]] or in a single row or column of a [[WTable]]. If the WRadioButtons are laid out in [[rows and columns|WPanel ColumnLayout]] then a rough maximum is around no more than three to five rows of no more than three to five columns and a total number of radio button/label pairs of no more than about 12-15.
+
+## Creating a WRadioButton
+
+Firstly there is **no such thing** as a single WRadioButton: see the [accessibility notes](#grouping) and the notes on [grouping WRadioButtons](#grouping-wradiobuttons).
+
+WRadioButton may only be created by being added to a RadioButtonGroup. The input component is the RadioButtonGroup; the individual WRadioButtons in the RadioButtonGroup are merely selectable options which form aspects of that input component.
+
+``` java
+RadioButtonGroup group = new RadioButtonGroup();
+WRadioButton rb1 = group.addRadioButton(VALUE_1);
+WRadioButton rb2 = group.addRadioButton(VALUE_2);
+```
+
+![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
+
+There is an alternate overload of `addRadioButton` which does implicit bean binding. See the [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/RadioButtonGroup.html#addRadioButton--) for more information.
+
+``` java
+WRadioButton rb3 = group.addRadioButton();
+```
+
+## Accessibility
+
+### Grouping
+
+A WRadioButton **must** be placed into a group. There are exactly three appropriate grouping paradigms for a set of WRadioButtons:
+
+  - they all appear in a single WFieldSet (preferred); or
+  - they all appear in a single column of a [[WTable]] **and** the column header provides a suitable "question" for which the WRadioButtons provide optional "answers"; or
+  - they all appear in a single row of a [[WTable]] **and** that [[WTable]] has row headers turned on **and** the row header provides a suitable "question" for which the WRadioButtons provide optional "answers".
+
+A UI must **never** contain a single interactive, enabled, visible WRadioButton. A group of WRadioButtons must always contain exactly zero or at least two interactive, enabled, visible radio buttons.
+
+Aspects of groups of WRadioButton which do not have an accessibility aspect are discussed [below](#grouping-wradiobuttons).
+
+### Labeling a WRadioButton
 
 All WRadioButtones in a UI must be associated with a label. This may be done using:
 
   - [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
-  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI.
+  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+  - using the [[accessibleText|WComponents accessibleText property]] property of WRadioButton.
 
-When designing a UI containing a WRadioButton the label must be placed **immediately after** the radio button.
+When designing a UI containing a WRadioButton the [[WLabel]] must be placed **immediately after** the radio button.
 
 A WRadioButton which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
+### Required field markers
+
+A single WRadioButton does not constitute a form control but only a facet, or option, within the form control defined by the group. When using a [[WRadioButtonSelect]] the component is rendered inside a HTML fieldset element with requisite required indicator at the group level. The only way to adequately provide a required indicator for a group of individual WRadioButtons is to place the group into a [[WFieldSet]]. The [[WFieldSet]] then has its `required` property set which indicates that at least one control within that [[WFieldSet]] must be complete.
+
+![A group of WRadioButtons in a WFieldSet which is mandatory](img/WRadioButton-mandatory.png)
+
+Since WRadioButton has accessible required properties intrinsic to the control it may, under very limited circumstances, to provide a graphic marker within the component which provides the 'question' for the WRadioButtons. In most cases this should be a [[WFieldSet]] in which case setting the WFieldSet's required property as described above is all that needs be done. The only other grouping mechanism which provides adequate accessibility is to place the WRadioButtons into cells in a single row or column of a [[WTable]] and to ensure that the row or column header (as appropriate) contains the 'question' and, if preferred, a [[WStyledText]] of Type.MANDATORY_INDICATOR to indicate that exactly one of the radio buttons in the row/column must be selected.
+
+### Access Keys
+
+A [[WLabel]] for a WRadioButton may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+
 ## Grouping WRadioButtons
 
-A WRadioButton must be placed into a group. In most cases a logical group of radio buttons is best implemented through [[WRadioButtonSelect]].
+A WRadioButton **must** be placed into a grouping component. In most cases a logical group of radio buttons is best implemented through [[WRadioButtonSelect]]. Aspects of groups of WRadioButton which have an accessibility aspect are discussed [above](#grouping)
 
 A Group of WRadioButtons is a single selection tool. It only support zero selections if:
 
@@ -49,16 +119,32 @@ A Group of WRadioButtons is a single selection tool. It only support zero select
   - the user does not use an access key to focus a radio button in the group; and
   - the user does not focus a deselected radio button then use the arrow keys to move to a previous or subsequent radio button.
 
-### When to use a group of WRadioButtons
+In Java each WRadioButton is added to a RadioButtonGroup. The RadioButtonGroup must be added to the component tree **and** each WRadioButton must separately and individually be added to the tree. A simple example is shown below:
 
-As mentioned above, most logical groups of radio buttons should be implemented using a [[WRadioButtonSelect]] which is a significantly lighter component for this purpose. The following circumstances are when a [[WRadioButtonSelect]] is not appropriate:
+``` java
+RadioButtonGroup quest = new RadioButtonGroup();
+add(quest);
 
-  - the radio buttons are not visually grouped within a single section of the UI which can contain a HTML Fieldset element, for example if the radio buttons occupy a column of a [[WTable]] or are dispersed in the UI;
-  - the labels of the radio buttons contain content other than plain text and in this case each WRadioButton will have to be associated with a [[WLabel]] as [[WRadioButtonSelect]] allows for only plain text labels.
+final WRadioButton rb1 = quest.addRadioButton("grail");
+final WRadioButton rb2 = quest.addRadioButton("pail");
+final WRadioButton rb3 = quest.addRadioButton("ale");
+
+// Add the WRadioButtons to an appropriate grouping control
+WFieldSet fset = new WFieldSet("What is your quest?");
+add(fset);
+
+WFieldLayout layout = new WFieldLayout(WFieldLayout.LAYOUT_STACKED);
+fset.add(layout);
+layout.addField("To seek the holy grail", rb1);
+layout.addField("To mend the holey pail", rb2);
+layout.addField("To imbibe the whole ale", rb3);
+```
+
+![A group of WRadioButtons in a WFieldSet](img/WRadioButton-grouped.png)
 
 ## Default selection
 
-The interaction model for a group of radio buttons makes it extremely problematic to specify a group of WRadioButtons with no WRadioButton selected by default. Please consult the documentation on implicit null selection for the conditions which a group of WRadioButtons must comply with before it may be specified to have no single WRadioButton selected by default.
+The interaction model for a group of radio buttons makes it extremely problematic to specify a group of WRadioButtons with no WRadioButton selected by default. Please consult the documentation on [[implicit null selection|WComponents null selection]] for the conditions which a group of WRadioButtons must comply with before it may be specified to have no single WRadioButton selected by default.
 
 ## Specifying end conditions for actions which change the number or state of WRadioButtons in a group
 
@@ -68,13 +154,19 @@ A WRadioButton in a screen is deemed to be in an interactive state if and only i
   - it is not in a disabled state; and
   - it is not hidden; and
   - it is not nested in any component which would cause it to be hidden by virtue of that component being hidden or closed (if a [[WTab]] or [[WCollapsible]]); and
-  - it is not nested in any component which causes it to be disabled by virtue of that component being disabled and that disabled state flowing onto its content (this latter state will be caused by using a WSubordinateControl disable action).
+  - it is not nested in any component which causes it to be disabled by virtue of that component being disabled and that disabled state flowing onto its content (this latter state will usually be caused by using a [[WSubordinateControl]] disable action).
 
-If your application includes any [[WSubordinateControl]] or [[WAjaxControl]] which target one or more WRadioButtons you must ensure, **and explicitly specify** the following end conditions for **each and every** such action:
+If an application includes any [[WSubordinateControl]] or [[WAjaxControl]] which target one or more WRadioButtons one must ensure, **and explicitly specify** the following end conditions for **each and every** such action:
 
 1. a group of WRadioButtons must have exactly zero or at least two WRadioButtons which are in an interactive state;
 2. if an action disables, hides, makes read-only or removes a WRadioButton in a group then after that action has taken place there must be exactly zero or no fewer than two WRadioButtons in an interactive state still in the group in the current screen;
 3. if point number two cannot be complied with because the penultimate active WRadioButton in a group is being removed, hidden, disabled or made read only then either the action must not be made available or both remaining WRadioButtons in the group must undergo the same action resulting in exactly zero WRadioButtons in that group being in an interactive state.
+
+## HTML output
+
+A WRadioButton will output a [HTML input element in the radio state](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio). When in a read-only state the component will output a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element).
+
+The RadioButtonGroup component has no [[UI artefact at all|WComponents without UI artefacts]].
 
 ## UI Properties
 
@@ -84,17 +176,32 @@ The following are the properties of WRadioButton which are available for manipul
 
 When this property is set `true` the radio button will be checked on page load. Only one WRadioButton in a group may be marked as selected on page load. When a WRadioButton is selected it forms the tab stop for all radio buttons in its group. If you disperse your radio buttons you may cause accessibility issues for keyboard users.
 
+Unlike [[WCheckBox]] a WRadioButton cannot be set as selected as part of a constructor. If a WRadioButton is to be selected on load then an explicit call must be made to setSelected. If a RadioButtonGroup is bound to a data source then the group will determine which WRadioButton to select based on the source binding.
+
+``` java
+// manually select a WRadioButton `rbutton`
+rbutton.setSelected(true);
+
+// A RadioButtonGroup can set the correct WRadioButton to select
+// based on value
+group.setSelectedValue(SOME_STRING);
+```
+
 ### The disabled property
 
 A WRadioButton may be disabled on page load. When disabled the WRadioButton will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. The `disabled` state is ignored if the WRadioButton is also in a `readOnly` state.
 
-#### disabled checkable controls
+A RadioButtonGroup may be set disabled. In this case all WRadioButtons in the RadioButtonGroup will be disabled.
 
-A disabled form control does not return its value to the application when the form is submitted. If a WRadioButton is disabled via a subordinate control after its state has been updated by the user its state will not be updated. Some user agents may not render the selected state of a disabled radio button.
+![A group of WRadioButtons in the disabled state](img/WRadioButton-disabled.png)
+
+**NOTE** A disabled form control does not return its value to the application when the form is submitted. If a WRadioButton is disabled via a subordinate control after its state has been updated by the user its state will not be updated. Some user agents may not render the selected state of a disabled radio button.
 
 ### The hidden property
 
 A WRadioButton may be hidden on page load. When hidden the WRadioButton is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WRadioButton is hidden a [[WLabel]] associated with it is also hidden.
+
+A RadioButtonGroup may be hidden but it is not able to be controlled by a WSubordinateControl as it is not present in the UI.
 
 ### The toolTip property
 
@@ -106,21 +213,29 @@ The `readOnly` property changes the output rendering of the WRadioButton so that
 
 A WRadioButton in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
 
+A RadioButtonGroup may be set as read-only. In this case all WRadioButtons in the RadioButtonGroup will be read-only.
+
+![A group of WRadioButtons in the read-only state](img/WRadioButton-ro.png)
+
 ### The required property
 
-This property marks a WRadioButton as being a mandatory field in the UI. The [[WLabel]] for the component is not decorated with a visual indicator that the component is mandatory since the label is the answer: your question should be marked as mandatory.
+This property is applied to RadioButtonGroup and marks each WRadioButton as being a mandatory field in the UI. The [[WLabel]] for the WRadioButton is **not** decorated with a visual indicator that the component is mandatory since the WRadioButton is the answer: the question should be marked as mandatory. See [required field markers](#required-field-markers) for more information.
 
-If a WRadioButton is marked as required then its only valid state which will allow completion of a form submission is that one radio button in its group is checked. If one WRadioButton in a group is marked as required then all WRadioButtons in that group should be marked as required.
+If a RadioButtonGroup is marked as required then its only valid state which will allow completion of a submission is that one WRadioButton in that RadioButtonGroup is checked.
 
-#### Required field markers
-
-A single WRadioButton does not constitute a form control but only a facet, or option, within the form control defined by the group. When using a [[WRadioButtonSelect]] the component is rendered inside a HTML fieldset element with requisite required indicator at the group level. The only way to adequately provide a required indicator for a group of individual WRadioButtons is to place the group into a [[WFieldSet]]. The [[WFieldSet]] then has its `required` property set which indicates that at least one control within that [[WFieldSet]] must be complete.
-
-Since WRadioButton has accessible required properties intrinsic to the control it may, under very limited circumstances, to provide a graphic marker within the component which provides the 'question' for the WRadioButtons. In most cases this should be a [[WFieldSet]] in which case setting the WFieldSet's required property as described above is all that needs be done. The only other grouping mechanism which provides adequate accessibility is to place the WRadioButtons into cells in a single row or column of a [[WTable]] and to ensure that the row or column header (as appropriate) contains the 'question' and, if preferred, a [[WStyledText]] of Type.MANDATORY_INDICATOR to indicate that exactly one of the radio buttons in the row/column must be selected.
+![A group of WRadioButtons in a WFieldSet which is mandatory](img/WRadioButton-mandatory.png)
 
 ### The buttonId property
 
 A WRadioButton may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WRadioButton has focus then the nominated WButton will be deemed to be the control which submits the form to the server. This setting is not used if the WRadioButton is also a [[WAjaxControl]].
+
+### Default focus
+
+A WRadioButton in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+
+### The htmlClass property
+
+This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
 
 ## Related components
 

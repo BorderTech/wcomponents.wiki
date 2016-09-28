@@ -20,6 +20,8 @@ WDateField is a component for creating a date input field or reporting a date.
 	- [The required property](#the-required-property)
 	- [The toolTip property](#the-tooltip-property)
 	- [The buttonId property](#the-buttonid-property)
+	- [Default focus](#default-focus)
+	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -30,6 +32,7 @@ WDateField is a component for creating a date input field or reporting a date.
 When in an interactive mode WDateField will use the browser's native date input where possible. When not in a [read-only mode](#the-readonly-property) the WDateField **must** be labelled (see [below](#labeling-a-wdatefield)).
 
 ### Custom control
+
 If the browser does not provide a native input a custom control set is provided which is completely keyboard driveable and implemented in accordance with [WAI-ARIA guidelines](http://www.w3.org/TR/wai-aria-practices/#datepicker). The control provides a calendar based date picker and autocomplete suggestions if the user types directly into the input field.
 
 The displayed value of the custom control is theme dependent. The default is an internationalised unambiguous format.
@@ -87,7 +90,7 @@ Otherwise a WDateField will output a HTML span element which includes a HTML inp
 
 If the `readOnly` property is set then the output will be a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) containing the text value of the component.
 
-##Supported date formats
+## Supported date formats
 If the user agent supports input elements in the date state then the date format is determined by the user agent and is normally locale aware.
 
 If the user agent does not support the date state then the formats for Date entry and display are dependent on the language being used and dates are displayed in the unambiguous format `dd MON yyyy`. In English entry formats for full dates are:
@@ -120,9 +123,11 @@ If the user agent does not support the date state then the formats for Date entr
 The input field provides suggestions on user input. These suggestions are made using all of the [supported date formats](#supported-date-formats) which apply to the entered content. Upon leaving the input field the user entered date is converted to an unambiguous format if it matches a date using any of those [supported formats](#supported-date-formats).
 
 ## UI Properties
+
 The following are the properties of WDateField which are available for manipulation within an application and which have a UI or user input consequence.
 
 ### The date property
+
 This property is used to set the WDateField's value when the page loads.
 
 ``` java
@@ -132,39 +137,58 @@ dateField.setDate(new Date());
 ```
 
 ### The readOnly property
+
 The readOnly property changes the output rendering of the WDateField so that it appears as text output of the value of the control (converted to a predetermined human readable, unambiguous date format). The control is not able to be interacted with by the user and does not return any value back to the application.
 
 A WDateField in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]] If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
 
 ### The min property
+
 This property is used to set the earliest date which is acceptable if any date is entered by the user. If this property is set then this minimum date should be indicated in the [[WLabel]] for the component (for example in the [[WLabel]]'s hint). This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
 
 #### min does not imply mandatory
+
 Setting a min will not automatically make the component mandatory. The `min` is validated only if the user has entered a date. To make a component mandatory use the `required` property. These properties may be used in conjunction to enforce a required minimum date entry by the user.
 
 ### The max property
+
 This property is used to set the latest acceptable date which can be entered as a valid date. If set then the maximum date should be indicated to the user within the [[WLabel]] for the WDateField. This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
 
 ### The disabled property
+
 A WDateField may be disabled on page load. When disabled the WDateField will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
 
 ### The hidden property
+
 A WDateField may be hidden on page load. When hidden the WDateField is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WDateField is hidden a [[WLabel]] associated with it is also hidden.
 
 ### The required property
+
 This property marks a WDateField as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
 
 ### The toolTip property
+
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
 ### The buttonId property
+
 This property is used to create a relationship between the WDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WDateField is also a [[WAjaxControl]]. This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
 
+### Default focus
+
+A WDateField in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+
+### The htmlClass property
+
+This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
 ## Related components
+
   - [[WPartialDateField]]
   - [[WComponent form controls]]
 
 ## Further information
+
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDateField.html);
   - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/dateField_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);

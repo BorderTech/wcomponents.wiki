@@ -2,21 +2,38 @@ WNumberField is a component for creating a number input field. When accessed fro
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Sample appearance](#sample-appearance)
 - [Using WNumberField](#using-wnumberfield)
-  - [When not to use](#when-not-to-use)
+	- [When not to use](#when-not-to-use)
+- [Accessibility](#accessibility)
+	- [Keyboard operation](#keyboard-operation)
+	- [Labelling a WNumberField](#labelling-a-wnumberfield)
+	- [Access Keys](#access-keys)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
-  - [The required property](#the-required-property)
-  - [The min property](#the-min-property)
-  - [The max property](#the-max-property)
-  - [The step property](#the-step-property)
-  - [The decimals property](#the-decimals-property)
-- [Accessibility and keyboard driving](#accessibility-and-keyboard-driving)
+	- [The min property](#the-min-property)
+	- [The max property](#the-max-property)
+	- [The step property](#the-step-property)
+	- [The decimals property](#the-decimals-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The readOnly property](#the-readonly-property)
+	- [The required property](#the-required-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The buttonId property](#the-buttonid-property)
+	- [Default focus](#default-focus)
+	- [The htmlClass property](#the-htmlclass-property)
 - [Non-numeric input](#non-numeric-input)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
+## Sample appearance
+
+WNumberField (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the number state](https://html.spec.whatwg.org/multipage/forms.html#number-state-(type=number). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
+
+![A typical WNumberField](img/WNumberField.png)
 
 ## Using WNumberField
 
@@ -32,14 +49,16 @@ WNumberField is to be used for input which represent numbers, but **not** for in
 
 > The type=number state is not appropriate for input that happens to only consist of numbers but isn't strictly speaking a number. For example, it would be inappropriate for credit card numbers or US postal codes. A simple way of determining whether to use type=number is to consider whether it would make sense for the input control to have a spinbox interface (e.g. with "up" and "down" arrows). Getting a credit card number wrong by 1 in the last digit isn't a minor mistake, it's as wrong as getting every digit incorrect. So it would not make sense for the user to select a credit card number using "up" and "down" buttons. When a spinbox interface is not appropriate, type=text is probably the right choice (possibly with a pattern attribute).
 
-## Accessibility and keyboard driving
+## Accessibility
+
+### Keyboard operation
 
 When a WNumberField is active the following keystrokes will change the current value:
 
 - `ARROW UP` will increase the value by one step unless that step would cause the value to be greater than the max value; and
 - `ARROW DOWN` will decrease the value by one step unless that step would cause the value to be less than the min value.
 
-Remember: if the step property is not specified it is deemed to be 1 (integer one) as per the HTML 5 specification.
+Remember: if [the step property](#the-step-property) is not specified it is deemed to be `1` (integer one) as per the [HTML 5 specification](https://html.spec.whatwg.org/multipage/forms.html#number-state-(type=number).
 
 The following value changes may occur when the `ARROW UP` or `ARROW DOWN` key is pressed:
 
@@ -64,28 +83,45 @@ The following value changes may occur when the `ARROW DOWN` key is pressed:
   - the value of `max`.
 - if the field is suffering from a step mismatch the value will be decreased to remove the step mismatch unless the subsequent value will be below `min` in which case the value will be set to `min`.
 
+### Labelling a WNumberField
+
+All WNumberField in a UI must be associated with a label. This may be done using:
+
+- [[WLabel]] (preferred) this is required if the label must be visible in the UI; or
+- using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+- using the [[accessibleText|WComponents accessibleText property]] property of WNumberField.
+
+The [[WLabel]] should be added to the UI before the WNumberField. The best way to add a WNumberField and its [[WLabel]] to a UI is to add it to a [[WFieldLayout]].
+
+A WNumberField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+### Access Keys
+
+A [[WLabel]] for a WNumberField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+
 ## HTML output
 
 A WNumberField will output a HTML input element in the number state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
 
+![An editable WNumberField](img/WNumberField.png)
+
+When a WNumberField is in a read-only state the output is a span element containing the value of the field (if any).
+
+![A read only WNumberField](img/WNumberField-ro.png)
+
 ## UI Properties
 
-WNumberField supports the same properties as [[WTextField]] with the same results and appearance with the following exception:
-
-- `size` is not supported;
-- `maxLength` is not supported.
-
-### The required property
-
-The required property behaves exactly as it does for [[WTextField]]. It should be noted however that if the required property is specified and the value 0 (numeric zero) lies within the bounds of `min` and `max` then 0 is considered to be valid input and the constraint of the `required` property will be met. A WNumberField will only fail mandatory field validation if it does not have _any_ numeric input.
+The following are the properties of WNumberField which are available for manipulation within an application and which have a UI or user input consequence.
 
 ### The min property
 
-This property sets the minimum acceptable value for the number field. This is supported on the client in HTML5 capable user agents. If not specified the default is determined by the user agent and differs greatly in all user agents currently implementing this input type. **Note** that some browsers which support the number state do not correctly enforce a `min` of 0.
+This property sets the minimum acceptable value for the number field. If not specified the default is determined by the user agent and differs greatly in all user agents currently implementing this input type. **Note** that some browsers which support the number state do not correctly enforce a `min` of 0.  If `min` and [`max`](#the-max-property) are both specified, and in capable user agents, the width of the input box is determined by that which has the greater absolute value.
 
 ### The max property
 
-This property sets the maximum acceptable value for the number field. This is supported on the client in HTML5 capable user agents. If not specified the default is determined by the user agent and differs greatly in all user agents currently implementing this input type.
+This property sets the maximum acceptable value for the number field. If not specified the default is determined by the user agent and differs greatly in all user agents currently implementing this input type. If [`min`](#the-min-property) and `max` are both specified, and in capable user agents, the width of the input box is determined by that which has the greater absolute value.
+
+![A WNumberField with width set by min and/or max](img/WNumberField-minmax.png)
 
 ### The step property
 
@@ -111,6 +147,46 @@ This means that the user agent may choose to change the value entered by the use
 ### The decimals property
 
 This sets the number of decimal places to show when the input is loaded. Not yet implemented in the client.
+
+### The disabled property
+
+A WNumberField may be disabled on page load. When disabled the WNumberField will not respond to user input or interaction.
+
+This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
+
+![A WNumberField in the disabled state](img/WNumberField-disabled.png)
+
+### The hidden property
+
+A WNumberField may be hidden on page load. When hidden the WNumberField is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WNumberField is hidden a [[WLabel]] associated with it is also hidden.
+
+### The readOnly property
+
+The readOnly property changes the output rendering of the WNumberField so that it appears as text output of the value of the control (converted to a predetermined human readable, unambiguous date format). The control is not able to be interacted with by the user and does not return any value back to the application.
+
+A WNumberField in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
+
+![A read only WNumberField](img/WNumberField-ro.png)
+
+### The required property
+
+This property marks a WNumberField as being a mandatory field in the UI using the required attribute. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. It should be noted however that if the required property is specified and the value 0 (numeric zero) lies within the bounds of `min` and `max` then 0 is considered to be valid input and the constraint of the `required` property will be met. A WNumberField will only fail mandatory field validation if it does not have _any_ numeric input.
+
+### The toolTip property
+
+See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+
+### The buttonId property
+
+This property is used to create a relationship between the WNumberField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WNumberField is also an [[AJAX controller|WAjaxControl]].
+
+### Default focus
+
+A WNumberField in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+
+### The htmlClass property
+
+This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
 
 ## Non-numeric input
 

@@ -110,12 +110,14 @@ A WToggleButton may be hidden on page load. When hidden the WToggleButton is not
 See [[toolTip|WComponents toolTip property]].
 
 ### The readOnly property
+
 The readOnly property changes the output rendering of the WToggleButton so that it appears as a graphical representation of the control in the state set when last updated. The control is not able to be interacted with by the user and does not return any value back to the application.
 
 A WToggleButton in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
 
 ### Default focus
-A WToggleButton may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+
+A WToggleButton in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
 
 ### The htmlClass property
 This property allows one or more values to be added to the component's outer HTML element. This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].

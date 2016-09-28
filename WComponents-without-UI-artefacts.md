@@ -21,6 +21,7 @@ The list of WComponents below: don't add them by themselves or stuff could look 
 
 ## List of WComponents
 These components do not have any in-situ UI artefacts:
+* [[RadioButtonGroup|WRadioButton]];
 * [[WAjaxControl]];
 * [[WContent]];
 * [[WDialog]];

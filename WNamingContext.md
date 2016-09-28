@@ -2,19 +2,18 @@ WNamingContext is one form of naming context within WComponents. A naming contex
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
- - [Why use WNamingContext](#why-use-wnamingcontext)
+- [Why use WNamingContext](#why-use-wnamingcontext)
 - [Further information](#further-information)
 - [Using WNamingContext](#using-wnamingcontext)
-  - [Duplicate IDs](#duplicate-ids)
-    - [Avoiding duplicate IDs](#avoiding-duplicate-ids)
+	- [Duplicate IDs](#duplicate-ids)
 - [Using naming contexts](#using-naming-contexts)
-  - [WRepeater, WTable and naming contexts.](#wrepeater-wtable-and-naming-contexts)
+	- [WRepeater, WTable and naming contexts.](#wrepeater-wtable-and-naming-contexts)
 - ["Static" IDs](#static-ids)
-  - [What to do when IDs can't be static](#what-to-do-when-ids-cant-be-static)
+	- [What to do when IDs can't be static](#what-to-do-when-ids-cant-be-static)
 
 <!-- /TOC -->
 
- ## Why use WNamingContext
+## Why use WNamingContext
 
 WNamingContext provides means to apply a naming context without having a specific UI artefact. [[WRepeater]] and [[WTable]] naming contexts are automatic as they are known to contain repeated components.
 
