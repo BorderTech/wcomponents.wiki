@@ -1,25 +1,29 @@
-WMultiTextField is a component for creating a multi-input tool from a sequence of single line text fields. <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+WMultiTextField is a component for creating a multi-input tool from a sequence of single line text fields.
+
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Sample appearance](#sample-appearance)
 - [Why use WMultiTextField](#why-use-wmultitextfield)
+- [Accessibility](#accessibility)
+	- [Keyboard operation](#keyboard-operation)
+	- [Labeling a WMultiTextField](#labeling-a-wmultitextfield)
 - [HTML output](#html-output)
-- [Labeling a WMultiTextField](#labeling-a-wmultitextfield)
 - [UI Properties](#ui-properties)
-  - [The min property](#the-min-property)
-  - [The max property](#the-max-property)
-  - [The size property](#the-size-property)
-  - [The maxLength property](#the-maxlength-property)
-  - [The disabled property](#the-disabled-property)
-  - [The hidden property](#the-hidden-property)
-  - [The readOnly property](#the-readonly-property)
-  - [The toolTip property](#the-tooltip-property)
-  - [The required property](#the-required-property)
+	- [The min property](#the-min-property)
+	- [The max property](#the-max-property)
+	- [The size property](#the-size-property)
+	- [The maxLength property](#the-maxlength-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The readOnly property](#the-readonly-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The required property](#the-required-property)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
- ## Sample appearance
+## Sample appearance
 
 WMultiTextField looks like a normal text input element followed by a button to add another option. When more than one option is entered the appearance is a vertical list of input elements and all but the first are followed by a button to remove the selection.
 
@@ -31,11 +35,15 @@ WMultiTextField looks like a normal text input element followed by a button to a
 
 WMultiTextField allows the collection of a list of user-entered free-text values. This differs from a multi-line text input (such as [[WTextArea]]) in that the values are discrete and do not rely on any attempt to parse a block of text into discrete values. The user interactions of WMultiTextField do not conform with any common paradigm, however. It may, for some simple use-cases, therefore be better to use a group of individual [[WTextField]] components than a single WMultiTextField.
 
-## HTML output
+## Accessibility
 
-WMultiTextField outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The [text input elements](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)) are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [`toolTip` property](#the-tooltip-property)) for a WMultiTextField is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
+### Keyboard operation
 
-## Labeling a WMultiTextField
+Each text input and the add/remove buttons in WMultiTextField are currently individual controls accessed using the TAB key. This is an unfortunate state of affairs as it leads to excessive key presses when navigating through the control. This is currently under investigation but it may be difficult to group the controls and allow `ARROW` navigation due to the lack of a standard WAI-ARIA construct for this type of group.
+
+All operations (add, remove, update) are available from a standard keyboard.
+
+### Labeling a WMultiTextField
 
 All WMultiTextField in a UI must be associated with a label. This may be done using:
 
@@ -46,6 +54,11 @@ All WMultiTextField in a UI must be associated with a label. This may be done us
 When designing a UI containing a WMultiTextField the [[WLabel]] **must** be placed immediately **above** the control unless the control is in a [[WFieldLayout]] with layout `FLAT` in which case it should be immediately **before** the control.
 
 A WMultiTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+## HTML output
+
+WMultiTextField outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The [text input elements](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)) are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [`toolTip` property](#the-tooltip-property)) for a WMultiTextField is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
+
 
 ## UI Properties
 
