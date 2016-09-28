@@ -4,6 +4,7 @@ WButton is a component for making buttons. Buttons are useful but **must** be [[
 
 - [WButton interactions](#wbutton-interactions)
 - [Accessibility](#accessibility)
+	- [Access Keys](#access-keys)
 - [HTML output](#html-output)
 - [Screen shot of a typical use](#screen-shot-of-a-typical-use)
 - [UI-related Properties](#ui-related-properties)
@@ -21,7 +22,6 @@ WButton is a component for making buttons. Buttons are useful but **must** be [[
 	- [The htmlClass property](#the-htmlclass-property)
 	- [The clientCommandOnly property](#the-clientcommandonly-property)
 	- [The unsavedChanges property](#the-unsavedchanges-property)
-- [Access Keys](#access-keys)
 - [Invoking custom client commands](#invoking-custom-client-commands)
 	- [Attaching a client-only command](#attaching-a-client-only-command)
 - [Styling](#styling)
