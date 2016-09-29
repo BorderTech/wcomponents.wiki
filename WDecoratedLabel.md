@@ -18,15 +18,15 @@ A WDecoratedLabel consists of 1 to 3 sections. Each of these is output as the sa
 ## WComponents with WDecoratedLabel as a labeling component:
 The following WComponents have a WComponent as a label element. In most cases WDecoratedLabel outputs a HTML span Element since the content model of the owner is phrasing contents. Any deviation from this is noted:
 
-* [[WCollapsible]];
-* [[WFieldSet]];
-* [[WFigure]];
-* [[WHeading]];
-* [[WMenuItem]] the WDecoratedLabel must not include [[interactive content|WComponent content models#interactive-components]] if the [[WMenuItem]] has either its `url` property set or its `submit` property set to `true`;
-* [[WSection]] the WDecoratedLabel outputs a heading element. The labelHead and labelTail output div elements and may contain any other WComponent appropriate to a heading, the labelBody outputs a HTML h1 element and must contain only text or WComponents which output phrasing content and which are appropriate to a heading.
-* [[WSubMenu]] the WDecoratedLabel is placed inside a button element and must not include [[interactive content|WComponent content models#interactive-components]];
-* [[WTab]] the WDecoratedLabel ought not include [[interactive content|WComponent content models#interactive-components]];
-* The column headings of a [[WTable]] the WDecoratedLabel outputs a HTML div element which is a flow element and may contain any other WComponent appropriate to a column heading;
+  - [[WCollapsible]];
+  - [[WFieldSet]];
+  - [[WFigure]];
+  - [[WHeading]];
+  - [[WMenuItem]] the WDecoratedLabel must not include [[interactive content|WComponent content models#interactive-components]] if the [[WMenuItem]] has either its `url` property set or its `submit` property set to `true`;
+  - [[WSection]] the WDecoratedLabel outputs a heading element. The labelHead and labelTail output div elements and may contain any other WComponent appropriate to a heading, the labelBody outputs a HTML h1 element and must contain only text or WComponents which output phrasing content and which are appropriate to a heading.
+  - [[WSubMenu]] the WDecoratedLabel is placed inside a button element and must not include [[interactive content|WComponent content models#interactive-components]];
+  - [[WTab]] the WDecoratedLabel ought not include [[interactive content|WComponent content models#interactive-components]];
+  - The column headings of a [[WTable]] the WDecoratedLabel outputs a HTML div element which is a flow element and may contain any other WComponent appropriate to a column heading;
 
 ## Specifying WDecoratedLabel
 It is normally not necessary to explicitly specify a WDecoratedLabel since it is a required child component of other WComponents as listed above. It is merely necessary to specify the content of the WDecoratedLabel.
@@ -43,6 +43,6 @@ A WDecoratedLabel may be hidden on page load. When hidden the WDecoratedLabel is
 If the WDecoratedLabel is a labelling component of another WComponent (listed above) then it should not be hidden independently of the containing component. If one specifies a WDecoratedLabel be hidden when it is the labelling element of another WComponent the application may not be accessible to all users.
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDecoratedLabel.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/decoratedLabel_xsd.html);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDecoratedLabel.html);
+  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/decoratedLabel_xsd.html);
+  - [[List of WComponents]].
