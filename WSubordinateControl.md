@@ -118,7 +118,8 @@ follows:
 ``` java
 SubordinateBuilder builder = new SubordinateBuilder();
 
-builder.condition().equals(radioButtonGroup1, "Yes").or().equals(radioButtonGroup2, "Yes");
+builder.condition().equals(radioButtonGroup1, "Yes").or()
+  .equals(radioButtonGroup2, "Yes");
 builder.whenTrue().setMandatory(textInput1, textInput2);
 builder.whenFalse().setOptional(textInput1, textInput2);
 
