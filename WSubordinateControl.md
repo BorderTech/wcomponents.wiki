@@ -22,7 +22,7 @@ conditional operations to the client. The WSubordinateControl enables screen log
 abstracted in such a way that the logic can be executed by both the client-side theme and the server-side WComponent
 framework.
 
-A word of warning: Use of this control is likely to cause maintenance issues. It is recommended that you use it only for simple situations as overly complex rules become difficult to maintain.
+A word of **warning**: Use of this control is likely to cause maintenance issues. It is recommended that you use it only for simple situations as overly complex rules become difficult to maintain.
 
 WSubordinateControl does not itself have a [[UI artefact|WComponents without UI artefacts]].
 
