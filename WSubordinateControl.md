@@ -1,6 +1,6 @@
 # The WSubordinateControl
 
-WSubordinateControl was a means to provide some wimple client-level state control in a Java API. It is a weak mechanism which is an artefact of a past time with flawed framework design paradigms.
+WSubordinateControl was a means to provide some simple client-level state control in a Java API. It is a weak mechanism which is an artefact of a past time with flawed framework design paradigms.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -66,9 +66,9 @@ And and = new And(boxCheck, or);
 
 The actions can be performed on a single component or a group of components and include:
 
-* hiding or showing components;
-* enabling or disabling components; and
-* marking components mandatory or optional.
+  - hiding or showing components;
+  - enabling or disabling components; and
+  - marking components mandatory or optional.
 
 The WSubordinateControl itself does not have a visual representation but it must still be added to a visible section of
 the WComponents somewhere within the application. To use the WSubordinateControl supply it with the Function objects
@@ -129,16 +129,16 @@ add(builder.build());
 
 The following actions are available:
 
-* show;
-* hide;
-* enable;
-* disable;
-* make mandatory;
-* make optional;
-* show 1 ... n of a group of n controls (and hide the others);
-* hide 1 ... n of a group of n controls (and show the others);
-* enable 1 ... n of a group of n controls (and disable the others); and
-* disable 1 ... n of a group of n controls (and enable the others).
+  - show;
+  - hide;
+  - enable;
+  - disable;
+  - make mandatory;
+  - make optional;
+  - show 1 ... n of a group of n controls (and hide the others);
+  - hide 1 ... n of a group of n controls (and show the others);
+  - enable 1 ... n of a group of n controls (and disable the others); and
+  - disable 1 ... n of a group of n controls (and enable the others).
 
 ## Trigger components
 
