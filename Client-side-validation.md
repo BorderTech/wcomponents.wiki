@@ -35,6 +35,16 @@ Where a WComponent implements client side validation we attempt to explicitly pr
 
 Any of these **may** result in silent failure of poorly designed applications.
 
+## Implementing Client side validation
+
+There are two ways to implement client side validation. It can be built into a theme or it can be added to an individual application or even an individual view in an application.
+
+The validation JavaScript is built into all themes but is only loaded if it is included in the theme's JavaScript includes or manually required. [[Adding custom JavaScript]] is covered elsewhere but a sample script to include client validation is shown below:
+
+``` JavaScript
+require(["wc/ui/validation/all"]);
+```
+
 ## Custom Validation
 
 We have modelled the custom validation as closely as possible on the most mature practices of user agents supporting HTML5 validation. WComponents custom validation is triggered and prevented by exactly the same mechanisms as native validation, therefore we do not turn off native validation. If the custom validation mechanism fails for some reason then native validation will take over. An extensive list of custom validation messages is supplied in the page [Client side validation messages].
