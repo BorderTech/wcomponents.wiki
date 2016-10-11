@@ -21,24 +21,29 @@ If your UI design requires mutable columns then [[WRow]] and [[WColumn]] must be
 <!-- /TOC -->
 
 ## Diagram information
+
 In the diagrams illustrating the various settings for ColumnLayout the ColumnLayout content is [[WPanel]]s each of which has a border (Type.BOX); this is done to provide easy recognition of the column boundaries.
 
 ![A Simple ColumnLayout](img/ColumnLayout.png)
 
 ## Using ColumnLayout
+
 Columns are an instrinsic structural component for many web UIs and are generally mere containers for other content. Therefore there are few styling options available in ColumnLayout. The relative width of columns, and the alignment of elements within a column can be specified, as can the space between rows and columns.
 
 The content of all columns is vertically aligned to the top of the column.
 
 ### Concerning ColumnLayout spacing
+
 ColumnLayout supports two properties which are used to put space between columns and rows. These are outlined in the `hgap` property for space between columns and the `vgap` property for space between rows. To provide spacing around the ColumnLayout its containing [[WPanel]] may have a [[Margin]].
 
 The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
 
 ## UI Properties
+
 The following are the properties of ColumnLayout which are available for manipulation within an application and which have a UI consequence.
 
 ### The hgap property
+
 This property specifies the space between columns. Half of the `hgap` is applied to the left and right of each column except the first and last. For the first column in a row half of the `hgap` is applied only to the right. For the last column in a row half of the `hgap` is applied only to the left. This makes the first and last columns slightly wider (half of the hgap) than the other columns (if the column widths are all equal). This makes a smaller difference than any alternative which would result in one column being a whole `hgap` wider than the other columns leading to greater visual disparity.
 
 ![hgap space between columns](img/ColumnLayout-hgap.png)
@@ -46,6 +51,7 @@ This property specifies the space between columns. Half of the `hgap` is applied
 If `hgap` is not set within the application the columns will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them. See [[Theme intra component spacing]] for details of how gaps are applied.
 
 ### The vgap property
+
 This property specifies the space between rows in a ColumnLayout and has effect only if the number of components added to the ColumnLayout is greater than the specified number of columns. The `vgap` is applied to the top of each row of columns except the first.
 
 If `vgap` is not set within the application the rows will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them. See [[Theme intra component spacing]] for details of how gaps are applied.
@@ -57,6 +63,7 @@ If `vgap` is not set within the application the rows will abut each other unless
 ### UI Properties of columns.
 
 #### The align property.
+
 This property determines how the components added to the ColumnLayout will be presented in the UI.
 
 Available settings for this property are:
@@ -68,11 +75,13 @@ Available settings for this property are:
 ![Column Alignment](img/ColumnLayout-align.png)
 
 #### The width property
+
 This property indicates how wide the column should be. This is indicated as a positive Integer and is translated as a percentage of the available width (the width of the notional content box of the parent container).
 
 ![Column Width](img/ColumnLayout-width.png)
 
 If the total width of all columns in a columnLayout is greater than 100 then all columns from the one which sends the width over 100% will wrap. This is considered an error state.
+
 ![Total Column Width exceeds 100](img/ColumnLayout-excessWidth.png)
 
 There is no default for column width. The percentage width of all columns in a ColumnLayout must be explicitly specified in the UI specification. If a `hgap` is used to separate columns then the actual width of the columns will be slightly smaller than the specified width.
@@ -83,6 +92,7 @@ Column width for any or all columns may be set to `0` when creating a ColumnLayo
 
 
 ##### Example with undefined widths
+
 An outer layout for an application may require three columns in a ColumnLayout but we want granular control over when columns collapse.
 
 ``` java
@@ -124,6 +134,7 @@ One could then use CSS such as the following to style the columns (so much easie
 ```
 
 ## Empty Cells
+
 A ColumnLayout may contain empty cells. These cells are produced when a WComponent is added to a ColumnLayout but that WComponent has no output into the XML. This may be because the WComponent has [[no UI consequence|WComponents without UI artefacts]] or because it is not yet available to the UI.
 
 In this case the column produced by the cell will exist in the UI and will have the appropriate width, `hgap` and `vgap` (if any) for that column. It will, however, be empty. This may lead to unexpected or erroneous layouts.
@@ -131,9 +142,11 @@ In this case the column produced by the cell will exist in the UI and will have 
 ![Empty content cells creating spaces in columns](img/ColumnLayout-emptyCells.png)
 
 ## Responsive design
+
 ColumnLayout is used to create a row with columns. This may result in sub-optimal rendering on small screens. There are two ways to overcome this.
 
 ### Using in-built responsive design
+
 FOr simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `setHtmlClass(HtmlClassProperties)` method:
 
 ``` java
@@ -142,6 +155,7 @@ panel.setHtmlClass(HtmlClassProperties.RESPOND);
 ```
 
 ### Custom responsive design
+
 Customising the responsive design for one's particular interface will almost always give best results. This can be achieved by writing custom CSS and giving the WPanel a custom HTML class name value _or_ fixed id. For more information see [[Adding custom CSS]] and [[Theme class name conventions]].
 
 ## Related Components
@@ -154,6 +168,7 @@ Customising the responsive design for one's particular interface will almost alw
 * [[WRow]] and [[WColumn]]
 
 ## Further information
+
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ColumnLayout.html);
 * [[Responsive design]];
 * [[List of WComponents]].

@@ -33,7 +33,7 @@ Another issue which is often overlooked is the use of images of an inappropriate
 
 A WImage is created without a reference to an image at all (which can then be set dynamically); from an [[ImageResource]]; _or_ a string reference to an image and a description.
 
-``` java
+```java
 // Construct a WImage without referencing an image at all:
 WImage dynamicImage = new WImage();
 
@@ -51,7 +51,7 @@ WImage linkImage = new WImage(IMAGE_RESOURCE_PATH, IMAGE_DESCRIPTION);
 
 An image may be added to a WImage after construction. This is done using an [[ImageResource]] (or an instance of any class which implements [[Image]]).
 
-``` java
+```java
 // given WImage dynamicImage and ImageResource res:
 dynamicImage.setImage(res);
 
@@ -63,6 +63,7 @@ dynamicImage.setImage(
 ```
 
 A WImage can use an external image accessed through a URL.
+
 ```java
 // given WImage dynamicImage and URL 'URL'
 dynamicImage.setImageUrl(URL);
@@ -83,7 +84,7 @@ WImage will output an image which is not cacheable unless a cache-key is set. If
 
 If a cache key is set the image will be cached "permanently" i.e. no expiry will be set and the cached image used until it falls out of the user's cache or the cache-key is changed.
 
-``` java
+```java
 // set a cache key which is `permanent`
 wImage.setCacheKey("some-key");
 
@@ -116,7 +117,7 @@ As mentioned before if your image is **purely decorative** (with no content impl
 
 If a WImage is created without a description it may be added using `setAlternativeText(String)`.
 
-``` java
+```java
 // with WImage image and String DESCRIPTION:
 wImage.setAlternativeText(DESCRIPTION);
 ```
@@ -127,7 +128,7 @@ For more information about image descriptions see [the WCAG 2.0 guidelines for t
 
 The image may have its default size and proportions modified using the `width` and/or `height` properties. These properties are usually determined by inspection of the image but may be over-ridden. If you require an override of the image size you must specify `width` and /or `height` explicitly and provide a reason why the image cannot be supplied in the desired size.
 
-``` java
+```java
 // with WImage wImage, int WIDTH and int HEIGHT
 wImage.setSize(new Dimension(WIDTH, HEIGHT));
 ```
@@ -138,13 +139,15 @@ One would not _normally_ set an image's dimensions to their native/original dime
 
 There are **no** circumstances where it is not better to have an image of the correct size rather than resizing an existing image in the browser. User agents may choose to ignore image size overrides or may give the user the option to rescale the image to the original size. If exactly one of the `height` or `width` are set then the image will scale proportionally.
 
-* Making the image larger may result in a visible reduction in quality:
+- Making the image larger may result in a visible reduction in quality:
 
   ![A Sample WImage with much larger than original](img/WImage-resized.png)
-* Making the image smaller results in wasted network use and may result in a visible reduction in quality:
+
+- Making the image smaller results in wasted network use and may result in a visible reduction in quality:
 
   ![A Sample WImage with much smaller than original](img/WImage-resize-small.png)
-* If the `width` and `height` are both set, and the proportion of `width` to the image's original width is not exactly the same as `height` to its original height then the image **will be distorted**.
+
+- If the `width` and `height` are both set, and the proportion of `width` to the image's original width is not exactly the same as `height` to its original height then the image **will be distorted**.
 
   ![A Sample WImage with distorion caused by setting dimensions](img/WImage-distorted.png)
 
@@ -154,11 +157,11 @@ A WImage may be hidden on page load. When hidden the WImage is not available to 
 
 ## Related components
 
-* [[WFigure]]
+- [[WFigure]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WImage.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element);
-* [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WImage.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element);
+- [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html);
+- [[List of WComponents]].

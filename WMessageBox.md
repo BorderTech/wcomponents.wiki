@@ -81,13 +81,14 @@ One would expect a message box containing information pertinent to completing a 
 
 ## HTML output
 
-WMessageBox outputs a HTML section element and must not be placed in WComponents which must only contain phrasing content.
+WMessageBox outputs a [HTML section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element) and must not be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 ## UI Properties
 
 The following are the properties of WMessageBox which are available for manipulation within an application and which have a UI or interaction consequence.
 
 ### Type
+
 The `type` determines the appearance and fallback title of the WMessageBox. The WMessageBox `type` may be set directly. If the WMessageBox is a display artefact of [[WMessages]] then the `type` is determined by the type of messages added to the [[WMessages]] component.
 
 Only one `type` of message may be displayed in a WMessageBox but several WMessageBoxes may be displayed in a single view. Available settings are:
@@ -106,6 +107,7 @@ Only one `type` of message may be displayed in a WMessageBox but several WMessag
   ![WMessageBox containing error messages](img/WMessageBox-error.png)
 
 ### Title
+
 The WMessageBox title can be set for any given instance of WMessageBox in a particular UI context. The default theme does not display the title in the viewport but it is still present in the accessibility tree. If a title is not set a default title is used. These are based on the WMessageBox type:
 
   - `SUCCESS`: "Success"

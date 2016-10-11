@@ -1,5 +1,4 @@
-[[WPanel]] of `Type.CHROME `is a special use WPanel and is being phased out in favour of [[WSection]]. It is **strongly recommended** that this Type of [[WPanel]] is no longer used.
-
+[[WPanel]] of `Type.CHROME`is a special use [[WPanel]] and is being phased out in favour of [[WSection]]. It is **strongly recommended** that this Type of [[WPanel]] is no longer used.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -58,7 +57,7 @@ If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed 
 
 ## Further information
 
-* [[WPanel]];
-* [[WPanel Type ACTION]];
-* [[WSection]];
-* [[List of WComponents]].
+- [[WPanel]];
+- [[WSection]];
+- [[WPanel Type ACTION]];
+- [[List of WComponents]].

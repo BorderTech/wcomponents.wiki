@@ -21,9 +21,9 @@ WPartialDateField is a component for creating an input which is able to accept t
 
 ## HTML output
 
-A WPartialDateField will output a HTML div element which includes a HTML input element in the text state and a button element. It may contain transient list artefact comprising a HTML span element with an appropriate role and (when the calendar is launched) a HTML div element with table, select, input and button element descendants. These elements are flow (not phrasing) and include interactive, form bound controls and therefore may not be used in any context where the content model forbids this content category and cannot be used in any component which has a content model of phrase content.
+A WPartialDateField will output a HTML div element which includes a HTML input element in the text state and a button element. It may contain transient list artefact comprising a HTML span element with an appropriate role and (when the calendar is launched) a HTML div element with table, select, input and button element descendants. These elements are flow (not phrasing) and include interactive, form bound controls and therefore may not be used in any context where the content model forbids this content category and cannot be used in any [[component which has a content model of phrase content|WComponent content models#components-which-require-phrasing-content]].
 
-If the `readOnly` property is set then the output will be a HTML span element containing the text value of the component.
+If the [`readOnly` property](#the-readonly-property) is set then the output will be a HTML span element containing the text value of the component.
 
 ## Date formats
 

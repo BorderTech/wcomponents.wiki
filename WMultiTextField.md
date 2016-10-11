@@ -57,7 +57,7 @@ A WMultiTextField which is _not_ appropriately labelled may display an [[unlabel
 
 ## HTML output
 
-WMultiTextField outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The [text input elements](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)) are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [`toolTip` property](#the-tooltip-property)) for a WMultiTextField is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
+WMultiTextField outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The <a href="https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)">text input elements</a> are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [`toolTip` property](#the-tooltip-property)) for a WMultiTextField is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
 
 
 ## UI Properties

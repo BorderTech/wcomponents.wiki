@@ -28,7 +28,7 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 WLabel may be instantiated directly by calling a constructor or implicitly through `[[WFieldLayout]].addField(String, WComponent)`.
 
-``` java
+```java
 // create a WLabel with text content
 WLabel label = new WLabel("Name");
 
@@ -51,41 +51,41 @@ WLabel label = field.getLabel();
 
 The HTML output of WLabel is dependent upon the WComponent being labeled and us shown in the table below. In all cases the element has a content model of phrasing-content and therefore must not contain any [[Components which output non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]].
 
-WComponent                                                        | HTML output | Notes
-------------------------------------------------------------------|-------------|------
-Any WComponent in a specified read-only mode                      | span        | This element will have no label-like behaviour.
-[[WButton]], [[WConfirmButton|WButton]], [[WCancelButton|WButton]], [[WPrintButton]]|span| These components should not be associated with a WLabel.
-WComponents which output [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]] which are not buttons | label       |	 
-WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]| legend and span | The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span.
-Other WComponents | span | This element will have no label-like behaviour and these components should not be associated with a WLabel.
+WComponent                                       | HTML output                                                                                  | Notes
+------------------------------------------------ | -------------------------------------------------------------------------------------------- | -----------------------------------------------------------------------------------------------------------
+Any WComponent in a specified read-only mode     | span                                                                                         | This element will have no label-like behaviour.
+[[WButton]], [[WConfirmButton                    | WButton]], [[WCancelButton                                                                   | WButton]], [[WPrintButton]]                                                                                 | span | These components should not be associated with a WLabel.
+WComponents which output [[labelable elements    | WComponent form controls#wcomponents-which-output-labelable-elements]] which are not buttons | label                                                                                                       |
+WComponents which output [[complex form controls | WComponent form controls#wcomponents-which-output-complex-form-controls]]                    | legend and span                                                                                             | The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span.
+Other WComponents                                | span                                                                                         | This element will have no label-like behaviour and these components should not be associated with a WLabel.
 
 The actual rendering may depend upon the context of the label. A WLabel for a WComponent which outputs a complex form control will take on the appearance of a legend unless the WLabel is a child of a [[WField]]. In this case it will be a HTML span element but look and behave like a label and a HTML legend element will be output out-of-viewport but within the component's wrapper.
 
 ### Examples
 
-* A sample WLabel 'for' a [[WTextField]]:<br>
-   ![A label next to a text input](img/wlabel_input.png)
-* A sample WLabel 'for' a [[WCheckBoxSelect]]:<br>
-   ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
-   In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is set as aria-hidden so that AT do not read the content twice as the real labelling component is the legend.
-* A sample label 'for' a [[WCheckBox]]:<br>
-   ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
-   When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
-* A sample showing a hidden WLabel:<br>
-   ![A label next to a text input followed by a hidden label next to a different text input](img/wlabel_hidden.png)<br>
-   In this example the second [[WTextField]] is associated with a WLabel which is hidden.
+- A sample WLabel 'for' a [[WTextField]]:<br>
+  ![A label next to a text input](img/wlabel_input.png)
+- A sample WLabel 'for' a [[WCheckBoxSelect]]:<br>
+  ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
+  In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is set as aria-hidden so that AT do not read the content twice as the real labelling component is the legend.
+- A sample label 'for' a [[WCheckBox]]:<br>
+  ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
+  When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
+- A sample showing a hidden WLabel:<br>
+  ![A label next to a text input followed by a hidden label next to a different text input](img/wlabel_hidden.png)<br>
+  In this example the second [[WTextField]] is associated with a WLabel which is hidden.
 
 ## Positioning labels
 
 If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position **must** be:
 
-* if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
-* in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
+- if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
+- in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
 
 WComponents which output [[complex form controls|WComponent form controls]] should be associated with a WLabel but if these form controls are _not_ in a [[WFieldLayout]] then the WLabel's output may simply be sitting around the UI looking silly (the WLabel transforms to a span and for a11y purposes the WLabel's content is also output in an out-of-viewport legend element). In this case it is probably (though not always) best to:
 
-* ensure the WLabel is placed immediately before the component being labelled; and/or
-* set the WLabel's hidden property to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
+- ensure the WLabel is placed immediately before the component being labelled; and/or
+- set the WLabel's hidden property to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
 
 Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the layout property of [[WFieldLayout]].
 
@@ -103,12 +103,12 @@ It is **strongly recommended** that WLabel does not contain any [[form component
 
 Recommended content for WLabel:
 
-* Text;
-* [[WImage]];
-* [[WStyledText]] with no `white-space` setting;
-* [[WAbbrText]];
-* [[WDecoratedLabel]] with [[only phrasing content|WComponent content models#phrasing-content]];
-* [[WContainer]] containing any combination of the above.
+- Text;
+- [[WImage]];
+- [[WStyledText]] with no `white-space` setting;
+- [[WAbbrText]];
+- [[WDecoratedLabel]] with [[only phrasing content|WComponent content models#phrasing-content]];
+- [[WContainer]] containing any combination of the above.
 
 ### Writing a label
 
@@ -144,8 +144,8 @@ See [[toolTip|WComponents toolTip property]]. This information may not be availa
 
 The `accessKey` property is used to set an access key to the target component of the WLabel (where possible). The `accessKey` property is ignored if:
 
-* the target component is in a read-only state; or
-* the target component cannot have an access key applied to it.
+- the target component is in a read-only state; or
+- the target component cannot have an access key applied to it.
 
 See [[Using Access Keys]] for more information.
 
@@ -184,13 +184,13 @@ The label hint will not reduce the word length of the label and may even result 
 
 ## Related components
 
-* [[WComponent form controls]]
-* [[Labelable WComponents|WComponent form controls#wcomponents-which-output-labelable-elements]]
-* [[WDecoratedLabel]] is used as a labelling component of some containers and non-labellable interactive controls;.
+- [[WComponent form controls]]
+- [[Labelable WComponents|WComponent form controls#wcomponents-which-output-labelable-elements]]
+- [[WDecoratedLabel]] is used as a labelling component of some containers and non-labellable interactive controls;.
 
 ## Further information
 
-* [[Unlabelled inputs]];
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-label-element);
-* [[List of WComponents]].
+- [[Unlabelled inputs]];
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-label-element);
+- [[List of WComponents]].
