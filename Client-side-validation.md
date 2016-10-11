@@ -1,5 +1,23 @@
 Client side input validation is based on HTML5 validation as implemented in several common web browsers. It has been introduced to meet requirements for passing WCAG 2.0 guideline 3.3 at level AA particularly [SCR18: Providing client-side validation and alert](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR18) and [SCR32: Providing client-side validation and adding error text via the DOM](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR32).
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Warning!](#warning)
+- [Summary of Accessibility Requirements](#summary-of-accessibility-requirements)
+- [Native HTML5 Input validation](#native-html5-input-validation)
+	- [User agent variations](#user-agent-variations)
+- [Implementing Client side validation](#implementing-client-side-validation)
+- [Custom Validation](#custom-validation)
+	- [Validation Summary](#validation-summary)
+	- [What is validated](#what-is-validated)
+		- [Controls excluded from client side validation](#controls-excluded-from-client-side-validation)
+	- [When validation occurs](#when-validation-occurs)
+		- [Form submissions excluded from client side validation](#form-submissions-excluded-from-client-side-validation)
+- [Notes](#notes)
+- [Further Information](#further-information)
+
+<!-- /TOC -->
+
 ## Warning!
 
 There are significant problems with placing form controls in closed [[tabs|WTab]] or [[collapsed sections|WCollapsible]] since these controls are hidden from the user. In general this situation should be avoided whenever possible.
