@@ -192,5 +192,4 @@ WFieldSet is a [[marginable|Margin]] component.
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldSet.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/fieldSet_xsd.html);
   - [[List of WComponents]].

@@ -124,5 +124,4 @@ This property marks a WMultiDropdown as being a mandatory field in the UI. Manda
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiDropdown.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/multiDropdown_xsd.html);
   - [[List of WComponents]].

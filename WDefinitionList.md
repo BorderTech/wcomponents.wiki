@@ -71,6 +71,5 @@ This property is used to specify the layout paradigm for the definition list. Av
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDefinitionList.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/definitionList_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-dl-element);
 * [[List of WComponents]].

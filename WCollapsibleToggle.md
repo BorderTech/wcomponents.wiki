@@ -71,5 +71,4 @@ WCollapsibleToggle outputs a [HTML ul element](https://html.spec.whatwg.org/mult
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsibleToggle.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/collapsibleToggle_xsd.html);
 * [[List of WComponents]].

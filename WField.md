@@ -58,5 +58,4 @@ A WField may be hidden on page load. This property is determined by a [[WSubordi
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WField.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/fieldLayout_xsd.html#field);
 * [[List of WComponents]].

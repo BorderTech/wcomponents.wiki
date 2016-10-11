@@ -274,6 +274,5 @@ If the [layout property](#the-layout-property) is `COLUMN`, when viewed on a nar
 ## Further information
 
   -  [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBoxSelect.html);
-  -  [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkBoxSelect_xsd.html);
   -  [[Responsive design]];
   -  [[List of WComponents]].

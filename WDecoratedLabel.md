@@ -44,5 +44,4 @@ If the WDecoratedLabel is a labelling component of another WComponent (listed ab
 
 ## Further information
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDecoratedLabel.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/decoratedLabel_xsd.html);
   - [[List of WComponents]].

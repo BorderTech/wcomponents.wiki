@@ -285,6 +285,5 @@ In addition to those button specific classes the following may be applied to WBu
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WButton.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/button_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
 * [[List of WComponents]].

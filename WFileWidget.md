@@ -160,6 +160,5 @@ A [[WLabel]] for a WFileWidget may be given an [[access key|Using Access Keys]] 
 ## Further information
 * [JavaDoc for WFileWidget](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFileWidget.html);
 * [JavaDoc for WMultiFileWidget](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiFileWidget.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/fileUpload_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
 * [[List of WComponents]].

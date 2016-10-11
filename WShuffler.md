@@ -38,5 +38,4 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WShuffler.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/shuffler_xsd.html);
   - [[List of WComponents]].

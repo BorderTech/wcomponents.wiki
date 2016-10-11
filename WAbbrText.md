@@ -73,6 +73,5 @@ for (Object entry : lookup.getTable("table_name")) {
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/abbr_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element);
 * [[List of WComponents]].

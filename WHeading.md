@@ -1,5 +1,6 @@
 WHeading is a component for creating headings.
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Accessibility](#accessibility)
 - [Appearance](#appearance)
@@ -9,11 +10,19 @@ WHeading is a component for creating headings.
 - [Unescaped text content](#unescaped-text-content)
 - [Margins](#margins)
 - [WComponents which are not headings](#wcomponents-which-are-not-headings)
+- [Theme developers notes](#theme-developers-notes)
+	- [Sass](#sass)
+		- [Default heading states](#default-heading-states)
+		- [Page headers](#page-headers)
+		- [Section headings](#section-headings)
+		- [WCollapsible headings](#wcollapsible-headings)
+		- [WDialog headings](#wdialog-headings)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
 ## Accessibility
+
 All WHeadings must have palpable content and should _preferably_ have text content. The content of the heading should be appropriate for a section heading and not usually contain meta-data. Headings should be brief but descriptive. Within any given section (actual or virtual) heading should be unique. It is preferred that all headings in any screen be unique.
 
 All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the HTML specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) and its [semantics of headings and sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections).
@@ -21,17 +30,20 @@ All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the
 WHeading outputs non-phrasing content and **must not** be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]]. The content model of WHeading is phrase content and so must **only** contain text or components which outputs [[phrasing content|WComponent content models#phrasing-content]]. It could be deemed inappropriate to add [[form controls|WComponent form controls]] or similar interactive components since it is difficult to argue that a control forms part of a heading. This construct is not enforced, however, so long as the components are of the correct content category.
 
 ## Appearance
+
 The default wcomponents-theme applies a very simple appearance to headings which is designed to be easily overrideable and easy to add on to in an implementation. The screen shot below shows WHeadings at each [[HeadingLevel]].
 
 ![WHeadings at each heading level](img/WHeading.png)
 
 ## HTML output
+
 WHeading outputs an element dependent upon its [[HeadingLevel]] property. These are [h1, h2, h3, h4, h5 or h6](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) elements.
 
 ## Creating a WHeading
+
 A WHeading may be constructed using one of two constructors. Each accepts a [[HeadingLevel]] argument. One takes a String; the other a [[WDecoratedLabel]].
 
-``` java
+```java
 // build with a String
 WHeading simpleHeading = new WHeading(HeadingLevel.H2, "Your details");
 // build with a String i18n token `I18N_HEADING`
@@ -41,11 +53,12 @@ WHeading containerHeading = new WHeading(HeadingLevel.H2, headingLabel);
 ```
 
 ## The HeadingLevel
+
 The [[HeadingLevel]] is used to indicate the level of the heading within the section hierarchy. This is a required property and has no default. You must explicitly specify the [[HeadingLevel]] of all WHeadings used in an application. For more information see [[specifying the HeadingLevel|HeadingLevel#specifying-the-headinglevel]].
 
 The heading level can be set in a constructor or using a setter.
 
-``` java
+```java
 // Set a HeadingLevel in a constructor
 WHeading mainHeading = new WHeading(HeadingLevel.H1, HEADING_TEXT);
 // ...
@@ -54,6 +67,7 @@ mainHeading.setHeadingLevel(HeadingLevel.H2);
 ```
 
 ## Unescaped text content
+
 WHeading supports unescaped content. This means it is possible to have raw HTML in a WComponent. This is best avoided, for example the following option for creating a coloured heading is usually a **very bad idea**:
 
 ```java
@@ -64,52 +78,54 @@ unescapedHeading.setEncodeText(false);
 If a heading contains punctuation enescaped content may be appropriate:
 
 ```java
-WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "The User&lsquo;s Details");
-// if not unescaped would output "The User&lsquo;s Details"
+WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "The User‘s Details");
+// if not unescaped would output "The User‘s Details"
 unescapedHeading.setEncodeText(false);
 // will now output "The User’s Details"
 ```
 
 ## Margins
+
 WHeading is a [[marginable|Margin]] component. If a [[Margin]] is not defined for a WHeading then the margin is determined by the theme or the client user agent.
 
 ## WComponents which are not headings
+
 Some WComponents contain labeling elements which may appear similar to headings. No WComponent outputs a h2...h6 element other than WHeading. Only those components which output a default heading output a H1 element. The components which are most commonly confused with WHeadings are:
 
-* the summary element of a [[WCollapsible]] (unless the [[HeadingLevel]] property is set);
-* the legend of a [[WFieldSet]]; and
-* a [[WLabel]] associated with a WComponent which outputs a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]].
+- the summary element of a [[WCollapsible]] (unless the [[HeadingLevel]] property is set);
+- the legend of a [[WFieldSet]]; and
+- a [[WLabel]] associated with a WComponent which outputs a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]].
 
 ## Theme developers notes
 
 Most headings are structured and styled on the element not on the WComponent default className for WHeading (`wc-heading`). This allows us to keep the same styles across all headings, however they arise (including, for example, the heading generated from [[WCollapsible]] with [[HeadingLevel]] set.)
 
 ### Sass
+
 Headings can mostly be styled using a set of Sass variables.
 
 #### Default heading states
 
-The default theme sets the font-weight of h1 - h4 to normal. This should be pretty easy to override and _may_ be made into a switchable at some point.
-The only other default styles set on headings are size and colour using Sass variables as below.
+The default theme sets the font-weight of h1 - h4 to normal. This should be pretty easy to override and _may_ be made into a switchable at some point. The only other default styles set on headings are size and colour using Sass variables as below.
 
-| Variable                 | Notes                                                       |
-|--------------------------|-------------------------------------------------------------|
-|`$wc-heading-h1-font-size`|Size of h1 element. Set to -1 to use user agent defaults.    |
-|`$wc-heading-h2-font-size`|Size of h2 element. Set to -1 to use user agent defaults.    |
-|`$wc-heading-h3-font-size`|Size of h3 element. Set to -1 to use user agent defaults.    |
-|`$wc-heading-h4-font-size`|Size of h4 element. Set to -1 to use user agent defaults.    |
-|`$wc-heading-h5-font-size`|Size of h5 element. Set to -1 to use user agent defaults.    |
-|`$wc-heading-h6-font-size`|Size of h6 element. Set to -1 to use user agent defaults.    |
-|`$wc-ui-color-heading`    |Colour of all headings. Set to -1 to use user agent defaults.|
+Variable                   | Notes
+-------------------------- | -------------------------------------------------------------
+`$wc-heading-h1-font-size` | Size of h1 element. Set to -1 to use user agent defaults.
+`$wc-heading-h2-font-size` | Size of h2 element. Set to -1 to use user agent defaults.
+`$wc-heading-h3-font-size` | Size of h3 element. Set to -1 to use user agent defaults.
+`$wc-heading-h4-font-size` | Size of h4 element. Set to -1 to use user agent defaults.
+`$wc-heading-h5-font-size` | Size of h5 element. Set to -1 to use user agent defaults.
+`$wc-heading-h6-font-size` | Size of h6 element. Set to -1 to use user agent defaults.
+`$wc-ui-color-heading`     | Colour of all headings. Set to -1 to use user agent defaults.
 
 #### Page headers
 
 If a WHeading is inserted into a WPanel of Type.HEADER it _may_ be styled differently from regular headings. This _should_ really only apply to h1 elements.
 
-| Variable                 | Notes                                                                                               |
-|--------------------------|-----------------------------------------------------------------------------------------------------|
-|`$wc-header-h1-size-full` |Size of h1 in a header panel. Set to -1 to inherit from theme default.                               |
-|`$wc-header-h1-size-small`|Size of h1 in a header panel in narrow viewport. Set to -1 to inherit from `$wc-header-h1-size-full`.|
+Variable                   | Notes
+-------------------------- | -----------------------------------------------------------------------------------------------------
+`$wc-header-h1-size-full`  | Size of h1 in a header panel. Set to -1 to inherit from theme default.
+`$wc-header-h1-size-small` | Size of h1 in a header panel in narrow viewport. Set to -1 to inherit from `$wc-header-h1-size-full`.
 
 A h1 element in the banner will inherit the banner foreground colour if the banner background colour is set. [[WPanel > theme developer notes > type header|WPanel#sass]].
 
@@ -127,13 +143,13 @@ If a [[WCollapsible]] has a [[HeadingLevel]] set the heading will be styled to m
 
 The h1 heading of a WDialog is styled using Sass variables.
 
-| Variable               | Notes                                                                       |
-|------------------------|-----------------------------------------------------------------------------|
-|`$wc-dialog-header-size`|The size of the dialog header. Set to -1 to use the theme's default h1 style.|
+Variable                 | Notes
+------------------------ | -----------------------------------------------------------------------------
+`$wc-dialog-header-size` | The size of the dialog header. Set to -1 to use the theme's default h1 style.
 
 ## Further information
-* [[HeadingLevel]]
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHeading.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/heading_xsd.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
-* [[List of WComponents]].
+
+- [[HeadingLevel]]
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHeading.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
+- [[List of WComponents]].

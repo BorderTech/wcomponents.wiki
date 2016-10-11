@@ -220,7 +220,6 @@ See [[Responsive Design]] for more information about responsive design built in 
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMenu.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/menu_xsd.html);
   - [WAI-ARIA menu role](http://www.w3.org/TR/wai-aria/roles#menu);
   - [WAI-ARIA menubar role](http://www.w3.org/TR/wai-aria/roles#menubar);
   - [WAI-ARIA menuitem role](http://www.w3.org/TR/wai-aria/roles#menuitem);

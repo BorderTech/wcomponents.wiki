@@ -132,5 +132,4 @@ WMessageBox may be hidden (and shown) by a [[WSubordinateControl]] allowing mess
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessageBox.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/messageBox_xsd.html);
   - [[List of WComponents]].

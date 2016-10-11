@@ -160,6 +160,5 @@ When presented in a mobile or tablet the dialog may appear differently. Most com
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDialog.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/dialog_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element);
 * [[List of WComponents]].

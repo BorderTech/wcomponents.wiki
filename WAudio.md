@@ -57,6 +57,5 @@ See [[toolTip|WComponents toolTip property]].
 * [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
 * [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/audio_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element);
 * [[List of WComponents]].

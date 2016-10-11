@@ -10,11 +10,10 @@ The exposed properties of WPrintButton which have UI impact are the same as thos
 
 ## Related components
 
-* [[WButton]]
-* [[WComponent form controls]]
+  - [[WButton]]
+  - [[WComponent form controls]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPrintButton.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/printButton_xsd.html);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPrintButton.html);
+  - [[List of WComponents]].

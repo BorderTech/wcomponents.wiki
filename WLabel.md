@@ -192,6 +192,5 @@ The label hint will not reduce the word length of the label and may even result 
 
 * [[Unlabelled inputs]];
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/label_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-label-element);
 * [[List of WComponents]].

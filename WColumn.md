@@ -72,6 +72,5 @@ Information about responsive design and WColumn can be found at [[WRow responsiv
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WColumn.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/row_xsd.html#row_column);
 * [[Responsive design]];
 * [[List of WComponents]].

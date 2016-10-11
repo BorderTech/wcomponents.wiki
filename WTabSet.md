@@ -22,19 +22,19 @@ WTabSet is a component used to create tabbed or accordion interfaces. Each tab i
 ## UI components created from WTabSet
 WTabSet can create two separate but related UI components as determined by the type property:
 
-* A tab set
+  - A tab set
 
   ![An example tabset](img/WTabSet-top.png)
 
-* An accordion
+  - An accordion
   ![An example accordion](img/WTabSet-accordion.png)
 
 The main differences between these are:
 
-* A tab set has a group of openers (the tabs) and a single panel in which the content of the 'open' tab is displayed; whereas an accordion has the openers and content interleaved.
-* A tab set must have exactly one tab 'open' whereas an accordion may have 0...n of n tabs 'open'
-* As a corollary to the above in a tab set opening a closed tab will always close the currently open tab and a tab may only be closed by opening another tab in the same tab set; whereas in an accordion opening and closing tabs is independent of all other tabs in the accordion (unless the single property is set) and an open tab may be closed directly.
-* The interaction models for the two components differ in important areas and if you intend to design a UI which uses a WTabSet then you should be familiar with the WAI-ARIA authoring practices for each.
+  - A tab set has a group of openers (the tabs) and a single panel in which the content of the 'open' tab is displayed; whereas an accordion has the openers and content interleaved.
+  - A tab set must have exactly one tab 'open' whereas an accordion may have 0...n of n tabs 'open'
+  - As a corollary to the above in a tab set opening a closed tab will always close the currently open tab and a tab may only be closed by opening another tab in the same tab set; whereas in an accordion opening and closing tabs is independent of all other tabs in the accordion (unless the single property is set) and an open tab may be closed directly.
+  - The interaction models for the two components differ in important areas and if you intend to design a UI which uses a WTabSet then you should be familiar with the WAI-ARIA authoring practices for each.
 
 ## Accessibility of tab sets and accordions
 The underlying structure of a tab set and an accordion has been carefully determined to provide a component which meets WCAG 2.0 AAA accessibility requirements if used unmodified. The styling of the components and the interaction controllers then use the accessibility features as the determinant of appearance and function.
@@ -60,13 +60,13 @@ A user interface should not use tabs to split up a set of dependent processes, i
 WTabSet is not as good a UI tool as some seem to think but it is not totally worthless. If you are reading this on GitHub take a look up the top of this page: the GitHub UI is based on a tab set. This is because each segment of the UI is an independent process and a user is only expected to interact with one at a time.
 
 Simple message:
-* if the user can choose to interact with the contents of _every_ tab in the tab set in _any_ order; **and**
-* interacting with one tab has no impact on the use of any other tab; **and**
-* the non-use of any tab does not cause a block in the flow of use of the processes in any other tab
+  - if the user can choose to interact with the contents of _every_ tab in the tab set in _any_ order; **and**
+  - interacting with one tab has no impact on the use of any other tab; **and**
+  - the non-use of any tab does not cause a block in the flow of use of the processes in any other tab
 then you may have a candidate for a tab set.
 
 Even more simple:
-* If your application flow causes **any** cross-dependencies between the process of interacting with **any** tab in **any** order then it is **not** a good tab set.
+  - If your application flow causes **any** cross-dependencies between the process of interacting with **any** tab in **any** order then it is **not** a good tab set.
 
 ## UI Properties
 The following are the properties of WTabSet which are available for manipulation within an application and which have a UI consequence.
@@ -74,17 +74,17 @@ The following are the properties of WTabSet which are available for manipulation
 ### The type property
 This property determines the UI widget (tab set or accordion) and the positioning of the tabs in a tab set. Available settings are:
 
-* TOP (default) which produces a tab set and places the tabs above the content
+  - TOP (default) which produces a tab set and places the tabs above the content
 
   ![example type TOP](img/WTabSet-top.png)
 
-* LEFT which produces a tab set and places the tabs to the left of the content
+  - LEFT which produces a tab set and places the tabs to the left of the content
 
   ![example type LEFT](img/WTabSet-left.png)
-* RIGHT which produces a tab set and places the tabs to the right of the content
+  - RIGHT which produces a tab set and places the tabs to the right of the content
 
   ![example type RIGHT](img/WTabSet-right.png)
-* ACCORDION which produces an accordion
+  - ACCORDION which produces an accordion
 
   ![example type ACCORDION](img/WTabSet-accordion.png)
 
@@ -105,23 +105,22 @@ d style to a suite of applications.
 ## Responsive design
 The arrangement of [[tabs|WTab]] in a tabset may result in sub-optimal rendering on small screens if the WTabSet [type](#the-type-property) is not `ACCORDION`. To overcome this the following responsive design aspects are built in to WComponents but may be overridden using [application level CSS|Adding custom CSS]].
 
-* When the viewport width is 1000px or below [types](#the-type-property) `LEFT` and `RIGHT` are renders with the tabs on top of the content as per [type](#the-type-property) `TOP`.
-* When the viewport width is 773px or below then **all** [types](#the-type-property) are rendered as accordions. WTabSets which are not of [type](#the-type-property) `ACCORDION` are restored to their former [type](#the-type-property) if the viewport width subsequently returns to greater than 773px.
+  - When the viewport width is 1000px or below [types](#the-type-property) `LEFT` and `RIGHT` are renders with the tabs on top of the content as per [type](#the-type-property) `TOP`.
+  - When the viewport width is 773px or below then **all** [types](#the-type-property) are rendered as accordions. WTabSets which are not of [type](#the-type-property) `ACCORDION` are restored to their former [type](#the-type-property) if the viewport width subsequently returns to greater than 773px.
 
 ### Custom responsive design
 Customising the responsive design for one's particular interface may give better results. This can be achieved by writing custom CSS and giving the WTabSet and each of its [[WTab]]s a custom HTML class name value _or_ fixed id. For more information see [[Adding custom CSS]].
 
 ## Related Components
-* [[WTab]]
-* [[WPanel]]
-* [[WCollapsible]]
+  - [[WTab]]
+  - [[WPanel]]
+  - [[WCollapsible]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTabSet.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/tabset_xsd.html);
-* [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist);
-* [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel);
-* [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
-* [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
-* [[Responsive design]];
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTabSet.html);
+  - [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist);
+  - [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel);
+  - [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
+  - [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
+  - [[Responsive design]];
+  - [[List of WComponents]].

@@ -196,6 +196,5 @@ cb.setHtmlClass("myMagicClass anotherMagicClass");
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/checkBox_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
   - [[List of WComponents]].

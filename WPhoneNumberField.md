@@ -35,6 +35,5 @@ WPhoneNumberField supports setting a pattern for input. It is **strongly** recom
 
 ## Further information
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPhoneNumberField.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/phoneNumberField_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
   - [[List of WComponents]].

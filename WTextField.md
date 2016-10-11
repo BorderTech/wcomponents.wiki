@@ -127,6 +127,5 @@ This property allows one or more values to be added to the component's input ele
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextField.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textField_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
   - [[List of WComponents]].

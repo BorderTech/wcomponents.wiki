@@ -95,5 +95,4 @@ WFigure is a [[marginable|Margin]] component.
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFigure.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/figure_xsd.html);
 * [[List of WComponents]].

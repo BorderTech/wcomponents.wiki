@@ -115,6 +115,5 @@ This property is used to create a relationship between the WPartialDateField and
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPartialDateField.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/dateField_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
   - [[List of WComponents]].

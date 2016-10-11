@@ -12,10 +12,10 @@ The tab opener is a HTML button element. This places restrictions on what conten
 
 The following rules are mandatory for a tab opener control:
 
-* the content must include [palpable content](https://html.spec.whatwg.org/#palpable-content-2);
-* the content must include content which is available to assistive technologies, for example if the tab's [[WDecoratedLabel]] contains only an image then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the tab controller;
-* the content must contain only [phrasing content](https://html.spec.whatwg.org/#phrasing-content-2) which precludes all WComponents which output [[non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]] (this will change in release 1.2 to allow flow content);
-* the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]] (this will change in release 1.2 but it is **strongly** recommended that a tab should not include [[interactive content|WComponent content models#interactive-components]] as this may cause unexpected event propagation or reduced usability).
+  - the content must include [palpable content](https://html.spec.whatwg.org/#palpable-content-2);
+  - the content must include content which is available to assistive technologies, for example if the tab's [[WDecoratedLabel]] contains only an image then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the tab controller;
+  - the content must contain only [phrasing content](https://html.spec.whatwg.org/#phrasing-content-2) which precludes all WComponents which output [[non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]] (this will change in release 1.2 to allow flow content);
+  - the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]] (this will change in release 1.2 but it is **strongly** recommended that a tab should not include [[interactive content|WComponent content models#interactive-components]] as this may cause unexpected event propagation or reduced usability).
 
 ### The tab content
 The tab content is output inside a HTML div element, therefore it is able to accept any other components (except, of course, another [[WApplication]] or HTML form). It is possible to nest tabsets but this may cause usability problems. If your UI requires nested tabsets there _may_ be a problem with the UI design.
@@ -65,22 +65,21 @@ WTab has a Mode property which indicates how the WTab's content is loaded. This 
 
 ## Future developments
 The following are tab interactions which have been proposed but are not yet implemented:
-* Re-ordering tabs in the client;
-* Adding and removing tabs in the client.
+  - Re-ordering tabs in the client;
+  - Adding and removing tabs in the client.
 
 Drag-and-drop re-ordering must be keyboard driveable and adding/removing must use the key combinations specified in the [WAI-ARIA authoring practices](http://www.w3.org/TR/wai-aria-practices/#tabpanel).
 
 If anyone wants to take one or other of these on [raise an enhancement issue](https://github.com/BorderTech/wcomponents/issues) and go for it!
 
 ## Related Components
-* [[WTabSet]]
-* [[WPanel]]
-* [[WCollapsible]]
+  - [[WTabSet]]
+  - [[WPanel]]
+  - [[WCollapsible]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTab.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/tab_xsd.html);
-* [WAI-ARIA role of tab](http://www.w3.org/TR/wai-aria/roles#tab);
-* [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist);
-* [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTab.html);
+  - [WAI-ARIA role of tab](http://www.w3.org/TR/wai-aria/roles#tab);
+  - [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist);
+  - [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel);
+  - [[List of WComponents]].

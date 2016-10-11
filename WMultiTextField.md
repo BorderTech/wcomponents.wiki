@@ -124,5 +124,4 @@ This property marks a WMultiTextField as being a mandatory field in the UI. The 
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiTextField.html);
-- [SchemaDoc](http://bordertech.github.io/wcomponents/schema/multiTextField_xsd.html);
 - [[List of WComponents]].

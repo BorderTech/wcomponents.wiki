@@ -47,13 +47,12 @@ If your design requires this type of validation then the validation scenario and
 
 ## Related Components
 
-* [[WMessageBox]]
-* [[WMessages]]
+  - [[WMessageBox]]
+  - [[WMessages]]
 
 ## Further information
 
-* [WCAG 2.0 Guideline 3.3.1: error identification](http://www.w3.org/TR/WCAG20/#minimize-error-identified);
-* [WCAG 2.0 technique G83: Providing text descriptions to identify required fields that were not completed](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G83);
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WValidationErrors.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/validationErrors_xsd.html);
-* [[List of WComponents]].
+  - [WCAG 2.0 Guideline 3.3.1: error identification](http://www.w3.org/TR/WCAG20/#minimize-error-identified);
+  - [WCAG 2.0 technique G83: Providing text descriptions to identify required fields that were not completed](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G83);
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WValidationErrors.html);
+  - [[List of WComponents]].
