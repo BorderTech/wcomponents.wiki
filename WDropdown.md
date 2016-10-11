@@ -168,7 +168,6 @@ If set then changing the selected state of the WDropdown will cause a form submi
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDropdown.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/dropdown_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-select-element);
   - [WAI-ARIA combobox guidelines](http://www.w3.org/TR/wai-aria-practices/#combobox)
   - [[List of WComponents]].

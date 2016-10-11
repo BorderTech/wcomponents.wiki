@@ -205,6 +205,5 @@ Many modern user agents do not allow users to enter non-numeric characters into 
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNumberField.html);
-- [SchemaDoc](http://bordertech.github.io/wcomponents/schema/numberField_xsd.html);
 - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
 - [[List of WComponents]].

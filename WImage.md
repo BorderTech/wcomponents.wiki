@@ -159,7 +159,6 @@ A WImage may be hidden on page load. When hidden the WImage is not available to 
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WImage.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/image_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element);
 * [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html);
 * [[List of WComponents]].

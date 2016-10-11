@@ -27,6 +27,5 @@ WPasswordField supports the same UI properties as [[WTextField]] with the same r
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPasswordField.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/passwordField_xsd.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
   - [[List of WComponents]].

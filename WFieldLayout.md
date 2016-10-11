@@ -160,5 +160,4 @@ In some themes immediate sibling WFieldLayouts are automatically spaced so that 
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldLayout.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/fieldLayout_xsd.html);
 * [[List of WComponents]].

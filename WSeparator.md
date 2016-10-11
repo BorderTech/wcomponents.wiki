@@ -32,5 +32,4 @@ Whilst currently included in the schema for [[WTabSet]] there is no support for 
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSeparator.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/separator_xsd.html);
 * [[List of WComponents]].

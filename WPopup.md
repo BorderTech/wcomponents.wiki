@@ -7,5 +7,4 @@ No popups will work on Windows Mobile 8\. If your application has an external au
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPopup.html);
-- [SchemaDoc](http://bordertech.github.io/wcomponents/schema/popup_xsd.html);
 - [[List of WComponents]].

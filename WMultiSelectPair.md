@@ -143,5 +143,4 @@ If this property is set then an indication of the maximum number of allowed sele
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelectPair.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/multiSelectPair_xsd.html);
   - [[List of WComponents]].

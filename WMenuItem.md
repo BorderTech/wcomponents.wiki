@@ -98,7 +98,6 @@ To maximise the user's comfort in using a WMenuItem with an image the following 
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMenuItem.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/menuItem_xsd.html);
 * [WAI-ARIA menuitem role](http://www.w3.org/TR/wai-aria/roles#menuitem);
 * [WAI-ARIA menu menuitemcheckbox](http://www.w3.org/TR/wai-aria/roles#menuitemcheckbox);
 * [WAI-ARIA menu menuitemradio](http://www.w3.org/TR/wai-aria/roles#menuitemradio);

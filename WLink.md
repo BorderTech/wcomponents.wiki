@@ -157,7 +157,6 @@ A WLink may be given an [[access key|Using Access Keys]] to provide rapid keyboa
 * [JavaDoc - WLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.html);
 * [JavaDoc - WInternalLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WInternalLink.html);
 * [JavaDoc - WContentLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContentLink.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/link_xsd.html);
 * [HTML Specification: the a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element);
 * [HTML Specification: the button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
 * [[List of WComponents]].

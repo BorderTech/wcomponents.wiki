@@ -222,5 +222,4 @@ If the [layout property](#the-layout-property) is `COLUMN`, when viewed on a nar
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButtonSelect.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/radioButtonSelect_xsd.html);
   - [[List of WComponents]].

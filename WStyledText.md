@@ -78,5 +78,4 @@ This property is used to set whitespace features in WStyledText. The supported v
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WStyledText.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/text_xsd.html);
 * [[List of WComponents]].

@@ -206,5 +206,4 @@ WPanel is a [[marginable|Margin]] component.
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPanel.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/panel_xsd.html);
   - [[List of WComponents]].

@@ -90,5 +90,4 @@ The [[WMessageBox]] wrappers are themselves in a [[WPanel]].
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html);
-  - [SchemaDoc](https://bordertech.github.io/wcomponents/schema/messageBox_xsd.html#messageBox_message);
   - [[List of WComponents]].
