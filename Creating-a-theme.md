@@ -30,6 +30,7 @@ TLDR? [[Theme creation step by step]] gives a quick overview of creating a simpl
 <!-- /TOC -->
 
 ## Introduction
+
 A WComponents theme should extend the default `wcomponents-theme`. A theme may also extend another theme which itself extends `wcomponents-theme`. It is _possible_ to create a complete theme from scratch (which does not extend `wcomponents-theme`) but that is not recommended.
 
 The WComponents themes represent the client layer. The theme for a web application will consist of XSLT, JavaScript, Sass, XML and images required to represent the application's user interface in a browser. The intention of the implementation mechanism is to allow customization of `wcomponents-theme`. A typical reason to do this is to change the default banner, the colors, icons, images etc. Other reasons may be to make the scripts smaller by excluding functionality you do not need or to add support for browsers not catered for by WComponents out of the box.
@@ -75,14 +76,17 @@ Resources are not excluded from the implementation itself, they only apply to th
 One does not need to exclude JavaScript files. The JavaScript is included only if necessary.
 
 ### Example
+
 To exclude all tabsets the excludes file entry would be: **wc.ui.tabset.**. This will exclude `wc.ui.tabset.scss` (and `wc.ui.tabset.\*.scss` and `wc.ui.tabset.xsl`.
 
 If your implementation is for an application which is to be served over slow connections we recommend all UI controls which will not be used in the application be excluded. This will reduce the size of the JavaScript, Sass and XSLT loaded and improve performance, especially in Internet Explorer.
 
 ### Special exclude conditions for XSLT
+
 It is perfectly valid to exclude XSLT using this mechanism. Excluding a component does not prevent the application developer using that component, it will simply stop the component from working. It is possible therefore to have a component which does not transform. This can cause significant problems. We recommend for components which are to be excluded that in addition to listing them in the excludes file that a transform in the `wc` namespace be created in the implementation which transforms the component to nothing. For more details see ["Excluding XSLT" below](#excluding-xslt).
 
 ## File naming
+
 Your implementation will probably consist of a number of files which add to or replace source files in the core. A source file with the same name as a file in `wcomponents-theme` will replace that file, otherwise your source will be added to the `wcomponents-theme` source in such a way as will cause over-rides where necessary.
 
 The files in your theme implementation must use the appropriate file extension to be included in the build. These extensions are:
@@ -100,13 +104,15 @@ The files in your theme implementation must use the appropriate file extension t
 * add the appropriate file extension.
 
 ### Example
+
 Let us take a look at naming an implementation over-ride file for WSelectToggle. WSelectToggle is a WComponent which produces user interface controls. Its XML output is an element name `ui:selecttoggle`. The common files associated with this component are `wc.ui.selectToggle.*`.
 
 If we have a implementation named "corporate" we may decide to use a file prefix of 'corp'. Then our override files for WSelectToggle's theme _may_ be:
 * corp.ui.selectToggle.css
 * corp.ui.selectToggle.xsl
 
-## Inheriting from Another Implementation
+## Inheriting from another Implementation
+
 It is possible to "subclass" an implementation. To do this include a text file in the implementation root directory (same level as the excludes.txt file).
 
 The file must be called **inherit.txt** and must contain the `PATH` of the implementation to inherit from.
@@ -114,43 +120,54 @@ The file must be called **inherit.txt** and must contain the `PATH` of the imple
 ## Making your theme changes
 
 ### Changing theme colors
+
 The easiest first step in creating a look and feel theme is to change the colors. All colors in the application are
 determined by the Sass variables in `vars_colorscheme.scss`. You can also update the colorscheme component mepping in `vars_colors.scss`.
 
 ### Changing and adding graphics
+
 The default theme in `wcomponents-theme` includes very few images and inbuilt iconography is done using [Font Awesome](http://fontawesome.io/). Other images should be added to your implementation's `images` directory and added to Sass as required.
 
 ### Changing and adding Sass
+
 The Sass is modular based on the UI components. There is also generic Sass in `wc.common.*.scss`.
 
 Overriding or adding to the Sass is undertaken in the common way: a file with the same name as a common file will replace that common file, a file with a different name will add. When the Sass is built the implementation specific Sass is appended to the file created from the concatenation of the `wcomponents-theme` Sass. This allows the use of selectors with the same specificity in an implementation to override `wcomponents-theme` selectors.
 
 ### Changing the HTML output
+
 WComponents produce XML which is then transformed to HTML using XSLT. The common XSLT outputs HTML5.
 
 All XSLT changes should be made within the implementation directory structure. The usual naming convention operates: to override a common file use the same name, to add to it use a different name. Most XSLT files contain only a single template (match or named) which makes overriding as simple as creating a new file with the same name.
 
 #### The XSLT build process
+
 The XSLT is built in two stages. First the files are concatenated with property replacement to an intermediate XML file. This file is then transformed to a final XSLT file. This allows us to have XSLT complete source files which help with code completion and debugging in development and define all elements in a way which will not cause output issues in some browsers but still output a tight well formed XSLT at the end. The intermediate transform is undertaken by `build_all.xsl` and requires an XSLT2 capable transform engine.
 
 #### Overriding a complete XSLT file
+
 If you create an implementation file with the same name as a `wcomponents-theme` file you to completely replace a component. It is recommended that, should you do this, you should start by copying the `wcomponents-theme` file to your implementation then change it. The `wcomponents-theme` files should contain enough information to allow them to be changed by any moderately competent XSLT developer.
 
 #### Overriding a template within a file
+
 Some XSLT files contain a number of templates. These should not usually need to be changed. If you do need to change one (or more) of these templates without changing or copying the whole file you should start by making a new XSLT file with the implementation prefix and copying the template(s) to be changed into that file.
 
 Make your changes then give the new template a priority of greater than 1, we use priorities in steps of 5 which is way more than a normal match with predicate selector priority. The intermediate transform will collect all templates with the same name, same match and mode, or same match with no mode and only copy the one with the highest priority to the output XSLT, this XSLT to XSLT transform will also remove the priority attribute so it is safe to use it on named templates which would otherwise not conform with the specification.
 
 #### Adding new transforms
+
 To add new templates simply create a new XSLT file for each template in the implementation and name it with the implementation prefix. We recommend making the file a stand-alone valid XSLT file to make your life easier but the intermediate transform does not require this.
 
 ### Changing the JavaScript
+
 To override a script file make a new file with the same name as a common file. To add extensions make files with new file names. The code standards, conventions and requirements are complex and outlined separately from this document as it goes beyond themeing into component development.
 
 ## Including and excluding components
+
 Each UI control consists of XSLT, JavaScript and Sass. The XSLT and Sass are included by default and if never required may be added to the excludes.txt file. The JavaScript is only included if required.
 
 ### Requiring JavaScript
+
 The XSLT sets up the JavaScript requires for every available component. This is done in the following XSLT files:
 
 <dl>
@@ -188,6 +205,7 @@ The XSLT sets up the JavaScript requires for every available component. This is 
 </dl>
 
 ### Including Sass
+
 All core Sass for all components is included by default. Sass for particular browsers and platforms is included as
 required from the script wc/style/loader.js. To add new Sass or override existing files the Sass source files are simply
 added to the Sass directory in the theme. Using the same file name as the default file will override that entire file,
@@ -200,12 +218,15 @@ There are three ways to include platform and browser specific CSS:
 3. create any Sass file convention with a final name segment `.patten_[SOMETHING].scss` and override the XSLT template `wc.ui.root.n.styleLoaderConfig.xsl` to create a custom configuration for wc/loader/style.js. The format of the configuration file is explained at length in the JSDoc for module wc/style/loader.js and the format for including custom Sass is explained in the XSLT file.
 
 ### Excluding Sass
+
 If a particular component is never required its CSS may be excluded by adding it to the excludes.txt file. All Sass files particular to a specified component should be excluded. This will make the Sass output files smaller and improve performance. This is particularly important for applications which target mobile users.
 
 ### Including XSLT
+
 All XSLT for all components is included by default. To add XSLT for a new component its file(s) is/are included in the XSLT directory of the theme.
 
 ### Excluding XSLT
+
 There are two options for excluding XSLT. Using the normal process of using excludes.txt  by adding the component's XSLT file name(s). All helper templates and explicit descendant element templates should also be excluded but _should_ be excluded by the XSLT compressor if they are unused.
 
 Excluding a component in an implementation does not prevent that component being used within the Java layer. Therefore we **strongly** recommend that any complete component which is to be excluded should have its default template replaced with a masking template.

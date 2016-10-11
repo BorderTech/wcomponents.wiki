@@ -47,7 +47,7 @@ public void setData(final Object data) {
         // * save it anyway (in which case why sanitize);
         // * set data to "";
         // * set data to null; or
-        // * set data to something which is kinda like the original but safer.
+        // * set data to something which is like the original but safer.
         // Let's do the last one - it is probably cleverest.
         super.setData(StringEscapeUtils.escapeXml10(dataString));
       }
@@ -62,11 +62,13 @@ public void setData(final Object data) {
 It is possible to use the permissive Policy as an input Policy by calling `HtmlSanitizerUtil.sanitize(String, false)` but this _could_ be rather dangerous.
 
 ## Modifying input sanitization
+
 WComponents currently uses a single [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project) Policy for all input sanitization. AntiSamy Policy configuration file's location is set using WComponents property `com.github.bordertech.wcomponents.AntiSamy.config`. The default Policy is quite strict but not so strict as the [AntiSamy tinyMCE policy](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/owaspantisamy/antisamy-tinymce-1.4.4.xml) on which it is based. To use a different input Policy in an application one would add the policy XML file to the applications's resource bundle then set property `com.github.bordertech.wcomponents.AntiSamy.config` to point to that policy.
 
 The input sanitation policy may need to be modified (usually relaxed) if rich-text WTextAreas in the application are configured to allow a wider range of options than the default. The default policy does not, for example, allow setting the `class` attribute on an element and has an extremely small set of allowed values in the `style` attribute.
 
 ## Output sanitization
+
 Output sanitization is able to be used in [[WTextArea]], [[WText]] and [[WLabel]] on a per-instance basis. It will occur if (and only if) the output string is **not** XML escaped. HTML sanitization can be quite time and/or resource hungry so it should not be turned on as a matter of course. To this effect there is property which may be used to turn on output sanitization per instance of these components using `setSanitizeOnOutput(boolean)`. The following sample shows the use of the setter on a [[WTextArea]].
 
 A method is provided to undertake less-strict sanitization which is recommended for output sanitization of unescaped HTML which is of dubious origin. The Policy uses an XML config file set by the WComponents property `com.github.bordertech.wcomponents.AntiSamyLax.config`. The default implementation of this policy is quite permissive and should be used for output sanitization of unescaped components when the original source of the HTML is unknown. If the source is known and trusted it is usually safe to output without sanitization.
@@ -185,14 +187,17 @@ public void doRender(final WComponent component,
 ```
 
 ## To do
+
 * Possibly update to use the [OWASP Java Html sanitizer](https://github.com/OWASP/java-html-sanitizer) rather than [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project).
 * Allow calls to sanitize with a Policy resource for more granular sanitization?
 
 ## Related components
+
 * [[WTextArea]];
 * [[WText]];
 * [[WLabel]];
 * [[StringEscapeHTMLToXMLUtil]].
 
 ## Further information
+
 * [[List of WComponents]]
