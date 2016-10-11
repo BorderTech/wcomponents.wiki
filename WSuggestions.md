@@ -35,5 +35,4 @@ It should be noted. however, that in any scenario where the user is expected to 
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSuggestions.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/suggestions_xsd.html);
 * [[List of WComponents]].

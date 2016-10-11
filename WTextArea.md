@@ -192,5 +192,4 @@ This property allows one or more values to be added to the component's textarea 
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
-  - [SchemaDoc](http://bordertech.github.io/wcomponents/schema/textArea_xsd.html);
   - [[List of WComponents]].

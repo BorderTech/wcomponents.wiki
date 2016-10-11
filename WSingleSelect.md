@@ -88,6 +88,5 @@ The component may be given an [[access key|Using Access Keys]] to provide rapid 
 
 * [JavaDoc - WMultiSelect](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelect.html);
 * [JavaDoc - WSingleSelect](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSingleSelect.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/listBox_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-select-element);
 * [[List of WComponents]].

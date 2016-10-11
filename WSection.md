@@ -133,5 +133,4 @@ Come up with a better solution and we will happily take it!
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSection.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/section_xsd.html);
 * [[List of WComponents]].

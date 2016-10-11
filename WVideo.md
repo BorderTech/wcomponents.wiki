@@ -121,6 +121,5 @@ If the video media is able to be divided into chapters then these chapters may b
 * [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
 * [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WViseo.html);
-* [SchemaDoc](https://bordertech.github.io/wcomponents/schema/video_xsd.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element);
 * [[List of WComponents]].

@@ -45,5 +45,4 @@ A WProgressBar may be hidden on page load. When hidden the WProgressBar is not a
 ## Further information
 
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WProgressBar.html);
-* [SchemaDoc](http://bordertech.github.io/wcomponents/schema/progressBar_xsd.html);
 * [[List of WComponents]].
