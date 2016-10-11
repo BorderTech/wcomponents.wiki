@@ -5,6 +5,17 @@ make each individual component as accessible as possible. This does not mean tha
 WComponents will be automatically WCAG 2.0 AA compliant. It is perfectly possible to create applications which do not
 meet even level A compliance, but it does mean Java developers start with a fighting chance.
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [What is accessibility?](#what-is-accessibility)
+- [What is WCAG?](#what-is-wcag)
+- [How does this effect you?](#how-does-this-effect-you)
+	- [Java application developers](#java-application-developers)
+	- [Front-end/theme developers](#front-endtheme-developers)
+- [Related concepts](#related-concepts)
+
+<!-- /TOC -->
+
 ## What is accessibility?
 
 Accessibility is a catch all descriptor for techniques of UI design and development which maximises the ability for all
@@ -46,16 +57,17 @@ techniques for level AA.
 
 This means (but is not limited to):
 
-* all rendered HTML *must* be in accordance with the specification (by default we use HTML5 and the _only_ specification
+  - all rendered HTML *must* be in accordance with the specification (by default we use HTML5 and the _only_ specification
 is that of the [WHATWG](https://html.spec.whatwg.org/));
-* all components must be operable without a mouse/pointing device and keyboard mappings should comply with WAI-ARIA
+  - all components must be operable without a mouse/pointing device and keyboard mappings should comply with WAI-ARIA
 authoring practices where available;
-* all informative content must be able to be correctly interpreted by a screen reader and braille display;
-* all animations must be able to be stopped by the user if they repeat more than three times; and
-* all timed events must provide a mechanism by which the user may extend the time allowed for completion in accordance
+  - all informative content must be able to be correctly interpreted by a screen reader and braille display;
+  - all animations must be able to be stopped by the user if they repeat more than three times; and
+  - all timed events must provide a mechanism by which the user may extend the time allowed for completion in accordance
 with the limitations explicit in the WCAG 2.0 guidelines.
 
 ## Related concepts
 
-* [[Using Access Keys]]
-* [[Ajax modes]]
+  - [[Using Access Keys]]
+  - [[Unlabelled Inputs]]
+  - [[Ajax modes]]
