@@ -1,3 +1,5 @@
+**You probably shouldn't use these!**
+
 WDialog is a component for creating a dialog box. This is a floating element which forms part of the underlying form and can be used to display content in isolation from the form. A dialog is not able to be moved out of the current viewport, unlike a popup window.
 
 A dialog may be modal which prevents the user interacting with the underlying form whilst it is open, or non-modal which does not prevent the user interacting with the underlying form.
