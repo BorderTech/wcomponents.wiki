@@ -48,6 +48,14 @@ If a horizontal flow extends further than the bounds of the parent container com
 
 In horizontal flows a component will shrink horizontally to its smallest wrap point. This may lead to some interesting effects, especially in Internet Explorer prior to version 10.
 
+Wrapping can be **turned off** (i.e. set to `nowrap`) by setting a HTML class attribute value on the [[WPanel]] to which the FlowLayout is applied.
+
+```java
+// given a WPanel noWrappingFlowPanel:
+// and this WPanel has a FlowLayout LEFT, CENTER or RIGHT
+noWrappingFlowPanel.addHtmlClass("wc-flex-nowrap");
+```
+
 ## UI Properties
 
 The following are the properties of FlowLayout which are available for manipulation within an application and which have a UI consequence.
