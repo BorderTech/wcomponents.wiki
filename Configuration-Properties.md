@@ -40,8 +40,8 @@ public class MyConfigBridge implements ConfigurationLoader
     }
 }
 ```
-### Creating the `META-INF/service` JAR content
-The JAR file must contain the file `META-INF/service/com.github.bordertech.wcomponents.util.ConfigurationLoader` with the following content:
+### Creating the `META-INF/services` JAR content
+The JAR file must contain the file `META-INF/services/com.github.bordertech.wcomponents.util.ConfigurationLoader` with the following content:
 ```
 com.mypackage.MyConfigBridge
 ```
