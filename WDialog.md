@@ -1,8 +1,8 @@
 WDialog is a component for creating a dialog box. This is a floating element which forms part of the underlying form and can be used to display content in isolation from the form. A dialog is not able to be moved out of the current viewport, unlike a popup window.
 
-A dialog may be modal which prevents the user interacting with the underlying form whilst it is open, or non-modal which does not prevent the user interacting with the underlying form.
+A dialog may be [modal](#the-modal-property) which prevents the user interacting with the underlying form whilst it is open, or non-modal which does not prevent the user interacting with the underlying form.
 
-**You probably shouldn't use dialogs.**
+**One probably ought not use dialogs.**
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -286,6 +286,8 @@ There are two aspects of WDialog's JavaScript which can be changed through confi
 
   - a function name representing the size of the viewport at which all dialogs are fullscreen (property `vpUtil` default value "`isPhoneLike`"); and
   - the vertical offset of the dialog relative to the viewport when a dialog is opened or dynamically positioned (property `offset` default `0.33`).
+
+One should note that these are configuration options for the `wc/ui/dialogFrame` module which means they may also apply to [[WMultiFileWidget's|WFileWidget]] image editor.
 
 ``` JavaScript
 require(["wc/config"], function(wcconfig) {
