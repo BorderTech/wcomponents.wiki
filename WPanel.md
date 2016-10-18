@@ -166,6 +166,11 @@ This property is used to set a default submit [[WButton]] for all text type inpu
 
 It is recommended that at the very least a `buttonId` be added to the outermost WPanel which contains all form control components in an application. If the application has no default submit [[WButton]] then the first [[WButton]] or submitting [[WMenuItem]] in source order will be triggered if the user presses the `enter` key in a text input field. This will rarely be the expected control.
 
+``` java
+// Given WPanel panel and WButton button
+panel.setDefaultSubmitButton(button);
+```
+
 ### AccessKey property
 
 A WPanel may be given a numeric access key (1-9). This is not the equivalent of a form control `accesskey` but instead is used to create the [[WSkipLinks]] accessibility enhancement. See [[WSkipLinks]] for more information.

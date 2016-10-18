@@ -49,64 +49,19 @@ myButton.setAction(new Action() {
 
 ## Trigger components
 
-WComponents which are able to trigger a WAjaxControl implement the `AjaxControl` interface so the best reference for determining those controls is the Javadoc for com.github.bordertech.wcomponents.AjaxTrigger.
+WComponents which are able to trigger a WAjaxControl implement the [`AjaxTrigger`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html) interface so the best reference for determining those controls is the [Javadoc for com.github.bordertech.wcomponents.AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html).
 
-The following list is a pr&eacute;cis of that information primarily for the use of UI designers and cannot be guaranteed to be up to date; the action is triggered on change unless specified otherwise:
-
-* [[WButton]] action triggered on click;
-* [[WCheckBox]] action triggered on click as the change event is at a time which reduces usability;
-* [[WCheckBoxSelect]] action triggered on click as the change event is at a time which reduces usability;
-* [[WDateField]];
-* [[WDropdown]];
-* [[WEmailField]];
-* [[WMenuItem]] action triggered on click;
-* [[WMultiDropdown]] action triggered on change of selection of existing option(s), add new option and remove option(s);
-* [[WMultiFileWidget|WFileWidget]];
-* [[WMultiSelect|WSingleSelect]];
-* [[WMultiSelectPair]] action triggered on change of selected option(s);
-* [[WMultiTextField]] action triggered on change of value of an existing option; add new option and remove option(s);
-* [[WNumberField]];
-* [[WPartialDateField]];
-* [[WPasswordField]];
-* [[WPhoneNumberField]];
-* [[WRadioButton]] action triggered on click as the change event is at a time which reduces usability;
-* [[WRadioButtonSelect]];
-* [[WShuffler]] action triggered on change of order of options;
-* [[WSingleSelect]];
-* [[WTextArea]]; and
-* [[WTextField]].
-
-Note: it is expected that [[WTab]] and [[WSubMenu]] may become controllers for WAjaxControl in the near future
 
 ## Target components
 
-Any WComponent which implements the `AjaxTarget` interface may be a target component of a WAjaxControl. This is an extensive list which includes:
-* all input components;
-* [[WApplication]];
-* [[WAudio]];
-* [[WButton]];
-* [[WCollapsible]];
-* [[WCollapsibleToggle]];
-* [[WColumn]];
-* [[WDecoratedLabel]];
-* [[WDefinitionList]];
-* [[WDialog]];
-* [[WFigure]];
-* [[WList|WPanel ListLayout]];
-* [[WMenu]];
-* [[WMessageBox]];
-* [[WMessages]];
-* [[WRow]];
-* [[WSection]];
-* [[WSelectToggle]];
-* [[WTable]];
-* [[WTabSet]]; and
-* [[WVideo]].
+Any WComponent which implements the [`AjaxTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html) may be a target component of a WAjaxControl.
 
 ## Intrinsic Ajax controllers
+
 Some container WComponents are interactive containers or containers which have the ability to retrieve or update their content asynchronously without needing an explicit WAjaxControl. These components are described in [[Ajax modes]].
 
 ## Setting focus
+
 A response from an AJAX action may try to reset the focus point in the UI. This is done by calling `setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc) on the component to be focussed. This request for focus is **not** guaranteed to be honoured. Indeed, in most cases it will be ignored.
 
 Focus will **only** be set after an AJAX transaction if the user has lost focus so as to not interrupt the current work flow. Focus will be lost only if:
@@ -122,5 +77,7 @@ See [[WApplication]] for information regarding setting default focus on page loa
 
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
+* [JavaDoc AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html);
+* [JavaDoc AjaxTarget](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html)
 * [[Ajax modes]];
 * [[List of WComponents]].
