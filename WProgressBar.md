@@ -37,9 +37,21 @@ WProgressBar merely indicates progress but does not, in itself, indicate **what*
 
 The progress element, where supported, is allowed to be styled by the browser so as to maximise usability. It is considered that the user of a particular browser will have maximum familiarity with the controls of that browser.
 
-  - WProgressBar Safari (OS X). Other browsers on OS X are very similar.
+  - Safari (OS X) (other browsers on OS X are very similar):
 
   ![WProgressBar Safari OS X](img/WProgressBar-safari.png)
+
+  - Internet Explorer 11 / Windows 7:
+
+  ![WProgressBar Internet Explorer 11 / Windows 7](img/WProgressBar-ie11.png)
+
+  - Firefox / Windows 7:
+
+  ![WProgressBar Firefox / Windows 7](img/WProgressBar-ff-windows.png)
+
+  - Chrome / Windows 7:
+
+  ![WProgressBar Chrome / Windows 7](img/WProgressBar-chrome-windows.png)
 
 ## Creating WProgressBar
 
