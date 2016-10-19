@@ -6,12 +6,11 @@ WLink is a component for creating links to other resources. WInternalLink is a c
 
 - [Contents](#contents)
 - [WLink, WInternalLink and WContentLink](#wlink-winternallink-and-wcontentlink)
+- [Accessibility](#accessibility)
+	- [Access Keys](#access-keys)
 - [Usability](#usability)
 	- [IE on Windows Mobile 8](#ie-on-windows-mobile-8)
-- [Accessibility](#accessibility)
 - [Creating a link](#creating-a-link)
-	- [Examples using constructors](#examples-using-constructors)
-	- [Examples using Builder](#examples-using-builder)
 - [HTML output](#html-output)
 	- [Link styles](#link-styles)
 	- [Why use buttons](#why-use-buttons)
@@ -22,7 +21,6 @@ WLink is a component for creating links to other resources. WInternalLink is a c
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
 	- [The URL property](#the-url-property)
-- [Access Keys](#access-keys)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -31,16 +29,6 @@ WLink is a component for creating links to other resources. WInternalLink is a c
 ## WLink, WInternalLink and WContentLink
 
 This documentation specifies WLink but all of these same notes apply to WInternalLink and WContentLink which are convenience helpers in the Java API.
-
-## Usability
-
-WLink creates links and links **navigate** to other resources. If a link is followed then the content of the current page may be lost, this may result in a user losing work if they accidentally follow a poorly labelled link. If the WLink navigates to a reference internal to the current page then this issue does not arise, this is also the case for WInternalLink. WContentLink always opens the content in a new window/tab/application and therefore is not subject to this issue.
-
-To mitigate this issue the link can be forced to open in a new window or tab by using a [[WindowAttributes]] sub-component. Unfortunately this causes other usability and accessibility issues and so should be used with care. The minimum requirement for [[WindowAttributes]] is a title for the new window but the [[WindowAttributes]] component supports many properties for determining the browser chrome available in the pop-up window and you should refer to the [[its|WindowAttributes]] documentation.
-
-### IE on Windows Mobile 8
-
-No links will open in a new window/tab on Windows Mobile 8. If your application has an external audience or an audience which includes users of Windows Mobile 8 then it cannot use WLink to open a new tab: all links open in the current tab.
 
 ## Accessibility
 
@@ -60,12 +48,23 @@ When a Wlink has [[WindowAttributes]] with properties in addition to [[windowNam
 
 If a WLink contains an [image](#the-imageurl-property) and the [`imagePosition` property](#the-imageposition-property) is **not** set then the image **must** have adequate `alt` text. This is obtained from the WLink text description.
 
+### Access Keys
+
+A WLink may be given an [[access key|Using Access Keys]] to provide rapid keyboard access. When a user uses an access key to access a WLink the link or button will fire automatically.
+
+## Usability
+
+WLink creates links and links **navigate** to other resources. If a link is followed then the content of the current page may be lost, this may result in a user losing work if they accidentally follow a poorly labelled link. If the WLink navigates to a reference internal to the current page then this issue does not arise, this is also the case for WInternalLink. WContentLink always opens the content in a new window/tab/application and therefore is not subject to this issue.
+
+To mitigate this issue the link can be forced to open in a new window or tab by using a [[WindowAttributes]] sub-component. Unfortunately this causes other usability and accessibility issues and so should be used with care. The minimum requirement for [[WindowAttributes]] is a title for the new window but the [[WindowAttributes]] component supports many properties for determining the browser chrome available in the pop-up window and you should refer to the [[its|WindowAttributes]] documentation.
+
+### IE on Windows Mobile 8
+
+No links will open in a new window/tab on Windows Mobile 8. If your application has an external audience or an audience which includes users of Windows Mobile 8 then it cannot use WLink to open a new tab: all links open in the current tab.
 
 ## Creating a link
 
-WLink can be created using a constructor or a [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html).
-
-### Examples using constructors
+WLink can be created using a constructor or a [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html). WInternalLink and WContentLink do not have an equivalent `Builder`.
 
 ```java
 // a WLink which will have its URL and text set separately.
@@ -89,7 +88,13 @@ WInternalLink linkToSection = new InternalLink(
 
 WContentLink does not take a URL in any of its constructors. It must be associated with a piece of content using [`setContentAccess`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContentLink.html#setContentAccess-com.github.bordertech.wcomponents.ContentAccess-).
 
-### Examples using Builder
+``` java
+WContentLink openPdfLink = new WContentLink("Open PDF");
+// assume resource located at PATH_TO_PDF
+openPdfLink.setContentAccess(new InternalResource(PATH_TO_PDF));
+```
+
+Using `WLink.Builder` to create a WLink:
 
 ```java
 WLink buiderLink = new WLink.Builder("example dot com",
@@ -97,7 +102,7 @@ WLink buiderLink = new WLink.Builder("example dot com",
     .windowName("examplewindow").build();
 ```
 
-For more examples of using WLink.Builder see [[using WindowAttributes|WindowAttributes#using-windowattributes]].
+For more examples of using `WLink.Builder` see [[using WindowAttributes|WindowAttributes#using-windowattributes]].
 
 ## HTML output
 
@@ -181,7 +186,7 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 
 #### Disabled links
 
-HTML a elements do not support a disabled state. The WComponents framework does allow links to be disabled and uses the `aria-disabled` state. A WLink which outputs a button element and is in a disabled state is in a HTML disabled state whether is it styled as a link or as a button.
+HTML a elements do not support a disabled state. The WComponents framework does allow links to be disabled and uses the `aria-disabled` state. A WLink which outputs a [button element](#html-output) and is in a disabled state is in a HTML disabled state whether is it styled as a link or as a button.
 
   - disabled link:
 
@@ -199,9 +204,27 @@ A WLink may be hidden on page load. When hidden the WLink is not available to an
 
 This property is used to set the location of the WLink's target resource. It is a required property with no default and must be explicitly specified for each instance of a WLink in the application.
 
-## Access Keys
+For WLink the url may be specifed on a constructor or by the property accessor.
 
-A WLink may be given an [[access key|Using Access Keys]] to provide rapid keyboard access. When a user uses an access key to access a WLink the link or button will fire automatically.
+```java
+// given WLink link
+link.setUrl("http://www.example.com");
+```
+
+For WInternalLink the url is a reference to a target component.
+
+```java
+// given WInternalLink link and target WComponent component
+link.setReference(component);
+```
+
+For WContentLink the url is set by reference to an implementation of the [ContentAccess interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ContentAccess.html) (such as [[InternalResource]]).
+
+
+```java
+// given WContentLink link and InternalResource file
+link.setContentAccess(file);
+```
 
 ## Related components
 

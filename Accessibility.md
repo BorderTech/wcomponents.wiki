@@ -5,14 +5,18 @@ make each individual component as accessible as possible. This does not mean tha
 WComponents will be automatically WCAG 2.0 AA compliant. It is perfectly possible to create applications which do not
 meet even level A compliance, but it does mean Java developers start with a fighting chance.
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [What is accessibility?](#what-is-accessibility)
 - [What is WCAG?](#what-is-wcag)
 - [How does this effect you?](#how-does-this-effect-you)
 	- [Java application developers](#java-application-developers)
 	- [Front-end/theme developers](#front-endtheme-developers)
 - [Related concepts](#related-concepts)
+- [Further information](#further-information)
 
 <!-- /TOC -->
 
@@ -71,3 +75,9 @@ with the limitations explicit in the WCAG 2.0 guidelines.
   - [[Using Access Keys]]
   - [[Unlabelled Inputs]]
   - [[Ajax modes]]
+
+## Further information
+
+  - [WCAG 2.0](http://www.w3.org/TR/WCAG20/)
+  - [WAI-ARIA](https://www.w3.org/TR/wai-aria/)
+  - [Open Ajax Alliance discussion of accessibility](http://www.openajax.org/member/wiki/Accessibility)
