@@ -1,4 +1,4 @@
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [UI controls and features](#ui-controls-and-features)
 - [Non-UI components](#non-ui-components)
@@ -8,133 +8,138 @@
 	- [Generic properties](#generic-properties)
 
 <!-- /TOC -->
-The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is a work in progress. Please feel free to help!
 
-The pages which have been created may not contain all expected images and examples and mostly do not contain expected code samples - so if you want to help feel free!
+The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is a work in progress. Please feel free to help. The pages which have been created may not contain all expected images and examples and mostly do not contain code samples - so if you want to help feel free!
 
 ## UI controls and features
-* [[WAbbrText]];
-* [[WAjaxControl]];
-* [[WAjaxPollingRegion]];
-* [[WApplication]];
-* [[WAudio]];
-* [[WButton]];
-* [[WCardManager]];
-* [[WCheckBox]];
-* [[WCheckBoxSelect]];
-* [[WCollapsible]];
-* [[WCollapsibleToggle]];
-* [[WColumn]] (see also [[WRow]]);
-* [[WContainer]];
-* [[WContent]];
-* [[WContentLink|WLink]];
-* [[WDataRenderer]];
-* [[WDateField]];
-* [[WDecoratedLabel]];
-* [[WDefinitionList]];
-* [[WDialog]];
-* [[WDialogManager]];
-* [[WDropdown]];
-* [[WEmailField]];
-* [[WField]] (see also [[WFieldLayout]]);
-* [[WFieldLayout]];
-* [[WFieldSet]];
-* [[WFieldWarningIndicator]];
-* [[WFigure]];
-* [[WFileWidget]];
-* [[WHeading]];
-* [[WHiddenComment]];
-* [[WHorizontalRule]];
-* [[WImage]];
-* [[WInternalLink|Wlink]];
-* [[WLabel]];
-* [[WLink]];
-* [[WList|WPanel ListLayout]];
-* [[WMenu]];
-* [[WMenuItem]] (see also [[WMenu]]);
-* [[WMessageBox]];
-* [[WMessages]];
-* [[WMultiDropdown]];
-* [[WMultiFileWidget|WFileWidget]];
-* [[WMultiSelect|WSingleSelect]];
-* [[WMultiSelectPair]];
-* [[WMultiTextField]];
-* [[WNamingContext]];
-* [[WNumberField]];
-* [[WPasswordField]];
-* [[WPanel]];
-* [[WPartialDateField]];
-* [[WPhoneNumberField]];
-* [[WPopup]];
-* [[WPrintButton]];
-* [[WProgressBar]];
-* [[WRadioButton]];
-* [[WRadioButtonSelect]];
-* [[WRow]] (see also [[WColumn]]);
-* [[WSelectToggle]];
-* [[WSection]];
-* [[WSeparator]] (see also [[WMenu]] and [[WTabSet]]);
-* [[WShuffler]];
-* [[WSingleSelect]];
-* [[WSkipLinks]];
-* [[WStyledText]];
-* [[WSubMenu]] (see also [[WMenu]]);
-* [[WSubordinateControl]];
-* [[WSuggestions]];
-* [[WTab]] (see also [[WTabSet]]);
-* [[WTable]];
-* [[WTabSet]];
-* [[WTemplate]];
-* [[WText]];
-* [[WTextArea]];
-* [[WTextField]];
-* [[WTimeoutWarning]];
-* [[WToggleButton]];
-* [[WTree]];
-* [[WValidationErrors]];
-* [[WVideo]]; and
-* [[WWindow]].
+
+  - [[WAbbrText]];
+  - [[WAjaxControl]];
+  - [[WAjaxPollingRegion]];
+  - [[WApplication]];
+  - [[WAudio]];
+  - [[WButton]];
+  - [[WCardManager]];
+  - [[WCheckBox]];
+  - [[WCheckBoxSelect]];
+  - [[WCollapsible]];
+  - [[WCollapsibleToggle]];
+  - [[WColumn]] (see also [[WRow]]);
+  - [[WContainer]];
+  - [[WContent]];
+  - [[WContentLink|WLink]];
+  - [[WDataRenderer]];
+  - [[WDateField]];
+  - [[WDecoratedLabel]];
+  - [[WDefinitionList]];
+  - [[WDialog]];
+  - [[WDialogManager]];
+  - [[WDropdown]];
+  - [[WEmailField]];
+  - [[WField]] (see also [[WFieldLayout]]);
+  - [[WFieldLayout]];
+  - [[WFieldSet]];
+  - [[WFieldWarningIndicator]];
+  - [[WFigure]];
+  - [[WFileWidget]];
+  - [[WHeading]];
+  - [[WHiddenComment]];
+  - [[WHorizontalRule]];
+  - [[WImage]];
+  - [[WInternalLink|Wlink]];
+  - [[WLabel]];
+  - [[WLink]];
+  - [[WList|WPanel ListLayout]];
+  - [[WMenu]];
+  - [[WMenuItem]] (see also [[WMenu]]);
+  - [[WMessageBox]];
+  - [[WMessages]];
+  - [[WMultiDropdown]];
+  - [[WMultiFileWidget|WFileWidget]];
+  - [[WMultiSelect|WSingleSelect]];
+  - [[WMultiSelectPair]];
+  - [[WMultiTextField]];
+  - [[WNamingContext]];
+  - [[WNumberField]];
+  - [[WPasswordField]];
+  - [[WPanel]];
+  - [[WPartialDateField]];
+  - [[WPhoneNumberField]];
+  - [[WPopup]];
+  - [[WPrintButton]];
+  - [[WProgressBar]];
+  - [[WRadioButton]];
+  - [[WRadioButtonSelect]];
+  - [[WRow]] (see also [[WColumn]]);
+  - [[WSelectToggle]];
+  - [[WSection]];
+  - [[WSeparator]] (see also [[WMenu]] and [[WTabSet]]);
+  - [[WShuffler]];
+  - [[WSingleSelect]];
+  - [[WSkipLinks]];
+  - [[WStyledText]];
+  - [[WSubMenu]] (see also [[WMenu]]);
+  - [[WSubordinateControl]];
+  - [[WSuggestions]];
+  - [[WTab]] (see also [[WTabSet]]);
+  - [[WTable]];
+  - [[WTabSet]];
+  - [[WTemplate]];
+  - [[WText]];
+  - [[WTextArea]];
+  - [[WTextField]];
+  - [[WTimeoutWarning]];
+  - [[WToggleButton]];
+  - [[WTree]];
+  - [[WValidationErrors]];
+  - [[WVideo]]; and
+  - [[WWindow]].
 
 ## Non-UI components
+
 These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
 
-* [[FatalErrorPage]];
-* [[ProfileContainer]];
-* [[WBeanComponent]];
-* [[WComponent]];
-* [[WComponentGroup]];
-* [[WNamingContext]]; and
-* [[WRepeater]].
+  - [[FatalErrorPage]];
+  - [[ProfileContainer]];
+  - [[WBeanComponent]];
+  - [[WComponent]];
+  - [[WComponentGroup]];
+  - [[WNamingContext]]; and
+  - [[WRepeater]].
 
 ## Other UI constructs
+
 These UI constructs are entities which are parts of other WComponents.
 
-* [[HeadingLevel]];
-* [[Margin]];
-* [[Naming context|WNamingContext]];
-* [[HtmlClassProperties]];
-* [[HtmlIconUtil]].
+  - [[HeadingLevel]];
+  - [[Margin]];
+  - [[Naming context|WNamingContext]];
+  - [[HtmlClassProperties]];
+  - [[HtmlIconUtil]].
 
 ### WPanel layouts
+
 [[WPanel]] may contain a generic `Content` element or exactly one of the following:
 
-* [[BorderLayout|WPanel BorderLayout]];
-* [[ColumnLayout|WPanel ColumnLayout]] (see also [[WRow]] and [[WColumn]]);
-* [[FlowLayout|WPanel FlowLayout]];
-* [[GridLayout|WPanel GridLayout]]; and
-* [[ListLayout|WPanel ListLayout]].
+  - [[BorderLayout|WPanel BorderLayout]];
+  - [[ColumnLayout|WPanel ColumnLayout]] (see also [[WRow]] and [[WColumn]]);
+  - [[FlowLayout|WPanel FlowLayout]];
+  - [[GridLayout|WPanel GridLayout]]; and
+  - [[ListLayout|WPanel ListLayout]].
 
 ### HTML output categories
-* [[WComponent form controls]]
-* [[WComponent content models]]
-* [[WComponents which have no in-situ UI artefact|WComponents without UI artefacts]]
+
+  - [[WComponent form controls]]
+  - [[WComponent content models]]
+  - [[WComponents which have no in-situ UI artefact|WComponents without UI artefacts]]
 
 ### Generic properties
+
 These are properties that are common to many components.
 
-* [[ID and idName|WComponents ID property]];
-* [[HTML class|WComponents HTML class property]];
-* [[toolTip|WComponents toolTip property]];
-* [[accessibleText|WComponents accessibleText property]].
+  - [[ID and idName|WComponents ID property]];
+  - [[HTML class attribute values|WComponents HTML class property]];
+  - [[toolTip|WComponents toolTip property]];
+  - [[accessibleText|WComponents accessibleText property]].
 
 (**to be continued**)

@@ -84,13 +84,15 @@ The images in this document show how WDateField is rendered in Google Chrome on 
   ![Screen shot of open WDateField with no content](img/WDateField-open.png)
 
 ## HTML output
+
 If the user agent supports HTML inputs of type date then the native date control will be used but it will have a HTML span element wrapper.
 
-Otherwise a WDateField will output a HTML span element which includes a HTML input element in the text state and a button element. Under some use scenarios it may contain transient list artefact comprising a HTML `span` element with one or more child `span` elements.
+Otherwise a WDateField will output a HTML span element which includes a HTML `input` element in the text state and a `button` element. If the calendar based picker is opened it will also contain a HTML `div` element and several other form controls. Under some use scenarios it may contain transient list artefact comprising a HTML `span` element with one or more child `span` elements. If the UI may be used with browsers which do not support native date inputs then WDateField **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 If the `readOnly` property is set then the output will be a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) containing the text value of the component.
 
 ## Supported date formats
+
 If the user agent supports input elements in the date state then the date format is determined by the user agent and is normally locale aware.
 
 If the user agent does not support the date state then the formats for Date entry and display are dependent on the language being used and dates are displayed in the unambiguous format `dd MON yyyy`. In English entry formats for full dates are:
