@@ -2,19 +2,23 @@ WRadioButton is a component used to make a radio button form control. A radio bu
 
 A UI must **never** contain a single interactive, enabled, visible WRadioButton. A group of WRadioButtons must always contain exactly zero or at least two interactive, enabled, visible radio buttons.
 
+## Contents 
+
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Why use WRadioButton](#why-use-wradiobutton)
 	- [How many is small?](#how-many-is-small)
-- [Creating a WRadioButton](#creating-a-wradiobutton)
 - [Accessibility](#accessibility)
 	- [Grouping](#grouping)
 	- [Labeling a WRadioButton](#labeling-a-wradiobutton)
 	- [Required field markers](#required-field-markers)
 	- [Access Keys](#access-keys)
+- [Appearance](#appearance)
+- [Creating a WRadioButton](#creating-a-wradiobutton)
 - [Grouping WRadioButtons](#grouping-wradiobuttons)
+	- [Changing WRadioButtons in a group](#changing-wradiobuttons-in-a-group)
 - [Default selection](#default-selection)
-- [Specifying end conditions for actions which change the number or state of WRadioButtons in a group](#specifying-end-conditions-for-actions-which-change-the-number-or-state-of-wradiobuttons-in-a-group)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
 	- [The selected property](#the-selected-property)
@@ -31,12 +35,6 @@ A UI must **never** contain a single interactive, enabled, visible WRadioButton.
 
 <!-- /TOC -->
 
-## Sample appearance
-
-WRadioButton (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the radio state](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) . The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
-
-![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
-
 ## Why use WRadioButton
 
 WRadioButton provides one optional response to a single selection in which once any selection is made there is no option to make no selections. It provides an adequate selection mechanism when the number of options is small ([see below](#how-many-is-small)). For _many_ `1 of n` selections a [[WDropdown]] or [[WSingleSelect]] may be more appropriate than a group of WRadioButtons. The main exception to this is when the selectable options are presented in a row or column of a [[WTable]].
@@ -49,26 +47,6 @@ Most logical groups of [radio buttons](https://html.spec.whatwg.org/multipage/fo
 ### How many is small?
 
 As a rule of thumb a group of WRadioButtons should number less than about seven unless the WRadioButtons can be laid out in a set of [[rows|WRow]] and [[columns|WColumn]] or in a single row or column of a [[WTable]]. If the WRadioButtons are laid out in [[rows and columns|WPanel ColumnLayout]] then a rough maximum is around no more than three to five rows of no more than three to five columns and a total number of radio button/label pairs of no more than about 12-15.
-
-## Creating a WRadioButton
-
-Firstly there is **no such thing** as a single WRadioButton: see the [accessibility notes](#grouping) and the notes on [grouping WRadioButtons](#grouping-wradiobuttons).
-
-WRadioButton may only be created by being added to a RadioButtonGroup. The input component is the RadioButtonGroup; the individual WRadioButtons in the RadioButtonGroup are merely selectable options which form aspects of that input component.
-
-``` java
-RadioButtonGroup group = new RadioButtonGroup();
-WRadioButton rb1 = group.addRadioButton(VALUE_1);
-WRadioButton rb2 = group.addRadioButton(VALUE_2);
-```
-
-![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
-
-There is an alternate overload of `addRadioButton` which does implicit bean binding. See the [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/RadioButtonGroup.html#addRadioButton--) for more information.
-
-``` java
-WRadioButton rb3 = group.addRadioButton();
-```
 
 ## Accessibility
 
@@ -108,6 +86,32 @@ Since WRadioButton has accessible required properties intrinsic to the control i
 
 A [[WLabel]] for a WRadioButton may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
+## Appearance
+
+WRadioButton (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the radio state](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) . The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
+
+![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
+
+## Creating a WRadioButton
+
+Firstly there is **no such thing** as a single WRadioButton: see the [accessibility notes](#grouping) and the notes on [grouping WRadioButtons](#grouping-wradiobuttons).
+
+WRadioButton may only be created by being added to a RadioButtonGroup. The input component is the RadioButtonGroup; the individual WRadioButtons in the RadioButtonGroup are merely selectable options which form aspects of that input component.
+
+``` java
+RadioButtonGroup group = new RadioButtonGroup();
+WRadioButton rb1 = group.addRadioButton(VALUE_1);
+WRadioButton rb2 = group.addRadioButton(VALUE_2);
+```
+
+![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
+
+There is an alternate overload of `addRadioButton` which does implicit bean binding. See the [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/RadioButtonGroup.html#addRadioButton--) for more information.
+
+``` java
+WRadioButton rb3 = group.addRadioButton();
+```
+
 ## Grouping WRadioButtons
 
 A WRadioButton **must** be placed into a grouping component. In most cases a logical group of radio buttons is best implemented through [[WRadioButtonSelect]]. Aspects of groups of WRadioButton which have an accessibility aspect are discussed [above](#grouping)
@@ -142,11 +146,7 @@ layout.addField("To imbibe the whole ale", rb3);
 
 ![A group of WRadioButtons in a WFieldSet](img/WRadioButton-grouped.png)
 
-## Default selection
-
-The interaction model for a group of radio buttons makes it extremely problematic to specify a group of WRadioButtons with no WRadioButton selected by default. Please consult the documentation on [[implicit null selection|WComponents null selection]] for the conditions which a group of WRadioButtons must comply with before it may be specified to have no single WRadioButton selected by default.
-
-## Specifying end conditions for actions which change the number or state of WRadioButtons in a group
+### Changing WRadioButtons in a group
 
 A WRadioButton in a screen is deemed to be in an interactive state if and only if:
 
@@ -161,6 +161,10 @@ If an application includes any [[WSubordinateControl]] or [[WAjaxControl]] which
 1. a group of WRadioButtons must have exactly zero or at least two WRadioButtons which are in an interactive state;
 2. if an action disables, hides, makes read-only or removes a WRadioButton in a group then after that action has taken place there must be exactly zero or no fewer than two WRadioButtons in an interactive state still in the group in the current screen;
 3. if point number two cannot be complied with because the penultimate active WRadioButton in a group is being removed, hidden, disabled or made read only then either the action must not be made available or both remaining WRadioButtons in the group must undergo the same action resulting in exactly zero WRadioButtons in that group being in an interactive state.
+
+## Default selection
+
+The interaction model for a group of radio buttons makes it extremely problematic to specify a group of WRadioButtons with no WRadioButton selected by default. Please consult the documentation on [[implicit null selection|WComponents null selection]] for the conditions which a group of WRadioButtons must comply with before it may be specified to have no single WRadioButton selected by default.
 
 ## HTML output
 

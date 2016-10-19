@@ -1,15 +1,19 @@
 WRadioButtonSelect is a component for creating a set of related radio buttons based on a list of options. The radio buttons then form a single selection component. The individual radio buttons in the set are generated from options. WRadioButtonSelect does not allow for [[implicit null selection|WComponents null selection]].
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Creating a WRadioButtonSelect](#creating-a-wradiobuttonselect)
-- [Appearance](#appearance)
+- [Contents](#contents)
 - [Why use WRadioButtonSelect](#why-use-wradiobuttonselect)
-- [HTML output](#html-output)
-- [Default selection](#default-selection)
 - [Accessibility](#accessibility)
 	- [Labeling a WRadioButtonSelect](#labeling-a-wradiobuttonselect)
-- [Compared with a group of WRadioButton components](#compared-with-a-group-of-wradiobutton-components)
+	- [Access Keys](#access-keys)
+- [Appearance](#appearance)
+- [Creating a WRadioButtonSelect](#creating-a-wradiobuttonselect)
+- [HTML output](#html-output)
+- [Default selection](#default-selection)
+- [Compared with RadioButtonGroup](#compared-with-radiobuttongroup)
 - [UI Properties](#ui-properties)
 	- [The layout property](#the-layout-property)
 	- [The layoutColumnCount property](#the-layoutcolumncount-property)
@@ -26,53 +30,11 @@ WRadioButtonSelect is a component for creating a set of related radio buttons ba
 
 <!-- /TOC -->
 
-## Creating a WRadioButtonSelect
-
-WRadioButtonSelect may be instantiated using an Object Array, a table Object or a List. After instantiation the options may be added as a List or Object Array.
-
-``` java
-// a WRadioButtonSelect with no options
-WRadioButtonSelect rbSelect = new WRadioButtonSelect();
-
-// given a list<?> options
-rbSelect = new WRadioButtonSelect(options);
-
-// or given an Object[] optionArray
-rbSelect = new WRadioButtonSelect(optionArray);
-
-// or using a lookupTable table
-rbSelect = new WRadioButtonSelect(table);
-```
-
-The output of the WRadioButtonSelect limits each option to a simple String which is XML escaped. The options are used to report what values were selected by the user and to produce the label for each individual radio button. The options may not contain markup. If your UI has a requirement for labels which contain HTML markup (for example to add an image) then a group of [[WRadioButton]] components should be used wrapped in a [[WFieldSet]] (see [compared with a group of WRadioButton components](#compared-with-a-group-of-wradiobutton-components) below).
-
-## Appearance
-
-WRadioButtonSelect will render a group of radio buttons and their labels. The actual appearance of the radio buttons is platform and (to a less extent) browser dependent. The arrangement of radio buttons is determined by [the layout property](#the-layout-property). The group of radio buttons are wrapped in a fieldset element. The fieldset border can be turned on and off using [the frameless property](#the-frameless-property).
-
-The illustration below shows a typical output on OS X.
-
-![WRadioButtonSelect](img/WRadioButtonSelect.png)
-
-Other variations on the appearance are illustrated along with the UI property which changes the appearance.
-
 ## Why use WRadioButtonSelect
 
 WRadioButtonSelect is most useful for choosing `1` of `n` options where `n` is quite small (a rough rule of thumb would be below 10 but this may be increased if using a [columnar layout](#the-layout-property)).
 
 WRadioButtonSelect is not optimal for scenarios where the number of choices is large. In this case it may be better to use [[WSingleSelect]] or [[WDropdown]]. WRadioButtonSelect does not allow the options to be sub-divided into groups. If this is required then [[WSingleSelect]], [[WDropdown]] or [[WTree]] should be used.
-
-## HTML output
-
-WRadioButtonSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The arrangement of the radio buttons within the fieldset is determined by [the layout property](#the-layout-property) and (optionally) [the layoutColumnCount property](#the-layoutcolumncount-property).
-
-WRadioButtonSelect outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories.
-
-When in read-only mode the WRadioButtonSelect will output a HTML span element containing the selected option's label output. Unlike [[WRadioButton]] no graphic marker is used to indicate the selected state of read-only option. This is because only the selected option is output and the label for each radio button is inextricably linked with the radio button and cannot appear without its label string.
-
-## Default selection
-
-The interaction model for a set of radio buttons makes it extremely problematic to specify a WRadioButtonSelect with no default selection. Please consult the [[documentation on implicit null selection|WComponents null selection]] for the conditions which a WRadioButtonSelect must comply with before it may be specified to have no default selection.
 
 ## Accessibility
 
@@ -104,7 +66,53 @@ This arrangement allows the use of semantically correct and specification compli
 
 Where a WRadioButtonSelect has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and rendered out of viewport.
 
-## Compared with a group of WRadioButton components
+### Access Keys
+
+A [[WLabel]] for a WRadioButtonSelect may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+
+## Appearance
+
+WRadioButtonSelect will render a group of radio buttons and their labels. The actual appearance of the radio buttons is platform and (to a less extent) browser dependent. The arrangement of radio buttons is determined by [the layout property](#the-layout-property). The group of radio buttons are wrapped in a fieldset element. The fieldset border can be turned on and off using [the frameless property](#the-frameless-property).
+
+The illustration below shows a typical output on OS X.
+
+![WRadioButtonSelect](img/WRadioButtonSelect.png)
+
+Other variations on the appearance are illustrated along with the UI property which changes the appearance.
+
+## Creating a WRadioButtonSelect
+
+WRadioButtonSelect may be instantiated using an Object Array, a table Object or a List. After instantiation the options may be added as a List or Object Array.
+
+``` java
+// a WRadioButtonSelect with no options
+WRadioButtonSelect rbSelect = new WRadioButtonSelect();
+
+// given a list<?> options
+rbSelect = new WRadioButtonSelect(options);
+
+// or given an Object[] optionArray
+rbSelect = new WRadioButtonSelect(optionArray);
+
+// or using a lookupTable table
+rbSelect = new WRadioButtonSelect(table);
+```
+
+The output of the WRadioButtonSelect limits each option to a simple String which is XML escaped. The options are used to report what values were selected by the user and to produce the label for each individual radio button. The options may not contain markup. If your UI has a requirement for labels which contain HTML markup (for example to add an image) then a group of [[WRadioButton]] components should be used wrapped in a [[WFieldSet]] (see [compared with RadioButtonGroup](#compared-with-radiobuttongroup) below).
+
+## HTML output
+
+WRadioButtonSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The arrangement of the radio buttons within the fieldset is determined by [the layout property](#the-layout-property) and (optionally) [the layoutColumnCount property](#the-layoutcolumncount-property).
+
+WRadioButtonSelect outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories.
+
+When in read-only mode the WRadioButtonSelect will output a HTML span element containing the selected option's label output. Unlike [[WRadioButton]] no graphic marker is used to indicate the selected state of read-only option. This is because only the selected option is output and the label for each radio button is inextricably linked with the radio button and cannot appear without its label string.
+
+## Default selection
+
+The interaction model for a set of radio buttons makes it extremely problematic to specify a WRadioButtonSelect with no default selection. Please consult the [[documentation on implicit null selection|WComponents null selection]] for the conditions which a WRadioButtonSelect must comply with before it may be specified to have no default selection.
+
+## Compared with RadioButtonGroup
 
 WRadioButtonSelect is the preferred tool for creating a single coherent set of radio button controls. The output of a WRadioButtonSelect will always form a single block in the UI. In addition the options used to create the individual radio buttons and their labels are limited to string values.
 

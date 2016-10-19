@@ -1,7 +1,10 @@
 WSection is a component used to create discrete major sections in pages. These sections must have a meaningful heading.
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Appearance](#appearance)
 	- [Heading](#heading)
 - [HTML output](#html-output)
@@ -17,7 +20,7 @@ WSection is a component used to create discrete major sections in pages. These s
 - [HeadingLevels in content](#headinglevels-in-content)
 - [Theme developers notes](#theme-developers-notes)
 	- [Sass](#sass)
-		- [Header structure](#header-structure)
+	- [Header structure](#header-structure)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -116,11 +119,11 @@ WSection colours are only applied to the headers and also apply to [[WPanel]] [[
 |`$wc-ui-color-section-heading-fg`         |The foreground of the heading of a section.                                                            |
 |`$wc-ui-color-section-heading-fg-disabled`|The foreground colour of disabled links and link-like buttons in the section heading.                  |
 
-#### Header structure
+### Header structure
 
 The header of WSection uses a table layout to allow the [[WDecoratedLabel]]'s body segment to occupy as much space as possible. We think you should probably leave this alone for your own sanity. The decision to make the [[WDecoratedLabel]]'s head and tail segments not wrap was done to allow them to flex out (without using a flex layout) whilst still allowing the body to occupy most of the space.
 
-Why have this convoluted set up? Well a section element needs a heading and we decided to apply h1 to sections as it is allowed by the spec and WCAG and it makes it easier for developers to get the heading levels right. But h1 can only accept phrasing content so it prevents us from doing smart things like putting a menu into the header bar.
+Why have this convoluted set up? Well a section element needs a heading and we decided to apply `h1` to sections as it is allowed by the spec and WCAG 2.0 and it makes it easier for developers to get the heading levels right. But `h1` can only accept phrasing content so it prevents us from doing smart things like putting a menu into the header bar.
 
 Come up with a better solution and we will happily take it!
 
