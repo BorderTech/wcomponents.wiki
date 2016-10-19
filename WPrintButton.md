@@ -2,11 +2,9 @@ WPrintButton is a component for printing the current screen. It is a client-only
 
 ## HTML output
 
-WPrintButton will output a HTML button element. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category. The allowed content of WPrintButton is a String label and optional image.
+WPrintButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element). This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category. The allowed content of WPrintButton is a String label and optional image.
 
-## UI Properties
-
-The exposed properties of WPrintButton which have UI impact are the same as those of [[WButton]].
+Refer to the information on [[WButton]] for more details about creating and adding content to a WPrintButton and the UI properties available.
 
 ## Related components
 

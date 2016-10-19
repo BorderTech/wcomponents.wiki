@@ -18,7 +18,7 @@ WPhoneNumberField should be used whenever user input of a telephone number is re
 
 A WPhoneNumberField will output a HTML INPUT element in the telephone state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category. At the moment there is no client side checking or customization of input for WPhoneNumberField compared with [[WTextField]].
 
-If the `readOnly` property is set then the output will be a HTML `a` element containing the text value of the component as a `tel:` protocol link.
+If the `readOnly` property is set then the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) containing the text value of the component as a `tel:` protocol link (see [RFC3966](https://tools.ietf.org/html/rfc3966)).
 
 ## UI Properties
 
@@ -34,6 +34,8 @@ WPhoneNumberField supports setting a pattern for input. It is **strongly** recom
   - [[WComponent form controls]]
 
 ## Further information
+
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPhoneNumberField.html);
   - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+  - [RFC3966 tel URI](https://tools.ietf.org/html/rfc3966)
   - [[List of WComponents]].
