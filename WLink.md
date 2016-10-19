@@ -32,7 +32,7 @@ This documentation specifies WLink but all of these same notes apply to WInterna
 
 ## Accessibility
 
-Wlink will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final output because an [image](#the-imageurl-property) is displayed as the only content of the link.
+WLink will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final output because an [image](#the-imageurl-property) is displayed as the only content of the link.
 
 ``` java
 WLink link = new WLink("http://www.example.com", "Example.com");
