@@ -1,13 +1,54 @@
-WPasswordField is a component for creating a text input field with specific constraints for passwords. WPasswordField does not allow content to be sent from the server to the client.
+WPasswordField is a component for creating a text input field with specific constraints for passwords. WPasswordField does not allow content to be sent from the server to the client. For more information about the properties of WPasswordField see [[WTextField]].
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+## Contents
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
+- [Why use WPasswordField](#why-use-wpasswordfield)
+- [Sample appearance](#sample-appearance)
+- [Accessibility](#accessibility)
+	- [Labeling a WPasswordField](#labeling-a-wpasswordfield)
+	- [Access Keys](#access-keys)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
+## Why use WPasswordField
+
+WPasswordField should be used whenever an application requires a user to enter a password. An input element in a password state will generally obfuscate the content which, whilst not really providing any _real_ security, provides users with a _sense_ of security. Some of the usability problems inherent in obfuscated input are addressed in some modern browsers by providing a mechanism for a user to 'peek' at a password.
+
+## Sample appearance
+
+WPasswordField creates a simple text input control. When content is entered into the field it is _usually_ obfuscated.
+
+  - WPasswordField in an editable state
+
+    ![WPasswordField](img/WPasswordField.png)
+
+  - WPasswordField in an editable state with entered content
+
+    ![WPasswordField](img/WPasswordField-content.png)
+
+## Accessibility
+
+### Labeling a WPasswordField
+
+All WPasswordField in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
+
+  - [[WLabel]] or by using the WPasswordField in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
+  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+  - using the [[accessibleText|WComponents accessibleText property]] property.
+
+When designing a UI containing a WPasswordField and a visible label the [[WLabel]] **must** be placed immediately **before** the WPasswordField. This is done automatically by [[WFieldLayout]].
+
+A WPasswordField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+### Access Keys
+
+A [[WLabel]] for a WPasswordField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
 
 ## HTML output
 
@@ -17,7 +58,7 @@ If the readOnly property is set then the output will be a HTML span element plac
 
 ## UI Properties
 
-WPasswordField supports the same UI properties as [[WTextField]] with the same results and appearance.
+WPasswordField supports the same UI properties as [[WTextField]] with the same results and appearance except the readOnly property will result in an empty HTML artefact as the password is **never** echoed back to the user.
 
 ## Related components
 

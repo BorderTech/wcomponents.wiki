@@ -24,12 +24,6 @@ WTextField is a component for creating a text input field.
 
 <!-- /TOC -->
 
-## HTML output
-
-A WTextField will output a HTML input element in the text state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
-
-If the readOnly property is set then the output will be a HTML span element containing the text value of the component.
-
 ## Accessibility
 
 ### Labeling a WTextField
@@ -47,6 +41,12 @@ A WTextField which is _not_ appropriately labelled may display an [[unlabelled c
 ### Access Keys
 
 A [[WLabel]] for a WTextField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+
+## HTML output
+
+A WTextField will output a HTML input element in the text state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
+
+If the readOnly property is set then the output will be a HTML span element containing the text value of the component.
 
 ## UI Properties of WTextField
 
