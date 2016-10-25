@@ -92,7 +92,7 @@ WTextField wtf = new WTextField();
 
 ## HTML output
 
-A WTextField will output a [HTML input element in the text state](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)). This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category||WComponent content models##components-which-must-not-include-interactive-controls]].
+A WTextField will output a [HTML input element in the text state](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)). This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
 
 If the readOnly property is set then the output will be a HTML span element containing the text value of the component.
 
