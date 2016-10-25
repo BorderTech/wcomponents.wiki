@@ -1,16 +1,19 @@
 WTextArea is a component for creating a multi-line text input field. It has an option to use a rich-text (actually HTML) input which for convenience we will refer to as "rich-text mode".
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Using WTextArea](#using-wtextarea)
+- [Contents](#contents)
+- [Why use WTextArea](#why-use-wtextarea)
 	- [Creating a WTextArea](#creating-a-wtextarea)
 	- [Using Rich Text](#using-rich-text)
 - [Accessibility](#accessibility)
 	- [Labeling a WTextArea](#labeling-a-wtextarea)
-- [Access Keys](#access-keys)
+	- [Access Keys](#access-keys)
 - [HTML output](#html-output)
 	- [Text mode](#text-mode)
-	- [Rich Text mode](#rich-text-mode)
+	- [Rich text mode](#rich-text-mode)
 - [UI Properties](#ui-properties)
 	- [The maxLength property](#the-maxlength-property)
 	- [The minLength property](#the-minlength-property)
@@ -18,6 +21,7 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 	- [The cols property](#the-cols-property)
 	- [User override of rows and cols](#user-override-of-rows-and-cols)
 	- [The richText property](#the-richtext-property)
+	- [The readOnly property](#the-readonly-property)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
@@ -25,7 +29,7 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 
 <!-- /TOC -->
 
-## Using WTextArea
+##Why use WTextArea
 
 For most purposes WTextArea is a simple multi-line text input control. It has options to set upper and lower limits on the content entered into it along with default validation rules. The content entered in to WTextArea retains its white-space, unlike [[WTextField]] for example.
 
@@ -78,6 +82,7 @@ taRichText.setRichTextArea(true);
 // occurs if required.
 taRichText.setSanitizeOnOutput(true);
 ```
+
 ## Accessibility
 
 ### Labeling a WTextArea
@@ -104,11 +109,11 @@ When interactive but not in rich-text mode a WTextArea will output a [HTML texta
 
 ![example WTextArea](img/WTextArea.png)
 
-If the readOnly property is set then the output will be a HTML `pre` element containing the text value of the component. This element will attempt to maintain white space equivalence with the textarea.
+If the [[`readOnly` property|WTextField#the-readonly-property]] is set then the output depend on the setting of the richText property and is discussed [below](#the-readonly-property).
 
 ![example WTextArea in read-only mode](img/WTextArea-readonly.png)
 
-### Rich Text mode
+### Rich text mode
 
 If the WTextArea is in rich text mode it will output an application which includes non-phrasing content and form-bound content and therefore may not be used in any context where the content model forbids this content category. The Rich-text control is implemented using [tinyMCE](https://www.tinymce.com/).
 
@@ -119,21 +124,24 @@ When in read-only mode a rich-text WTextArea will output a div element and the H
 WTextArea supports the same properties as [[WTextField]] with the following variations:
 
   - the `maxLength` property is implemented differently ([see below](#the-maxlength-property));
-  - the `size` property is not supported;
+  - the `columns` property is not supported;
   - the `pattern` property is not supported;
+  - the output when in the `readOnly` state will depend on the `richText` property;
   - the `buttonId` has no impact as a textarea does not cause a form submission when the user presses the `ENTER` key.
+
+Changes and additional properties are noted below.
 
 ### The maxLength property
 
-The `maxLength` property indicates the maximum number of characters which are acceptable in the WTextArea.
-
-A user may enter more than the `maxLength` number of characters. This is to allow users to enter or paste a large amount of text (possibly from an existing, external source) and then edit it down to fit.
+The `maxLength` property indicates the maximum number of characters which are acceptable in the WTextArea. A user may enter more than the `maxLength` number of characters. This is to allow users to enter or paste a large amount of text (possibly from an existing, external source) and then edit it down to fit.
 
 The characters remaining ticker will show the `maxLength` minus the currently entered characters but does not count multi-byte or multi-char characters as multiple characters. When the user has entered more than `maxLength` characters the counter will display a negative number and the WTextArea may be placed in an invalid state but the user will still be able to enter further text.
 
+This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property).
+
 #### The characters remaining ticker
 
-This is a usability enhancement for WTextArea with maxLength set. It provides the user with feedback of how many characters remain within the allowed [`maxLength`](#the-maxlength-property). This is a guide only as it reports keyboard characters and does not take into account any keyboard character in the content which may be HTML escaped (such as &lt; or &amp;). The characters remaining ticker is incompatible with [`richText`](#the-richtext-property).
+The characters remaining ticker is a usability enhancement for text-mode WTextArea with [`maxLength`](#the-maxlength-property) set. It provides the user with feedback of how many characters remain within the allowed [`maxLength`](#the-maxlength-property). This is a guide only as it reports keyboard characters and does not take into account any keyboard character in the content which may be HTML escaped (such as &lt; or &amp;). The characters remaining ticker is incompatible with [`richText`](#the-richtext-property).
 
 ![example WTextArea showing characters remaining](img/WTextArea-ticker.png)
 
@@ -141,15 +149,19 @@ This is a usability enhancement for WTextArea with maxLength set. It provides th
 
 This property is an Integer value which indicates the minimum number of characters which should be entered into the WTextArea if any input is added at all. This is based on characters, not on bytes, and is character set dependent.
 
+This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property).
+
 #### minLength does not imply mandatory
 
 Setting a `minLength` will not automatically make the WTextArea mandatory. The `minLength` is validated only if the WTextArea has user input. To make a WTextArea mandatory use the `required` property. These properties may be used in conjunction to enforce a required minimum content input by the user.
 
 ### The rows property
 
-This is used to set the vertical size of the HTML textarea to this number of visible rows. If this property is not specified the height of the textarea will be determined by the user agent. This is not implemented in [rich-text mode](#the-richtext-property).
+This is used to set the vertical size of the HTML textarea to this number of visible rows. If this property is not specified the height of the textarea will be determined by the user agent.
 
 ![example WTextArea with rows set](img/WTextArea-rows.png)
+
+This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property) or in [rich-text mode](#the-richtext-property).
 
 ### The cols property
 
@@ -157,31 +169,47 @@ This is used to set the vertical size of the HTML textarea to this number of vis
 
 Whilst seemingly analogous to the [[WTextField]] size property user-agents use fundamentally different techniques to calculate the size of the replaced UI widget for both of these element types and they are not the same. A [[WTextField]] with a `size` of 30, for example, will not necessarily be the same width as a WTextArea with a `cols` of 30.
 
-If this property is not specified the height of the textarea will be determined by the user agent. This property may be over-ridden if the WTextArea is added to a [[WFieldLayout]] by setting the [[WField]]'s inputWidth property. The maximum width of a WTextArea is determined by its containing element but may be overridden by the cols property if the containing element has automatic width (such as a cell in a horizontal [[FlowLayout|WPanel FlowLayout]]).
+If this property is not specified the height of the textarea will be determined by the user agent. This property may be over-ridden if the WTextArea is added to a [[WFieldLayout]] by setting the [[WField's `inputWidth` property|WField#the-inputwidth-property]]. The maximum width of a WTextArea is determined by its containing element but may be overridden by the `cols` property if the containing element has automatic width (such as a cell in a horizontal [[FlowLayout|WPanel FlowLayout]]).
 
-Setting cols _may_ result in the textarea not being able to be resized to fit its container on small viewports. In may cases it _may_ be more appropriate to use [[WField]] `setInputWidth(int)` to control the width of a WTextArea.
+Setting `cols` _may_ result in the textarea not being able to be resized to fit its container on small viewports. In may cases it _may_ be more appropriate to use [[WField]] `setInputWidth(int)` to control the width of a WTextArea.
 
 ![example WTextArea with cols set](img/WTextArea-cols.png)
 
-When in read-only mode the WTextArea will attempt to retain the rows and columns set and any white space entered as part of the user entry.
-
-![example WTextArea in read-ony mode with rows and cols set](img/WTextArea-readonly-rowscols.png)
+This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property) or in [rich-text mode](#the-richtext-property).
 
 ### User override of rows and cols
 
-Most modern browsers allow the user to resize textareas.
+Most modern browsers allow the user to resize textareas. This size is not retained between page loads and is a convenience for users. It is **not** able to be disabled in WTextArea as it is considered an accessibillity feature of textarea.
 
 ### The richText property
 
 This is used to indicate that the WTextArea should provide a means for the user to input HTML content. The default implementation uses [tinyMCE](https://www.tinymce.com). The global [tinyMCE](https://www.tinymce.com) configuration is set in XSLT in the template found in `wc.ui.root.n.tinyMCEConfig.xsl` (which may be overridden per theme) but individual instances of WTextArea may have their own configuration.
 
+![example rich-text mode WTextArea](img/WTextArea-richtext.png)
+
+### The readOnly property
+
+The `readOnly` property changes the output rendering of the WTextArea but this output is also altered by the `richText` property:
+
+  - when in text mode the output is a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) which holds simple text and _may_ retain white-space in the content;
+
+  ![example text mode WTextArea in read-only mode](img/WTextArea-readonly.png)
+
+  - when in rich text mode the output is a HTML div element which holds the HTML equivalent (possibly sanitized) of the WTextArea content.
+
+  ![example rich-text mode WTextArea in read-only mode](img/WTextArea-richtext-ro.png)
+
+A WTextField in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
+
 ### Default focus
 
-A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. This property will probably be ignored if the WTextArea is in [rich-text mode](#the-richtext-property).
 
 ### The htmlClass property
 
 This property allows one or more values to be added to the component's textarea element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
+The values added using this property will **probably** be ignored if the WTextArea is in [rich-text mode](#the-richtext-property).
 
 ## Related components
 

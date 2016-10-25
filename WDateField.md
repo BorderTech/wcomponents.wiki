@@ -1,7 +1,10 @@
 WDateField is a component for creating a date input field or reporting a date.
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Accessibility](#accessibility)
 	- [Custom control](#custom-control)
 	- [Read-only](#read-only)
