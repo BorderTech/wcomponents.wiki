@@ -33,7 +33,11 @@ WMultiTextField looks like a normal text input element followed by a button to a
 
 ## Why use WMultiTextField
 
-WMultiTextField allows the collection of a list of user-entered free-text values. This differs from a multi-line text input (such as [[WTextArea]]) in that the values are discrete and do not rely on any attempt to parse a block of text into discrete values. The user interactions of WMultiTextField do not conform with any common paradigm, however. It may, for some simple use-cases, therefore be better to use a group of individual [[WTextField]] components than a single WMultiTextField.
+WMultiTextField allows the collection of a list of user-entered free-text values. This differs from a multi-line text input (such as [[WTextArea]]) in that the values are discrete and do not rely on any attempt to parse a block of text into discrete values.
+
+### When not to use
+
+The value(s) added to a WMultiTextField are not guaranteed to retain their order therefore WMultiTextField should not be used if the order of the values added is important. The user interactions of WMultiTextField do not conform with any common paradigm therefore it may be better to use a group of individual [[WTextField]] components than a single WMultiTextField for some simple use-cases.
 
 ## Accessibility
 
@@ -58,7 +62,6 @@ A WMultiTextField which is _not_ appropriately labelled may display an [[unlabel
 ## HTML output
 
 WMultiTextField outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The <a href="https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)">text input elements</a> are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [`toolTip` property](#the-tooltip-property)) for a WMultiTextField is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
-
 
 ## UI Properties
 

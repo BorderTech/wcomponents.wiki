@@ -7,9 +7,10 @@ For further information see [[WTextField]]; the remainder of this document is co
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Contents](#contents)
+- [Sample appearance](#sample-appearance)
 - [Why use WEmailField](#why-use-wemailfield)
 - [Accessibility](#accessibility)
-	- [Labeling a WPasswordField](#labeling-a-wpasswordfield)
+	- [Labeling a WEmailField](#labeling-a-wemailfield)
 	- [Access Keys](#access-keys)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
@@ -42,7 +43,7 @@ When in a [readOnly state](#the-readonly-property) WEmailField provides an email
 
 WEmailField enhances accessibility by providing email enhanced input where possible.
 
-### Labeling a WPasswordField
+### Labeling a WEmailField
 
 All WEmailFields in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
