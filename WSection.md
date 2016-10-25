@@ -34,7 +34,7 @@ WSection is a major content container with a title. Its appearance is entirely d
 
 ### Heading
 
-The default arrangement of the [[WDecoratedLabel]] is that the body segment is expected to contain text and will occupy most of the width of the WSection. The head and tail segments, if they are present, will occupy as little space as possible but will not allow their content to wrap. It is expected that each segment will contain a single [[image|WImage]], icon, [[button|WButton]] or [[flyout menu|WMenu]], though this is not, of course, able to be enforced.
+The default arrangement of the [[WDecoratedLabel]] is that the body segment is expected to contain text and will occupy most of the width of the WSection. The head and tail segments, if they are present, will occupy as little space as possible but will not allow their content to wrap. It is expected that each segment will contain a **single** [[image|WImage]], [[icon|HtmlIconUtil]], [[button|WButton]] or [[flyout menu|WMenu]], though this is not, of course, able to be enforced.
 
 ## HTML output
 

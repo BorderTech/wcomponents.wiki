@@ -15,6 +15,7 @@ The list of WComponents below: don't add them by themselves or stuff could look 
 	- [Avoiding empty repeated controls](#avoiding-empty-repeated-controls)
 - [Hint: use WContainer](#hint-use-wcontainer)
 - [Special conditions for WLabel](#special-conditions-for-wlabel)
+	- [WRadioButton, WCheckBox and WSelectToggle](#wradiobutton-wcheckbox-and-wselecttoggle)
 - [Hidden components](#hidden-components)
 - [Difference between imperceptible and no in-situ artefact](#difference-between-imperceptible-and-no-in-situ-artefact)
 - [Further information](#further-information)
@@ -33,6 +34,7 @@ These components do not have any in-situ UI artefacts:
   - [[WMessages]] when no messages are available for display;
   - [[WPopup]];
   - [[WSubordinateControl]];
+  - a [[WLabel]] `for` a [[WSelectToggle]], [[WCheckBox]] or [[WRadioButton]] under certain (common) conditions;
   - any WComponent in a hidden state (though <a href="#user-content-hidden-components">see below</a>); and
   - [[WContainer]] containing any combination of one or more of these components without containing any other UI component which is _not_ in this list.
 
@@ -112,6 +114,14 @@ When a [[WLabel]] is in a `hidden` state its UI artefact is taken out of flow an
 In the case of the label segment of [[WField]] this is all taken care of by the theme. If a [[WLabel]] in a hidden state is added anywhere else it will have the same effect as if it did not generate a UI artefact. This includes generating what _appear_ to be empty wrappers as in the cases described above.
 
 When a [[WLabel]] is `for` a [[labellable component|WComponent form controls]] and that [[labellable component|WComponent form controls]] is in a hidden state then the [[Wlabel]] will also be in a hidden state. Note that if the [[labellable component|WComponent form controls]] is shown (using a [[WSubordinateControl]] action) then the [[WLabel]] will also be shown. If the [[WLabel]] is independently in a hidden state (using `WLabel.setHidden(true)`) then even when it is made palpable as the [[labellable component|WComponent form controls]] is shown it will be out of viewport and may still result in the sort of rendering issues discussed on this page.
+
+### WRadioButton, WCheckBox and WSelectToggle
+
+There are conditions under which [[WLabel]] may leave an empty Layout cell. None of the following applies if the [[WLabel]] is the label child of a [[WField]].
+
+  - If the WLabel is `for` a [[WCheckBox]], [[WRadioButton]] or [[WSelectToggle]] in the [[`CONTROL` state|WSelectToggle#the-renderas-property]] then the [[WLabel]] will be output immediately following the labelled WComponent. If the WLabel was placed anywhere else in the UI then there may be an [empty container](#empty-sub-component-containers) left where the [[WLabel]] was originally added to the WComponent tree.
+
+  - If the WLabel is `for` a [[WSelectToggle]] in the [[`TEXT` state|WSelectToggle#the-renderas-property]] then it will be output as part of the WSelectToggle and, if it was part of a WPanel Layout, will **always** leave an [empty container](#empty-sub-component-containers) where the [[WLabel]] was originally added to the WComponent tree if it was placed in any such container.
 
 ## Hidden components
 
