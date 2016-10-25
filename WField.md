@@ -10,15 +10,15 @@ WField is the container for each individual label:control pair in a [[WFieldLayo
 - [Creating a WField](#creating-a-wfield)
 	- [Fields without labels](#fields-without-labels)
 	- [Fields with non-Input components](#fields-with-non-input-components)
-- [UI Properties](#ui-properties)
-	- [The inputWidth property](#the-inputwidth-property)
-	- [The hidden property](#the-hidden-property)
 - [Accessing the control and label](#accessing-the-control-and-label)
 	- [The control](#the-control)
 	- [The label](#the-label)
 	- [Label text](#label-text)
 - [Input validation](#input-validation)
 	- [Warning messages](#warning-messages)
+- [UI Properties](#ui-properties)
+	- [The inputWidth property](#the-inputwidth-property)
+	- [The hidden property](#the-hidden-property)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -32,7 +32,7 @@ WField is itself transparent and is used to arrange the labels and inputs in a c
 
 ## Why use WField
 
-WField is merely a part of [[WFieldLayout]]. [[WFieldLayout]] is the primary and recommended tool for adding label:control pairs to a WComponents [[application|WApplication]].
+WField is merely a part of [[WFieldLayout]]. [[WFieldLayout]] is the primary and recommended tool for adding label:control pairs to a WComponents [[application|WApplication]]. See [[Why use WFieldLayout|WFieldLayout#why-use-wfieldlayout]] for more information.
 
 ## Creating a WField
 
@@ -97,37 +97,6 @@ If a WField should contain an unlabelled component which is not a WComponent for
 // and WFieldSet fieldset
 layout.addField((WLabel) null, fieldset);
 ```
-
-## UI Properties
-
-The following are the properties of WField which are available for manipulation within an application and which have a UI consequence.
-
-### The inputWidth property
-
-This property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#the-labelwidth-property]].
-
-If this property is used at all then it is almost always set to 100 to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` 100 and neither [[WTextField]] has a predetermined size.
-
-![Screenshot showing two WTextFields the first is in a WField with inputWidth 100](img/WField-inputWidth.png)
-
-In most cases setting an `inputWidth` will make the control in the WField occupy the requested space. The following are exceptions:
-
-* radio buttons and check boxes are unaffected by this setting;
-* file upload fields are unaffected by these fields in all W3C standards compliant user agents;
-* [[dropdown lists|WDropdown]] (including [[multi-dropdown|WMultiDropdown]]) and [[list boxes|WSingleSelect]] may be rendered unusable or inaccessible if they are placed in a WField with this property set if the requested width is less than the native width of the element if the browser is Internet Explorer before version 9.
-
-``` java
-// given WField field
-field.setInputWidth(100);
-
-// ... OR (more compact given most uses of WFieldLayout):
-// Set inputWidth on a WField in WFieldLayout `layout`
-layout.addField(someLabel, someInput).setInputWidth(100);
-```
-
-### The hidden property
-
-A WField may be hidden on page load. This property is determined by a [[WSubordinateControl]]. When hidden the WField is not available to any compliant user agent. It is present in the source and is not obscured in any way.
 
 ## Accessing the control and label
 
@@ -261,6 +230,38 @@ A warning level message agains a WField or its component (such as created by a F
 // Given WField field
 WFieldWarningIndicator = field.getWarningIndicator();
 ```
+
+
+## UI Properties
+
+The following are the properties of WField which are available for manipulation within an application and which have a UI consequence.
+
+### The inputWidth property
+
+This property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#the-labelwidth-property]].
+
+If this property is used at all then it is almost always set to 100 to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` 100 and neither [[WTextField]] has a predetermined size.
+
+![Screenshot showing two WTextFields the first is in a WField with inputWidth 100](img/WField-inputWidth.png)
+
+In most cases setting an `inputWidth` will make the control in the WField occupy the requested space. The following are exceptions:
+
+* radio buttons and check boxes are unaffected by this setting;
+* file upload fields are unaffected by these fields in all W3C standards compliant user agents;
+* [[dropdown lists|WDropdown]] (including [[multi-dropdown|WMultiDropdown]]) and [[list boxes|WSingleSelect]] may be rendered unusable or inaccessible if they are placed in a WField with this property set if the requested width is less than the native width of the element if the browser is Internet Explorer before version 9.
+
+``` java
+// given WField field
+field.setInputWidth(100);
+
+// ... OR (more compact given most uses of WFieldLayout):
+// Set inputWidth on a WField in WFieldLayout `layout`
+layout.addField(someLabel, someInput).setInputWidth(100);
+```
+
+### The hidden property
+
+A WField may be hidden on page load. This property is determined by a [[WSubordinateControl]]. When hidden the WField is not available to any compliant user agent. It is present in the source and is not obscured in any way.
 
 ## Related components
 

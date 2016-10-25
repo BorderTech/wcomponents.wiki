@@ -1,13 +1,19 @@
-WTextField is a component for creating a text input field.
+WTextField is a component for creating a text input control.
+
+## Contents
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [HTML output](#html-output)
+- [Contents](#contents)
+- [Sample appearance](#sample-appearance)
+- [Why use WTextField](#why-use-wtextfield)
+	- [When not to use](#when-not-to-use)
 - [Accessibility](#accessibility)
 	- [Labeling a WTextField](#labeling-a-wtextfield)
 	- [Access Keys](#access-keys)
+- [HTML output](#html-output)
 - [UI Properties of WTextField](#ui-properties-of-wtextfield)
-	- [The size property](#the-size-property)
+	- [The columns property](#the-columns-property)
 	- [The maxLength property](#the-maxlength-property)
 	- [The minLength property](#the-minlength-property)
 	- [The disabled property](#the-disabled-property)
@@ -16,6 +22,7 @@ WTextField is a component for creating a text input field.
 	- [The required property](#the-required-property)
 	- [The toolTip property](#the-tooltip-property)
 	- [The pattern property](#the-pattern-property)
+	- [The placeholder property](#the-placeholder-property)
 	- [The buttonId property](#the-buttonid-property)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
@@ -23,6 +30,37 @@ WTextField is a component for creating a text input field.
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
+## Sample appearance
+
+WTextField (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the text state](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
+
+  - a WTextField with no input
+
+  ![A typical WTextField with no input](img/WTextField.png)
+
+  - a WTextField with user input
+
+  ![A typical WTextField with user input](img/WTextField-content.png)
+
+Illustrations showing other states and properties are included in the description of the particular property.
+
+## Why use WTextField
+
+WTextField is intended to acquire user input of a single line of text. It is possibly the most common input control used in web applications. WTextField can be used to acquire constrained input such as numbers or email addresses but the special use input controls, such as [[WNumberField]] or [[WEmailField]] are _usually_ a better tool for these purposes.
+
+WTextField should be used for number-like input which is not [[appropriate for a WNumberField|WNumberField#when-not-to-use]].
+
+### When not to use
+
+It _may_ be more appropriate to use an alternate input tool under the following circumstances:
+
+  - if the input is a date use [[WDateField]];
+  - if the input is an email address use [[WEmailField]]
+  - if the input is numeric it _may_ be better to use [[WNumberField]];
+  - if the input is a telephone number use [[WPhoneNumberField]];
+  - if the input may contain multiple lines or rich text use [[WTextArea]];
+  - if the input is to be constrained to a set of known values then use a [[selection component|WComponent form controls#selection-components]]
 
 ## Accessibility
 
@@ -36,7 +74,7 @@ All WTextField in a UI must be associated with a label or otherwise have their u
 
 When designing a UI containing a WTextField and a visible label the [[WLabel]] **must** be placed immediately **before** the WTextField. This is done automatically by [[WFieldLayout]].
 
-A WTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+A WTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]]. A [placeholder](#the-placeholder-property) **is not** an appropriate replacement or stand-in for a [[label|WLabel]].
 
 ### Access Keys
 
@@ -44,19 +82,29 @@ A [[WLabel]] for a WTextField may be given an [[access key|Using Access Keys]] t
 
 ## HTML output
 
-A WTextField will output a HTML input element in the text state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
+A WTextField will output a [HTML input element in the text state](https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)). This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category||WComponent content models##components-which-must-not-include-interactive-controls]].
 
 If the readOnly property is set then the output will be a HTML span element containing the text value of the component.
 
 ## UI Properties of WTextField
 
-The following are the properties of WTextField which are available for manipulation within an application and which have a UI or user input consequence.
+The following are the properties of WTextField which are available for manipulation within an application and which have a UI or user input consequence. Many of these properties are also implemented by [[WEmailField]], [[WPasswordField]] and [[WPhoneNumberField]]. The documentation for those components will indicate which (if any) are not applied or differ from the information below. For this section only all references to WTextField may apply to each of those other WComponents.
 
-### The size property
+### The columns property
 
-This property is used to set the size of the displayed text input. The size of a text input is this number in `rems` in the default fixed-width font of the user agent. This property has no default and if not specified the user agent will determine the width of the text field. In addition, this property is not enforced in read-only mode.
+This property is used to set a suggestion for the width of the displayed text input. The size of a text input is this number in `rems` in the default fixed-width font of the user agent. This property has no default and if not specified the user agent will determine the width of the text field. In addition, this property is not enforced in read-only mode.
 
-Setting `size` _may_ result in the input element not being able to be resized to fit its container on small viewports. In may cases it _may_ be more appropriate to use [[WField]] `setInputWidth(int)` to control the width of a WTextField.
+Setting `size` _may_ result in the input element not being able to be resized to fit its container on small viewports. In may cases it _may_ be more appropriate to use [[WField `setInputWidth(int)`|WField#the-inputwidth-property]] to control the width of a WTextField.
+
+``` java
+// given WTextField field
+// set the width of the field to 3
+field.setColumns(3);
+```
+
+  - A WTextField with columns set to 3
+
+  ![A WTextField with columns set to 3](img/WTextField-columns.png)
 
 ### The maxLength property
 
@@ -76,6 +124,14 @@ A WTextField may be disabled on page load. When disabled the WTextField will not
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
 
+  - a disabled WTextField with no input
+
+  ![A disabled WTextField with no input](img/WTextField-disabled.png)
+
+  - a disabled WTextField with content
+
+  ![A disabled WTextField with content](img/WTextField-disabled-content.png)
+
 ### The hidden property
 
 A WTextField may be hidden on page load. When hidden the WTextField is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WTextField is hidden a [[WLabel]] associated with it is also hidden.
@@ -86,19 +142,45 @@ The readOnly property changes the output rendering of the WTextField so that it 
 
 A WTextField in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
 
+  - a read-only WTextField with content
+
+  ![A read-only WTextField with content](img/WTextField-ro.png)
+
 ### The required property
 
 This property marks a WTextField as being a mandatory field in the UI using the required attribute. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory.
 
+  - a mandatory WTextField with no content
+
+  ![A mandatory WTextField with no content](img/WTextField-mandatory.png)
+
 ### The toolTip property
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+
+  - a WTextField with a toolTip
+
+  ![A WTextField with a toolTip](img/WTextField-tooltip.png)
 
 ### The pattern property
 
 The pattern property is used to indicate the format which the content of the field must meet. This is expressed as a JavaScript regular expression. If this property is set then there must be an indication what for required format is in a form which is available to and understandable by users; this indication may be included in the [[WLabel]] hint or the component's [[toolTip|WComponents toolTip property]]. Note that when [pattern](https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute) is set the [[title|WComponents toolTip property]] has special semantics and is the 'preferred' means for exposing the natural language equivalent of the [pattern](https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute):
 
 > When an input element has a pattern attribute specified, authors should include a title attribute to give a description of the pattern. User agents may use the contents of this attribute, if it is present, when informing the user that the pattern is not matched, or at any other suitable time, such as in a tooltip or read out by assistive technology when the control gains focus.
+
+### The placeholder property
+
+This property sets a "placeholder" in an empty instance of an editable WTextField.
+
+One should **note** theat the placeholder is
+
+  - not visible in all browsers;
+  - is not visible if the WTextField contains _any_ input; and
+  - **must not** be used as a replacement for a [label](#labeling-a-wtextfield).
+
+Illustrated below is a sample of a WTextField with placeholder and no content.
+
+![A WTextField with placeholder and no content](img/WTextField-placeholder.png)
 
 ### The buttonId property
 

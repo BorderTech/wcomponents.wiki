@@ -2,9 +2,11 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Creating a WFieldLayout](#creating-a-wfieldlayout)
+- [Sample appearance](#sample-appearance)
+- [Why use WFieldLayout](#why-use-wfieldlayout)
 - [Accessibility](#accessibility)
 	- [Choosing an appropriate layout](#choosing-an-appropriate-layout)
+- [Creating a WFieldLayout](#creating-a-wfieldlayout)
 - [Adding fields](#adding-fields)
 - [Properties of WFieldLayout](#properties-of-wfieldlayout)
 	- [The layout property](#the-layout-property)
@@ -19,17 +21,32 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
 
 <!-- /TOC -->
 
-## Creating a WFieldLayout
+## Sample appearance
 
-WFieldLayout has a simple constructor and a constructor which can accept a layout.
+WFieldLayout is itself transparent and is used to arrange labels and input components in a consistent and accessible manner. The illustration shown a sample various WComponents added to a WFieldLayout using [[WField]].
 
-```java
+![Sample WFields in a WFieldLayout](img/WField.png)
+
+## Why use WFieldLayout
+
+WFieldLayout is the primary and recommended tool for adding label:control pairs to a WComponents [[application|WApplication]].
+
+The main advantage of WFieldLayout is that it is not necessary to:
+
+   - know the correct order of labels and inputs; or
+   - know what type of input control (a simple [[labelable input|WComponent form controls#wcomponents-which-output-labelable-elements]] or a [[complex form control|WComponent form controls#wcomponents-which-output-complex-form-controls]]); or
+   - know whether a WComponent is even a [[data input component|WComponent form controls]].
+
+As an example, to create the layout above using [[WFieldLayout]] and WField one _could_ use Java similar to the following:
+
+``` java
 WFieldLayout layout = new WFieldLayout();
-WFieldLayout flatLayout = new WFieldLayout(WFieldLayout.LAYOUT_FLAT);
-WFieldLayout stackedLayout = new WFieldLayout(WFieldLayout.LAYOUT_STACKED);
+layout.addField("WTextField 1", new WTextField());
+layout.addField("WTextField 2", new WTextField());
+layout.addField("WCheckBox", new WCheckBox());
 ```
 
-Each [[WField]] is added to the WFieldLayout using `addField`. See [[WField]] for more information.
+WFieldLayout is a potential target component for both [[WAjaxControl]] and [[WSubordinateControl]] and is also a [[Marginable|Margin]] component. Therefore it can almost always be used as a primary layout component without being wrapped in a [[WPanel]].
 
 ## Accessibility
 
@@ -38,6 +55,7 @@ WFieldLayout helps with maintaining accessible forms by ensuring an input contro
 In the illustration below three fields are added to the WFieldLayout. They are added all in the same way and WFieldLayout correctly positions the labels dependent on the labelled component. The required field markers are also positioned variously depending on the location of the "label".
 
 ![Example WFieldLayout showing different label positions](img/WFieldLayout.png)
+
 ``` java
 // Set up the form controls somewhere. We can assume they have each
 // been initialised and set up appropriately.
@@ -74,6 +92,17 @@ For simple forms with short labels and small controls then `FLAT` is commonly us
 
 ![Comparisons of layouts with a long label](img/WFieldLayout-longLabel.png)
 
+## Creating a WFieldLayout
+
+WFieldLayout has a simple constructor and a constructor which can accept a layout.
+
+```java
+WFieldLayout layout = new WFieldLayout();
+WFieldLayout flatLayout = new WFieldLayout(WFieldLayout.LAYOUT_FLAT);
+WFieldLayout stackedLayout = new WFieldLayout(WFieldLayout.LAYOUT_STACKED);
+```
+
+Each [[WField]] is added to the WFieldLayout using `addField`. See [[WField]] for more information.
 
 ## Adding fields
 

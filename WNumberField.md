@@ -1,7 +1,10 @@
 WNumberField is a component for creating a number input field. When accessed from a user agent and platform which supports alternate soft keyboards (such as modern tablets or smart phones) the user will be presented with a keyboard optimised for numeric input. WNumberField also provides keyboard drivability in line with modern HTML5 implementations of number fields.
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Sample appearance](#sample-appearance)
 - [Using WNumberField](#using-wnumberfield)
 	- [When not to use](#when-not-to-use)
@@ -31,7 +34,7 @@ WNumberField is a component for creating a number input field. When accessed fro
 
 ## Sample appearance
 
-WNumberField (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the number state](https://html.spec.whatwg.org/multipage/forms.html#number-state-(type=number). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
+WNumberField (when not in a [read only](#the-readonly-property) state) outputs a [HTML input element in the number state](https://html.spec.whatwg.org/multipage/forms.html#number-state-(type=number)). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
 
 ![A typical WNumberField](img/WNumberField.png)
 
@@ -101,7 +104,7 @@ A [[WLabel]] for a WNumberField may be given an [[access key|Using Access Keys]]
 
 ## HTML output
 
-A WNumberField will output a HTML input element in the number state. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category.
+A WNumberField will output a HTML input element in the number state. This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
 
 ![An editable WNumberField](img/WNumberField.png)
 
