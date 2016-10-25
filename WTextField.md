@@ -81,7 +81,7 @@ A WTextField which is _not_ appropriately labelled may display an [[unlabelled c
 
 ### Access Keys
 
-A [[WLabel]] for a WTextField may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+A [[WLabel]] for a WTextField may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## Creating a WTextField
 

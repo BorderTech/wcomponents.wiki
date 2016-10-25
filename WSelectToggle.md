@@ -37,7 +37,7 @@ When a WSelectToggle has its [`renderAs` property](#the-renderas-property) set t
 
 ### Access keys
 
-A [[WLabel]] `for` a WSelectToggle may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+A [[WLabel]] `for` a WSelectToggle may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## HTML output
 

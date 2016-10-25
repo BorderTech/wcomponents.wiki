@@ -60,7 +60,7 @@ For detailed information and methods to ensure your WButtons are always accessib
 
 ### Access Keys
 
-A WButton may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+A WButton may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## HTML output
 

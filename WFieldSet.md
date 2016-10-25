@@ -105,7 +105,7 @@ A fieldset is, nominally, a _set_ of fields. It is considered a poor practice to
 
 ### Access Keys
 
-A WFieldSet may be given an access key as a keyboard shortcut to its content. When used this access key will focus the first focusable element within the WFieldSet. See [[Using accesskey]] for more information.
+A WFieldSet may be given an access key as a keyboard shortcut to its content. When used this access key will focus the first focusable element within the WFieldSet. See [[Using access keys]] for more information.
 
 If that component is a radio button then the selected radio button (if any) will get focus. If there is no selected radio button then the first radio button in the group will be focused. If there are no focusable elements in the fieldset then the access key behaviour is undefined but a fieldset is used only to group form controls so if a design includes this condition then the design is **wrong**!
 

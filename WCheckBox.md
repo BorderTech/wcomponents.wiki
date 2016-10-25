@@ -74,7 +74,7 @@ A WCheckBox which is _not_ appropriately labelled may display an [[unlabelled co
 
 ### Access Keys
 
-A [[WLabel]] for a WCheckBox may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+A [[WLabel]] for a WCheckBox may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ### Grouping WCheckBoxes
 

@@ -89,7 +89,7 @@ See [[WButton `msg` property|WButton#the-msg-property]] for more information.
 
 ## Access Keys
 
-A WMenuItem may be given an [[access key|Using accesskey]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
+A WMenuItem may be given an [[access key|Using access keys]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
 
 ## Adding an icon to a WMenuItem
 

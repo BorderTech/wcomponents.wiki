@@ -100,7 +100,7 @@ A WNumberField which is _not_ appropriately labelled may display an [[unlabelled
 
 ### Access Keys
 
-A [[WLabel]] for a WNumberField may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+A [[WLabel]] for a WNumberField may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## HTML output
 

@@ -64,7 +64,7 @@ The performance of WSingleSelect or WMultiSelect which share a common list of se
 
 ## Access Keys
 
-The component may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+The component may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## Related components
 

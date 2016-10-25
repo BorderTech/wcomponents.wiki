@@ -88,7 +88,7 @@ The `accessKey` property is used to set an access key to the target component of
 - the target component is in a read-only state; or
 - the target component cannot have an access key applied to it.
 
-The use of access keys is controversial and may increase **and** decrease accessibility depending on how they are used. See [[Using accesskey]] for more information.
+The use of access keys is controversial and may increase **and** decrease accessibility depending on how they are used. See [[Using access keys]] for more information.
 
 ``` java
 // given WLabel label

@@ -136,7 +136,7 @@ These are properties that are common to many components.
   - [[toolTip|WComponents toolTip property]];
   - [[accessibleText|WComponents accessibleText property]];
   - [[the `defaultSubmitButton` property|Implicit form submission]];
-  - [[the `accessKey` property|Using accesskey]].
+  - [[the `accessKey` property|Using access keys]].
 
 ## Non-UI components
 
@@ -158,7 +158,7 @@ These pages discuss some aspects of WComponents' client side code which may be u
 
   - [[Accessibility]]
   - [[Unlabelled inputs]]
-  - [[Using accesskey]]
+  - [[Using access keys]]
 
 ### Styling and extending
 

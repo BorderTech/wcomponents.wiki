@@ -84,7 +84,7 @@ Since WRadioButton has accessible required properties intrinsic to the control i
 
 ### Access Keys
 
-A [[WLabel]] for a WRadioButton may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
+A [[WLabel]] for a WRadioButton may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## Appearance
 

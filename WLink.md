@@ -50,7 +50,7 @@ If a WLink contains an [image](#the-imageurl-property) and the [`imagePosition` 
 
 ### Access Keys
 
-A WLink may be given an [[access key|Using accesskey]] to provide rapid keyboard access. When a user uses an access key to access a WLink the link or button will fire automatically.
+A WLink may be given an [[access key|Using access keys]] to provide rapid keyboard access. When a user uses an access key to access a WLink the link or button will fire automatically.
 
 ## Usability
 
