@@ -5,6 +5,10 @@ WShuffler is a component designed to provide a mechanism for a user to set the o
 
 - [Contents](#contents)
 - [Sample appearance](#sample-appearance)
+- [Why use WShuffler](#why-use-wshuffler)
+- [Accessibility](#accessibility)
+	- [Labeling a WShuffler](#labeling-a-wshuffler)
+	- [Access Keys](#access-keys)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
 	- [The rows property](#the-rows-property)
@@ -28,6 +32,24 @@ WShuffler is a compound control consisting of a multi-selectable [HTML select el
 WShuffler should be used when a fixed set of options may have a user-determined order. This may be, for example, to set the order of appearance of columns in a [[WTable]].
 
 If the use case allows for the options to be deselected as well as re-ordered then [[WMultiSelectPair]] should be used with its [[`shuffle` property|WMultiSelectPair#the-shuffle-property]] set.
+
+## Accessibility
+
+### Labeling a WShuffler
+
+All WShufflers in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
+
+  - [[WLabel]] or by using the WShuffler in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
+  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+  - using the [[accessibleText|WComponents accessibleText property]] property.
+
+When designing a UI containing a WShuffler and a visible label the [[WLabel]] **must** be placed immediately **before** the WShuffler. This is done automatically by [[WField]].
+
+A WShuffler which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+### Access Keys
+
+A [[WLabel]] for a WShuffler may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## HTML output
 
