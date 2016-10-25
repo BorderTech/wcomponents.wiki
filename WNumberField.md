@@ -23,7 +23,7 @@ WNumberField is a component for creating a number input field. When accessed fro
 	- [The readOnly property](#the-readonly-property)
 	- [The required property](#the-required-property)
 	- [The toolTip property](#the-tooltip-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Non-numeric input](#non-numeric-input)
@@ -100,7 +100,7 @@ A WNumberField which is _not_ appropriately labelled may display an [[unlabelled
 
 ### Access Keys
 
-A [[WLabel]] for a WNumberField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WNumberField may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## HTML output
 
@@ -179,9 +179,11 @@ This property marks a WNumberField as being a mandatory field in the UI using th
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
-### The buttonId property
+### The defaultSubmitButton
 
-This property is used to create a relationship between the WNumberField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WNumberField is also an [[AJAX controller|WAjaxControl]].
+This property is used to create a relationship between the WNumberField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key.  This is discussed in more detail in [[Implicit form submission]].
+
+This setting is not used if the WNumberField is in a [`readOnly` state](#the-readonly-property) or is also an [[AJAX controller|WAjaxControl]].
 
 ### Default focus
 

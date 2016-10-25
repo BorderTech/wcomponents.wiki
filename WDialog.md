@@ -116,7 +116,7 @@ The dialog's content forms part of the underlying form. The dialog is merely a p
 
 ##### Default submit
 
-If a dialog has editable content then a [[WButton]] _should_ be included in the dialog content and the content wrapper should be a [[WPanel]]. This [[WButton]] should be specified as the [[default submit button for the dialog content|WPanel#the-buttonid-property]. In this way the `ENTER` key will activate this default [[WButton]] if the user is interacting with a form control which allows submit on `ENTER`.
+If a dialog has editable content then a [[WButton]] _should_ be included in the dialog content and the content wrapper should be a [[WPanel]]. This [[WButton]] should be specified as the [[default submit button for the dialog content|WPanel#the-defaultsubmitbutton]]. In this way the `ENTER` key will activate this default [[WButton]] if the user is interacting with a form control which allows submit on `ENTER`. This is discussed in more detail in [[Implicit form submission]].
 
 #### Dialog focus
 

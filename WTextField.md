@@ -24,10 +24,11 @@ WTextField is a component for creating a text input control.
 	- [The toolTip property](#the-tooltip-property)
 	- [The pattern property](#the-pattern-property)
 	- [The placeholder property](#the-placeholder-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Suggestions](#suggestions)
+- [Submit on enter](#submit-on-enter)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -80,7 +81,7 @@ A WTextField which is _not_ appropriately labelled may display an [[unlabelled c
 
 ### Access Keys
 
-A [[WLabel]] for a WTextField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WTextField may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## Creating a WTextField
 
@@ -107,9 +108,9 @@ This property is used to set a _suggestion_ for the width of the displayed text 
 Setting `size` _may_ result in the input element not being able to be resized to fit its container on small viewports. In may cases it _may_ be more appropriate to use [[WField `setInputWidth(int)`|WField#the-inputwidth-property]] to control the width of a WTextField.
 
 ``` java
-// given WTextField field
+// given WTextField wtf
 // set the width of the field to 3
-field.setColumns(3);
+wtf.setColumns(3);
 ```
 
   - A WTextField with columns set to 3
@@ -125,15 +126,35 @@ This property is an Integer value which indicates the maximum number of characte
 
 This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
 
+``` java
+// given WTextField wtf
+// set the maximum input length to 200 chars
+wtf.setMaxLength(200);
+```
+
 ### The minLength property
 
 This property is an Integer value which indicates the minimum number of characters which should be entered into the WTextField if any input is added at all. This is based on characters, not on bytes, and is character set dependent.
 
 This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
 
+``` java
+// given WTextField wtf
+// set the minimum input length to 10 chars
+wtf.setMinLength(10);
+```
+
 #### minLength does not imply mandatory
 
 Setting a minLength will not automatically make the WTextField mandatory. The minLength is validated only if the WTextField has user input. To make a WTextField mandatory use the required property. These properties may be used in conjunction to enforce a required minimum content input by the user.
+
+``` java
+// given WTextField wtf
+// set the minimum input length to 10 chars
+// and make the field mandatory
+wtf.setMinLength(10);
+wtf.setMandatory(true);
+```
 
 ### The disabled property
 
@@ -151,6 +172,12 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 
 This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
 
+``` java
+// given WTextField wtf
+// make it disabled
+wtf.setDisabled(true);
+```
+
 ### The hidden property
 
 A WTextField may be hidden on page load. When hidden the WTextField is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WTextField is hidden a [[WLabel]] associated with it is also hidden.
@@ -163,21 +190,29 @@ The readOnly property changes the output rendering of the WTextField so that it 
 
   ![A read-only WTextField with content](img/WTextField-ro.png)
 
-``` java
-// given WTextField wtf
-// to set the placeholder
-wtf.setSuggestions("type here");
-```
-
 **NOTE** that it is **not** necessary to set the placeholder of a [mandatory](#the-required-property) WTextField. If a placeholder is set on a [mandatory](#the-required-property) WTextField the specified placeholder will be used in preference to the default ("required") placeholder.
+
+``` java
+// Create WTextField wtf which is to be read-only
+// and have specified content as per illustration:
+WTextField wtf = new WTextField();
+wtf.setText("Initial value");
+wtf.setReadOnly(true);
+```
 
 ### The required property
 
-This property marks a WTextField as being a mandatory field in the UI using the required attribute. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. If the WTextField does not have a [placeholder](#the-placeholder-property) set then it will have a default placeholder (this defaults to the word "required").
+This property marks a WTextField as being a mandatory field in the UI using the required attribute. Its accessors are `setMandatory(boolean)` and `getMandatory()`. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. If the WTextField does not have a [placeholder](#the-placeholder-property) set then it will have a default placeholder (this defaults to the word "required").
 
   - a mandatory WTextField with no content
 
   ![A mandatory WTextField with no content](img/WTextField-mandatory.png)
+
+``` java
+// given WTextField wtf
+// make the field mandatory
+wtf.setMandatory(true);
+```
 
 ### The toolTip property
 
@@ -186,6 +221,12 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
   - a WTextField with a toolTip
 
   ![A WTextField with a toolTip](img/WTextField-tooltip.png)
+
+``` java
+// given WTextField wtf
+// to set the toolTip
+wtf.setPlaceholder("this is a toolTip");
+```
 
 This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
 
@@ -211,13 +252,24 @@ Illustrated below is a sample of a WTextField with placeholder and no content.
 
 ![A WTextField with placeholder and no content](img/WTextField-placeholder.png)
 
+``` java
+// given WTextField wtf
+// to set the placeholder
+wtf.setPlaceholder("type here");
+```
+
 This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
 
-### The buttonId property
+### The defaultSubmitButton
 
-This property is used to create a relationship between the WTextField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WTextField is also an [[AJAX controller|WAjaxControl]].
+This property is used to create a relationship between the WTextField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. The accessors for this property are `setDefaultSubmitButton(WButton)` and `getDefaultSubmitButton()`. This is discussed in more detail in [[Implicit form submission]].
 
-This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
+``` java
+// given WTextField wtf and WButton defaultSubmitButton
+wtf.setDefaultSubmitButton(defaultSubmitButton);
+```
+
+This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property) or is a trigger for a [[WAjaxControl]].
 
 ### Default focus
 
@@ -242,6 +294,10 @@ wtf.setSuggestions(sugg);
 // value is one of the suggestions
 WSuggestions sugg = wtf.getSuggestions();
 ```
+
+## Submit on enter
+
+Some WComponents
 
 ## Related components
 

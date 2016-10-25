@@ -1,15 +1,21 @@
+The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is a work in progress. Please feel free to help. The pages which have been created may not contain all expected images and examples and mostly do not contain code samples - so if you want to help feel free!
+
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [UI controls and features](#ui-controls-and-features)
-- [Non-UI components](#non-ui-components)
 - [Other UI constructs](#other-ui-constructs)
 	- [WPanel layouts](#wpanel-layouts)
 	- [HTML output categories](#html-output-categories)
-	- [Generic properties](#generic-properties)
+	- [Common properties](#common-properties)
+- [Non-UI components](#non-ui-components)
+- [Client constructs](#client-constructs)
+	- [Accessibility and usability](#accessibility-and-usability)
+	- [Styling and extending](#styling-and-extending)
 
 <!-- /TOC -->
-
-The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is a work in progress. Please feel free to help. The pages which have been created may not contain all expected images and examples and mostly do not contain code samples - so if you want to help feel free!
 
 ## UI controls and features
 
@@ -95,18 +101,6 @@ The following are the WComponents which output UI controls and features. Note: a
   - [[WVideo]]; and
   - [[WWindow]].
 
-## Non-UI components
-
-These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
-
-  - [[FatalErrorPage]];
-  - [[ProfileContainer]];
-  - [[WBeanComponent]];
-  - [[WComponent]];
-  - [[WComponentGroup]];
-  - [[WNamingContext]]; and
-  - [[WRepeater]].
-
 ## Other UI constructs
 
 These UI constructs are entities which are parts of other WComponents.
@@ -129,17 +123,50 @@ These UI constructs are entities which are parts of other WComponents.
 
 ### HTML output categories
 
-  - [[WComponent form controls]]
-  - [[WComponent content models]]
-  - [[WComponents which have no in-situ UI artefact|WComponents without UI artefacts]]
+  - [[WComponent form controls]];
+  - [[WComponent content models]] and categories;
+  - [[WComponents without UI|WComponents without UI artefacts]].
 
-### Generic properties
+### Common properties
 
 These are properties that are common to many components.
 
   - [[ID and idName|WComponents ID property]];
-  - [[HTML class attribute values|WComponents HTML class property]];
+  - [[HTML classes|WComponents HTML class property]];
   - [[toolTip|WComponents toolTip property]];
-  - [[accessibleText|WComponents accessibleText property]].
+  - [[accessibleText|WComponents accessibleText property]];
+  - [[the `defaultSubmitButton` property|Implicit form submission]];
+  - [[the `accessKey` property|Using accesskey]].
+
+## Non-UI components
+
+These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
+
+  - [[FatalErrorPage]];
+  - [[ProfileContainer]];
+  - [[WBeanComponent]];
+  - [[WComponent]];
+  - [[WComponentGroup]];
+  - [[WNamingContext]]; and
+  - [[WRepeater]].
+
+## Client constructs
+
+These pages discuss some aspects of WComponents' client side code which may be useful for UI specification or Java developers building applications using WComponents.
+
+### Accessibility and usability
+
+  - [[Accessibility]]
+  - [[Unlabelled inputs]]
+  - [[Using accesskey]]
+
+### Styling and extending
+
+  - [[Theme class name conventions]]
+  - [[Adding custom JavaScript]]
+  - [[Adding custom CSS]]
+  - [[Theme i18n]]
+  - [[Intra-component spacing and gaps|Theme intra-component spacing]]
+  - [[Responsive design]];
 
 (**to be continued**)

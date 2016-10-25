@@ -18,7 +18,7 @@ WPartialDateField is a component for creating an input which is able to accept t
 	- [The readOnly property](#the-readonly-property)
 	- [The required property](#the-required-property)
 	- [The toolTip property](#the-tooltip-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -125,9 +125,11 @@ This property marks a WPartialDateField as being a mandatory field in the UI. Th
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
-### The buttonId property
+### The defaultSubmitButton
 
-This property is used to create a relationship between the WPartialDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WPartialDateField is also a trigger for a [[WAjaxControl]].
+This property is used to create a relationship between the WPartialDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This is discussed in more detail in [[Implicit form submission]].
+
+This setting is not used if the WPartialDateField is in a [`readOnly` state](#the-readonly-property) or is also a trigger for a [[WAjaxControl]].
 
 ## Related components
 

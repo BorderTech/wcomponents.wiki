@@ -19,7 +19,7 @@ WPanel is a layout and container component. It has options which determine the H
 		- [Type.PLAIN](#typeplain)
 	- [The hidden property](#the-hidden-property)
 	- [The title property](#the-title-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [AccessKey property](#accesskey-property)
 	- [Mode property](#mode-property)
 - [Margins](#margins)
@@ -160,11 +160,11 @@ The title property serves two purposes:
 
 If the `WPanel.Type` is `CHROME` or `ACTION` and the WPanel does not have a title (or its title os set to an empty or whitespace-only string) then it will have a placeholder for the title. **You will not want this placeholder**. It is an accessibility failure to have a WPanel of `Type.CHROME` or `Type.ACTION` without a title.
 
-### The buttonId property
+### The defaultSubmitButton
 
-This property is used to set a default submit [[WButton]] for all text type inputs which are in the content of the panel. This default submit [[WButton]] can be overridden by a nested WPanel or by any individual WComponent which also has a `buttonId` property.
+This property is used to set a default submit [[WButton]] for all text type inputs which are in the content of the panel. This default submit [[WButton]] can be overridden by a nested WPanel or by any individual WComponent which also has a `defaultSubmitButton` set. This is discussed in more detail in [[Implicit form submission]].
 
-It is recommended that at the very least a `buttonId` be added to the outermost WPanel which contains all form control components in an application. If the application has no default submit [[WButton]] then the first [[WButton]] or submitting [[WMenuItem]] in source order will be triggered if the user presses the `enter` key in a text input field. This will rarely be the expected control.
+It is recommended that at the very least a `defaultSubmitButton` be added to the outermost WPanel which contains all form control components in an application. If the application has no default submit [[WButton]] then the first [[WButton]] or submitting [[WMenuItem]] in source order will be triggered if the user presses the `ENTER` key in a text input field. This will rarely be the expected control.
 
 ``` java
 // Given WPanel panel and WButton button

@@ -57,7 +57,7 @@ For keyboard users a WMenu provides a single focus point and focus within the me
 A simple one level bar menu could easily be a row of [[WButton]] components. Equally a column menu could be a [[list|WPanel-ListLayout]] of [[WButton]] components. Using a menu provides to following advantages:
 
   - menus have a single focus point which makes it quicker to by-pass when using a keyboard;
-  - when in a menu navigation can be by arrow keys or by pressing the first letter of an item's text label and does not rely on [[access key|Using Access Keys]];
+  - when in a menu navigation can be by arrow keys or by pressing the first letter of an item's text label and does not rely on [[access key|Using accesskey]];
   - [[WMenuItem]] allows selection which provides 'stickiness' so the state of a menu item can be remembered between page loads;
   - sets of similar functions may be placed into a [[WSubMenu]] reducing the visual clutter of a large set of buttons.
 

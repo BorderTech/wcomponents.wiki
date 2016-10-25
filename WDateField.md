@@ -22,7 +22,7 @@ WDateField is a component for creating a date input field or reporting a date.
 	- [The hidden property](#the-hidden-property)
 	- [The required property](#the-required-property)
 	- [The toolTip property](#the-tooltip-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
@@ -175,9 +175,11 @@ This property marks a WDateField as being a mandatory field in the UI. The [[WLa
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
 
-### The buttonId property
+### The defaultSubmitButton
 
-This property is used to create a relationship between the WDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WDateField is also a [[WAjaxControl]]. This property does not apply if the [`readOnly`](#the-readonly-property) property is `true`.
+This property is used to create a relationship between the WDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This setting is not used if the WDateField is also a [[WAjaxControl]].  This is discussed in more detail in [[Implicit form submission]].
+
+This property does not apply if the WDateField is in a [`readOnly` state](#the-readonly-property) or is also a trigger for a [[WAjaxControl]].
 
 ### Default focus
 

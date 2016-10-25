@@ -57,7 +57,7 @@ A WDropdown which is _not_ appropriately labelled may display an [[unlabelled co
 
 ### Access Keys
 
-A [[WLabel]] for a WDropdown may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WDropdown may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## Sample screen captures
 

@@ -55,7 +55,7 @@ If there are specific constraints on a password (for example a requirement for p
 
 ### Access Keys
 
-A [[WLabel]] for a WPasswordField may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WPasswordField may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## HTML output
 

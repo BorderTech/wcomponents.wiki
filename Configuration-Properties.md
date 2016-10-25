@@ -1,6 +1,28 @@
-# Configuring the WComponents library
-
 The WComponents library is configured using the Apache Configuration API. This allows developers to programmatically integrate the WComponents configuration with whatever mechanism is used to configure their applications.
+
+## Contents
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
+- [The default WComponents configuration](#the-default-wcomponents-configuration)
+- [Integrating WComponents configuration with your application's using the Config class](#integrating-wcomponents-configuration-with-your-applications-using-the-config-class)
+	- [Implement the interface used by the Service Loader:](#implement-the-interface-used-by-the-service-loader)
+	- [Creating the `META-INF/services` JAR content](#creating-the-meta-infservices-jar-content)
+		- [Maven](#maven)
+		- [Auto-service Annotation](#auto-service-annotation)
+- [Testing](#testing)
+- [Example properties file](#example-properties-file)
+- [Factory parameters](#factory-parameters)
+- [Complete list of configuration options](#complete-list-of-configuration-options)
+	- [Deployment configuration](#deployment-configuration)
+	- [Application behaviour](#application-behaviour)
+	- [Performance](#performance)
+	- [Developer / debugging](#developer-debugging)
+	- [LDE configuration](#lde-configuration)
+	- [Selenium configuration](#selenium-configuration)
+	- [Misc.](#misc)
+
+<!-- /TOC -->
 
 ## The default WComponents configuration
 
@@ -26,6 +48,7 @@ The internal configuration searches for property files in the working directory 
 
 The util.Config class uses the java ServiceLoader API to look for additional configuration on instantiation.
 In order to add your own custom configuration class to the WComponents Config, you will need to do the following:
+
 ### Implement the interface used by the Service Loader:
 
 ```java
@@ -40,19 +63,24 @@ public class MyConfigBridge implements ConfigurationLoader
     }
 }
 ```
+
 ### Creating the `META-INF/services` JAR content
+
 The JAR file must contain the file `META-INF/services/com.github.bordertech.wcomponents.util.ConfigurationLoader` with the following content:
 ```
 com.mypackage.MyConfigBridge
 ```
 
 #### Maven
+
 If you are using Maven to build your project, create the service file at `src/main/resources/META-INF/services/` and it will be correctly included in the JAR.
 
 #### Auto-service Annotation
+
 The auto-service project https://github.com/google/auto/tree/master/service has an annotation to auto-generate the correct file.
 
 ## Testing
+
 The following methods in the Config class are useful for unit testing:
 
 * `reset()` - will restore the default WComponents internal configuration.
@@ -79,7 +107,9 @@ bordertech.wcomponents.factory.impl.com.github.bordertech.wcomponents.util.Looku
 ```
 
 ## Complete list of configuration options
+
 The complete list of configuration options can be found in the class `ConfigurationProperties` in wcomponents-core.
+
 ### Deployment configuration
 
 <table>
@@ -471,6 +501,5 @@ The parameter {0} is equal to the String returned by WebDriverType.getDriverType
 <td>This flag allows bean containers, with a bean property set, to pass the correct bean value to its child bean components. Defaults to "false" for backward compatibility and is an "opt in". This parameter is deprecated and will be removed in a future release and the correct logic always used. Projects are encouraged to set as true.</td>
 <td>false</td>
 </tr>
-
 </tbody>
 </table>

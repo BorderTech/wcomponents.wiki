@@ -2,7 +2,7 @@ WRadioButton is a component used to make a radio button form control. A radio bu
 
 A UI must **never** contain a single interactive, enabled, visible WRadioButton. A group of WRadioButtons must always contain exactly zero or at least two interactive, enabled, visible radio buttons.
 
-## Contents 
+## Contents
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -27,7 +27,7 @@ A UI must **never** contain a single interactive, enabled, visible WRadioButton.
 	- [The toolTip property](#the-tooltip-property)
 	- [The readOnly property](#the-readonly-property)
 	- [The required property](#the-required-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
@@ -84,7 +84,7 @@ Since WRadioButton has accessible required properties intrinsic to the control i
 
 ### Access Keys
 
-A [[WLabel]] for a WRadioButton may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WRadioButton may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## Appearance
 
@@ -229,9 +229,11 @@ If a RadioButtonGroup is marked as required then its only valid state which will
 
 ![A group of WRadioButtons in a WFieldSet which is mandatory](img/WRadioButton-mandatory.png)
 
-### The buttonId property
+### The defaultSubmitButton
 
-A WRadioButton may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WRadioButton has focus then the nominated WButton will be deemed to be the control which submits the form to the server. This setting is not used if the WRadioButton is also a [[WAjaxControl]].
+A WRadioButton may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WRadioButton has focus then the nominated WButton will be deemed to be the control which submits the form to the server. This is discussed in more detail in [[Implicit form submission]].
+
+This setting is not used if the WRadioButton is in a [`readOnly` state](#the-readonly-property) or is also a trigger for a [[WAjaxControl]].
 
 ### Default focus
 

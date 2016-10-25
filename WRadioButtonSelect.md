@@ -68,7 +68,7 @@ Where a WRadioButtonSelect has its [[toolTip|WComponents toolTip property]] prop
 
 ### Access Keys
 
-A [[WLabel]] for a WRadioButtonSelect may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WRadioButtonSelect may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## Appearance
 

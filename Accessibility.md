@@ -72,7 +72,7 @@ with the limitations explicit in the WCAG 2.0 guidelines.
 
 ## Related concepts
 
-  - [[Using Access Keys]]
+  - [[Using accesskey]]
   - [[Unlabelled Inputs]]
   - [[Ajax modes]]
 

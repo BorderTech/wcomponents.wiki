@@ -17,7 +17,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 	- [The toolTip property](#the-tooltip-property)
 	- [The readOnly property](#the-readonly-property)
 	- [The mandatory property](#the-mandatory-property)
-	- [The buttonId property](#the-buttonid-property)
+	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
@@ -74,7 +74,7 @@ A WCheckBox which is _not_ appropriately labelled may display an [[unlabelled co
 
 ### Access Keys
 
-A [[WLabel]] for a WCheckBox may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WCheckBox may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ### Grouping WCheckBoxes
 
@@ -168,9 +168,11 @@ If a WCheckBox is marked as required then its only valid state which will allow 
 
 To indicate that a group of WCheckBox components is required (ie at least one WCheckBox must be selected) the group must be placed into a [[WFieldSet]]. The [[WFieldSet]] then has its required property set which indicates that at least one control within that [[WFieldSet]] must be complete.
 
-### The buttonId property
+### The defaultSubmitButton
 
-A WCheckBox may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WCheckBox has focus then the nominated [[WButton]] will be deemed to be the control which submits the form to the server. This setting is not used if the WCheckBox is also an [[AJAX controller|WAjaxControl]].
+A WCheckBox may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WCheckBox has focus then the nominated [[WButton]] will be deemed to be the control which submits the form to the server. This is discussed in more detail in [[Implicit form submission]].
+
+This setting is not used if the WCheckBox is in a [`readOnly` state](#the-readonly-property) or is also an [[AJAX controller|WAjaxControl]].
 
 ### Default focus
 

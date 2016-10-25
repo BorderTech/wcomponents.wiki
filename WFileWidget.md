@@ -181,7 +181,7 @@ This property marks a WFileWidget as being a mandatory field in the UI. The [[WL
 
 ## Access Keys
 
-A [[WLabel]] for a WFileWidget may be given an [[access key|Using Access Keys]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
+A [[WLabel]] for a WFileWidget may be given an [[access key|Using accesskey]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
 
 ## Related components
 

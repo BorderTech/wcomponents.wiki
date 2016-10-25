@@ -99,7 +99,7 @@ A WTextArea which is _not_ appropriately labelled may display an [[unlabelled co
 
 ### Access Keys
 
-A [[WLabel]] for a WTextArea may be given an [[access key|Using Access Keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WTextArea may be given an [[access key|Using accesskey]] to provide rapid keyboard access.
 
 ## HTML output
 
@@ -127,7 +127,7 @@ WTextArea supports the same properties as [[WTextField]] with the following vari
   - the `columns` property is not supported;
   - the `pattern` property is not supported;
   - the output when in the `readOnly` state will depend on the `richText` property;
-  - the `buttonId` has no impact as a textarea does not cause a form submission when the user presses the `ENTER` key.
+  - the `defaultSubmitButton` has no impact as a textarea does not cause implicit form submission when the user presses the `ENTER` key.
 
 Changes and additional properties are noted below.
 

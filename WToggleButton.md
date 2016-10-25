@@ -3,20 +3,18 @@ WToggleButton is a component used to make a single on/off switch control. It can
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WToggleButton](#creating-a-wtogglebutton)
-- [HTML output](#html-output)
+- [Using WToggleButton](#using-wtogglebutton)
 - [Labeling a WToggleButton](#labeling-a-wtogglebutton)
-- [Grouping WToggleButtones](#grouping-wtogglebuttones)
-	- [When to use a group of WToggleButtones](#when-to-use-a-group-of-wtogglebuttones)
+- [HTML output](#html-output)
 - [UI-related Properties](#ui-related-properties)
 	- [Note for Developers](#note-for-developers)
+	- [Text content](#text-content)
 	- [The selected property](#the-selected-property)
 	- [The disabled property](#the-disabled-property)
 		- [UI designer note](#ui-designer-note)
 	- [The hidden property](#the-hidden-property)
 	- [The toolTip property](#the-tooltip-property)
 	- [The readOnly property](#the-readonly-property)
-	- [The mandatory property](#the-mandatory-property)
-	- [The buttonId property](#the-buttonid-property)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Related components](#related-components)
@@ -55,9 +53,10 @@ A WToggleButton will output a [HTML button element](https://html.spec.whatwg.org
 When a WToggleButton is in a read-only state the output is a span element decorated to indicate the selected state of the control.
 
 ## UI-related Properties
+
 The following are the properties of WToggleButton which are available for manipulation within an application and which have a UI consequence. The following descriptions are, therefore, mostly for the consumption of those who need to specify a UI design. The properties of [[WCheckBox]] apply to WToggleButton with the following exceptions:
 
-* the [[`buttonId` property|WCheckBox#the-buttonid-property]] may not be set as the input is not a submitting control;
+* the [[`defaultSubmitButton` property|WCheckBox#the-defaultsubmitbutton]] may not be set as the input is not a submitting control;
 * the [[`mandatory` property|WCheckBox#the-mandatory-property]] may not be set as a toggle switch which is mandatory is pointless - if the switch may not be turned off then it is not a switch;
 * `submitOnChange` is not supported as
   1. a toggle button is not a submitting control, it is a toggle switch and
