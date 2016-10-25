@@ -1,8 +1,39 @@
-WShuffler is a component designed to provide a mechanism for a user to set the order of a list of options. Its use is limited but is used, for example, to set the order of
+WShuffler is a component designed to provide a mechanism for a user to set the order of a list of options. Its use is limited but is used, for example, to set the preferred order of columns in a user-configurable [[WTable]].
+
+## Contents
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
+- [Sample appearance](#sample-appearance)
+- [HTML output](#html-output)
+- [UI Properties](#ui-properties)
+	- [The rows property](#the-rows-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The readOnly property](#the-readonly-property)
+	- [The toolTip property](#the-tooltip-property)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
+<!-- /TOC -->
+
+## Sample appearance
+
+WShuffler is a compound control consisting of a multi-selectable [HTML select element](https://html.spec.whatwg.org/multipage/forms.html#the-select-element) and a set of buttons used to move the options within the select.
+
+![A WShuffler](img/WShuffler.png)
+
+## Why use WShuffler
+
+WShuffler should be used when a fixed set of options may have a user-determined order. This may be, for example, to set the order of appearance of columns in a [[WTable]].
+
+If the use case allows for the options to be deselected as well as re-ordered then [[WMultiSelectPair]] should be used with its [[`shuffle` property|WMultiSelectPair#the-shuffle-property]] set.
 
 ## HTML output
 
-WShuffler outputs a HTML div element containing a HTML select element and a group of HTML button elements. It outputs non-phrasing content and interactive form-bound controls and therefore must not be placed in any context which forbids these content categories.
+WShuffler outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element) containing a [HTML select element](https://html.spec.whatwg.org/multipage/forms.html#the-select-element) and a group of [HTML button elements](https://html.spec.whatwg.org/multipage/forms.html#the-button-element). It outputs [[non-phrasing content|WComponent content models#components-which-require-phrasing-content]]] and [[interactive form-bound controls|WComponent content models#components-which-must-not-include-interactive-controls]] and therefore must not be placed in any context which forbids these content categories.
+
+When in a read-only state the WShuffler outputs a [HTML ul element](https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element) with a [li element](https://html.spec.whatwg.org/multipage/semantics.html#the-li-element) for each option. **TODO** since the purpose of WShuffler is to set a user-defined order then the read-only output _should_ be an ol element (see [#972](https://github.com/BorderTech/wcomponents/issues/972)).
 
 ## UI Properties
 
@@ -10,11 +41,15 @@ The following are the properties of WShuffler which are available for manipulati
 
 ### The rows property
 
-This property specifies the number of rows to show in the select. It is an optional property with no default value. If this property is not set then WShufflers's height will be determined by the user agent and is commonly 4 rows.
+This property specifies the number of rows to show in the select. It is an optional property with no default value. If this property is not set then WShufflers's height will be determined by the theme and defaults to 8em to be similar to the height of the set of buttons.
+
+![A WShuffler with rows set to 7](img/WShuffler-size.png)
 
 ### The disabled property
 
 A WShuffler may be disabled on page load. When disabled the WShuffler will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
+
+![A diabled WShuffler](img/WShuffler-disabled.png)
 
 ### The hidden property
 
@@ -25,6 +60,8 @@ A WShuffler may be hidden on page load. When hidden the WShuffler is not availab
 The `readOnly` property changes the output rendering of the WShuffler so that it appears as a appears as text output of the list of options available to the control. The control is not able to be interacted with by the user and does not return any value back to the application.
 
 A WShuffler in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
+
+![A read-only WShuffler](img/WShuffler-ro.png)
 
 ### The toolTip property
 
