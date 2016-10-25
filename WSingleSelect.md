@@ -1,6 +1,6 @@
-WSingleSelect is a component for creating a single select list which is scrollable rather than dropdown.
+**WSingleSelect** is a component for creating a single select list which is (usually) scrollable rather than "dropdown".
 
-WMultiSelect is a component for creating a multi-select list control. WMultiSelect is almost identical to WSingleSelect and redirects here. All references to WSingleSelect in this page can be inferred to apply to WMultiSelect unless explicitly indicated otherwise. Any differences are highlighted in the text.
+**WMultiSelect** is a component for creating a multi-select list control. WMultiSelect is almost identical to WSingleSelect and redirects here. All references to WSingleSelect in this page can be inferred to apply to WMultiSelect unless explicitly indicated otherwise. Any differences are highlighted in the text.
 
 Both WSingleSelect and WMultiSelect allow for [[implicit null selection|WComponents null selection]] (unlike [[WDropdown]] or [[WRadioButtonSelect]]).
 
