@@ -9,11 +9,11 @@ WField is the container for each individual label:control pair in a [[WFieldLayo
 - [Why use WField](#why-use-wfield)
 - [Creating a WField](#creating-a-wfield)
 	- [Fields without labels](#fields-without-labels)
-	- [Fields without input components](#fields-without-input-components)
+	- [Fields with non-Input components](#fields-with-non-input-components)
 - [UI Properties](#ui-properties)
 	- [The inputWidth property](#the-inputwidth-property)
 	- [The hidden property](#the-hidden-property)
-- [Accessing the label and control](#accessing-the-label-and-control)
+- [Accessing the control and label](#accessing-the-control-and-label)
 	- [The control](#the-control)
 	- [The label](#the-label)
 	- [Label text](#label-text)
@@ -78,8 +78,7 @@ layout.addField(secondAddressLabel, secondAddressInput);
 layout.addField("Address line two", secondAddressInput).getLabel().setHidden(true);
 ```
 
-
-### Fields without input components
+### Fields with non-Input components
 
 The [[WFieldLayout]] methods `addField(String, WComponent)` and `addField(WLabel, WComponent)` both accept any WComponent as the "labelled" control; therefore any component may be added to a [[WFieldLayout]] though not all **need** to be labelled.
 
