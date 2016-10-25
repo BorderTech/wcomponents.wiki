@@ -4,6 +4,7 @@ WMenuItem is a component used to create functional items within a [[WMenu]]. The
 
 - [HTML output](#html-output)
 - [Accessibility](#accessibility)
+	- [Access Keys](#access-keys)
 - [UI Properties](#ui-properties)
 	- [The URL property](#the-url-property)
 	- [The targetWindow property](#the-targetwindow-property)
@@ -14,7 +15,6 @@ WMenuItem is a component used to create functional items within a [[WMenu]]. The
 	- [The hidden property](#the-hidden-property)
 	- [The cancel property](#the-cancel-property)
 	- [The msg property](#the-msg-property)
-- [Access Keys](#access-keys)
 - [Adding an icon to a WMenuItem](#adding-an-icon-to-a-wmenuitem)
 - [Related Components](#related-components)
 - [Further information](#further-information)
@@ -35,6 +35,10 @@ WMenuItem uses [[WDecoratedLabel]] as its labeling component. When output as a [
 - the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]].
 
 If the WMenuItem's [`url` property](#the-url-property) and [`targetWindow` property](#the-targetwindow-property) are both set then the content _should_ indicate to all users that invoking the button will open a new window/browser tab.
+
+### Access Keys
+
+A WMenuItem may be given an [[access key|Using access keys]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
 
 ## UI Properties
 
@@ -86,10 +90,6 @@ See [[WButton `cancel` property|WButton#the-cancel-property]] for more informati
 This property is set to create a custom confirmation message for the WMenuItem. If set the user will have to confirm that they wish to undertake the action. If the `cancel` property is set `true` then this message will only appear if there are unsaved changes.
 
 See [[WButton `msg` property|WButton#the-msg-property]] for more information.
-
-## Access Keys
-
-A WMenuItem may be given an [[access key|Using access keys]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
 
 ## Adding an icon to a WMenuItem
 

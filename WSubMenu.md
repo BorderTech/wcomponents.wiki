@@ -2,6 +2,7 @@ WSubMenu is a component for adding a sub menu to a menu. The appearance and inte
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Display](#display)
 - [Label content](#label-content)
 - [WSubMenu content](#wsubmenu-content)
 - [UI Properties](#ui-properties)

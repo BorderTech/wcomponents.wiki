@@ -6,6 +6,7 @@
 	- [Advantages of WMultiFileWidget](#advantages-of-wmultifilewidget)
 - [Accessibility](#accessibility)
 	- [Labeling a file upload](#labeling-a-file-upload)
+	- [Access Keys](#access-keys)
 - [Appearance](#appearance)
 - [HTML output](#html-output)
 	- [Read only mode](#read-only-mode)
@@ -22,7 +23,6 @@
 	- [The readOnly property](#the-readonly-property)
 	- [The toolTip property](#the-tooltip-property)
 	- [The required property](#the-required-property)
-- [Access Keys](#access-keys)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -54,6 +54,10 @@ All WFileWidgets and WMultiFileWidgets in a UI must be associated with a label o
 - using the [[accessibleText|WComponents accessibleText property]] property.
 
 When designing a UI containing a file upload component and a visible label the [[WLabel]] **must** be placed immediately **before** the file upload component. This is done automatically by [[WFieldLayout]].
+
+### Access Keys
+
+A [[WLabel]] for a WFileWidget may be given an [[access key|Using access keys]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
 
 ## Appearance
 
@@ -178,10 +182,6 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 ### The required property
 
 This property marks a WFileWidget as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory.
-
-## Access Keys
-
-A [[WLabel]] for a WFileWidget may be given an [[access key|Using access keys]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
 
 ## Related components
 
