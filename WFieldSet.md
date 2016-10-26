@@ -29,7 +29,7 @@ WFieldSet is a component for grouping WComponents which output form controls int
 
 ## Sample appearance
 
-WFieldSet  outputs a [HTML fieldset element]((https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element) the appearance of which is dependent on the user agent and the theme in use. Typically a fieldset will be bound by a border and have a visible legend inset into the top border as shown in the illustration of the top of a sample fieldset below:
+WFieldSet  outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element) the appearance of which is dependent on the user agent and the theme in use. Typically a fieldset will be bound by a border and have a visible legend inset into the top border as shown in the illustration of the top of a sample fieldset below:
 
 ![A partial typical WFieldSet](img/WFieldSet.png)
 
