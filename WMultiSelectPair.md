@@ -43,11 +43,11 @@ WMultiSelectPair is a good tool for selecting multiple disconnected options from
 WMultiSelectPair does have problems:
 
   - it occupies a **lot** of horizontal space, especially when the options are long as the width of each list will potentially be the length of the longest option plus scroll bars;
-  - it is _almost_ unusable on iOS due to Apple's rendering of select elements in the multiple state, we are looking into ways to efficiently rectify this.
+  - it is _almost_ unusable on iOS (see [below](#when-not-to-use) for more details).
 
 ### When not to use
 
-At the time of writing (WComponents 1.2.x) it is _recommended_ that WMultiSelectPair is not used in any application which may have an audience which includes iOS users. iOS takes an interesting approach to rendering select elements in the multiple state which causes significant usability problems.
+At the time of writing (WComponents 1.2.x) it is _recommended_ that WMultiSelectPair is not used in any application which may have an audience which includes iOS users. iOS takes an interesting approach to rendering [select elements in the multiple state](https://html.spec.whatwg.org/multipage/forms.html#attr-select-multiple) which causes significant usability problems.
 
 It is proposed that WMultiSelectPair be completely rewritten in WComponents v2 to overcome this limitation.
 
