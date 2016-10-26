@@ -149,7 +149,7 @@ These are parts of a WComponent UI component which are not directly addressable 
 
 ### Margins
 
-If a [[Margin]] is applied to a WComponent it is exposed as a class value with the prefix as listed in the documentation of [[Margin|Mrgin#margin-sizes]].
+If a [[Margin]] is applied to a WComponent it is exposed as a class value with the prefix as listed in the documentation of [[Margin|Margin#margin-sizes]].
 
 ## Class names not based on the XML schema
 
