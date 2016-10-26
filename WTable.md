@@ -1,7 +1,10 @@
 WTable is used to create tables. Tables must only be used to layout **tabular data**. It is generally an error to use a table to lay out a navigation system (see [[WMenu]] or [[ListLayout|WPanel ListLayout]]) or form controls (see [[WFieldLayout]]).
 
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Sample appearance](#sample-appearance)
 - [Why use WTable](#why-use-wtable)
 	- [When not to use](#when-not-to-use)
@@ -44,6 +47,7 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 - [UI Properties of rows](#ui-properties-of-rows)
 	- [The unselectable property](#the-unselectable-property)
 	- [The selected property](#the-selected-property)
+- [Responsive design](#responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -585,6 +589,10 @@ This property is available when the WTable has row selection enabled. If set tru
 If the WTable has row selection enabled and a row is not unselectable then this property will indicate that the row is selected on page load. This does not normally need to be specified explicitly.
 
 ![An unselected row compared with a selected row](img/WTable-selection-selected.png)
+
+## Responsive design
+
+WTable offers some simple in-built responsive design which is opt-in on a table-by-table basis. See [[Responsive design]] for more information.
 
 ## Related Components
 

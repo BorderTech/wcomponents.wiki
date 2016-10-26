@@ -146,9 +146,7 @@ The arrangement of [[tabs|WTab]] in a tabset may result in sub-optimal rendering
   - When the viewport width is 1000px or below [types](#the-type-property) `LEFT` and `RIGHT` are renders with the tabs on top of the content as per [type](#the-type-property) `TOP`.
   - When the viewport width is 773px or below then **all** [types](#the-type-property) are rendered as accordions. WTabSets which are not of [type](#the-type-property) `ACCORDION` are restored to their former [type](#the-type-property) if the viewport width subsequently returns to greater than 773px.
 
-### Custom responsive design
-
-Customising the responsive design for one's particular interface may give better results. This can be achieved by writing custom CSS and giving the WTabSet and each of its [[WTab]]s a custom HTML class name value _or_ fixed id. For more information see [[Adding custom CSS]].
+More information, including information regarding customising responsive design, can be found in [[Responsive design]].
 
 ## Related Components
 
