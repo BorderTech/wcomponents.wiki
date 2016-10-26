@@ -20,7 +20,6 @@ WTabSet is a component used to create tabbed or accordion interfaces. Each tab i
 	- [The disabled property](#the-disabled-property)
 	- [The single property](#the-single-property)
 - [Responsive design](#responsive-design)
-	- [Custom responsive design](#custom-responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
