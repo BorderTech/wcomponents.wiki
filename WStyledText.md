@@ -52,7 +52,7 @@ icon.setHtmlClass(HtmlIconUtil.getIconClasses("fa-cog"));
 
 ### When not to use
 
-WStyledText should not be used as a read-only replacement for a [[WComponent form control]] such as [[WText]]. It would be considered a significant usability issue to do this and use [`Type`](#the-type-property) `EMPHASISED` or `HIGH_PRIORITY`.
+WStyledText should not be used as a read-only replacement for [[WComponent form controls]] such as [[WTextField]]. It would be considered a significant usability issue to do this and use [`Type`](#the-type-property) `EMPHASISED` or `HIGH_PRIORITY`.
 
 ## Accessibility and usability
 
