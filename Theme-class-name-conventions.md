@@ -115,7 +115,7 @@ Note that in the table below the Java property is a private member of the WCompo
 |[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc-menu-type`  |none      |
 |[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>|`wc-align-`      |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
 |[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        |`wc-align-`      |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
-|[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wwc-listlayout-type-`|none      |
+|[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wc-listlayout-type-`|none      |
 |[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc-listlayout-separator-`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
 |[[WMessageBox]]            |`WMessageBox.Type`            |`@type`         |`wc-messagebox-type-`|none      |
 |[[WPanel]]                 |`WPanel.Type`                 |`@type`         |`wc-panel-type-` |`WPanel.Type.PLAIN` |
