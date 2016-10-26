@@ -14,7 +14,7 @@
 
 WComponents was originally built as an in-house toolkit for Intranet applications. It has undergone a great deal of change to make components more responsive **but more work needs to be done**.
 
-It is **possible** to create a responsive UI using WComponents in ways similar to any other web framework. WComponents may be given [[custom IDs|WComponents ID property]] and [[classNames|WComponents HTML class property]]; they have a consistent structure and [[inbuilt className convention|Theme class name convention]]; and they are extensible using [[templates|WTemplate]], and [[application level CSS|Adding custom CSS]].
+It is **possible** to create a responsive UI using WComponents in ways similar to any other web framework. WComponents may be given [[custom IDs|WComponents ID property]] and [[classNames|WComponents HTML class property]]; they have a consistent structure and [[inbuilt className convention|Theme class name conventions]]; and they are extensible using [[templates|WTemplate]], and [[application level CSS|Adding custom CSS]].
 
 Some components have in-built responsiveness. These are often form controls which may have sub-optimal appearance on small screens. There is still **much more** to be done with this.
 
