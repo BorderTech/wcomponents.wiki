@@ -142,13 +142,15 @@ These are properties that are common to many components.
 
 These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
 
+  - [[Action]];
   - [[FatalErrorPage]];
   - [[ProfileContainer]];
   - [[WBeanComponent]];
   - [[WComponent]];
   - [[WComponentGroup]];
-  - [[WNamingContext]]; and
-  - [[WRepeater]].
+  - [[WNamingContext]];
+  - [[WRepeater]];
+  - [[ValidatingAction]].
 
 ## Client constructs
 
