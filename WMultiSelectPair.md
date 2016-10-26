@@ -1,9 +1,13 @@
 WMultiSelectPair is a component for creating a multi select tool which allows for [[implicit null selection|WComponents null selection]]. It also contains the ability to have the user determine the order of the selected options.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+## Contents
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
 - [Sample appearance](#sample-appearance)
 - [Why use WMultiSelectPair](#why-use-wmultiselectpair)
+	- [When not to use](#when-not-to-use)
 - [Accessibility](#accessibility)
 	- [Keyboard operation](#keyboard-operation)
 	- [Labelling a WMultiSelectPair](#labelling-a-wmultiselectpair)
@@ -18,6 +22,7 @@ WMultiSelectPair is a component for creating a multi select tool which allows fo
 	- [The required property](#the-required-property)
 	- [The readOnly property](#the-readonly-property)
 	- [The min property](#the-min-property)
+		- [min does not imply mandatory](#min-does-not-imply-mandatory)
 	- [The max property](#the-max-property)
 - [Related components](#related-components)
 	- [Alternate multi select components](#alternate-multi-select-components)
@@ -40,7 +45,13 @@ WMultiSelectPair does have problems:
   - it occupies a **lot** of horizontal space, especially when the options are long as the width of each list will potentially be the length of the longest option plus scroll bars;
   - it is _almost_ unusable on iOS due to Apple's rendering of select elements in the multiple state, we are looking into ways to efficiently rectify this.
 
-[[WCheckBoxSelect]] may be a better choice for making selections from a small number of options. If the primary use case is to make one or few (fewer than four) selections from a moderate list or selections which are often contiguous then [[WMultiSelect|WSingleSelect]] is a significantly better option.
+### When not to use
+
+At the time of writing (WComponents 1.2.x) it is _recommended_ that WMultiSelectPair is not used in any application which may have an audience which includes iOS users. iOS takes an interesting approach to rendering select elements in the multiple state which causes significant usability problems.
+
+It is proposed that WMultiSelectPair be completely rewritten in WComponents v2 to overcome this limitation.
+
+See [alternate multi-select components listed below](#alternate-multi-select-components) for possible alternatives. [[WCheckBoxSelect]] may be a better choice for making selections from a small number of options. If the primary use case is to make one or few (fewer than four) selections from a moderate list or selections which are often contiguous then [[WMultiSelect|WSingleSelect]] is a significantly better option.
 
 ## Accessibility
 
