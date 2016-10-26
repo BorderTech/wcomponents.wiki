@@ -191,9 +191,9 @@ Mandatory fields are indicated in WComponents in the following way:
 1. if the HTML element output by the component supports the supports the `required` attribute then that attribute is applied to the mandatory component; otherwise the component itself is marked as mandatory by having the WAI-ARIA state `aria-required="true"`; and
 2. the label for a mandatory field is styled to have a required marker.
 
-This mechanism **does not** have to include extra information for users of assistive technologies due to the `required`/`aria-required` setting described above. The label indicator is a _secondary_ indicator of the mandatory state of the control.
+This mechanism **does not** have to include extra information for users of assistive technologies due to the `required`/`aria-required` setting described above. The label indicator is a _secondary_ indicator of the mandatory state of the control. The indication that a field is mandatory is a facet of the WComponent which outputs the field, not upon the WLabel for the WComponent.
 
-The indication that a field is mandatory is a facet of the WComponent which outputs the field, not upon the WLabel for the WComponent.
+If an application requires a key to indicate the intent of the mandatory indicator then [[WStyledText|WStyledText#mandatory-indicator]] may be used and is guaranteed to have the same appearance as a WLabel for a mandatory field.
 
 ## Long labels
 
