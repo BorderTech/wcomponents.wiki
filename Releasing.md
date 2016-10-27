@@ -56,7 +56,7 @@ Please ensure you are building using the correct versions of Java and Maven. For
 
 Three release goals are needed and you should ensure you activate the correct profile in your settings.xml. For example if your profile is `sonatype-oss-release`.
 
-`mvn release:clean release:prepare release:perform -Psonatype-oss-release -DskipTests=true`
+`mvn release:clean release:prepare release:perform -Psonatype-oss-release -Darguments="-DskipTests"`
 
 Tests can be skipped because they are run prior to any pull request being merged.
 The release process clones WComponents from GitHub to ensure that the clean code is being released, ensuring the tests have been run.
