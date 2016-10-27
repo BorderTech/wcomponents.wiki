@@ -19,7 +19,8 @@ Your settings.xml file should look a little something like this:
 			<properties>
 				<gpg.keyname>539ED197</gpg.keyname>
 				<gpg.passphrase>*********</gpg.passphrase>
-				<!-- All below items are optional extra configuration for older GPG installs. -->
+				<!-- All below items are optional extra configuration 
+					for older GPG installs. -->
 				<gpg.defaultKeyring>false</gpg.defaultKeyring>
 				<!-- <gpg.executable>/usr/local/bin/gpg</gpg.executable> -->
 				<gpg.useagent>true</gpg.useagent>
@@ -32,7 +33,8 @@ Your settings.xml file should look a little something like this:
 	</profiles>
 	<servers>
 		<server>
-			<!-- The id here must match the id of the repositories in the pom file's distributionManagement -->
+			<!-- The id here must match the id of the repositories in the 
+				pom file's distributionManagement -->
 			<id>ossrh</id>
 			<username>mrbanana</username>
 			<password>********</password>
