@@ -24,6 +24,7 @@ Note that we exclude wcomponents-theme explicitly as it is included as a module 
 Maven for beginners: theme developers may not have Maven experience as it is a Java tool. So a few simple commands are listed below. A good, Maven aware IDE (such as [NetBeans](https://netbeans.org)) will provide point-and-click builds. The following are command-line suggestions. For information about using Maven see [the Maven guides](http://maven.apache.org/guides/).
 
 ### building for beginners
+
 Theme devs have it easy (well, easy for Maven) - just compile the wcomponents-theme or wcomponents-theme-parent project. From the command line in the wcomponents-theme directory one would use:
 ```
 mvn compile
@@ -46,7 +47,7 @@ mvn clean install
 
 ### Building the theme from the parent
 
-If you want to build the theme this from the wcomponents-parent dir, without building the other modules then ones uses the `-pl` (PapaLima) flag. To build only the theme from the parent directory for example:
+To build the theme from the wcomponents-parent dir, without building the other modules, then ones uses the `-pl` (PapaLima) flag. To build only the theme from the parent directory for example:
 ```
 mvn -pl wcomponents-theme compile
 ```
