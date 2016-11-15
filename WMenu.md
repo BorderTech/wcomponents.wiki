@@ -9,7 +9,7 @@ WMenu is a component for creating menus, navigators and toolbars.
 - [WMenu content](#wmenu-content)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
-	- [The type property](#the-type-property)
+	- [MenuType](#menutype)
 	- [The selectMode property](#the-selectmode-property)
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
@@ -23,7 +23,7 @@ WMenu is a component for creating menus, navigators and toolbars.
 
 ## Creating a WMenu
 
-WMenu has two constructors: the default constructor and one which accepts a [WMenu.MenuType](#the-type-property) to indicate the type of menu required.
+WMenu has two constructors: the default constructor and one which accepts a [WMenu.MenuType](#menutype) to indicate the type of menu required.
 
 ```java
 // Create a default menu
@@ -86,15 +86,16 @@ WMenus must not be nested.
 
 The following are the properties of WMenu which are available for manipulation within an application and which have a UI or interaction consequence.
 
-### The type property
+### MenuType
 
 This property determines the appearance and interaction model of a WMenu. It is implemented using the  `WMenu.MenuType` enum. Available settings for this property are:
+
   - `BAR`;
   - `FLYOUT`;
   - `TREE`; and
   - `COLUMN`.
 
-A WMenu type is set in the constructor and may not be reset.
+A WMenu `MenuType` is set in the constructor and may not be reset.
 
 ``` java
 // MenuType.BAR
@@ -199,14 +200,14 @@ The default WComponents theme has a set of simple responsive design styles which
   - all [[WSubMenu]]s open full-screen with larger text items which are easier to hit;
   - open [[WSubMenu]]s show a close option which contains the text content of the [[WSubMenu]] opener.
 
-In addition the WMenu itself may have additional behaviour if the [MenuType](#the-type-property) is `BAR` or `FLYOUT` and the WMenu contains more than one child element. This is invoked by setting the [[HTML class attribute|WComponents HTML class property]] value `wc-respond` on the WMenu. This is best done using [[HtmlClassProperties]].
+In addition the WMenu itself may have additional behaviour if the [MenuType](#menutype) is `BAR` or `FLYOUT` and the WMenu contains more than one child element. This is invoked by setting the [[HTML class attribute|WComponents HTML class property]] value `wc-respond` on the WMenu. This is best done using [[HtmlClassProperties]].
 
 ``` java
 // given WMenu menu
 menu.setHtmlClass(HtmlClassProperties.RESPOND);
 ```
 
-If the [MenuType](#the-type-property) is `BAR` or `FLYOUT` and the WMenu contains more than one child element then the menu will be collapsed to a single item. This item with a commonly used icon display. This item will then behave as a [[WSubMenu]].
+If the [MenuType](#menutype) is `BAR` or `FLYOUT` and the WMenu contains more than one child element then the menu will be collapsed to a single item. This item with a commonly used icon display. This item will then behave as a [[WSubMenu]].
 
 See [[Responsive Design]] for more information about responsive design built in to WComponents.
 
