@@ -1,5 +1,18 @@
 Building is done using Maven and a normal Maven invocation. This document is not designed to teach you Maven ([that is better done by Apache](http://maven.apache.org/guides/)) but provides some hints and tips for specific build scenarios which may occur whilst working _on_ WComponents rather than _with_ WComponents.
 
+## Contents
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
+- [Building Java without running Selenium tests](#building-java-without-running-selenium-tests)
+- [Building Java without building the theme](#building-java-without-building-the-theme)
+- [Building the theme](#building-the-theme)
+	- [building for beginners](#building-for-beginners)
+	- [Building the theme from the parent](#building-the-theme-from-the-parent)
+	- [Theme build options](#theme-build-options)
+
+<!-- /TOC -->
+
 ## Building Java without running Selenium tests
 
 The Selenium test suite in `wcomponents-examples` takes more time than the rest of the build combined.
@@ -8,7 +21,7 @@ If you want to run the build without the Selenium test suite, you can ignore the
 
 ## Building Java without building the theme
 
-Building wcomponent-parent will build all modules. This may be unnecessary for some use cases. The theme build is rather long as it uses Maven to launch ANT and then launches various sub-processes from ANT. For a framework Java developer it can be frustrating building the theme when no changes have been made. 
+Building wcomponent-parent will build all modules. This may be unnecessary for some use cases. The theme build is rather long as it uses Maven to launch ANT and then launches various sub-processes from ANT. For a framework Java developer it can be frustrating building the theme when no changes have been made.
 
 To build without the theme in Maven one can skip modules using the `-pl` (PapaLima) flag and the `!` (not) operator for the module(s) to be omitted.
 
@@ -47,7 +60,7 @@ mvn clean install
 
 ### Building the theme from the parent
 
-To build the theme from the wcomponents-parent dir, without building the other modules, then ones uses the `-pl` (PapaLima) flag. To build only the theme from the parent directory for example:
+To build the theme from the wcomponents-parent dir, without building the other modules, ones uses the `-pl` (PapaLima) flag. To build only the theme from the parent directory, for example, one could use the following:
 ```
 mvn -pl wcomponents-theme compile
 ```
