@@ -142,6 +142,12 @@ In addition some interactions involve a transient state and may be deemed to not
   - firing a [[WMenuItem]] with its `submit` property set "true"; or
   - firing a [[WButton]] which is a [[WTable]] table action.
 
+#### Controlling validation of parts of a form
+
+The default behaviour of a validating form submission is to validate the whole of the current form. If a [[WButton]] (or similar submitting control) should only validate a part of a form then it should implement a ValidatingAction. The part of the form validated is then limited to the validation region supplied to the ValidatingAction.
+
+This feature can be used as a validation loophole by making a control validate only itself or an empty form region to prevent it triggering any client-side validation. This is **strongly discouraged**.
+
 ## Notes
 
   1. <a name="note1">These</a> components will not trigger validation if the component is also a [[WAjaxControl]] trigger.
