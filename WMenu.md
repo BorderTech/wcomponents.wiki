@@ -6,7 +6,6 @@ WMenu is a component for creating menus, navigators and toolbars.
 - [Usability and accessibility](#usability-and-accessibility)
 	- [Access without a mouse](#access-without-a-mouse)
 	- [Menus or Buttons?](#menus-or-buttons)
-- [WMenu content](#wmenu-content)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
 	- [MenuType](#menutype)
@@ -67,14 +66,6 @@ On the other hand you may prefer to use a row of [[WButton]] components if:
   - the commands are to be placed in a non-contiguous block;
   - your design requires the controls take on a simple link-like appearance;
   - you _really_ like buttons.
-
-## WMenu content
-
-A WMenu may contain any combination of the following WComponents in any order:
-
-  - [[WMenuItem]]
-  - [[WSubMenu]]
-  - [[WSeparator]]
 
 ## HTML output
 
