@@ -35,8 +35,8 @@ Most UI components have an XML schema which defines the output element for that 
 
 | WComponent                     | Class value          |
 |--------------------------------|----------------------|
-|[[WAbbrText]]                   |`wc-abbr`             |
-|[[WApplication]]                |`wc-application `     |
+|[[WAbbrText]]                   |n/a use `abbr` element|
+|[[WApplication]]                |n/a use `form` element|
 |[[WAudio]]                      |`wc-audio`            |
 |[[WButton]]                     |`wc-button`           |
 |[[WCheckBox]]                   |`wc-checkbox`         |
@@ -55,8 +55,8 @@ Most UI components have an XML schema which defines the output element for that 
 |[[WFigure]]                     |`wc-figure`           |
 |[[WFileWidget]]                 |`wc-fileupload`       |
 |[[WHeading]]                    |`wc-heading`          |
-|[[WHorizontalRule]]             | n/a use hr element   |
-|[[WImage]]                      |`wc-image`            |
+|[[WHorizontalRule]]             | n/a use `hr` element |
+|[[WImage]]                      |n/a use `img` element |
 |[[WLabel]]                      |`wc-label`            |
 |[[WLink]]                       |`wc-link`             |
 |[[WMenu]]                       |`wc-menu`             |
