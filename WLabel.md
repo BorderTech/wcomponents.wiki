@@ -77,7 +77,7 @@ WComponents which output [[complex form controls|WComponent form controls]] shou
   - ensure the WLabel is placed immediately before the component being labelled; and/or
   - set the WLabel's [`hidden` property](#the-hidden-property) to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
 
-Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[`layout` property of WFieldLayout|WFieldAlyout#the-layout-property]].
+Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[`layout` property of WFieldLayout|WFieldlayout#the-layout-property]].
 
 If a label has particularly long content (rewrite it) then it may be more difficult to place. Some techniques for addressing this are described [below](#long-label).
 
