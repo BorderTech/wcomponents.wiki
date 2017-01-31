@@ -1,6 +1,6 @@
 WFieldLayout is a component for setting a consistent layout for a group of form controls and their associated labels. When form controls are added to the UI they should almost always be added to a WFieldLayout. WFieldLayout may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Sample appearance](#sample-appearance)
 - [Why use WFieldLayout](#why-use-wfieldlayout)
@@ -10,9 +10,10 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
 - [Adding fields](#adding-fields)
 - [Properties of WFieldLayout](#properties-of-wfieldlayout)
 	- [The layout property](#the-layout-property)
+		- [Theme support](#theme-support)
 	- [The labelWidth property](#the-labelwidth-property)
 		- [Interaction of labelWidth and layout](#interaction-of-labelwidth-and-layout)
-		- [STACKED WFieldLayout with labelWidth set](#stacked-wfieldlayout-with-labelwidth-set)
+		- [Theme support](#theme-support)
 	- [The hidden property](#the-hidden-property)
 - [Responsive design](#responsive-design)
 - [Margins](#margins)
@@ -86,9 +87,11 @@ layout.addField("Choose a shape", rbSelect);
 
 As in all things with design the most appropriate [layout](#the-layout-property) for a WFieldLayout will be determined by the content — in this case the information architecture of the labels and form control components — and expected use cases including expected platforms (such as small screen mobile devices).
 
-If your labels are lengthy or you have numerous large multi-line text inputs or other large input controls then `STACKED` will give the cleanest layout. There are significant accessibility arguments in favour of `STACKED`, especially in the area of assisting users with certain cognitive issues.
+For most purposes the `LAYOUT_STACKED` layout should be used. This provides the best combination of ease of use, excellent a11y and responsiveness to small form factor devices.
 
-For simple forms with short labels and small controls then `FLAT` is commonly used. This is a reasonable layout with few significant accessibility barriers. `FLAT` can become unwieldy if the label content is large causing long wrapped labels as is illustrated in the following diagram:
+If your labels are lengthy or you have numerous large multi-line text inputs or other large input controls then `LAYOUT_STACKED` will give the cleanest layout. There are significant accessibility arguments in favour of `LAYOUT_STACKED`, especially in the area of assisting users with certain cognitive issues.
+
+For simple forms with short labels and small controls then `LAYOUT_FLAT` is commonly used. This is a reasonable layout with few significant accessibility barriers. `LAYOUT_FLAT` can become unwieldy if the label content is large causing long wrapped labels as is illustrated in the following diagram:
 
 ![Comparisons of layouts with a long label](img/WFieldLayout-longLabel.png)
 
@@ -135,14 +138,20 @@ The following are the properties of WFieldLayout which are available for manipul
 
 The `layout` property determines the visual layout of the form controls and their labels. Available settings for this property are:
 
-* `FLAT` in which the label is in line with and before the form control
+* `LAYOUT_FLAT` in which the label is in line with and before the form control. This layout may be ignored by a theme either as part of responsive design or as a global theme choice.
 
   ![Example of a WFieldLayout with layout FLAT](img/WFieldLayout.png)
-* `STACKED` in which the label is above the form control
+* `LAYOUT_STACKED` in which the label is above the form control
 
   ![Example of a WFieldLayout with layout STACKED](img/WFieldLayout-stacked.png)
 
 **Note:** In all layouts the label for a radio button or for a check box will be placed in line with and immediately after the form control.
+
+#### Theme support
+
+If building a WComponents theme the level of support for `layout` is set using Sass variables.
+
+If the variable `$wc-fieldlayout-force-stack` is set to `0` (which is the default) then `LAYOUT_FLAT` will be supported to some degree in wider viewports. See [the `labelWidth` property](#the-labelwidth-property) and [responsive design](#responsive-design) for more information.
 
 ### The labelWidth property
 
@@ -156,15 +165,29 @@ If the `labelWidth` is not specified it will be determined by the theme. If your
 layout.setLabelWidth(33);
 ```
 
+A theme may not support all possible values of `labelWidth`. This allows a theme to enforce a common look and feel and reduce the amount of CSS needed to support WFieldLayout.
+
 #### Interaction of labelWidth and layout
 
-When the [`layout` property](#the-layout-property) is `STACKED` the label for each control may extend across the entire available width of the parent element's content box. In this case the `labelWidth` property does not limit this width but does still indent the form controls. This allows a form segment to be predominantly `FLAT` but to have interspersed `STACKED` WFieldLayouts when the content of the [[WLabel]] is longer than can be sensibly contained within the `labelWidth`.
+When the [`layout` property](#the-layout-property) is `LAYOUT_STACKED` the label for each control may extend across the entire available width of the parent element's content box. In this case the `labelWidth` property does not limit this width but does still indent the form controls. This allows a form segment to be predominantly `LAYOUT_FLAT` but to have interspersed `LAYOUT_STACKED` WFieldLayouts when the content of the [[WLabel]] is longer than can be sensibly contained within the `labelWidth`.
 
-#### STACKED WFieldLayout with labelWidth set
-
-This diagram shows a `FLAT` WFieldLayout and a `STACKED` WFieldLayout both with the same `labelWidth` to illustrate the indentation of the form controls in the `STACKED` WFieldLayout.
+This diagram shows a `LAYOUT_FLAT` WFieldLayout and a `LAYOUT_STACKED` WFieldLayout both with the same `labelWidth` to illustrate the indentation of the form controls in the `LAYOUT_STACKED` WFieldLayout.
 
 ![Example showing the effect of labelWidth](img/WFieldLayout-labelWidth.png)
+
+#### Theme support
+
+If building a WComponents theme the level of support for `labelWidth` is set using several Sass variables.
+
+- `$wc-fieldlayout-force-stack` if set to `1` will force all WFieldLayouts to appear as [`LAYOUT_STACKED`](#the-layout-property) and no values of `labelWidth` are honoured. If this is the case all of the following variables are ignored. The default is `0` which allows use of [`LAYOUT_FLAT`](#the-layout-property)
+- `$wc-fieldlayout-default-label-width` is used to set the default `labelWidth` for [`LAYOUT_FLAT`](#the-layout-property). This will also be the width used if the `labelWidth` property is set to any unsupported value. It is recommended this be set to `25`, `33` or `50` but any value from `0` to `100` is acceptable.
+- `$wc-fld-list` is a complex variable which is used to determine which `labelWidth` values are supported by a theme. The supported options are:
+
+  - if set to the single value `-1` then all `labelWidth` values (from `1` to `100`) will be supported but at the cost of a lot of CSS and no ability to enforce consistency;
+  - if set to the single value `0` then all `labelWidth` values which are a multiple of 5 (from `5` to `100`) will be supported with a significant reduction in CSS and more consistency;
+  - if set to a list of integer values (each between 1 and 100) then all labelWidth values which are a multiple of 5% will be supported along with the values included in the list.
+
+  The implementation of this variable is undergoing an update to separate the list of options from the 5% multiples allowing a theme to support a much smaller set of `labelWidth` values. This update will also allow a theme to ignore all values of `labelWidth` and enforce the theme default.
 
 ### The hidden property
 
@@ -172,7 +195,7 @@ A WFieldLayout may be hidden on page load. This property is determined by a [[WS
 
 ## Responsive design
 
-When the layout is `FLAT` but the user has a narrow viewport the WFieldLayout will reflow to have an appearance identical to that of layout `STACKED` with no `labelWidth` set. The `labelWidth` property is ignored when the viewport is narrow for both `FLAT` and `STACKED` layouts. See [[Responsive Design]] for more information.
+When the [layout](#the-layout-property) is [`LAYOUT_FLAT`](#the-layout-property) but the user has a narrow viewport the WFieldLayout will reflow to have an appearance identical to that of [`LAYOUT_STACKED`](#the-layout-property) with no `labelWidth` set. The `labelWidth` property is ignored when the viewport is narrow for both [`LAYOUT_FLAT`](#the-layout-property) and [`LAYOUT_STACKED`](#the-layout-property) layouts. See [[Responsive Design]] for more information.
 
 ## Margins
 
@@ -182,11 +205,11 @@ In some themes immediate sibling WFieldLayouts are automatically spaced so that 
 
 ## Related components
 
-* [[WField]]
-* [[WFieldSet]]
-* [[WPanel]]
+- [[WField]]
+- [[WFieldSet]]
+- [[WPanel]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldLayout.html);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldLayout.html);
+- [[List of WComponents]].
