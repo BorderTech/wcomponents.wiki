@@ -1,11 +1,14 @@
 ## tl;dr
+
 This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here for theme developers and those who need to build [[application-level CSS|Adding custom CSS]].
 
 **NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+## Contents
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [tl;dr](#tldr)
+- [Contents](#contents)
 - [Default class names](#default-class-names)
 	- [UI components](#ui-components)
 	- [Classes based on properties](#classes-based-on-properties)
@@ -174,8 +177,9 @@ The following lists the first cut of the "public" CSS API. These classes are exp
 |---------------------------------------|--------------------------|
 |Buttons without a button appearance    |`wc-nobutton`             |
 |Buttons with a link appearance<a href="#user-content-n1"><sup>1</sup></a><a href="#user-content-n3"><sup>3</sup></a>|`wc-linkbutton`|
-|Containers/layouts with `vgap`         |see [[Theme intra component spacing]]|
+|Containers/layouts with `gap`         |see [[Theme intra component spacing]]|
 |Containers/layouts with `hgap`         |see [[Theme intra component spacing]]|
+|Containers/layouts with `vgap`         |see [[Theme intra component spacing]]|
 
 The following lists utility classes which may be applied to any component which supports setHtmlClass or used in a WTemplate. Some of these are exposed in the Java API in [[HtmlClassProperties]] and [[HtmlIconUtil]].
 
@@ -289,6 +293,7 @@ define(["wc/ui/controller"],
   - [[WComponents HTML class property]]
   - [[HtmlClassProperties]]
   - [[HtmlIconUtil]]
+  - [Theme intra component spacing]]
 
 ## Notes
 
