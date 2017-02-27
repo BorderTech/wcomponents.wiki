@@ -1,7 +1,7 @@
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Spacing in the Java API](#spacing-in-the-java-api)
-	- [Calculating hgap and vgap](#calculating-hgap-and-vgap)
+	- [Calculating gaps](#calculating-gaps)
 - [Spacing in a WComponents theme](#spacing-in-a-wcomponents-theme)
 	- [Theme development](#theme-development)
 
@@ -10,24 +10,24 @@ Many WComponents create structures which create many HTML elements. Others are l
 
 In both of these cases there are rules for separating HTML elements or content components within the structure.
 
-**NOTE:** This will be updated to include [[Margin]] in WComponents 1.2.0
+**NOTE:** This was updated to include [[Margin]] in WComponents 1.2.0
 
 ## Spacing in the Java API
-Some components allow the space between content components to be specified within the application. This is normally done using properties `hgap` (for horizontal spacing) and `vgap` (for vertical spacing).
+Some components allow the space between content components to be specified within the application. This is normally done using properties `gap` (where only one of a vertical or horizontal space is appropriate), `hgap` (for horizontal spacing) and `vgap` (for vertical spacing).
 
-In legacy layouts these were both integer properties which allowed any arbitrary spacing to be applied. This made construction of responsive UIs more difficult than was necessary and prevented the application of a consistent theme-wide appearance. This has been modified in WComponents version 1.1.4 to enforce a small set of allowed gaps. The actual number and size of gaps is determined by each theme but method and defaults are described in [Calculating hgap and vgap below](#calculating-hgap-and-vgap).
+In legacy layouts these were both integer properties which allowed any arbitrary spacing to be applied. This made construction of responsive UIs more difficult than was necessary and prevented the application of a consistent theme-wide appearance. This has been modified in WComponents version 1.1.4 to enforce a small set of allowed gaps. The actual number and size of gaps is determined by each theme but method and defaults are described in [Calculating hgap and vgap below](#calculating-hgap-and-vgap). This theme-based calculationwill be moved to the Java API in 1.4.0.
 
 The support for `hgap` and `vgap` is as follows:
 
-* [[WList|WPanel ListLayout]] applies `hgap` if its `type` property is `FLAT` otherwise `vgap`;
+* [[WList|WPanel ListLayout]] applies `gap` as `hgap` if its `type` property is `FLAT` otherwise `vgap`;
 * [[WPanel BorderLayout]] has support for both `hgap` and `vgap`;
 * [[WPanel ColumnLayout]] has support for both `hgap` and `vgap`;
-* [[WPanel FlowLayout]] applies `vgap` if its `align` property is `VERTICAL` otherwise `hgap`;
-* [[WPanel ListLayout]] applies `hgap` if its `type` property is `FLAT` otherwise `vgap`;
-* [[WRow]] support `hgap`.
+* [[WPanel FlowLayout]] applies `gap` as `vgap` if its `align` property is `VERTICAL` otherwise `hgap`;
+* [[WPanel ListLayout]] applies `gap` as `hgap` if its `type` property is `FLAT` otherwise `vgap`;
+* [[WRow]] support `gap` as `hgap`.
 
-### Calculating hgap and vgap
-The `hgap`/`vgap` is be applied as follows:
+### Calculating gaps
+The `gap`/`hgap`/`vgap` is be applied as follows:
 
 1. If `hgap`/`vgap` is not set then there will be no horizontal space between components. This may be overridden within a theme but default spacing is usually better determined on a case-by-case basis.
 2. An arbitrary but coherent theme-determined value of `hgap` is deemed to mean:
