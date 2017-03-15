@@ -2,31 +2,45 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:1 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
-- [Why use WLabel](#why-use-wlabel)
-- [When to use WLabel](#when-to-use-wlabel)
-- [Accessibility](#accessibility)
-	- [Label content](#label-content)
-	- [Positioning labels](#positioning-labels)
-	- [Access keys](#access-keys)
-- [Creating WLabel](#creating-wlabel)
-- [HTML output](#html-output)
-	- [Examples](#examples)
-- [UI Properties](#ui-properties)
-	- [The hidden property](#the-hidden-property)
-	- [The hint property](#the-hint-property)
-	- [The toolTip property](#the-tooltip-property)
-- [Mandatory field indicators](#mandatory-field-indicators)
-- [Long labels](#long-labels)
-	- [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
-	- [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
-	- [Using the label hint](#using-the-label-hint)
-- [Related components](#related-components)
-- [Further information](#further-information)
+  - [Contents](#contents)
+  - [Sample appearance](#sample-appearance)
+  - [Why use WLabel](#why-use-wlabel)
+  - [When to use WLabel](#when-to-use-wlabel)
+  - [Accessibility](#accessibility)
+    - [Label content](#label-content)
+    - [Positioning labels](#positioning-labels)
+    - [Access keys](#access-keys)
+  - [Creating WLabel](#creating-wlabel)
+  - [HTML output](#html-output)
+  - [UI Properties](#ui-properties)
+    - [The hidden property](#the-hidden-property)
+    - [The hint property](#the-hint-property)
+    - [The toolTip property](#the-tooltip-property)
+  - [Mandatory field indicators](#mandatory-field-indicators)
+  - [Long labels](#long-labels)
+    - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
+    - [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
+    - [Using the label hint](#using-the-label-hint)
+  - [Related components](#related-components)
+  - [Further information](#further-information)
 
 <!-- /TOC -->
+
+## Sample appearance
+
+- A sample WLabel 'for' a [[WTextField]]:<br>
+  ![A label next to a text input](img/wlabel_input.png)
+- A sample WLabel 'for' a [[WCheckBoxSelect]]:<br>
+  ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
+  In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is has attribute `aria-hidden="true"` so that AT do not read the content twice as the real labelling component is the legend.
+- A sample label 'for' a [[WCheckBox]]:<br>
+  ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
+  When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
+- A sample showing a hidden WLabel:<br>
+  ![A label next to a text input followed by a hidden label next to a different text input](img/wlabel_hidden.png)<br>
+  In this example the second [[WTextField]] is associated with a WLabel which is hidden.
 
 ## Why use WLabel
 
@@ -52,7 +66,9 @@ Labels _should_ be succinct. They **must** provide enough information to indicat
 
 #### Nesting WComponents
 
-WLabel may contain any other component which outputs [[phrasing content|WComponent content models#phrasing-content]] except another WLabel and with a limit of no more than one [[labellable element|WComponent form controls#wcomponents-which-output-labelable-elements]] **and** no button controls.
+Firstly: it is best is a WLabel contains _only_ text and that text adequately describes the purpose of the labelled control. The following describes scenarios when WLabel does not contain only text: all of these scenarios are sub-optimal.
+
+WLabel _may_ (but probably shouldn't) contain any other component which outputs [[phrasing content|WComponent content models#phrasing-content]] except another WLabel and with a limit of no more than one [[labellable element|WComponent form controls#wcomponents-which-output-labelable-elements]] **and** no button controls.
 
 It is **strongly recommended** that WLabel does not contain any [[form components|WComponent form controls]], however a WLabel _may_ contain exactly one [[simple form control|WComponent form controls#wcomponents-which-output-labelable-elements]] (except button controls) but the WLabel **must** be `for` that form component.
 
@@ -127,22 +143,8 @@ WComponent                             | HTML output        | Notes   |
 Any WComponent in a read-only mode     |[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|This element will have no label-like behaviour.|
 [[WButton]], [[WConfirmButton|WButton]], [[WCancelButton|WButton]], [[WPrintButton]]|[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|These components should not normally be associated with a WLabel.|
 WComponents which output [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]] which are not buttons|[label](https://html.spec.whatwg.org/multipage/forms.html#the-label-element)| |
-WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]| [legend](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) and [span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span. The span will be marked `aria-hidden="true"` to prevent double reading by ATs
-Other WComponents and WLabels which are not "for" any WComponent|[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|This element will have no label-like behaviour and these components _should not_ usually be associated with a WLabel.
-
-### Examples
-
-- A sample WLabel 'for' a [[WTextField]]:<br>
-  ![A label next to a text input](img/wlabel_input.png)
-- A sample WLabel 'for' a [[WCheckBoxSelect]]:<br>
-  ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
-  In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is set as aria-hidden so that AT do not read the content twice as the real labelling component is the legend.
-- A sample label 'for' a [[WCheckBox]]:<br>
-  ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
-  When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
-- A sample showing a hidden WLabel:<br>
-  ![A label next to a text input followed by a hidden label next to a different text input](img/wlabel_hidden.png)<br>
-  In this example the second [[WTextField]] is associated with a WLabel which is hidden.
+WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]| [legend](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) and [span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span. The span will be marked `aria-hidden="true"` to prevent double reading by ATs.|
+Other WComponents and WLabels which are not "for" any WComponent|[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|This element will have no label-like behaviour and these components _should not_ usually be associated with a WLabel.|
 
 ## UI Properties
 
