@@ -24,6 +24,8 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 	- [The readOnly property](#the-readonly-property)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
+- [Testing](#testing)
+	- [Known errors](#known-errors)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -210,6 +212,62 @@ A WTextArea in an enabled, interactive state may be set as the default focus poi
 This property allows one or more values to be added to the component's textarea element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
 
 The values added using this property will **probably** be ignored if the WTextArea is in [rich-text mode](#the-richtext-property).
+
+## Testing
+
+WTextArea may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWTextAreaWebElement` extension of `org.openqa.selenium.WebElement`.
+
+The best way to get a WTextArea from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWTextArea(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WTextArea using its label's text.
+
+``` java
+@Test
+public void testFindByLabel() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Provide details";
+  SeleniumWTextAreaWebElement field = driver.findWTextArea(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find textarea by label text", field);
+}
+```
+
+For more information on members provided by `SeleniumWTextAreaWebElement` see:
+
+  - [[SeleniumWComponentInputWebElement]]; and
+  - [[SeleniumWComponentWebElement]].
+
+From v1.4 onwards `SeleniumWTextAreaWebElement` also provides:
+
+  - `int getMaxLength()`
+
+  ``` java
+  @Test
+  public void testMaxLength() {
+    SeleniumWComponentsWebDriver driver = getDriver();
+    String labelText = "Provide details";
+    int expected = "200";
+    SeleniumWTextAreaWebElement field = driver.findWTextArea(new ByLabel(labelText, false));
+    Assert.assertEquals("did not get expected maxLength attribute", expected, field.getMaxLength());
+  }
+  ```
+  - `void clearContent()` to remove all content from the WTextArea which may be useful for testing `sendKeys`, `setContent` etc.
+
+  ``` java
+  // assume a WTextArea with existing (unknown) text content:
+  @Test
+  public void clearContent() {
+    SeleniumWComponentsWebDriver driver = getDriver();
+    String labelText = "Pre-set details";
+    SeleniumWTextAreaWebElement field = driver.findWTextArea(new ByLabel(labelText, false));
+    // precondition: the field is known to not be empty
+    Assert.assertNotEquals("Field should not be empty", "", field.getValue());
+    field.clearContent();
+    Assert.assertEquals("Field should be empty", "", field.getValue());
+	// one may then use sendKeys to set new content.
+  }
+  ```
+
+### Known errors
+
+In v1.3 and before the override of `boolean isReadOnly()` in `SeleniumWTextAreaWebElement` will provide a false negative if the WTextArea is in [rich-text mode](#rich-text-mode).
 
 ## Related components
 

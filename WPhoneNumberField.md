@@ -13,6 +13,7 @@ WPhoneNumberField is a component for creating a text input field with specific i
 - [UI Properties](#ui-properties)
 	- [The readOnly property](#the-readonly-property)
 	- [Patterns](#patterns)
+- [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -73,8 +74,30 @@ When in the readOnly state WPhoneNumberField will output a [HTML `a` element](ht
 
 WPhoneNumberField supports setting a pattern for input. It is **strongly** recommended that one does not attempt to set a pattern for phone number unless one has a limited (and non-international) audience for the application. Telephone number RegExps are not particularly complex but the lack of back-lookups in JavaScript regexps makes them mostly unworkable.
 
+## Testing
+
+WPhoneNumberField may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWPhoneNumberFieldWebElement` extension of `org.openqa.selenium.WebElement`.
+
+The best way to get a WEmailField from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWPhoneNumberField(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WPhoneNumberField using its label's text.
+
+``` java
+@Test
+public void testFindByLabel() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Phone";
+  SeleniumWPhoneNumberFieldWebElement field = driver.findWPhoneNumberField(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find phone number field by label text", field);
+}
+```
+
+For more information on members provided by `SeleniumWWPhoneNumberFieldWebElement` see:
+
+  - [[SeleniumWComponentInputWebElement]]; and
+  - [[SeleniumWComponentWebElement]].
+
 ## Related components
 
+  - [[WSuggestions]]
   - [[WTextField]]
   - [[WComponent form controls]]
 

@@ -28,7 +28,7 @@ WTextField is a component for creating a text input control.
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Suggestions](#suggestions)
-- [Submit on enter](#submit-on-enter)
+- [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -295,9 +295,26 @@ wtf.setSuggestions(sugg);
 WSuggestions sugg = wtf.getSuggestions();
 ```
 
-## Submit on enter
+## Testing
 
-Some WComponents
+WTextField may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWTextFieldWebElement` extension of `org.openqa.selenium.WebElement`.
+
+The best way to get a WTextField from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWTextField(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WTextField using its label's text.
+
+``` java
+@Test
+public void testFindByLabel() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Enter destination";
+  SeleniumWTextFieldWebElement field = driver.findWTextField(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find text field by label text", field);
+}
+```
+
+For more information on members provided by `SeleniumWTextFieldWebElement` see:
+
+  - [[SeleniumWComponentInputWebElement]]; and
+  - [[SeleniumWComponentWebElement]].
 
 ## Related components
 
@@ -309,6 +326,7 @@ Some WComponents
   - [[WPartialDateField]]
   - [[WPasswordField]]
   - [[WPhoneNumberField]]
+  - [[WSuggestions]]
   - [[WTextArea]]
 
 ## Further information

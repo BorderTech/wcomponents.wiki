@@ -276,6 +276,13 @@ searchDialog.setTitle("Search");
 
   ![An untitled dialog](img/WDialog-untitled.png)
 
+## Testing
+
+WDialog may be tested using `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWDialogWebElement` extension of `org.openqa.selenium.WebElement`.
+
+The best way to get a WDialog from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWDialog(By)`.
+
+
 ## Responsive design
 
 When presented in narrow viewport, such as a mobile browser, the dialog _may_ appear differently. Most commonly all dialogs may be rendered full screen and not allow resizing or moving so as to maximise the usability of the dialog on a small screen. See [[Responsive design]] for more information.

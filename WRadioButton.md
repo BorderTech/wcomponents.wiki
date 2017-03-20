@@ -30,6 +30,7 @@ A UI must **never** contain a single interactive, enabled, visible WRadioButton.
 	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
+- [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -242,6 +243,27 @@ A WRadioButton in an enabled, interactive state may be set as the default focus 
 ### The htmlClass property
 
 This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+
+## Testing
+
+Prior to WComponents v1.4 WRadioButton could be tested as a regular HTML element using a simple `org.openqa.selenium.WebElement` or a [[SeleniumWComponentWebElement]]. From v1.4 it is recommended that WRadioButton be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWRadioButtonWebElement` extension of `WebElement`.
+
+The best way to get a WRadioButton from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWRadioButton(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WRadioButton using its label's text.
+
+``` java
+@Test
+public void testFindByLabel() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Pick me!";
+  SeleniumWRadioButtonWebElement checkBox = driver.findWRadioButton(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find radio button by label text", checkBox);
+}
+```
+
+The `SeleniumWRadioButtonWebElement` extension provides:
+
+  - methods provided by [[SeleniumWComponentInputWebElement]]; and
+  - methods provided by [[SeleniumWComponentWebElement]].
 
 ## Related components
 

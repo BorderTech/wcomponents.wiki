@@ -16,6 +16,7 @@ For further information see [[WTextField]]; the remainder of this document is co
 - [UI Properties](#ui-properties)
 	- [The Pattern property](#the-pattern-property)
 	- [The readOnly property](#the-readonly-property)
+- [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -83,7 +84,7 @@ The readOnly property is applied as per WTextField but the rendered output is so
 
 ## Testing
 
-WEmailField may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWEmailFieldElement` extension of `org.openqa.selenium.WebElement`.
+WEmailField may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWEmailFieldWebElement` extension of `org.openqa.selenium.WebElement`.
 
 The best way to get a WEmailField from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWEmailField(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WEmailField using its label's text.
 

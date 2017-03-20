@@ -191,7 +191,7 @@ cb.setHtmlClass("myMagicClass anotherMagicClass");
 
 ## Testing
 
-WCheckBox may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWCheckBoxWebElement` extension of `org.openqa.selenium.WebElement`.
+Prior to WComponents v1.4 WCheckBox could be tested as a regular HTML element using a simple `org.openqa.selenium.WebElement` or a [[SeleniumWComponentWebElement]]. From v1.4 it is recommended that WCheckBox be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWCheckBoxWebElement` extension of `WebElement`.
 
 The best way to get a WCheckBox from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWCheckBox(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WCheckBox using its label's text.
 
