@@ -27,6 +27,7 @@ WComponents endeavors to provide first class support for automated testing. If y
 		- [JavaScript](#javascript)
 - [Finding Elements](#finding-elements)
 	- [By ID](#by-id)
+- [Further information](#further-information)
 
 <!-- /TOC -->
 
@@ -117,7 +118,7 @@ The full list of configuration properties are available at [Configuration#seleni
 
 #### SeleniumWComponentsWebDriver
 
-`SeleniumWComponentsWebDriver` implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
+[[`SeleniumWComponentsWebDriver`]] implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
 
 #### WComponent Element Wrappers
 
@@ -202,3 +203,9 @@ require(["wc/a8n"], function(a8n) {
 ### By ID
 
 Static IDs are optional in WComponents but they make certain types of automated testing much easier. Ensure that application developers take the time to [[set meaningful IDs|WComponents-ID-property]] for WComponents widgets. This is especially important for form controls (as opposed to layout widgets).
+
+## Further information
+
+- [[SeleniumWComponentsWebDriver]]
+- [[SeleniumWComponentWebElement]]
+- [[SeleniumWComponentInputWebElement]]

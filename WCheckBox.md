@@ -20,6 +20,7 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 	- [The defaultSubmitButton](#the-defaultsubmitbutton)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
+- [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -192,7 +193,7 @@ cb.setHtmlClass("myMagicClass anotherMagicClass");
 
 WCheckBox may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWCheckBoxWebElement` extension of `org.openqa.selenium.WebElement`.
 
-The best way to get a WCheckBox from a test view is by using `com.github.bordertech.wcomponents.test.selenium.driver.SeleniumWComponentsWebDriver` which has a method `findWCheckBox(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WCheckBox using its label's text.
+The best way to get a WCheckBox from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWCheckBox(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WCheckBox using its label's text.
 
 ``` java
 @Test
