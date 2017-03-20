@@ -81,8 +81,30 @@ The readOnly property is applied as per WTextField but the rendered output is so
 
   ![A typical WEmailField in a readOnly state](img/WEmailField-ro.png)
 
+## Testing
+
+WEmailField may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWEmailFieldElement` extension of `org.openqa.selenium.WebElement`.
+
+The best way to get a WEmailField from a test view is by using [[SeleniumWComponentsWebDriver]] which has a method `findWEmailField(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WEmailField using its label's text.
+
+``` java
+@Test
+public void testFindByLabel() {
+SeleniumWComponentsWebDriver driver = getDriver();
+String labelText = "Email address";
+SeleniumWEmailFieldWebElement field = driver.findWCheckBox(new ByLabel(labelText, false));
+Assert.assertNotNull("Unable to find email field by label text", field);
+}
+```
+
+For more information on members provided by `SeleniumWEmailFieldWebElement` see:
+
+  - [[SeleniumWComponentInputWebElement]]; and
+  - [[SeleniumWComponentWebElement]].
+
 ## Related components
 
+  - [[WSuggestions]]
   - [[WTextField]]
   - [[WComponent form controls]]
 
