@@ -1,6 +1,6 @@
 WComponents endeavors to provide first class support for automated testing. If you encounter any obstacles please report an [issue](https://github.com/BorderTech/wcomponents/issues).
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Selenium](#selenium)
 	- [Quick Start](#quick-start)
@@ -92,6 +92,8 @@ public void someTest() {
     SeleniumWComponentsUtil.getDialog(driver);
   String title = dialog.getHeadingText();
   Assert.assertEquals("Dialog title does not match.", "MyTitle", title);
+}
+// ...
 }
 ```
 

@@ -188,6 +188,30 @@ WCheckBox cb = new WCheckBox();
 cb.setHtmlClass("myMagicClass anotherMagicClass");
 ```
 
+## Testing
+
+WCheckBox may be tested using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWCheckBoxWebElement` extension of `org.openqa.selenium.WebElement`.
+
+The best way to get a WCheckBox from a test view is by using `com.github.bordertech.wcomponents.test.selenium.driver.SeleniumWComponentsWebDriver` which has a method `findWCheckBox(By)`. This can be used in conjunction with `com.github.bordertech.wcomponents.test.selenium.ByLabel`, for example, to find a WCheckBox using its label's text.
+
+``` java
+@Test
+public void testFindByLabelId() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Pick me!";
+  SeleniumWCheckBoxWebElement checkBox = driver.findWCheckBox(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find checkbox by label text", checkBox);
+}
+```
+
+The `SeleniumWCheckBoxWebElement` extension provides:
+
+  - `boolean isEnabled()`;
+  - `String getValue()`;
+  - `boolean isChecked()`;
+  - methods provided by [[SeleniumWComponentInputWebElement]]; and
+  - methods provided by [[SeleniumWComponentWebElement]].
+
 ## Related components
 
   - [[WCheckBoxSelect]]
