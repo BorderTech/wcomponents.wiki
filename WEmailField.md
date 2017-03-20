@@ -90,10 +90,10 @@ The best way to get a WEmailField from a test view is by using [[SeleniumWCompon
 ``` java
 @Test
 public void testFindByLabel() {
-SeleniumWComponentsWebDriver driver = getDriver();
-String labelText = "Email address";
-SeleniumWEmailFieldWebElement field = driver.findWCheckBox(new ByLabel(labelText, false));
-Assert.assertNotNull("Unable to find email field by label text", field);
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Email address";
+  SeleniumWEmailFieldWebElement field = driver.findWCheckBox(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find email field by label text", field);
 }
 ```
 
