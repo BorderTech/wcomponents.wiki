@@ -183,6 +183,30 @@ WMenu bar = new WMenu(MenuType.BAR);
 bar.addHtmlClass("wc-neg-margin");
 ```
 
+If considering using this facility, it is important to remember that it applies reliably **only** to WMenus of MenuType.BAR and **only** when the WMenu is the first visible content in a [[WSection]] or [[WPanel]] of Type.CHROME or Type.ACTION. Any other use is **not** guaranteed to work. I feel it necessary to echo a note in the Sass source for this feature, which, whilst somewhat tongue-in-cheek, does spell out the dangers of applying this technique:
+
+``` scss
+// WARNING
+//
+// When a WMenu of MenuType.BAR is the first child of a WPanel of Type.CHROME or of Type.ACTION (ie a WPanel with
+// exposed title) _or_ is the first child of a WPanel child of WSection; **and** that WPanel does not have a Layout
+//  applied then a negative margin is applied to make the menu "dock" to the header bar.
+// The class `.wc-neg-margin` can be used to force this same negative margin on WMenus of MenuType.BAR when it is not
+// feasible to have them in WPanel's with no Layout in the appropriate circumstance.
+//
+// WARNING
+//
+// This makes no attempt to determine the location of the menu, it just uses the section padding as a negative margin.
+// This means it will apply wherever it is used.
+//
+// It is intended that this **only** be used when the menu is the first visible component in such a section as described
+// above but I am not going to enforce that.
+//
+// WARNING
+//
+// Well here is the **WARNING**: if you use this willy-nilly your UI _could_ look really silly!
+```
+
 ## Responsive design
 
 The default WComponents theme has a set of simple responsive design styles which can be applied to WMenu (except `MenuType.TREE`). The in-built responsive design aspects of WMenu are:
