@@ -36,11 +36,11 @@ A common use of these classNames is to attach a theme-based icon to a component 
 
 Three enum values are supplied to help attach an icon to a component. These will not have any effect on components which output simple form controls. They are best used with [[WButton]], [[WLink]], [[WMenuItem]], [[WStyledText]] or [[WDecoratedLabel]].
 
-|Purpose                                        |enum value |HTML class value|
-|-----------------------------------------------|-----------|----------------|
-|Use a theme icon as the component's content    |ICON       |`wc-icon`       |
-|Use a theme icon before the component's content|ICON_BEFORE|`wc-icon-before`|
-|Use a theme icon after the component's content |ICON_AFTER |`wc-icon-after` |
+|Purpose                                        |enum value |HTML class value   |
+|-----------------------------------------------|-----------|-------------------|
+|Use a theme icon as the component's content    |ICON       |`fa`               |
+|Use a theme icon before the component's content|ICON_BEFORE|`fa wc-icon-before`|
+|Use a theme icon after the component's content |ICON_AFTER |`fa wc-icon-after` |
 
 These three classes must be used in conjunction with a means to attach the actual icon. This is most easily undertaken by using a value from [Font Awesome](http://fontawesome.io) which ships with WComponents.
 

@@ -104,29 +104,29 @@ If the schema property has a default value then that value is _not_ guaranteed t
 
 Note that in the table below the Java property is a private member of the WComponent's class unless prefixed by the type; for example `renderAsLink` is private on [[WButton]] but `WPanel.Type` is public on [[WPanel]].
 
-|WComponent / sub-component |property                      |schema attribute|Prefix           |Exceptions|
-|---------------------------|------------------------------|----------------|-----------------|----------|
-|[[WButton]]                |`renderAsLink`                |`@type`         |`wc-button-type-`|if `false` `@type` not set <a href="#user-content-n1" name="a1"><sup>1</sup></a> |
-|[[WCheckBoxSelect]]        |`WCheckBoxSelect.Layout`      |`@layout`       |`wc-layout-`     |none      |
-|[[WColumn]]                |`WColumn.Alignment`           |`@align`        |`wc-align-`      |none      |
-|[[WDefinitionList]]        |`WDefinitionList.Type`        |`@type`         |`wc-definitionlist-type-`|`WDefinitionList.Type.NORMAL` |
-|[[WFieldLayout]]           |`layoutType`                  |`@layout`       |`wc-layout-`     |none      |
-|[[WLink]]                  |`renderAsButton`              |`@type`         |`wc-link-type-`  |if `false` `@type` not set <a href="#user-content-n3" name="a3"><sup>3</sup></a> |
-|[[WList|WPanel ListLayout]]|`WList.Alignment`             |`@align`        |`wc-align-`      |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
-|[[WList|WPanel ListLayout]]|`WList.Type`                  |`@type`         |`wc-listlayout-type-`| none     |
+|WComponent / sub-component |property                      |schema attribute|Prefix                    |Exceptions                   |
+|---------------------------|------------------------------|----------------|--------------------------|-----------------------------|
+|[[WButton]]                |`renderAsLink`                |`@type`         |`wc-button-type-`         |if `false` `@type` not set <a href="#user-content-n1" name="a1"><sup>1</sup></a> |
+|[[WCheckBoxSelect]]        |`WCheckBoxSelect.Layout`      |`@layout`       |`wc-layout-`              |none                         |
+|[[WColumn]]                |`WColumn.Alignment`           |`@align`        |`wc-align-`               |none                         |
+|[[WDefinitionList]]        |`WDefinitionList.Type`        |`@type`         |`wc-definitionlist-type-` |`WDefinitionList.Type.NORMAL`|
+|[[WFieldLayout]]           |`layoutType`                  |`@layout`       |`wc-layout-`              |none                         |
+|[[WLink]]                  |`renderAsButton`              |`@type`         |`wc-link-type-`           |if `false` `@type` not set <a href="#user-content-n3" name="a3"><sup>3</sup></a> |
+|[[WList|WPanel ListLayout]]|`WList.Alignment`             |`@align`        |`wc-align-`               |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
+|[[WList|WPanel ListLayout]]|`WList.Type`                  |`@type`         |`wc-listlayout-type-`     | none                        |
 |[[WList|WPanel ListLayout]]|`WList.Separator`             |`@separator`    |`wc-listlayout-separator-`|`WList.Separator.NONE` @separator not set but has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
-|[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc-menu-type`  |none      |
+|[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc-menu-type`            |none                         |
 |[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>|`wc-align-`      |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
-|[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        |`wc-align-`      |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
-|[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wc-listlayout-type-`|none      |
+|[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        |`wc-align-`               |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
+|[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wc-listlayout-type-`     |none                         |
 |[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc-listlayout-separator-`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
-|[[WMessageBox]]            |`WMessageBox.Type`            |`@type`         |`wc-messagebox-type-`|none      |
-|[[WPanel]]                 |`WPanel.Type`                 |`@type`         |`wc-panel-type-` |`WPanel.Type.PLAIN` |
-|[[WProgressBar]]           |`WProgressBar.ProgressBarType`|`@type`         |`wc-progressbar-type-`|`WProgressBar.ProgressBarType.NORMAL` |
-|[[WRadioButtonSelect]]     |`WRadioButtonSelect.Layout`   |`@layout`       |`wc-layout-`     |none      |
-|[[WStyledText]]            |`WStyledText.Type`            |`@type`         |`wc-text-type-`  |none      |
-|[[WTable]]                 |`WTable.Type`                 |`@type`         |`wc-table-type-` |`WTable.Type.TABLE` |
-|[[WTabSet]]                |`WTabSet.TabSetType`          |`@type`         |`wc-tabset-type` |none      |
+|[[WMessageBox]]            |`WMessageBox.Type`            |`@type`         |`wc-messagebox-type-`     |none                         |
+|[[WPanel]]                 |`WPanel.Type`                 |`@type`         |`wc-panel-type-`          |`WPanel.Type.PLAIN`          |
+|[[WProgressBar]]           |`WProgressBar.ProgressBarType`|`@type`         |`wc-progressbar-type-`    |`WProgressBar.ProgressBarType.NORMAL` |
+|[[WRadioButtonSelect]]     |`WRadioButtonSelect.Layout`   |`@layout`       |`wc-layout-`              |none                         |
+|[[WStyledText]]            |`WStyledText.Type`            |`@type`         |`wc-text-type-`           |none                         |
+|[[WTable]]                 |`WTable.Type`                 |`@type`         |`wc-table-type-`          |`WTable.Type.TABLE`          |
+|[[WTabSet]]                |`WTabSet.TabSetType`          |`@type`         |`wc-tabset-type`          |none                         |
 
 #### Example using properties
 
@@ -166,50 +166,50 @@ A very small number of class values are applied in certain contexts where there 
 
 | Types of component | Base WComponent | Additional WComponents | HTML class attribute value |
 |--------------------|-----------------|------------------------|----------------------------|
-| Rows               |[[WRow]]        | each 'row' in any [[WPanel ColumnLayout]], [[WCheckBoxSelect]] with `WCheckBoxSelect.Layout.COLUMN`, [[WRadioButtonSelect]] with `WRadioButtonSelect.Layout.COLUMN`. |`wc-row` |
-| Columns            |[[WColumn]]     | each 'column' in the components listed above. |`wc-column` |
+| Rows               |[[WRow]]         | each 'row' in any [[WPanel ColumnLayout]], [[WCheckBoxSelect]] with `WCheckBoxSelect.Layout.COLUMN`, [[WRadioButtonSelect]] with `WRadioButtonSelect.Layout.COLUMN`. |`wc-row` |
+| Columns            |[[WColumn]]      | each 'column' in the components listed above. |`wc-column` |
 
 ### Utility classes
 
 The following lists the first cut of the "public" CSS API. These classes are expected to remain constant. Any of the classes used in [[HtmlClassProperties]] can be relied upon to remain constant. Refer to [[HtmlClassProperties]] for information regarding the utility class values it exposes.
 
-|Types of component                     |HTML class attribute value|
-|---------------------------------------|--------------------------|
-|Buttons without a button appearance    |`wc-nobutton`             |
+|Types of component                     |HTML class attribute value           |
+|---------------------------------------|-------------------------------------|
+|Buttons without a button appearance    |`wc-nobutton`                        |
 |Buttons with a link appearance<a href="#user-content-n1"><sup>1</sup></a><a href="#user-content-n3"><sup>3</sup></a>|`wc-linkbutton`|
-|Containers/layouts with `gap`         |see [[Theme intra component spacing]]|
+|Containers/layouts with `gap`          |see [[Theme intra component spacing]]|
 |Containers/layouts with `hgap`         |see [[Theme intra component spacing]]|
 |Containers/layouts with `vgap`         |see [[Theme intra component spacing]]|
 
 The following lists utility classes which may be applied to any component which supports setHtmlClass or used in a WTemplate. Some of these are exposed in the Java API in [[HtmlClassProperties]] and [[HtmlIconUtil]].
 
-| Class value | Description |
-|-------------|-------------|
-|`wc-align-center`|Center align the content of the element.|
-|`wc-align-left`|Left align the content of the element.|
-|`wc-align-right`|Right align the content of the element.|
-|`wc-hscroll`|Make the component scroll horizontally if it is wider than its container.|
-|`wc-icon`|Use a theme icon as the component's content.|
-|`wc-icon-before`|Use a theme icon before the component's content.|
-|`wc-icon-after`|Use a theme icon after the component's content.|
-|`wc-invite`|Turn on hover/focus effects for an interactive component. Components will have this class if required but it may be added to [[WButton]] under some controlled circumstances - see [[WButton styles|WButton#wbutton-styles]]|
-|`wc-off`|M the element out of viewport.|
-|`wc-respond`|Turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]].|
+| Class value       | Description                                                                                                |
+|-------------------|------------------------------------------------------------------------------------------------------------|
+|`wc-align-center`  |Center align the content of the element.                                                                    |
+|`wc-align-left`    |Left align the content of the element.                                                                      |
+|`wc-align-right`   |Right align the content of the element.                                                                     |
+|`wc-hscroll`       |Make the component scroll horizontally if it is wider than its container.                                   |
+|`fa`               |Use a theme icon as the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`fa wc-icon-before`|Use a theme icon before the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`fa wc-icon-after` |Use a theme icon after the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`wc-invite`        |Turn on hover/focus effects for an interactive component. Components will have this class if required but it may be added to [[WButton]] under some controlled circumstances - see [[WButton styles|WButton#wbutton-styles]]|
+|`wc-off`           |Move the element out of viewport. Commonly used for headings for a11y purposes.                             |
+|`wc-respond`       |Turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]].|
 
 The classes in the following table are used to set vertical alignment. Some or all be turned off for a theme by setting a Sass variable.
 
-| Class value | Description |
-|-------------|-------------|
-|`wc-valign-baseline`|Explicitly set the vertical alignment to baseline (note for many uses this is the default).|
-|`wc-valign-bottom`|Set the vertical alignment to bottom.|
-|`wc-valign-inherit`|Set the vertical alignment to inherit.|
-|`wc-valign-initial`|Set the vertical alignment to initial (note: may have _unfortunate_ effects in Internet Explorer).|
-|`wc-valign-middle`|Set the vertical alignment to middle.|
-|`wc-valign-sub`|Set the vertical alignment to sub.|
-|`wc-valign-super`|Set the vertical alignment to super.|
-|`wc-valign-text-bottom`|Set the vertical alignment to text-bottom.|
-|`wc-valign-text-top`|Set the vertical alignment to text-top.|
-|`wc-valign-top`|Set the vertical alignment to top.|
+| Class value           | Description                                                                                      |
+|-----------------------|--------------------------------------------------------------------------------------------------|
+|`wc-valign-baseline`   |Explicitly set the vertical alignment to baseline (note for many uses this is the default).       |
+|`wc-valign-bottom`     |Set the vertical alignment to bottom.                                                             |
+|`wc-valign-inherit`    |Set the vertical alignment to inherit.                                                            |
+|`wc-valign-initial`    |Set the vertical alignment to initial (note: may have _unfortunate_ effects in Internet Explorer).|
+|`wc-valign-middle`     |Set the vertical alignment to middle.                                                             |
+|`wc-valign-sub`        |Set the vertical alignment to sub.                                                                |
+|`wc-valign-super`      |Set the vertical alignment to super.                                                              |
+|`wc-valign-text-bottom`|Set the vertical alignment to text-bottom.                                                        |
+|`wc-valign-text-top`   |Set the vertical alignment to text-top.                                                           |
+|`wc-valign-top`        |Set the vertical alignment to top.                                                                |
 
 #### Special use utility classes
 
