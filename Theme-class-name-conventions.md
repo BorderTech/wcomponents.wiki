@@ -189,9 +189,9 @@ The following lists utility classes which may be applied to any component which 
 |`wc-align-left`    |Left align the content of the element.                                                                      |
 |`wc-align-right`   |Right align the content of the element.                                                                     |
 |`wc-hscroll`       |Make the component scroll horizontally if it is wider than its container.                                   |
-|`fa`               |Use a theme icon as the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
-|`fa wc-icon-before`|Use a theme icon before the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
-|`fa wc-icon-after` |Use a theme icon after the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`wc-icon`               |Use a theme icon as the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`wc-icon wc-icon-before`|Use a theme icon before the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`wc-icon wc-icon-after` |Use a theme icon after the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
 |`wc-invite`        |Turn on hover/focus effects for an interactive component. Components will have this class if required but it may be added to [[WButton]] under some controlled circumstances - see [[WButton styles|WButton#wbutton-styles]]|
 |`wc-off`           |Move the element out of viewport. Commonly used for headings for a11y purposes.                             |
 |`wc-respond`       |Turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]].|
@@ -223,7 +223,7 @@ Some utility classes are provided which may only apply to certain components or 
 
 ### Included libraries
 
-WComponents version 1.1.0 and later will ship with [Font Awesome](http://fontawesome.io) compatibility. Therefore all classes exposed by [Font Awesome](http://fontawesome.io) may be used. We recommend using [[WStyledText]] with `setHtmlClass("fa fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
+WComponents version 1.1.0 and later will ship with [Font Awesome](http://fontawesome.io) compatibility. Therefore all classes exposed by [Font Awesome](http://fontawesome.io) may be used. We recommend using [[WStyledText]] with `setHtmlClass("wc-icon fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
 
 We will add any other libraries here as support is added. Of course one can add any other library using [[WApplication]]`.setCssUrl(String url)`. So to use a CDN version of [Unsemantic](http://unsemantic.com) grid system (for example) one could:
 
