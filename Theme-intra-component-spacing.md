@@ -17,7 +17,7 @@ In both of these cases there are rules for separating HTML elements or content c
 
 Some components allow the space between content components to be specified within the application. This is normally done using properties `gap` (where only one of a vertical or horizontal space is appropriate), `hgap` (for horizontal spacing) and `vgap` (for vertical spacing).
 
-In legacy layouts these were both integer properties which allowed any arbitrary spacing to be applied. This made construction of responsive UIs more difficult than was necessary and prevented the application of a consistent theme-wide appearance. This has been modified in WComponents version 1.1.4 to enforce a small set of allowed gaps. The actual number and size of gaps is determined by each theme but method and defaults are described in [Calculating gaps](#calculating-gaps). This theme-based calculation will be moved to the Java API in 1.4.0.
+In legacy layouts these were both integer properties which allowed any arbitrary spacing to be applied. This made construction of responsive UIs more difficult than was necessary and prevented the application of a consistent theme-wide appearance. This was modified in WComponents version 1.1.4 to enforce a small set of allowed gaps. The actual number and size of gaps was determined by each theme but method and defaults are described in [Calculating gaps](#calculating-gaps). This theme-based calculation has been moved to the Java API in 1.4.0.
 
 The support for `gap`, `hgap` and `vgap` is as follows:
 
