@@ -2,7 +2,8 @@ The WComponents listed on this page will output at least one HTML element which 
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [interactive state](#interactive-state)
+- [Accessibility](#accessibility)
+- [Interactive state](#interactive-state)
 - [WComponents which output labelable elements](#wcomponents-which-output-labelable-elements)
 - [WComponents which output complex form controls](#wcomponents-which-output-complex-form-controls)
 - [WComponents which must not include interactive form controls](#wcomponents-which-must-not-include-interactive-form-controls)
@@ -13,10 +14,16 @@ The WComponents listed on this page will output at least one HTML element which 
 
 <!-- /TOC -->
 
-##interactive state
+## Accessibility
+
+The ability to produce accessible applications is a primary concern of WComponents. We make as much use of native form controls as possible and also prefer to apply minimal styling. This may make them less exciting but it also makes it more likely that more of your users will have no difficulty using your applications, especially those not using a mouse. It is **strongly** recommended that you are familiar with the techniques for meeting WCAG 2.0 such as [G202: Ensuring keyboard control for all functionality](https://www.w3.org/TR/WCAG20-TECHS/G202.html) and [H91: Using HTML form controls and links](https://www.w3.org/TR/WCAG20-TECHS/H91.html)
+
+## Interactive state
+
 Most WComponents which output a form control have a `readOnly` property. If this property is set true then the output will be a static, non-interactive rendering of the content of that component. These alternate renderings are explained in each component's documentation.
 
 ## WComponents which output labelable elements
+
 Any use of any of the components in this list must be accompanied by an associated label unless indicated otherwise. A label is associated with a WComponent through the use of [[WLabel]] (preferred) or the component's `toolTip` property.
 
 * WComponents which output buttons (none of these should be associated with a [[WLabel]] as they are self-labelling)
@@ -40,7 +47,7 @@ Any use of any of the components in this list must be accompanied by an associat
 
 ## WComponents which output complex form controls
 
-The following components output a HTML tree which includes form controls at some level of nesting. All of these components also output a HTML element which is not phrasing content, usually as the root of the output tree. Therefore none of these components may be used in situations where only phrasing content is permitted. Although these WComponents do not output a labelable element they must still be associated with a [[WLabel]] (unless specified otherwise below) and the framework takes care of ensuring the correct semantic HTML is used and accessibility requirements are met.
+The following components output a HTML tree which includes form controls at some level of nesting. All of these components also output a HTML element which is not phrasing content, usually as the root of the output tree. Therefore none of these components may be used in situations where only phrasing content is permitted. Although these WComponents do not output a labelable element they **must** be associated with a [[WLabel]] (unless specified otherwise below) and the framework takes care of ensuring the correct semantic HTML is used and [accessibility requirements](https://www.w3.org/TR/WCAG20-TECHS/H71.html) are met.
 
 * [[WCheckBoxSelect]]
 * [[WDateField]]

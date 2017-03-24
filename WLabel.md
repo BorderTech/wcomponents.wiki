@@ -2,29 +2,33 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 ## Contents
 
-<!-- TOC depthFrom:1 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-  - [Contents](#contents)
-  - [Sample appearance](#sample-appearance)
-  - [Why use WLabel](#why-use-wlabel)
-  - [When to use WLabel](#when-to-use-wlabel)
-  - [Accessibility](#accessibility)
-    - [Label content](#label-content)
-    - [Positioning labels](#positioning-labels)
-    - [Access keys](#access-keys)
-  - [Creating WLabel](#creating-wlabel)
-  - [HTML output](#html-output)
-  - [UI Properties](#ui-properties)
-    - [The hidden property](#the-hidden-property)
-    - [The hint property](#the-hint-property)
-    - [The toolTip property](#the-tooltip-property)
-  - [Mandatory field indicators](#mandatory-field-indicators)
-  - [Long labels](#long-labels)
-    - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
-    - [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
-    - [Using the label hint](#using-the-label-hint)
-  - [Related components](#related-components)
-  - [Further information](#further-information)
+- [Contents](#contents)
+- [Sample appearance](#sample-appearance)
+- [Why use WLabel](#why-use-wlabel)
+- [When to use WLabel](#when-to-use-wlabel)
+- [Accessibility](#accessibility)
+	- [Label content](#label-content)
+		- [Writing a label](#writing-a-label)
+		- [Nesting WComponents](#nesting-wcomponents)
+	- [Positioning labels](#positioning-labels)
+	- [Access keys](#access-keys)
+- [Creating WLabel](#creating-wlabel)
+- [HTML output](#html-output)
+- [UI Properties](#ui-properties)
+	- [The hidden property](#the-hidden-property)
+	- [The hint property](#the-hint-property)
+		- [Input constraints](#input-constraints)
+	- [The toolTip property](#the-tooltip-property)
+- [Mandatory field indicators](#mandatory-field-indicators)
+- [Long labels](#long-labels)
+	- [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
+	- [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
+	- [Using the label hint](#using-the-label-hint)
+- [Related components](#related-components)
+- [Further information](#further-information)
+	- [WCG References](#wcg-references)
 
 <!-- /TOC -->
 
@@ -46,7 +50,7 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 WLabel allows [[WComponents which output form controls|WComponent form controls]] to be labelled in an appropriate way irrespective of the output of the component. If a WLabel is applied to any other WComponent it will still output an [appropriate HTML element](#html-output).
 
-It is a fundamental requirement that all form controls should be appropriately labelled. It could even be argued that this is the first port of call for accessibility and the simplest to implement. It is staggering how often this is not done. WLabel, especially in conjunction with [[WFieldLayout]], makes it easier to meet basic accessibility requirements.
+It is a fundamental requirement that all form controls should be appropriately labelled to meet [WCAG Success Criterion 3.3.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html). It could even be argued that this is the first port of call for accessibility and the simplest to implement. It is staggering how often this is not done. WLabel, especially in conjunction with [[WFieldLayout]], makes it easier to meet basic accessibility requirements.
 
 ## When to use WLabel
 
@@ -83,7 +87,7 @@ Recommended content for WLabel:
 
 ### Positioning labels
 
-If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position **must** be:
+If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position ought be as per [G162: Positioning labels to maximize predictability of relationships](https://www.w3.org/TR/WCAG20-TECHS/G162.html). A quick description of the application of this technique is:
 
 - if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
 - in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
@@ -92,6 +96,8 @@ WComponents which output [[complex form controls|WComponent form controls]] shou
 
   - ensure the WLabel is placed immediately before the component being labelled; and/or
   - set the WLabel's [`hidden` property](#the-hidden-property) to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
+
+Measures have been taken in v1.4.0 so that for controls which are not in a [[WFieldLayout]] of Layout.FLAT then the WLabel is moved to the legend which is displayed in its normal position. Inside a [[WField]] within a [[WFieldLayout]] of Layout.FLAT the legend is moved out of view and the faux label is visible but taken out of the accessibility tree using `aria-hidden`.
 
 Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[`layout` property of WFieldLayout|WFieldlayout#the-layout-property]].
 
@@ -237,3 +243,10 @@ The split between the core label and the [`hint`](#the-hint-property) is stylist
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html);
 - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-label-element);
 - [[List of WComponents]].
+
+### WCG References
+  - [Labels or Instructions: Understanding SC 3.3.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html)
+  - [G131: Providing descriptive labels](https://www.w3.org/TR/WCAG20-TECHS/G131.html)
+  - [H44: Using label elements to associate text labels with form controls](https://www.w3.org/TR/WCAG20-TECHS/H44.html)
+  - [H65: Using the title attribute to identify form controls when the label element cannot be used](https://www.w3.org/TR/WCAG20-TECHS/H65.html)
+  - [G162: Positioning labels to maximize predictability of relationships](https://www.w3.org/TR/WCAG20-TECHS/G162.html)

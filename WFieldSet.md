@@ -85,7 +85,7 @@ Some single WComponents output [[compounds of several form-bound controls|WCompo
 
 ## Accessibility
 
-WFieldSet is used to enhance application accessibility by grouping [[form controls|WComponents form controls]] into semantic units. A WFieldSet must itself be accessible.
+WFieldSet is used to enhance application accessibility by grouping [[form controls|WComponents form controls]] into semantic units. See [WCAG H71](https://www.w3.org/TR/WCAG20-TECHS/H71.html) A WFieldSet must itself be accessible.
 
 ### Labelling WFieldSet
 
@@ -192,4 +192,5 @@ WFieldSet is a [[marginable|Margin]] component.
 ## Further information
 
   - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldSet.html);
+  - [H71: Providing a description for groups of form controls using fieldset and legend elements](https://www.w3.org/TR/WCAG20-TECHS/H71.html)
   - [[List of WComponents]].

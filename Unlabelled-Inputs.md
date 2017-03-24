@@ -56,6 +56,7 @@ The label/legend containing the warning will be forced to be on-screen even of t
 ## Further information
 
   - [[Accessibility]];
+  - [WCAG H65: Using the title attribute to identify form controls when the label element cannot be used](https://www.w3.org/TR/WCAG20-TECHS/H65.html)
   - [[WLabel]];
   - [[WComponents toolTip property]];
   - [[WComponents accessibleText property]];
