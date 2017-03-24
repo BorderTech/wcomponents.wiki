@@ -101,7 +101,7 @@ Interactive components in the content of a disabled WTab are **not** automatical
 
 This property indicates whether a WTab is 'open' on page load. If the parent [[WTabSet]]'s type property is `ACCORDION` then zero to all WTabs may be set as open; otherwise only one WTab in the tab set may be open.
 
-When specifying a [[WTabSet]] one must indicate the conditions under which each WTab should be open on initial page load: this may well be that one specific tab is always the default tab. If no WTab is specified as being open then the first WTab will be deemed to be open unless the [[`WTabSet.TabSetType` is `ACCORDION`|WTabSet#the-type-property]]. When the [[WTabSet]]'s type property is `ACCORDION` is is permissible to have no open tabs.
+When specifying a [[WTabSet]] one must indicate the conditions under which each WTab should be open on initial page load: this may well be that one specific tab is always the default tab. If no WTab is specified as being open then the first WTab will be deemed to be open unless the [[`WTabSet.TabSetType` is `ACCORDION`|WTabSet#the-tabsettype-property]]. When the [[WTabSet]]'s type property is `ACCORDION` is is permissible to have no open tabs.
 
 ## Modes and performance
 

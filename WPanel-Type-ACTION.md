@@ -55,7 +55,7 @@ If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed 
 
 ## Further information
 
-* [[WPanel]];
-* [[WPanel Type CHROME]];
-* [[WSection]];
-* [[List of WComponents]].
+  - [[WPanel]];
+  - [[WPanel Type CHROME]];
+  - [[WSection]];
+  - [[List of WComponents]].

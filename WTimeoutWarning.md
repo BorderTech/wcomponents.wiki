@@ -11,14 +11,16 @@ A timeout warning must be shown to the user at least [20 seconds](http://www.w3.
 The timeout period and warning period are both defined in seconds. In WTimeoutWarning there are default for both of these which can then be overridden per-application or per-user. The warning period cannot be less than 20.
 
 ## Limitations of the session timeout message
-The session timeout message is a **guide** for users. It is not directly connected to the actual application timeout(s). It is a direct consequence of complying with WCAG 2.0 guidelines that an application should show an expiry message a short time before a session is actually expired. 
+
+The session timeout message is a **guide** for users. It is not directly connected to the actual application timeout(s). It is a direct consequence of complying with WCAG 2.0 guidelines that an application should show an expiry message a short time before a session is actually expired.
 
 It is incumbent upon the application specification and implementation to ensure that if a user's session can timeout that a timeout warning message is shown **no less than 20 seconds** before the **shortest** timeout. It is, therefore, incumbent upon the application design and implementation to ensure that the shortest timeout within the application architecture is known and is used as a basis for determining the constraints around the session timeout message and that these contraints are close to the actual session timeout period but not so close that the user can find themselves delivering data to an expired session by invoking an action immediately before the expiry message is displayed.
 
 It is entirely possible that a user interaction may occur after the display of the expiry message but before the actual session expiry. This will result in the session being reset and the application will continue as normal. This is not deemed to be defective behaviour as it is preferable to the alternate scenario of information being inadvertently lost by delivering to an expired session because the expiry message occurred too late.
 
 ## Further Information
-* [WCAG 2.0 Guideline 2.2](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#time-limits)
-* [WCAG scripting technique SCR1](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR1)
-* [WCAG scripting technique SCR16](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR16)
-* [[List of WComponents]]
+
+  - [WCAG 2.0 Guideline 2.2](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#time-limits)
+  - [WCAG scripting technique SCR1](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR1)
+  - [WCAG scripting technique SCR16](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR16)
+  - [[List of WComponents]]

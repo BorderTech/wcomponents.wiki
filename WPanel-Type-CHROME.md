@@ -57,7 +57,7 @@ If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed 
 
 ## Further information
 
-- [[WPanel]];
-- [[WSection]];
-- [[WPanel Type ACTION]];
-- [[List of WComponents]].
+  - [[WPanel]];
+  - [[WSection]];
+  - [[WPanel Type ACTION]];
+  - [[List of WComponents]].

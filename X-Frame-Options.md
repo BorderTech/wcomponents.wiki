@@ -4,5 +4,5 @@ If you have a need to change this header (to DENY, ALLOW-FROM or to remove it) t
 
 ## More Information
 
-* [X-Frame-Options on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/X-Frame-Options)
-* [RFC 7034](https://tools.ietf.org/html/rfc7034)
+  - [X-Frame-Options on MDN](https://developer.mozilla.org/en-US/docs/Web/HTTP/X-Frame-Options)
+  - [RFC 7034](https://tools.ietf.org/html/rfc7034)

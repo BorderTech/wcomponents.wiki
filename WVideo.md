@@ -1,7 +1,7 @@
 WVideo is a component used to add an video player component to an application.
 
-
 ## Accessibility
+
 Every use of WVideo **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/).
 
 The WCAG quick references pertinent to WVideo can be found at [Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv) and if the video contains audio then those guidelines which pertain to audio content also apply. These are linked from the above document and are included in the documentation of [[WAudio]].
@@ -23,9 +23,9 @@ Where such a video includes an audio transcription or track then this track must
 
 Captions and/or transcripts **must** be provided for pre-recorded video (with limited exceptions) to meet [WCAG guidelines 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv). WVideo supports closed captioning of pre-recorded video using WebVTT format captions. The following types of closed captioning are all independently available for any given video:
 
-* Subtitles;
-* Captions; and
-* Descriptions.
+  - Subtitles;
+  - Captions; and
+  - Descriptions.
 
 For more information about the different closed caption track types (and the chapters track which is also supported) see
 the [HTML track element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element).
@@ -40,9 +40,9 @@ A WVideo component may be provided with a list of video files of the same video 
 
 It is strongly recommended that each piece of embedded video be provided in each of:
 
-* mp4 (H264) format
-* ogv format
-* webm format
+  - mp4 (H264) format
+  - ogv format
+  - webm format
 
 All of the recommended formats will have issues in one or more user agents and at least two should be present, preferably MP4/264 and one other.
 
@@ -50,10 +50,10 @@ All of the recommended formats will have issues in one or more user agents and a
 
 It is strongly recommended that the following video formats not be used at all:
 
-* wmv format may not be playable, is not supported by many native players;
-* avi will not play in most current user agents, is not optimised for network delivery and should not be used;
-* quicktime: will not play in most current native players; it may play on OX-S and iOS devices under some circumstances;
-* flv will not play on iOS and support is being dropped by most major browsers.
+  - wmv format may not be playable, is not supported by many native players;
+  - avi will not play in most current user agents, is not optimised for network delivery and should not be used;
+  - quicktime: will not play in most current native players; it may play on OX-S and iOS devices under some circumstances;
+  - flv will not play on iOS and support is being dropped by most major browsers.
 
 ## UI Properties
 
@@ -67,9 +67,9 @@ This is an optional property and if not set will default to `AUTO`.
 
 Available values for this property are:
 
-* NONE: nothing is loaded until the user interacts with the media, for example by pressing play. This will cause delay in the initial playing of the media but is the most efficient use of network resources.
-* METADATA: only the media meta data is loaded. This will provide an accurate indication of the duration of the media and load chapters and closed caption tracks (if available) but will not speed up initial play by any perceptible amount except on very slow connections.
-* AUTO: the user agent determines what should be preloaded. The video will be able to play as soon as enough of the media file has pre-loaded to allow commencement.
+  - NONE: nothing is loaded until the user interacts with the media, for example by pressing play. This will cause delay in the initial playing of the media but is the most efficient use of network resources.
+  - METADATA: only the media meta data is loaded. This will provide an accurate indication of the duration of the media and load chapters and closed caption tracks (if available) but will not speed up initial play by any perceptible amount except on very slow connections.
+  - AUTO: the user agent determines what should be preloaded. The video will be able to play as soon as enough of the media file has pre-loaded to allow commencement.
 
 ### The poster property
 
@@ -99,7 +99,6 @@ This is a Boolean property which if true will cause the video to automatically r
 
 This is a Boolean property which if set true will cause the media to initially be muted. The default is false and should generally be left in that state. This property is not supported if the controls property is set to `NONE` or `PLAY_PAUSE` since there will be no way for the user to "unmute" the component.
 
-
 ### The toolTip property
 
 See [[toolTip|WComponents toolTip property]]. This property _must never_ be used as a replacement for adequate captions.
@@ -109,17 +108,17 @@ See [[toolTip|WComponents toolTip property]]. This property _must never_ be used
 If the video media is able to be divided into chapters then these chapters may be exposed to the media player, and hence the user, by creating a WebVTT format chapter document and delivering it as a [chapters track](https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element).
 
 ## Related Components
-* [[WAudio]]
+
+  - [[WAudio]]
 
 ## Further information
 
-
-* [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
-* [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
-* [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
-* [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
-* [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
-* [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WViseo.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element);
-* [[List of WComponents]].
+  - [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
+  - [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
+  - [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
+  - [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
+  - [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
+  - [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WViseo.html);
+  - [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element);
+  - [[List of WComponents]].

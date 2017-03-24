@@ -6,16 +6,16 @@ This Boolean property defaults to true and in this state all text is HTML escape
 
 You **must never** specify WText with the encoded property false where:
 
-* the text content is a label, legend, or labeling element for another WComponent; or
-* the text content is the result of user input from any system.
+  - the text content is a label, legend, or labeling element for another WComponent; or
+  - the text content is the result of user input from any system.
 
 ## Related Components
 
-* [[WStyledText]]
-* [[WLabel]]
-* [[WDecoratedLabel]]
+  - [[WStyledText]]
+  - [[WLabel]]
+  - [[WDecoratedLabel]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WText.html);
-* [[List of WComponents]].
+  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WText.html);
+  - [[List of WComponents]].

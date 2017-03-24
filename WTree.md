@@ -64,12 +64,14 @@ When designing a UI containing a WTree and a visible label the [[WLabel]] **must
 The following properties of WTree impact how the tree appears and functions in the UI.
 
 ## The Type property
+
 This property determines whether the tree is a vertical tree view (default) or a horizontal tree. This property has a significant effect on how the component renders and how it is used. The available values for this property are:
 
   - Type.VERTICAL will create a vertical tree; and
   - Type.HORIZONTAL will create a horizontal tree.
 
 ### The selectMode property
+
 This property indicates the item selection model for all of the tree's items **including branching items**. A WTree **must** have a selection mode. The default is SINGLE which allows only one item to be selected at a time. In this state a tree is a complex analog of a [[group of radio buttons|WRadioButtonSelect]]. The options for this property are:
 
   - SelectMode.SINGLE; and
@@ -78,6 +80,7 @@ This property indicates the item selection model for all of the tree's items **i
 When in multiple selection mode the WTree is a complex and hard-to-use analog of a [[group of related check boxes|WCheckBoxSelect]].
 
 ### The disabled property
+
 A WTree may be disabled on page load. When disabled the WTree will not respond to user input or interaction. All items will be disabled and will not be able to be selected or deselected. Branching items will not be able to be expanded or collapsed.
 
 If the WTree is _not_ disabled individual items may be disabled to prevent the selected or expanded state from being changed.
@@ -85,9 +88,11 @@ If the WTree is _not_ disabled individual items may be disabled to prevent the s
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable the tree without making another server call. It is currently not possible to use a simple [[WSubordinateControl]] to change the disabled state of individual items in the tree.
 
 ### The hidden property
+
 A WTree may be hidden on page load. When hidden the WTree is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]].
 
 ### The expansion mode property
+
 This property determines how the content of branches is loaded. For more information about Modes, performance implications, and determining the correct mode to specify see [[Ajax modes]].  The following modes are available:
 
   - ExpandMode.CLIENT;

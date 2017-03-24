@@ -13,9 +13,10 @@ WTabSet is a component used to create tabbed or accordion interfaces. Each tab i
 - [Usability](#usability)
 	- [Mandatory Fields](#mandatory-fields)
 	- [Dependent processes](#dependent-processes)
+- [Creating a WTabSet](#creating-a-wtabset)
 - [HTML output](#html-output)
 - [UI Properties](#ui-properties)
-	- [The type property](#the-type-property)
+	- [The TabSetType property](#the-tabsettype-property)
 	- [The contentHeight property](#the-contentheight-property)
 	- [The disabled property](#the-disabled-property)
 	- [The single property](#the-single-property)
@@ -84,17 +85,30 @@ Keyboard navigation between [[tab openers|WTab]] in a WTabSet is outlined in [[t
 
 ## Usability
 
-A WTabSet allows content to be hidden from the user. If this content includes data input controls then it is possible that those controls will not be seen. As a general rule one should attempt to avoid placing data input controls in a tabbed interface.
+A WTabSet allows content to be hidden from the user. If this content includes data input controls then it is possible that those controls will not be seen.
 
 ### Mandatory Fields
 
-A user interface should **never** have mandatory fields in a tab which is closed when the page loads. This means that you should not design an interface that has mandatory fields on more than one tab of a tab set.
+A user interface should **never** have mandatory fields in a tab which is closed when the page loads. This means that you should not design an interface that has mandatory fields on more than one tab of a tab set and preferably not design a tab set with mandatory fields on any tab.
 
 In modern user agents a failure to complete a mandatory field may block form submission with a user-agent generated error message. If the mandatory field is in a closed tab then the user-agent generated message will not be visible to the user and the submission will appear to have silently failed for no reason.
 
 ### Dependent processes
 
 A user interface should not use [[tabs|WTab]] to split up a set of dependent processes, i.e. any set of interactions in which the data, flow or controls of one are dependent on the state of another. [[Tabs|WTab]] may be accessed by the user in any order so are not an appropriate mechanism to control flow through a set of steps. Progressively enabling [[tabs|WTab]] is rather silly.
+
+## Creating a WTabSet
+
+WTabSet has two simple constructors. It should be noted though that the [`TabSetType`](#the-tabsettype-property) may only be set in the constructor.
+
+``` java
+// a default tabset (tabs on top)
+WTabSet tabset = new WTabSet();
+// tabs to the left of the content
+WTabSet tabsetLeft = new WTabSet(TabSetType.LEFT);
+// an accordion
+WTabSet accordion = new WTabSet(TabSetType.ACCORDION);
+```
 
 ## HTML output
 
@@ -104,29 +118,47 @@ The wrapper element of a WTabSet if a [HTML div element](https://html.spec.whatw
 
 The following are the properties of WTabSet which are available for manipulation within an application and which have a UI consequence.
 
-### The type property
+### The TabSetType property
 
 This property determines the UI widget (tab set or accordion) and the positioning of the tabs in a tab set. Available settings are:
 
   - TOP (default) which produces a tab set and places the tabs above the content
 
-  ![example type TOP](img/WTabSet-top.png)
+  ![example TabSetType.TOP](img/WTabSet-top.png)
 
   - LEFT which produces a tab set and places the tabs to the left of the content
 
-  ![example type LEFT](img/WTabSet-left.png)
+  ![example TabSetType.LEFT](img/WTabSet-left.png)
   - RIGHT which produces a tab set and places the tabs to the right of the content
 
-  ![example type RIGHT](img/WTabSet-right.png)
+  ![example TabSetType.RIGHT](img/WTabSet-right.png)
   - ACCORDION which produces an accordion
 
-  ![example type ACCORDION](img/WTabSet-accordion.png)
+  ![example TabSetType.ACCORDION](img/WTabSet-accordion.png)
+
+The property is set only in a constructor so to set a type other than TabSetType.TOP one would use the constructor with the TabSetType argument:
+
+``` java
+// tabs to the left of the content
+WTabSet tabset = new WTabSet(TabSetType.LEFT);
+// an accordion
+WTabSet accordion = new WTabSet(TabSetType.ACCORDION);
+```
 
 ### The contentHeight property
 
-This property may be used to set a fixed height for the content panel(s) of the WTabSet. If the content of the tab exceeds the set height the tab will be internally scrollable.
+This property may be used to set a fixed height for the content panel(s) of the WTabSet. If the content of the tab exceeds the set height the tab will be internally scrollable. It is a String property and it is incumbent on the developer to ensure the value set has a meaning in CSS.
 
   ![example with contentHeight set](img/WTabSet-contentheight.png)
+
+``` java
+WTabSet tabset = new WTabSet(TabSetType.LEFT);
+// this will fix the height of tabs:
+tabset.setContentHeight("15em");
+// this will cause nothing but merriment to those
+// looking at your application source
+tabset.setContentHeight("really_big");
+```
 
 ### The disabled property
 
