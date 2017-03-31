@@ -7,7 +7,7 @@ This is the default behavior when an AJAX error is encountered. The message in t
 
 ```
 HTTP/1.1 403 Forbidden
-Date: Sun, 21 Oct 2015 04:29:00 GMT
+Date: Wed, 21 Oct 2015 04:29:00 GMT
 Server: Apache/2.2.14 (Win32)
 Content-Length: 185
 Keep-Alive: timeout=5, max=100
