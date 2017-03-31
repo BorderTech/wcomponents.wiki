@@ -23,6 +23,10 @@ Content-Type: text/html;
 on this server.</p>
 </body></html>
 ```
+In the above example the user will see a message saying:
+> Forbidden
+>
+> You don't have permission to access /forbidden/foo.html on this server. 
 
 ### Message Configured by Application
 It is possible to override the default behavior by configuring the AJAX error handling module directly, like so:
@@ -37,6 +41,6 @@ require(["wc/config"], function(wcconfig){
 The example above provides a specific message for 404s and a generic message for all other errors.
 
 ### Fallback Error Message
-If an error message is no set by any of the above methods WComponents will fall back to using the `xhr_errormsg` message from the `wcomponents-i18n` `theme-messages.properties` bundle.
+If an error message is not set by any of the above methods WComponents will fall back to using the `xhr_errormsg` message from the `wcomponents-i18n` `theme-messages.properties` bundle.
 
 In extreme and rare cases this will not be available (for example if the network cable is unplugged immediately after the page loads). In this contrived circumstance WComponents will fall back to a hardcoded, generic, English error message.
