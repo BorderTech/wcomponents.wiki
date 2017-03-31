@@ -32,7 +32,7 @@ require(["wc/config"], function(wcconfig){
 		404: "I can't find it!",
 		error: "An error occurred and I have not set a specific message for it!"
 	}
-},"wc/ui/multiFileUploader");
+}, "wc/ui/xhr");
 ```
 The example above provides a specific message for 404s and a generic message for all other errors.
 
