@@ -4,6 +4,7 @@
 * [[Contributing]]
 * [[Branches]]
 * [[Technical overview]]
+* [[Configuration Properties]]
 * [[List of WComponents]]
 * [[Testing]]
 
