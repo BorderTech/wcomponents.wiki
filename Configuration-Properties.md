@@ -138,6 +138,7 @@ The complete list of configuration options can be found in the class `Configurat
 |bordertech.wcomponents.factory.impl.com.github.wcomponents.FatalErrorPageFactory|Controls which FatalErrorFactory is used. This must be set to the fully qualified name of a class which implements the FatalErrorPageFactory interface.|The default error factory|
 |bordertech.wcomponents.timoutWarning.timeoutPeriod|Sets the default TIMEOUT interval, being the time in  seconds before the application session will time out so that the user may be warned when this is imminent. The default of 0 uses the http session timeout.|0|
 |bordertech.wcomponents.timoutWarning.warningPeriod|Sets the default WARNING interval, being the time in seconds before a timeout period is reached in which the user is warned that their session is about to timeout.|300|
+|bordertech.wcomponents.template.render.mode|Sets the HTML template render interceptor behaviour. Set to `on` to process all templates on the server, `off` to process on the client and `sniff` to allow the RenderInterceptor to determine the appropriate behaviour based on the client UA.|on|
 
 ### Performance
 
