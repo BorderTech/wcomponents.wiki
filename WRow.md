@@ -33,6 +33,8 @@ WRow has two constructors, the default constructor creates a row with no space b
 WRow gaplessRow = new WRow();
 // or, given int HGAP:
 WRow rowWithGaps = new WRow(HGAP);
+// v1.4 onwards using Size:
+WRow rowWithGaps = new WRow(Size.MEDIUM);
 ```
 
 ## Adding columns
@@ -62,6 +64,8 @@ There is no default space applied between [[columns|WColumn]] in a WRow. [[WColu
 ``` java
 // Given int HGAP:
 WRow rowWithGaps = new WRow(HGAP);
+// 1.4 onwards - Given Size HGAP:
+WRow rowWithGaps = new WRow(HGAP);
 ```
 
 #### Calculating hgap
@@ -70,13 +74,15 @@ From WComponents 1.1.4 onwards the `vgap` is applied as described in [[Theme int
 
 This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
+From WComponents 1.4.0 onwards a Java API for standard spacing is introduced.
+
 ## Responsive design
 
 WRow and [[WColumn]] are used to create a row with columns. This may result in sub-optimal rendering on small screens. There are two ways to overcome this.
 
 ### Using in-built responsive design
 
-FOr simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `setHtmlClass(HtmlClassProperties)` method:
+For simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `setHtmlClass(HtmlClassProperties)` method:
 
 ``` java
 // given WRow row
