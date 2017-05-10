@@ -4,6 +4,8 @@ The use of the `toolTip` property is _controversial_ as it may be seen to discri
 
 As a general rule of thumb a `toolTip` _should not_ contain information vital to the understanding of the function or use of a control. It should, rather, be used to provide additional context to users who may have trouble determining all aspects of the function by sight.
 
+It is also important to remember that the toolTip may not be available to mobile users.
+
 ``` java
 // Given a WComponent (let us assume a WButton)
 WButton reloadButton = new WButton("Reload");
