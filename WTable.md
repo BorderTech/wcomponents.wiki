@@ -380,6 +380,8 @@ table.setRowsPerPageOptions(Arrays.asList(0, 5, 10, 15));
 table.setRowsPerPage(15);
 ```
 
+At the moment (v1.4 and earlier) selectable rows per page is not compatible with `PaginationMode.CLIENT`. This was a conscious decision based on analysis of use scenarios and may be changed if there is any demand.
+
 #### Positioning pagination controls
 
 The pagination controls can be placed above the table, below the table or both. This is controlled by using `WTable.setPaginationLocation(WTable.PaginationLocation)` and defaults to `AUTO`. The options for `WTable.PaginationLocation` are:
