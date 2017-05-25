@@ -118,11 +118,11 @@ The selected state of all options in this case is the same as if they were all d
 .
   - A disabled WSingleSelect or WMultiSelect with no selections
 
-  ![disabled select](inmg/WSingleSelect-disabled.png)
+  ![disabled select](img/WSingleSelect-disabled.png)
 
   - A disabled WSingleSelect or WMultiSelect with no selections
 
-  ![disabled select with selections](inmg/WMultiSelect-selected-disabled.png)
+  ![disabled select with selections](img/WMultiSelect-selected-disabled.png)
 
 A WSingleSelect or WMultiSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [`readOnly` property](#the-readonly-property).
 
