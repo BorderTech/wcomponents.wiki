@@ -14,6 +14,7 @@ WSection is a component used to create discrete major sections in pages. These s
 	- [The hidden property](#the-hidden-property)
 - [Margins](#margins)
 - [Interaction with WPanel](#interaction-with-wpanel)
+	- [Naming context](#naming-context)
 	- [Skip links](#skip-links)
 	- [WPanel Type.CHROME](#wpanel-typechrome)
 - [Docking menu bars](#docking-menu-bars)
@@ -73,6 +74,10 @@ WSection is a [[marginable|Margin]] component.
 ## Interaction with WPanel
 
 WSection has a mandatory [[WPanel]] child component which is used to hold and lay out the section's content. For most uses this [[WPanel]] should not have its [[`Type` property|WPanel#the-type-property]] set. The [[WPanel]] child should **never** have its [[`Type` property|WPanel#the-type-property]] set to [[`Type.CHROME`|WPanel#typechrome]] or [[`Type.ACTION`|WPanel#typeaction]].
+
+### Naming context
+
+WSection may be used to create a [[naming context|WNamingContext#using-naming-contexts]] rather than using a separate [[WNamingContext]].
 
 ### Skip links
 

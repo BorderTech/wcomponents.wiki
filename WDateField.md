@@ -11,6 +11,8 @@ WDateField is a component for creating a date input field or reporting a date.
 	- [Labeling a WDateField](#labeling-a-wdatefield)
 - [Creating a WDateField](#creating-a-wdatefield)
 - [Sample screen captures](#sample-screen-captures)
+	- [Native control](#native-control)
+	- [Custom control](#custom-control)
 - [HTML output](#html-output)
 - [Supported date formats](#supported-date-formats)
 - [UI Properties](#ui-properties)
@@ -58,6 +60,7 @@ When designing a UI containing a WDateField the [[WLabel]] **must** be placed im
 A WDateField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
 ## Creating a WDateField
+
 There are two constructors for WDateField. A date is not set in either constructor.
 
 ``` java
@@ -68,7 +71,10 @@ dateField = new WDateField(true);
 ```
 
 ## Sample screen captures
-The images in this document show how WDateField is rendered in Google Chrome on OS X.
+
+The images in this document show how WDateField is rendered in Google Chrome on OS X unless specified otherwise.
+
+### Native control
 
   - Editable with no content:
 
@@ -86,11 +92,30 @@ The images in this document show how WDateField is rendered in Google Chrome on 
 
   ![Screen shot of open WDateField with no content](img/WDateField-open.png)
 
+### Custom control
+
+The screen captures in this section are from Firefox 52 on OS X.
+
+  - Editable with no content:
+
+  ![Screen shot of WDateField custom control with no content](img/WDateField-custom.png)
+  - Editable with content:
+
+  ![Screen shot of WDateField custom control with content](img/WDateField-custom-filled.png)
+
+  - Editable, no content, calendar date picker open:
+
+  ![Screen shot of open WDateField custom control with no content](img/WDateField-custom-open.png)
+
+  - Editable with input suggestions:
+
+  ![Screen shot of WDateField custom control with input](img/WDateField-custom-suggestions.png)
+
 ## HTML output
 
 If the user agent supports HTML inputs of type date then the native date control will be used but it will have a HTML `div` element wrapper.
 
-Otherwise a WDateField will output a HTML span element which includes a HTML `input` element in the text state and a `button` element. If the calendar based picker is opened it will also contain a HTML `div` element and several other form controls. Under some use scenarios it may contain transient list artefact comprising a HTML `span` element with one or more child `span` elements. If the UI may be used with browsers which do not support native date inputs then WDateField **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+Otherwise a WDateField will output a HTML `div` element which includes a HTML `input` element in the text state and a `button` element. If the calendar based picker is opened it will also contain a HTML `div` element and several other form controls. Under some use scenarios it may contain transient list artefact comprising a HTML `span` element with one or more child `span` elements. If the UI may be used with browsers which do not support native date inputs then WDateField **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 If the `readOnly` property is set then the output will be a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) containing the text value of the component.
 
@@ -143,7 +168,7 @@ dateField.setDate(new Date());
 
 ### The readOnly property
 
-The readOnly property changes the output rendering of the WDateField so that it appears as text output of the value of the control (converted to a predetermined human readable, unambiguous date format). The control is not able to be interacted with by the user and does not return any value back to the application.
+The readOnly property changes the output rendering of the WDateField so that it appears as text output of the value of the control (converted to a predetermined human readable, preferably unambiguous date format). The control is not able to be interacted with by the user and does not return any value back to the application.
 
 A WDateField in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]] If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
 

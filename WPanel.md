@@ -23,6 +23,7 @@ WPanel is a layout and container component. It has options which determine the H
 	- [AccessKey property](#accesskey-property)
 	- [Mode property](#mode-property)
 - [Margins](#margins)
+- [Naming context](#naming-context)
 - [Alternatives to WPanel](#alternatives-to-wpanel)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -190,6 +191,10 @@ The `mode` property is used to set the AJAX content loading mode for the WPanel.
 ## Margins
 
 WPanel is a [[marginable|Margin]] component.
+
+## Naming context
+
+WPanel may be used to create a [[naming context|WNamingContext#using-naming-contexts]] rather than using a separate [[WNamingContext]].
 
 ## Alternatives to WPanel
 

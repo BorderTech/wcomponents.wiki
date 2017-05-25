@@ -24,11 +24,6 @@ The naming context is given its own idName (ID). This ID is then used as part of
 WNamingContext nc = new WNamingContext("My_Named_Context");
 ```
 
-## Further information
-
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNamingContext.html);
-- [[List of WComponents]].
-
 ## Using WNamingContext
 
 ### Duplicate IDs
@@ -120,3 +115,9 @@ return document.getElementById(ID) || document.querySelectorAll("[id$="+ID+"]");
 ```
 
 Test the return value for null then for nodeType to determine if you have a single element or a node list and Robert is your parent's brother.
+
+
+## Further information
+
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNamingContext.html);
+- [[List of WComponents]].

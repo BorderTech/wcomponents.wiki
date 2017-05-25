@@ -4,6 +4,7 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
 
 - [Sample appearance](#sample-appearance)
 - [Why use WFieldLayout](#why-use-wfieldlayout)
+	- [Naming context](#naming-context)
 - [Accessibility](#accessibility)
 	- [Choosing an appropriate layout](#choosing-an-appropriate-layout)
 - [Creating a WFieldLayout](#creating-a-wfieldlayout)
@@ -48,6 +49,10 @@ layout.addField("WCheckBox", new WCheckBox());
 ```
 
 WFieldLayout is a potential target component for both [[WAjaxControl]] and [[WSubordinateControl]] and is also a [[Marginable|Margin]] component. Therefore it can almost always be used as a primary layout component without being wrapped in a [[WPanel]].
+
+### Naming context
+
+WFieldLayout may be used to create a [[naming context|WNamingContext#using-naming-contexts]] rather than using a separate [[WNamingContext]].
 
 ## Accessibility
 
