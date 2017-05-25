@@ -120,4 +120,5 @@ Test the return value for null then for nodeType to determine if you have a sing
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNamingContext.html);
+- [[WComponents ID property]];
 - [[List of WComponents]].

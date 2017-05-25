@@ -97,22 +97,22 @@ If the user pressed the `ENTER` key with the `searchField` [[WTextField]] focuss
 
 ## Input components which support defaultSubmitButton
 
-At the time of writing (WComponents 1.2.x) `setDefaultSubmitButton` is available on all WComponents which extend [AbstractInput](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html). Not all of these components can actually cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) as they do not output a HTML element which allows it. The following WComponents are those which allow [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission):
+At the time of writing (WComponents 1.3.x) `setDefaultSubmitButton` is available on all WComponents which extend [AbstractInput](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html). Not all of these components can actually cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) as they do not output a HTML element which allows it. The following WComponents are those which allow [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission):
 
-  - WDateField;
-  - WEmailField;
-  - WMultiTextField;
-  - WNumberField;
-  - WPartialDateField;
-  - WPasswordField; and
-  - WPhoneNumberField.
+  - [[WDateField]];
+  - [[WEmailField]];
+  - [[WMultiTextField]];
+  - [[WNumberField]];
+  - [[WPartialDateField]];
+  - [[WPasswordField]]; and
+  - [[WPhoneNumberField]].
 
 In many common browsers checkboxes and radio-buttons also cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) which adds the following as supported components:
 
-  - WCheckBox;
-  - WCheckBoxSelect;
-  - WRadioButton; and
-  - WRadioButtonSelect.
+  - [[WCheckBox]];
+  - [[WCheckBoxSelect]];
+  - [[WRadioButton]]; and
+  - [[WRadioButtonSelect]].
 
 ## Internet Explorer
 

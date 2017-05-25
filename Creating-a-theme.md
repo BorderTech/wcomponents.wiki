@@ -8,7 +8,7 @@ TLDR? [[Theme creation step by step]] gives a quick overview of creating a simpl
 	- [Special exclude conditions for XSLT](#special-exclude-conditions-for-xslt)
 - [File naming](#file-naming)
 	- [Example](#example)
-- [Inheriting from Another Implementation](#inheriting-from-another-implementation)
+- [Inheriting from another Implementation](#inheriting-from-another-implementation)
 - [Making your theme changes](#making-your-theme-changes)
 	- [Changing theme colors](#changing-theme-colors)
 	- [Changing and adding graphics](#changing-and-adding-graphics)
@@ -23,8 +23,6 @@ TLDR? [[Theme creation step by step]] gives a quick overview of creating a simpl
 	- [Requiring JavaScript](#requiring-javascript)
 	- [Including Sass](#including-sass)
 	- [Excluding Sass](#excluding-sass)
-	- [Including XSLT](#including-xslt)
-	- [Excluding XSLT](#excluding-xslt)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -136,6 +134,8 @@ Overriding or adding to the Sass is undertaken in the common way: a file with th
 
 ### Changing the HTML output
 
+**NOTE** the ability to override the XSLT (and therefore change the HTML output by a component) has been removed from v1.4.
+
 WComponents produce XML which is then transformed to HTML using XSLT. The common XSLT outputs HTML5.
 
 All XSLT changes should be made within the implementation directory structure. The usual naming convention operates: to override a common file use the same name, to add to it use a different name. Most XSLT files contain only a single template (match or named) which makes overriding as simple as creating a new file with the same name.
@@ -168,7 +168,7 @@ Each UI control consists of XSLT, JavaScript and Sass. The XSLT and Sass are inc
 
 ### Requiring JavaScript
 
-The XSLT sets up the JavaScript requires for every available component. This is done in the following XSLT files:
+The XSLT sets up the JavaScript requires for every available component. This is done in the following XSLT files (note: this has changed **significantly** in v 1.4):
 
 <dl>
 <dt>wc.common.registrationScripts.xsl</dt>
@@ -206,10 +206,7 @@ The XSLT sets up the JavaScript requires for every available component. This is 
 
 ### Including Sass
 
-All core Sass for all components is included by default. Sass for particular browsers and platforms is included as
-required from the script wc/style/loader.js. To add new Sass or override existing files the Sass source files are simply
-added to the Sass directory in the theme. Using the same file name as the default file will override that entire file,
-adding a file with a different name will add the Sass.
+All core Sass for all components is included by default. Sass for particular browsers and platforms is included as required from the script wc/style/loader.js. To add new Sass or override existing files the Sass source files are simply added to the Sass directory in the theme. Using the same file name as the default file will override that entire file, adding a file with a different name will add the Sass.
 
 There are three ways to include platform and browser specific CSS:
 
@@ -219,29 +216,7 @@ There are three ways to include platform and browser specific CSS:
 
 ### Excluding Sass
 
-If a particular component is never required its CSS may be excluded by adding it to the excludes.txt file. All Sass files particular to a specified component should be excluded. This will make the Sass output files smaller and improve performance. This is particularly important for applications which target mobile users.
-
-### Including XSLT
-
-All XSLT for all components is included by default. To add XSLT for a new component its file(s) is/are included in the XSLT directory of the theme.
-
-### Excluding XSLT
-
-There are two options for excluding XSLT. Using the normal process of using excludes.txt  by adding the component's XSLT file name(s). All helper templates and explicit descendant element templates should also be excluded but _should_ be excluded by the XSLT compressor if they are unused.
-
-Excluding a component in an implementation does not prevent that component being used within the Java layer. Therefore we **strongly** recommend that any complete component which is to be excluded should have its default template replaced with a masking template.
-
-To remove WSelectToggle for example your theme should contain a file `wc.ui.selectToggle.xsl` which contains a null template for `ui:selecttoggle` such as:
-
-``` xml
-<xsl:template match="ui:selecttoggle"/>
-```
-
-The XSLT for a given component may include many templates for included descendant elements (such as the `ui:tr` descendants of a `ui:table`) or named templates. If the template for the components outer element is made a null template then the other template files can safely be excluded or replaced with **empty** files of the same name (not null templates). This will make for a smaller and more efficient transform being delivered to the client. To exclude all tabsets (for example) it is sufficient to have a null transform for `ui:tabset` and exclude all other tabset, tabGroup and tab transform files (including the named templates for those particular components).
-
-XSLT which is reused by a number of components are named `wc.common.*.xsl`. If a named template is called from more than one component it will be in a common file. This allows a component to be excluded without excluding a named template which may be used by another component.
-
-For example, the named template selectToggle is used by `ui:selecttoggle` and by `ui:table` to build select all/none controls. The consequence of moving the named template to a common file is that one can safely exclude either WTable or WSelectToggle without removing the named template which is common to both. The XSLT compressor will attempt to remove any named templates which are not used.
+If a particular component is never required its CSS may be excluded by adding it to the `excludes.txt` file. All Sass files particular to a specified component should be excluded. This will make the Sass output files smaller and improve performance. This is particularly important for applications which target mobile users.
 
 ## Further information
 
