@@ -14,11 +14,11 @@ com.github.bordertech.wcomponents.test.selenium.driver.SeleniumWComponentsWebDri
 
 SeleniumWComponentsWebDriver provides a means to access specific extensions of `rg.openqa.selenium.WebElement` which provide testing hooks for specific components. For example `findWCheckBox(By)` provides a means to get a [[WCheckBox]]'s `WebElement` extension. As of v1.3 there are a few of these methods as there are few extensions. These are being extensively revised and v1.4 contains many more.
 
-In addition to the component specific means to find elements there are overrides of findElement(By) and findElements(By) which return a [[SeleniumWComponentWebElement]].
+In addition to the component specific means to find elements there are overrides of `findElement(By)` and `findElements(By)` which return  [[SeleniumWComponentWebElement]](s).
 
 ## Ready state
 
-SeleniumWComponentsWebDriver provides a means to determine if a page is "ready" for testing. This means that all WAjaxControl and WSubordinateControl interactions have completed and the full UI is loaded.
+SeleniumWComponentsWebDriver provides a means to determine if a page is "ready" for testing. This means that all [[WAjaxControl]] and [[WSubordinateControl]] interactions have completed and the full UI is loaded.
 
 ``` java
 // given SeleniumWComponentsWebDriver driver:
