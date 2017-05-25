@@ -2,7 +2,7 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:6 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Contents](#contents)
 - [Why use WTextArea](#why-use-wtextarea)
@@ -16,12 +16,19 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 	- [Rich text mode](#rich-text-mode)
 - [UI Properties](#ui-properties)
 	- [The maxLength property](#the-maxlength-property)
+		- [The characters remaining ticker](#the-characters-remaining-ticker)
 	- [The minLength property](#the-minlength-property)
+		- [minLength does not imply mandatory](#minlength-does-not-imply-mandatory)
 	- [The rows property](#the-rows-property)
 	- [The cols property](#the-cols-property)
 	- [User override of rows and cols](#user-override-of-rows-and-cols)
 	- [The richText property](#the-richtext-property)
 	- [The readOnly property](#the-readonly-property)
+	- [The disabled property](#the-disabled-property)
+	- [The hidden property](#the-hidden-property)
+	- [The required property](#the-required-property)
+	- [The toolTip property](#the-tooltip-property)
+	- [The placeholder property](#the-placeholder-property)
 	- [Default focus](#default-focus)
 	- [The htmlClass property](#the-htmlclass-property)
 - [Testing](#testing)
@@ -31,7 +38,7 @@ WTextArea is a component for creating a multi-line text input field. It has an o
 
 <!-- /TOC -->
 
-##Why use WTextArea
+## Why use WTextArea
 
 For most purposes WTextArea is a simple multi-line text input control. It has options to set upper and lower limits on the content entered into it along with default validation rules. The content entered in to WTextArea retains its white-space, unlike [[WTextField]] for example.
 
@@ -72,17 +79,15 @@ taRichText.setRichTextArea(true);
 ```
 When in rich-text mode any input from the user is sanitized using [[HtmlSanitizerUtil]] and a rather strict default policy.
 
-When in read-only mode the WTextArea outputs unescaped XHTML as part of its payload. To provide a performant mechanism to improve output safety WTextArea provides a mechanism to use [[HtmlSanitizerUtil]] to sanitize content in the output stream. For more details see [[HtmlSanitizerUtil]].
+When in read-only mode the WTextArea outputs unescaped XHTML as part of its payload. To provide a performant mechanism to improve output safety WTextArea provides a mechanism to use [[HtmlSanitizerUtil]] to sanitize content in the output stream. For more details see [[HtmlSanitizerUtil]]. The default for sanitization was changed from false to true in v1.4.
 
 ``` java
 WTextArea taRichText = new WTextArea();
 // turn on rich-text
 taRichText.setRichTextArea(true);
 
-// Turns on output sanitization. This may be set even if the
-// WTextArea is not in read-only mode as sanitization only
-// occurs if required.
-taRichText.setSanitizeOnOutput(true);
+// Turns off output sanitization. This may be considered harmful.
+taRichText.setSanitizeOnOutput(false);
 ```
 
 ## Accessibility
@@ -119,19 +124,11 @@ If the [[`readOnly` property|WTextField#the-readonly-property]] is set then the 
 
 If the WTextArea is in rich text mode it will output an application which includes non-phrasing content and form-bound content and therefore may not be used in any context where the content model forbids this content category. The Rich-text control is implemented using [tinyMCE](https://www.tinymce.com/).
 
-When in read-only mode a rich-text WTextArea will output a div element and the HTML content of that WTextArea. The HTML content is not escaped but may be sanitized.
+When in read-only mode a rich-text WTextArea will output a div element and the HTML content of that WTextArea. The HTML content is not escaped but _may_ be sanitized.
 
 ## UI Properties
 
-WTextArea supports the same properties as [[WTextField]] with the following variations:
-
-  - the `maxLength` property is implemented differently ([see below](#the-maxlength-property));
-  - the `columns` property is not supported;
-  - the `pattern` property is not supported;
-  - the output when in the `readOnly` state will depend on the `richText` property;
-  - the `defaultSubmitButton` has no impact as a textarea does not cause implicit form submission when the user presses the `ENTER` key.
-
-Changes and additional properties are noted below.
+The following are the properties of WTextArea which are available for manipulation within an application and which have a UI or user input consequence.
 
 ### The maxLength property
 
@@ -140,6 +137,12 @@ The `maxLength` property indicates the maximum number of characters which are ac
 The characters remaining ticker will show the `maxLength` minus the currently entered characters but does not count multi-byte or multi-char characters as multiple characters. When the user has entered more than `maxLength` characters the counter will display a negative number and the WTextArea may be placed in an invalid state but the user will still be able to enter further text.
 
 This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property).
+
+``` java
+// given WTextArea wta
+// set the maximum input length to 1000 chars
+wta.setMaxLength(1000);
+```
 
 #### The characters remaining ticker
 
@@ -153,9 +156,22 @@ This property is an Integer value which indicates the minimum number of characte
 
 This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property).
 
+``` java
+// given WTextArea wta
+// set the minimum input length to 10 chars
+wta.setMinLength(10);
+```
+
 #### minLength does not imply mandatory
 
 Setting a `minLength` will not automatically make the WTextArea mandatory. The `minLength` is validated only if the WTextArea has user input. To make a WTextArea mandatory use the `required` property. These properties may be used in conjunction to enforce a required minimum content input by the user.
+
+``` java
+// given WTextArea wta
+// set the minimum input length to 10 chars
+wta.setMinLength(10);
+wta.setMandatory(true);
+```
 
 ### The rows property
 
@@ -164,6 +180,11 @@ This is used to set the vertical size of the HTML textarea to this number of vis
 ![example WTextArea with rows set](img/WTextArea-rows.png)
 
 This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property) or in [rich-text mode](#the-richtext-property).
+
+``` java
+// given WTextArea wta
+wta.setRows(10);
+```
 
 ### The cols property
 
@@ -178,6 +199,11 @@ Setting `cols` _may_ result in the textarea not being able to be resized to fit 
 ![example WTextArea with cols set](img/WTextArea-cols.png)
 
 This property is ignored if the WTextArea is in a [`readOnly` state](#the-readonly-property) or in [rich-text mode](#the-richtext-property).
+
+``` java
+// given WTextArea wta
+wta.setCols(40);
+```
 
 ### User override of rows and cols
 
@@ -201,11 +227,74 @@ The `readOnly` property changes the output rendering of the WTextArea but this o
 
   ![example rich-text mode WTextArea in read-only mode](img/WTextArea-richtext-ro.png)
 
-A WTextField in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
+A WTextArea in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
+
+``` java
+// given WTextArea wta
+wta.setReadOnly(true);
+```
+
+### The disabled property
+
+A WTextArea may be disabled on page load. When disabled the WTextArea will not respond to user input or interaction.
+
+This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
+
+This property is ignored if the WTextArea is in a [readOnly state](#the-readonly-property).
+
+``` java
+// given WTextArea wta
+// make it disabled
+wta.setDisabled(true);
+```
+
+### The hidden property
+
+A WTextArea may be hidden on page load. When hidden the WTextArea is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WTextArea is hidden any [[WLabel]] associated with it is also hidden.
+
+### The required property
+
+This property marks a WTextArea as being a mandatory field in the UI using the required attribute. Its accessors are `setMandatory(boolean)` and `getMandatory()`. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. If the WTextArea does not have a [placeholder](#the-placeholder-property) set then it will have a default placeholder (this defaults to the word "required").
+
+``` java
+// given WTextArea wta
+// make the field mandatory
+wta.setMandatory(true);
+```
+
+### The toolTip property
+
+See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+
+``` java
+// given WTextField wta
+// to set the toolTip
+wta.setToolTip("this is a toolTip");
+```
+
+This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
+
+### The placeholder property
+
+This property sets a "placeholder" in an empty instance of an editable WTextArea.
+
+One should **note** that the placeholder is
+
+  - not visible in all browsers;
+  - is not visible if the WTextArea contains _any_ input; and
+  - **must not** be used as a replacement for a [label](#labeling-a-wtextarea).
+
+``` java
+// given WTextArea wta
+// to set the placeholder
+wta.setPlaceholder("type here");
+```
+
+This property is ignored if the WTextArea is in a [readOnly state](#the-readonly-property).
 
 ### Default focus
 
-A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. This property will probably be ignored if the WTextArea is in [rich-text mode](#the-richtext-property).
+A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. This property will probably be ignored if the WTextArea is in [rich-text mode](#the-richtext-property). A WTextArea in a [readOnly state](#the-readonly-property) must not be set as the default focus point as it will not be focusable.
 
 ### The htmlClass property
 
@@ -224,7 +313,8 @@ The best way to get a WTextArea from a test view is by using [[SeleniumWComponen
 public void testFindByLabel() {
   SeleniumWComponentsWebDriver driver = getDriver();
   String labelText = "Provide details";
-  SeleniumWTextAreaWebElement field = driver.findWTextArea(new ByLabel(labelText, false));
+  SeleniumWTextAreaWebElement field =
+    driver.findWTextArea(new ByLabel(labelText, false));
   Assert.assertNotNull("Unable to find textarea by label text", field);
 }
 ```
@@ -239,30 +329,33 @@ From v1.4 onwards `SeleniumWTextAreaWebElement` also provides:
   - `int getMaxLength()`
 
   ``` java
-  @Test
-  public void testMaxLength() {
-    SeleniumWComponentsWebDriver driver = getDriver();
-    String labelText = "Provide details";
-    int expected = "200";
-    SeleniumWTextAreaWebElement field = driver.findWTextArea(new ByLabel(labelText, false));
-    Assert.assertEquals("did not get expected maxLength attribute", expected, field.getMaxLength());
-  }
+@Test
+public void testMaxLength() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Provide details";
+  int expected = "200";
+  SeleniumWTextAreaWebElement field =
+    driver.findWTextArea(new ByLabel(labelText, false));
+  Assert.assertEquals("did not get expected maxLength attribute",
+    expected, field.getMaxLength());
+}
   ```
   - `void clearContent()` to remove all content from the WTextArea which may be useful for testing `sendKeys`, `setContent` etc.
 
   ``` java
-  // assume a WTextArea with existing (unknown) text content:
-  @Test
-  public void clearContent() {
-    SeleniumWComponentsWebDriver driver = getDriver();
-    String labelText = "Pre-set details";
-    SeleniumWTextAreaWebElement field = driver.findWTextArea(new ByLabel(labelText, false));
-    // precondition: the field is known to not be empty
-    Assert.assertNotEquals("Field should not be empty", "", field.getValue());
-    field.clearContent();
-    Assert.assertEquals("Field should be empty", "", field.getValue());
-	// one may then use sendKeys to set new content.
-  }
+// assume a WTextArea with existing (unknown) text content:
+@Test
+public void clearContent() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  String labelText = "Pre-set details";
+  SeleniumWTextAreaWebElement field =
+    driver.findWTextArea(new ByLabel(labelText, false));
+  // precondition: the field is known to not be empty
+  Assert.assertNotEquals("Field should not be empty", "", field.getValue());
+  field.clearContent();
+  Assert.assertEquals("Field should be empty", "", field.getValue());
+  // one may then use sendKeys to set new content.
+}
   ```
 
 ### Known errors

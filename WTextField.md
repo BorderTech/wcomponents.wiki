@@ -225,7 +225,7 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 ``` java
 // given WTextField wtf
 // to set the toolTip
-wtf.setPlaceholder("this is a toolTip");
+wtf.setToolTip("this is a toolTip");
 ```
 
 This property is ignored if the WTextField is in a [readOnly state](#the-readonly-property).
@@ -242,7 +242,7 @@ This property is ignored if the WTextField is in a [readOnly state](#the-readonl
 
 This property sets a "placeholder" in an empty instance of an editable WTextField.
 
-One should **note** theat the placeholder is
+One should **note** that the placeholder is
 
   - not visible in all browsers;
   - is not visible if the WTextField contains _any_ input; and
