@@ -20,7 +20,7 @@ The [[Input WComponents|WComponent form controls#wcomponents-which-output-labela
 
   - [[WCheckBox]]
   - [[WEmailField]]
-  - [[WMultiSelect]] (v1.4 onwards)
+  - [[WMultiSelect|WSingleSelect]] (v1.4 onwards)
   - [[WPhoneNumberField]]
   - [[WNumberField]] (v1.4 onwards)
   - [[WRadioButton]]
