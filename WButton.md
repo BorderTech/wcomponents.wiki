@@ -4,7 +4,7 @@ The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButto
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Contents](#contents)
 - [Accessibility](#accessibility)
@@ -13,7 +13,7 @@ The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButto
 - [Creating a WButton](#creating-a-wbutton)
 - [Adding a button action](#adding-a-button-action)
 	- [Input validation](#input-validation)
-		- [Specifying validation](#specifying-validation)
+	- [Specifying validation](#specifying-validation)
 - [Rendering modes](#rendering-modes)
 	- [Screen shots](#screen-shots)
 - [HTML output](#html-output)
@@ -21,7 +21,6 @@ The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButto
 	- [The renderAsLink property](#the-renderaslink-property)
 	- [The imageUrl property](#the-imageurl-property)
 	- [The imagePosition property](#the-imageposition-property)
-		- [Setting the validates property](#setting-the-validates-property)
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
 	- [The toolTip property](#the-tooltip-property)
@@ -140,7 +139,7 @@ Note that the only part of the view which is validated is that within the WCompo
 
 The form segment to validate is passed to the UI as the `validates` property. This enables client side validation (if enabled) to do sub-form validation which is not available in native HTML 5 validation.
 
-#### Specifying validation
+### Specifying validation
 
 To reduce inconsistency and potential for error and to maximise accessibility one should **always** specify what part of a screen is subject to input validation. In many cases this will be the entire form.
 
@@ -218,10 +217,6 @@ imgButton.setImagePosition(ImagePosition.WEST);
 ```
 
 ![Screen shot of WButtons with ImagePosition set](img/WButton3.png)
-
-#### Setting the validates property
-
-The validates property is not specified or set directly. It is inferred from the existence of a validating action on the server. If you have specified any WComponents with constraints (such as mandatory or a [[WTextField]] with a `minLength` property or a [[WNumberField]] then at least the container for those components must be validated before committing the data. It is common to set this validating action on the innermost container component which holds all of the WComponents which are subject to validation for any particular scenario.
 
 ### The disabled property
 
@@ -401,6 +396,7 @@ In addition to those button specific classes the following may be applied to WBu
 
 * [[WMenuItem]]
 * [[WLink]]
+* [[WPrintButton]]
 * [[WComponent form controls]]
 
 ## Further information
