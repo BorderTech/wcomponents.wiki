@@ -1,8 +1,15 @@
 This page discusses some methods which may be used to ensure a [[WButton]] is most likely accessible. It is not exhaustive but covers many of the most common issues.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+## tl;dr
+
+The easiest and best way to ensure a button is accessible is to give it visible String text and button rendering. This is the default for [[WButton]]. If an application requires buttons containing only iconography or images then it is the responsibility of both designers and developers to ensure these buttons are accessible.
+
+## Contents
+
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [tl;dr](#tldr)
+- [Contents](#contents)
 - [Buttons showing only an image](#buttons-showing-only-an-image)
 	- [Using hidden text](#using-hidden-text)
 	- [Using the button's title attribute](#using-the-buttons-title-attribute)
@@ -14,10 +21,6 @@ This page discusses some methods which may be used to ensure a [[WButton]] is mo
 - [Further information](#further-information)
 
 <!-- /TOC -->
-
-## tl;dr
-
-The easiest and best way to ensure a button is accessible is to give it visible String text and button rendering. This is the default for [[WButton]]. If an application requires buttons containing only iconography or images then it is the responsibility of both designers and developers to ensure these buttons are accessible.
 
 ## Buttons showing only an image
 
@@ -31,16 +34,16 @@ The following methods describe a way to make an accessible button which contains
 
 The easiest **and best** way to ensure the [[WButton]] contains an accesssible text equivalent is to instantiate the [[WButton]] with a string as if it was not going to have an image. The following code snippet show an example of this.
 
-``` java
+```java
 WButton button = new WButton("Mark as OK");
 button.setImage("/image/tick.png");
 ```
 
 ### Using the button's title attribute
 
-The HTML title attribute of the button may be used to provide the text equivalent and retain WCAG 2.0 compliance. This may be sub-optimal for some combinations of browser and assistive technology but is generally supported. The advantage of this method is that the text is exposed to mouse users on hover as well as to users reliant on certain AT. This is done using the `setToolTip` method.
+The HTML [[title attribute|WComponents toolTip property]] of the button may be used to provide the text equivalent and retain WCAG 2.0 compliance. This may be sub-optimal for some combinations of browser and assistive technology but is generally supported. The advantage of this method is that the text is exposed to mouse users on hover as well as to users reliant on certain AT. This is done using the `setToolTip` method.
 
-``` java
+```java
 WButton button = new WButton();
 button.setImage("/image/tick.png");
 button.setToolTip("Mark as OK");
@@ -48,18 +51,19 @@ button.setToolTip("Mark as OK");
 
 ### Using "Accessible Text"
 
-Using `setAccessibleText` the transformed button element will have an aria-label attribute. This is technically WCAG compliant but is not universally supported. This _may_ be better than using `setToolTip` for some use cases and support for aria-label is improving.
+Using [[`setAccessibleText`|WComponents accessibleText property]] the transformed button element will have an aria-label attribute. This is technically WCAG compliant but is not universally supported; see [[WComponents accessibleText property]]. This _may_ be better than using `setToolTip` for some use cases and support for aria-label is improving. It does not provide a "tooltip" to mouse users so some context may be lost by using this method.
 
-``` java
+```java
 WButton button = new WButton();
 button.setImage("/image/tick.png");
 button.setAccessibleText("Mark as OK");
 ```
 
 ### Using WImage description
-The image on a [[WButton]] may be set using a [[WImage]] rather than a string reference to a resource. In this case the [[WImage]] should have a dscription which describes the purpose of the button rather than the appearance of the image. The only reason one would do this is to use a specific [[WImage]] (separately) in different contexts or have it instantiated in a separate class and then accessed by the WButton. The need to describe the WImage based on its final intent rather than based on its image content makes this potentially problematic.
 
-``` java
+The image on a [[WButton]] may be set using a [[WImage]] rather than a string reference to a resource. In this case the [[WImage]] should have a description which describes the purpose of the button rather than the appearance of the image. The only reason one would do this is to use a specific [[WImage]] (separately) in different contexts or have it instantiated in a separate class and then accessed by the [[WButton]]. The need to describe the [[WImage]] based on its final intent rather than based on its image content makes this potentially problematic.
+
+```java
 WButton button = new WButton();
 WImage buttonImage = new WImage("/image/tick.png", "Mark as OK");
 button.setImage(buttonImage.getImage());
@@ -68,12 +72,13 @@ button.setImage(buttonImage.getImage());
 ## Buttons using a theme icon
 
 [[WButton]] is able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome](http://fontawesome.io/) icon library. This is a little more involved than using an image but has several benefits:
-* less traffic over the wire - no need to load an image;
-* icons will _always_ fit in your button - no need to worry about dimensions;
-* icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
-* icons will be consistent with your theme.
 
-To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set HTML class attribute values. A utility enum [[HtmlClassProperties]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconUtil]].
+- less traffic over the wire - no need to load an image;
+- icons will _always_ fit in your button - no need to worry about dimensions;
+- icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
+- icons will be consistent with your theme.
+
+To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set [[HTML class attribute values|WComponents HTML class property]]. A utility enum [[HtmlClassProperties]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconUtil]].
 
 If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
 
@@ -84,8 +89,7 @@ WButton helpButton = new WButton("Help");
 iconHelpButton.setHtmlClass(HtmlClassProperties.ICON_HELP_BEFORE);
 
 // A WButton containing only an icon and no visible text.
-// \u200b is a zero-width space
-WButton iconHelpButton = new WButton("\u200b");
+WButton iconHelpButton = new WButton();
 // To have an accessible button we need to setToolTip or setAccessibleText
 iconHelpButton.setToolTip("help");
 // add the class attribute values
@@ -108,18 +112,26 @@ It may seem redundant to have class name `wc-icon` when [Font Awesome](http://fo
 
 If a control opens a new window or other pop-up mechanism (such as a [[WDialog]]) this must be made known to the user. This is done using the attribute `aria-haspopup` with the value `true`.
 
-If a [[WButton]]'s Action will open a [[WPopup]] on the next page load or within the content of an Ajax action then the existance of this pop-up is not apparent to the client code and therefore WButton **must** be flagged as opening a popup. This is done using `setPopupTrigger(true)`.
+If a [[WButton]]'s Action will open a [[WPopup]] on the next page load or within the content of an [[Ajax action|WAjaxControl]] then the existence of this pop-up is not apparent to the client code and therefore [[WButton]] **must** be flagged as opening a popup. This is done using `setPopupTrigger(true)`.
 
-``` java
+```java
 // button to open help window:
 WButton button = new WButton("Help");
+button.setAction(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // Do something which opens a WPopup...
+  }
+});
 button.setPopupTrigger(true);
 ```
 
 ## Further information
 
-* [[Accessibility]]
-* [[WButton]]
-* [[HtmlClassProperties]]
-* [[HtmlIconUtil]]
-* [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG20/)
+- [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG20/)
+- [[Accessibility]]
+- [[WButton]]
+- [[HtmlClassProperties]]
+- [[HtmlIconUtil]]
+- [[WComponents accessibleText property]]
+- [[WComponents toolTip property]]

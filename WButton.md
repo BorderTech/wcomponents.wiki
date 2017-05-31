@@ -1,17 +1,26 @@
 WButton is a component for making buttons. Buttons are useful but **must** be [[accessible|WButton accessibility]].
 
+The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButton](#the-msg-property) exist as backwards-compatibility to very old versions of WComponents.
+
+## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [WButton interactions](#wbutton-interactions)
+- [Contents](#contents)
 - [Accessibility](#accessibility)
 	- [Access Keys](#access-keys)
+- [WButton interactions](#wbutton-interactions)
+- [Creating a WButton](#creating-a-wbutton)
+- [Adding a button action](#adding-a-button-action)
+	- [Input validation](#input-validation)
+		- [Specifying validation](#specifying-validation)
+- [Rendering modes](#rendering-modes)
+	- [Screen shots](#screen-shots)
 - [HTML output](#html-output)
-- [Screen shot of a typical use](#screen-shot-of-a-typical-use)
 - [UI-related Properties](#ui-related-properties)
 	- [The renderAsLink property](#the-renderaslink-property)
 	- [The imageUrl property](#the-imageurl-property)
 	- [The imagePosition property](#the-imageposition-property)
-	- [The validates property](#the-validates-property)
 		- [Setting the validates property](#setting-the-validates-property)
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
@@ -31,17 +40,6 @@ WButton is a component for making buttons. Buttons are useful but **must** be [[
 
 <!-- /TOC -->
 
-## WButton interactions
-Under normal (and therefore default) conditions a WButton is used to invoke a form submission which will cause a complete HTTPS post to the server application. The following settings will (in order) change this default interaction.
-
-1. If the [clientCommandOnly property](#the-clientcommandonly-property) is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
-2. If the WButton is a trigger for a [[WAjaxControl]] then the ajax request will be triggered and the button **will not** invoke a form submission.
-3. If the WButton  is a child of a [[WDialog]] or is a [[WDialog]] trigger component it will launch the dialog but **not** POST the form.
-4. If it has its [`cancel`](#the-cancel-property) property set it will require confirmation before posting the form if either:
-    * the user has made changes; or
-    * there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [`unsavedChanges`](#the-unsavedchanges-property) property.
-5. If it has a [`msg` property](#the-msg-property) set it will require confirmation before submitting the form.
-
 ## Accessibility
 
 WButton will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final button because an [image](#the-imageurl-property) is displayed as the only content of the button.
@@ -52,9 +50,9 @@ WButton saveButton = new WButton("Save");
 
 At a bare minimum a WButton must have at least one of:
 
-* a displayed text label (preferred);
-* a [[toolTip|WComponents toolTip property]] which adequately describes the purpose of the button; or
-* setting the [[accessibleText|WComponents accessibleText property]] property to a value which adequately describes the purpose of the button.
+- a displayed text label (preferred);
+- a [[toolTip|WComponents toolTip property]] which adequately describes the purpose of the button; or
+- setting the [[accessibleText|WComponents accessibleText property]] property to a value which adequately describes the purpose of the button.
 
 For detailed information and methods to ensure your WButtons are always accessible see [[WButton accessibility]].
 
@@ -62,13 +60,116 @@ For detailed information and methods to ensure your WButtons are always accessib
 
 A WButton may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
+## WButton interactions
+
+Under normal (and therefore default) conditions a WButton is used to invoke a form submission which will cause a complete HTTPS post to the server application. The following settings will (in order) change this default interaction.
+
+1. If the [clientCommandOnly property](#the-clientcommandonly-property) is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
+2. If the WButton is a trigger for a [[WAjaxControl]] then the ajax request will be triggered and the button **will not** invoke a form submission.
+3. If the WButton is a child of a [[WDialog]] or is a [[WDialog]] trigger component it will launch the dialog but **not** POST the form.
+4. If the WButton has its [`cancel`](#the-cancel-property) property set it will require confirmation before posting the form if either:
+  - the user has made changes; or
+  - there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [`unsavedChanges`](#the-unsavedchanges-property) property.
+5. If the WButton has a [`msg` property](#the-msg-property) set it will require confirmation before submitting the form.
+
+## Creating a WButton
+
+WButton has three constructors: use of the default constructor will require that the button's text content, [toolTip](#the-tooltip-property) or accessibleText **must** be set later.
+
+``` java
+// a default WButton
+WButton button = new WButton(); // this is why Java is silly
+
+// a WButton with a text label
+WButton button = new WButton("Submit");
+
+// a WButton with a text label and access key
+WButton button = new WButton("Submit", 'S');
+```
+
+Unless the button has an action set or is in one of the conditions outlined in [WButton interactions](#wbutton-interactions) a simple WButton will submit the current form view but do nothing.
+
+## Adding a button action
+
+Mostly we want our buttons to do something useful. This is _usually_ done by setting the button Action. Under some circumstances, though, the button is used to undertake a custom JavaScript action in the client only. In this case the [clientCommandOnly property](#the-clientcommandonly-property) is set `true` and the button has no Action.
+
+``` java
+WButton button = new WButton("Submit");
+button.setAction(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // Do something useful
+  }
+});
+```
+
+### Input validation
+
+The button action may be used to validate user input. In this case the Action applied is a ValidatingAction and the form segment to be validated is passed to the action.
+
+``` java
+// given WButton button, WMessages messages and form segment validationTarget
+button.setAction(new ValidatingAction(messages.getValidationErrors(), validationTarget) {
+  // If custom validation scenarios are required then
+  // override validate.
+  @Override
+  public void validate(final List<Diagnostic> diags) {
+    super.validate(diags);
+    // add custom validation scenarios
+  }
+
+  // The application usually wants to do something useful
+  // if the input is valid. This method MUST be overridden.
+  @Override
+  public void executeOnValid(final ActionEvent event) {
+    // things to do if valid
+  }
+
+  // The default action on invalid is to set up error messages.
+  // If the application has custom actions to undertake when invalid
+  // input is present it is done by overriding executeOnError.
+  @Override
+  executeOnError(final ActionEvent event, final List<Diagnostic> diags) {
+    super.executeOnError(event, diags);
+    // do custom error stuff.
+  }
+});
+```
+
+Note that the only part of the view which is validated is that within the WComponent passed to the ValidatingAction. This may result in accessibility problems in some circumstances as partial screen validation conflicts with some interpretations of WCAG 2.0.
+
+The form segment to validate is passed to the UI as the `validates` property. This enables client side validation (if enabled) to do sub-form validation which is not available in native HTML 5 validation.
+
+#### Specifying validation
+
+To reduce inconsistency and potential for error and to maximise accessibility one should **always** specify what part of a screen is subject to input validation. In many cases this will be the entire form.
+
+## Rendering modes
+
+WButton may render as a regular button, which is the default and recommended rendering, or with the appearance of a link. Note that having a button take on the appearance of a link _may_ cause accessibility and usability problems so should be avoided where possible; this option is included to maintain compatibility with an obsolete design paradigm from a time when buttons were difficult to style and links were used to invoke commands.
+
+These buttons are still buttons and you may create a usability issue by implementing this type. A typical button of this type may look like: ![Screen shot of an WButton of Type LINK in Chrome 46 OS X](img/WButton2.png).
+
+To implement this appearance one would use the method `setRenderAsLink(boolean)`:
+
+``` java
+WButton linkLikeButton = new WButton("Link");
+linkLikeButton.setRenderAsLink(true);
+
+// to remove the LINK appearance:
+linkLikeButton.setRenderAsLink(false); // duh!
+```
+
+It is recommended that this option not be used.
+
+### Screen shots
+
+- With default (button) rendering: ![Screen shot of a button element in Chrome 46 OS X](img/WButton1.png)
+- With link-like rendering: ![Screen shot of a button element rendered as a link](img/WButton2.png)
+
 ## HTML output
 
 WButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) of [type](https://html.spec.whatwg.org/multipage/forms.html#attr-button-type) submit or (if the [clientCommandOnly property](#the-clientcommandonly-property) is true) button.
-
-## Screen shot of a typical use
-
-![Screen shot of a button element in Chrome 46 OS X](img/WButton1.png)
 
 ## UI-related Properties
 
@@ -118,14 +219,6 @@ imgButton.setImagePosition(ImagePosition.WEST);
 
 ![Screen shot of WButtons with ImagePosition set](img/WButton3.png)
 
-### The validates property
-
-This property is used to explicitly validate a sub-section of the application when a WButton is used to submit data to the server. The validates property holds a reference to a particular container within the page (such as a [[WPanel]] or [[WFieldLayout]]. If that container holds any form controls which are able to be sent to the server then client side validation rules will only apply to that container. If this property is not set or if the target container holds nothing which can be sent to the server then the entire [[WApplication]] form is subject to validation.
-
-To reduce inconsistency and potential for error and to maximise accessibility one should **always** specify what part of a screen is subject to input validation. In many cases this will be the entire form.
-
-**NOTE** This property directly conflicts with some interpretations of WCAG 2.0 and may be subject to change in future releases.
-
 #### Setting the validates property
 
 The validates property is not specified or set directly. It is inferred from the existence of a validating action on the server. If you have specified any WComponents with constraints (such as mandatory or a [[WTextField]] with a `minLength` property or a [[WNumberField]] then at least the container for those components must be validated before committing the data. It is common to set this validating action on the innermost container component which holds all of the WComponents which are subject to validation for any particular scenario.
@@ -146,22 +239,46 @@ See [[toolTip|WComponents toolTip property]].
 
 ### The popup property
 
-This Boolean property will, if true, merely set a flag on the button to indicate that it will cause a pop up to open. This allows applications to open a [[WPopup]] on the next screen load without contravening WCAG 2.0 level A requirements. For details about the use of this property see [[WButton accessibility]].
+This Boolean property will, if true, merely set a flag on the button to indicate that it will cause a pop up to open. This allows applications to open a [[WPopup]] on the next screen load without contravening to-the-letter WCAG 2.0 level A requirements. For details about the use of this property see [[WButton accessibility]]. This property is set using `setPopupTrigger`.
+
+```java
+// button to open help window:
+WButton button = new WButton("Pup me up a useless window");
+button.setAction(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // Do something which opens a WPopup...
+  }
+});
+button.setPopupTrigger(true);
+```
+
+[[WPopup]] is itself **extremely** controversial as it poses grave accessibility and usability problems and is under review.
 
 ### The cancel property
 
 This is a Boolean property. If set true then the WButton will act as a cancel button and the user will receive an unsaved changes warning if:
 
-* the user has made changes in the current screen; or
-* the server has set an unsaved changes flag.
-
-This property may be used with the [`msg` property](#the-msg-property) to present customised warnings to users:
+- the user has made changes in the current screen; or
+- the server has set an unsaved changes flag.
 
 ``` java
 WButton cancelButton = new WButton("Cancel");
 cancelButton.setCancel(true);
-cancelButton.setMessage(
-  "Are you really, really sure you want to throw away all that effort?");
+```
+
+The default unsaved changes warning is set by [[Java property|InternalMessages]]. Customised messages may be presented by using the [`msg` property](#the-msg-property).
+
+``` java
+WButton cancelButton = new WButton("Cancel");
+cancelButton.setCancel(true);
+cancelButton.setMessage("Are you really, really sure you want to throw away all that effort?");
+```
+
+The helper class WCancelButton sets this property by default.
+
+``` java
+WCancelButton cancelButton = new WCancelButton("Cancel");
 ```
 
 ### The msg property
@@ -170,7 +287,13 @@ This property is set to create a custom confirmation message for the WButton. If
 
 ``` java
 WButton confirmDeleteButton = new WButton("Delete");
-cancelButton.setMessage("Are you sure?");
+confirmDeleteButton.setMessage("Are you sure?");
+```
+
+The helper class WConfirmationButton sets this property to the [[default confirmation message|InternalMessages]]. This may be changed using the `setMessage(String)` method as per WButton.
+
+``` java
+WConfirmationButton confirmDeleteButton = new WConfirmationButton("Delete");
 ```
 
 ### The htmlClass property
@@ -225,9 +348,7 @@ Adding such a command to a UI will allow any button matching the selector for th
 * mark the button as invoking a client side command only by using the [clientCommandOnly property](#the-clientcommandonly-property); or
 * ensure the invoked action prevents propagation or the default action of a button.
 
-Which is chosen depends on the language preferences of the developer: if one is more comfortable in Java then it is safe and easy to call `setClientCommandOnly(true)` on a button instance; if one is more comfortable in JavaScript one may prefer to call `preventDefault()` in one's event handler; or one could do both.
-
-If the button is to run a client command **and** make an Ajax call then one should not prevent the default action in the JavaScript click handler as this will also prevent the Ajax call being made.
+If the button is to run a client command **and** make an Ajax call then one should not prevent propagation in the JavaScript click handler as this will also prevent the Ajax call being made.
 
 ### Attaching a client-only command
 
@@ -242,7 +363,7 @@ WButton clientOnlyButton = new WButton(labelText) {
     if (!isInitialised()) {
       // add a JavaScript resource to the WApplication ancestor
       WebUtilities.getAncestorOfClass(WApplication.class, this)
-	    .addJsFile(SCRIPT_RESOURCE_PATH_AND_FILE);
+        .addJsFile(SCRIPT_RESOURCE_PATH_AND_FILE);
       setInitialised(true);
     }
     super.preparePaintComponent(request);

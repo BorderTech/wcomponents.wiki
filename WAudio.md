@@ -1,21 +1,23 @@
-WAudio is a component for creating audio output controls.
+WAudio is a component for creating audio output controls. 
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Accessibility](#accessibility)
 - [HTML output](#html-output)
-	- [Legacy support](#legacy-support)
-	- [Screen shot of a typical use](#screen-shot-of-a-typical-use)
+  - [Legacy support](#legacy-support)
+  - [Screen shot of a typical use](#screen-shot-of-a-typical-use)
 - [UI-related Properties](#ui-related-properties)
-	- [The autoplay property](#the-autoplay-property)
-	- [The loop property](#the-loop-property)
-	- [The toolTip property](#the-tooltip-property)
+  - [The autoplay property](#the-autoplay-property)
+  - [The loop property](#the-loop-property)
+  - [The toolTip property](#the-tooltip-property)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
 ## Accessibility
-Every use of WAudio **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/). The WCAG quick references pertinent to WAudio can be found at
-[Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv), [Guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133#visual-audio-contrast-dis-audio) and [Guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio).
+
+Every use of WAudio **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/). The WCAG quick references pertinent to WAudio can be found at [Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv), [Guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133#visual-audio-contrast-dis-audio) and [Guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio).
 
 ## HTML output
 
@@ -25,7 +27,7 @@ For all design purposes you should assume that WAudio includes non-phrasing cont
 
 ### Legacy support
 
-WAudio will output links to source (and track if provided) files in any user agent which is unable to play any of the audio provided.
+WAudio will output links to source (and track if provided) files in any user agent which is unable to play any of the audio provided. No attempt will be made to provide an in-situ audio player for browsers which are not able to play the provided media.
 
 ### Screen shot of a typical use
 
@@ -46,16 +48,17 @@ This is a Boolean property which if true will cause the audio to automatically r
 See [[toolTip|WComponents toolTip property]].
 
 ## Related Components
-* [[WVideo]]
+
+- [[WVideo]]
 
 ## Further information
 
-* [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
-* [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
-* [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
-* [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
-* [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
-* [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element);
-* [[List of WComponents]].
+- [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
+- [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
+- [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
+- [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
+- [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
+- [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element);
+- [[List of WComponents]].
