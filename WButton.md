@@ -101,6 +101,8 @@ Unless the button has an [[Action]] set or is in one of the conditions outlined 
 
 Mostly we want our buttons to do something useful. This is _usually_ done by setting the button [[Action]]. Under some circumstances, though, the button is used to undertake a custom JavaScript action in the client only. In this case the [clientCommandOnly property](#the-clientcommandonly-property) is set `true` and the button has no [[Action]].
 
+For most common use-cases the button Action will be performed after POSTing the view back to the application server. If the button remains in the view which is shown after the action takes place it will usually gain focus. This may be adjusted if the view shows [[WValidationErrors]] or if another component is set as the component to focus.
+
 ``` java
 WButton button = new WButton("Submit");
 button.setAction(new Action() {

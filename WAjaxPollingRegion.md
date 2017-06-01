@@ -4,8 +4,16 @@ The purpose of this is to provide a quick-and-**dirty** implementation of a cont
 
 * continual update of live data; or
 * access to slow or unreliable web services without delaying the rest of the UI.
+
+## Warning
+
+This component is a legacy of a poor design decision and is almost always unfit for purpose. It may also result in uncontrollable accessibility problems for some users. It is **strongly recommended** this portmanteau component is never used in a real application.
+
+## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Warning](#warning)
+- [Contents](#contents)
 - [Accessibility](#accessibility)
 - [Example](#example)
 - [Problems with WAjaxPollingRegion](#problems-with-wajaxpollingregion)

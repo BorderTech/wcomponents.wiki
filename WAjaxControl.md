@@ -1,7 +1,8 @@
 WAjaxControl provides a mechanism to link a UI control to an asynchronous server request. WAjaxControl does not have a UI artefact itself, it is used to tell the UI that a particular component will trigger an AJAX action and which UI component(s) are the AJAX action's target(s).
 
 A WAjaxControl is associated with a single trigger component but may have one or more target components.
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Example](#example)
 - [Trigger components](#trigger-components)
@@ -17,11 +18,9 @@ A WAjaxControl is associated with a single trigger component but may have one or
 
 When a [[WButton]] which has an AJAX target is clicked, for example, an AJAX request is made to the server. The server response will only contain an update for the branch of the UI which starts at the target component.
 
-It is possible to use other input components as AJAX triggers, and update multiple sections of the UI using
-WAjaxControl. The following code snippet shows how to set up an WAjaxControl which updates multiple components
-when a [[WButton]] is pressed.
+It is possible to use other input components as AJAX triggers, and update multiple sections of the UI using WAjaxControl. The following code snippet shows how to set up an WAjaxControl which updates multiple components when a [[WButton]] is pressed.
 
-``` java
+```java
 final WTextField myTextField = new WTextField();
 add(myTextField);
 
@@ -51,7 +50,6 @@ myButton.setAction(new Action() {
 
 WComponents which are able to trigger a WAjaxControl implement the [`AjaxTrigger`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html) interface so the best reference for determining those controls is the [Javadoc for com.github.bordertech.wcomponents.AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html).
 
-
 ## Target components
 
 Any WComponent which implements the [`AjaxTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html) may be a target component of a WAjaxControl.
@@ -73,11 +71,13 @@ Focus will **only** be set after an AJAX transaction if the user has lost focus 
 See [[WApplication]] for information regarding setting default focus on page load.
 
 ## Related components
-* [[WSubordinateControl]]
+
+- [[WSubordinateControl]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
-* [JavaDoc AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html);
-* [JavaDoc AjaxTarget](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html)
-* [[Ajax modes]];
-* [[List of WComponents]].
+
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
+- [JavaDoc AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html);
+- [JavaDoc AjaxTarget](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html)
+- [[Ajax modes]];
+- [[List of WComponents]].
