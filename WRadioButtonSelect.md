@@ -90,7 +90,7 @@ If the WRadioButtonSelect has a visible label and _is not_ in a [[WField]] then 
 A WRadioButtonSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
 ``` java
-WCheckBoxSelect rbSelect = new WRadioButtonSelect();
+WRadioButtonSelect rbSelect = new WRadioButtonSelect();
 WLabel rbSelectLabel = new WLabel("Select something", rbSelect);
 // ...
 add(rbSelectLabel);
@@ -298,7 +298,7 @@ public void testFindByLabel() {
 WRadioButtonSelect's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of WRadioButtonSelect may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
 
 ```java
-WRadioButtonSelect rbSelect = new WCheckBoxSelect();
+WRadioButtonSelect rbSelect = new WRadioButtonSelect();
 // to set class attribute values on the HTML output
 rbSelect.setHtmlClass("myMagicClass anotherMagicClass");
 ```
