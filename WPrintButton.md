@@ -57,7 +57,7 @@ WPrintButton will output a [HTML button element](https://html.spec.whatwg.org/mu
 
 Refer to the information on [[WButton]] for more details about creating and adding content to a WPrintButton and the properties available. The following aspects of [[WButton]] are not applicable to WPrintButton:
 
-- WPrintButton may not be associated with an [[Action|WButton#adding-a-button-action]], [[ValidatingAction#input-validation]] or [[UI command|WButton#invoking-ui-commands]].
+- WPrintButton may not be associated with an [[Action|WButton#adding-a-button-action]], [[ValidatingAction|WButton#specifying-validation]] or [[UI command|WButton#invoking-ui-commands]].
 - Invocation confirmation using either the [[`cancel` property|WButton#the-cancel-property]] or [[`msg` property|WButton#the-msg-property]] is not possible (or required) with WPrintButton.
 - WPrintButton may not act as a trigger for a [[WAjaxControl]], [[WPopup]] or [[WDialog]].
 

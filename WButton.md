@@ -123,7 +123,8 @@ The button action may be used to validate user input. In this case the [[Action]
 
 ``` java
 // given WButton button, WMessages messages and form segment validationTarget
-button.setAction(new ValidatingAction(messages.getValidationErrors(), validationTarget) {
+button.setAction(new ValidatingAction(messages.getValidationErrors(),
+  validationTarget) {
   // If custom validation scenarios are required then
   // override validate.
   @Override
