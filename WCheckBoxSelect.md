@@ -361,7 +361,8 @@ The best way to get a WCheckBoxSelect from a test view is by using [[SeleniumWCo
 public void testFindByLabel() {
   SeleniumWComponentsWebDriver driver = getDriver();
   String labelText = "Select some of these";
-  SeleniumWCheckBoxSelectWebElement checkBoxSelect = driver.findWCheckBoxSelect(new ByLabel(labelText, false));
+  SeleniumWCheckBoxSelectWebElement checkBoxSelect =
+    driver.findWCheckBoxSelect(new ByLabel(labelText, false));
 }
 ```
 

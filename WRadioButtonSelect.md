@@ -281,7 +281,8 @@ The best way to get a WRadioButtonSelect from a test view is by using [[Selenium
 public void testFindByLabel() {
   SeleniumWComponentsWebDriver driver = getDriver();
   String labelText = "Select one of these";
-  SeleniumWRadioButtonSelectWebElement rbSelect = driver.findWRadioButtonSelect(new ByLabel(labelText, false));
+  SeleniumWRadioButtonSelectWebElement rbSelect =
+    driver.findWRadioButtonSelect(new ByLabel(labelText, false));
 }
 ```
 

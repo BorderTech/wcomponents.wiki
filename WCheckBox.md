@@ -224,7 +224,8 @@ The best way to get a WCheckBox from a test view is by using [[SeleniumWComponen
 public void testFindByLabel() {
   SeleniumWComponentsWebDriver driver = getDriver();
   String labelText = "Pick me!";
-  SeleniumWCheckBoxWebElement checkBox = driver.findWCheckBox(new ByLabel(labelText, false));
+  SeleniumWCheckBoxWebElement checkBox =
+    driver.findWCheckBox(new ByLabel(labelText, false));
   Assert.assertNotNull("Unable to find checkbox by label text", checkBox);
 }
 ```
