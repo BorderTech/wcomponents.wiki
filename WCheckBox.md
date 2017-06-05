@@ -1,26 +1,27 @@
 WCheckBox is a component used to make a checkbox form control. A CheckBox is a binary selection control which is able to be both selected and deselected by the user independent of any other control in the view.
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCheckBox](#creating-a-wcheckbox)
 - [HTML output](#html-output)
 - [Accessibility](#accessibility)
-	- [Labeling a WCheckBox](#labeling-a-wcheckbox)
-	- [Access Keys](#access-keys)
-	- [Grouping WCheckBoxes](#grouping-wcheckboxes)
-		- [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
-- [UI-related Properties](#ui-related-properties)
-	- [Note for Developers](#note-for-developers)
-	- [The selected property](#the-selected-property)
-	- [The disabled property](#the-disabled-property)
-		- [UI designer note](#ui-designer-note)
-	- [The hidden property](#the-hidden-property)
-	- [The toolTip property](#the-tooltip-property)
-	- [The readOnly property](#the-readonly-property)
-	- [The mandatory property](#the-mandatory-property)
-	- [The defaultSubmitButton](#the-defaultsubmitbutton)
-	- [Default focus](#default-focus)
-	- [The htmlClass property](#the-htmlclass-property)
+  - [Labeling a WCheckBox](#labeling-a-wcheckbox)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+- [Read-only](#read-only)
+- [Mandatory selection](#mandatory-selection)
+- [Selected state](#selected-state)
+- [Grouping WCheckBoxes](#grouping-wcheckboxes)
+  - [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
+- [Disabling](#disabling)
+  - [UI designer note](#ui-designer-note)
+- [Hiding](#hiding)
+- [Default submit button](#default-submit-button)
+- [Default focus](#default-focus)
 - [Testing](#testing)
+  - [Related Selenium components](#related-selenium-components)
+- [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -73,42 +74,51 @@ When designing a UI containing a WCheckBox the [[WLabel]] **must** be placed imm
 
 A WCheckBox which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
+### Setting a toolTip
+
+See [[toolTip|WComponents toolTip property]]. A WCheckBox may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
+
+```java
+// with WCheckBox cb
+cb.setToolTip("Some further context to this selection.");
+```
+
+### Additional labelling text
+
+WCheckBox may have [[accessible text|WComponents accessibleText property]] applied as information additional to the visible legend/pseudo-label text. This should be used with care and restraint as it may result in less accessible applications.
+
+```java
+// with WCheckBox cb
+cb.setAccessibleText("Some further context to this selection.");
+```
+
 ### Access Keys
 
 A [[WLabel]] for a WCheckBox may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
-### Grouping WCheckBoxes
+## Read-only
 
-A WCheckBox may be placed into a group. A Group of WCheckBoxes is a multi-selection (0...n of n options) tool which supports [[implicit null selection|WComponents null selection]]. Check boxes would be grouped because:
+WCheckBox appears as a graphical representation of the control when in a read-only state. This representation will be of the state set when last updated. The control is not able to be interacted with by the user and does not return any value back to the application.
 
-1. The check boxes form a set of non-mutually-exclusive responses to a given "question";
- and (optionally)
-2. The check boxes may be controlled by [[another component|WSelectToggle]] to select and deselect all of them in a single action.
+A WCheckBox in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
 
-If a set of check boxes are grouped then the appropriate grouping mechanisms are:
+![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
-1. a [[fieldset|WFieldSet]]; or
-2. a headed row or column of a [[table|WTable]]; or
-3. as the **only** content following a [[heading|WHeading]].
+## Mandatory selection
 
-A logical group of check boxes should be grouped even if they are not the target of a [[WSelectToggle]]. In most cases a logical group of check boxes is best implemented through [[WCheckBoxSelect]].
+A WCheckBox may be a mandatory field in the UI, though this is considered harmful: a mandatory single checkbox is not a selection at all, merely a confirmation and almost all confirmations are pointless. The [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory. The primary UI indicator of a mandatory input is the `required` attribute on the HTML input element.
 
-#### When to use a group of WCheckBoxes
+![WCheckBoxes in the mandatory state](img/WCheckBox_mandatory.png)
 
-Logical groups of check boxes should be usually implemented using a [[WCheckBoxSelect]] which is a significantly lighter component for this purpose. The following circumstances are when a [[WCheckBoxSelect]] is not appropriate:
+If a WCheckBox is marked as mandatory then its only valid state which will allow completion of a form submission is that it is checked. If a WCheckBox is added to a component group then it should not be individually marked as required unless it is **always** required: **not** if any one checkbox in the group is required. [[WCheckBoxSelect]] allows a group of check boxes to be marked as required in a way which conforms with WCAG 2.0, WCheckBox does not.
 
-  - The check boxes are not visually grouped within a single section of the UI which can contain a HTML fieldset element. For example if the check boxes occupy a column of a [[WTable]] or are dispersed in the UI (though this last case is problematic for usability and accessibility).
-  - The labels of the check boxes contain content other than plain text. In this case each WCheckBox will have to be associated with a [[WLabel]] as [[WCheckBoxSelect]] allows for only plain text labels of each option.
+To indicate that at least one of a group of WCheckBox components is required all of the WCheckBoxes must be placed into a single [[WFieldSet]]. The [[WFieldSet]] may then be set as mandatory. This indicates that at least one control within that [[WFieldSet]] must be complete.
 
-If a group of WCheckBoxes must be used then they must be grouped in the UI as described above.
+## Selected state
 
-## UI-related Properties
+The selected state of a WCheckBox may be set programatically. This state is most usually set based on the state of the control in the underlying data system and should _only_ be specified if the initial state of a WCheckBox is to be `selected` _when presented to a new user for the first time_. This **must**, therefore, be explicitly specified.
 
-The following are the properties of WCheckBox which are available for manipulation within an application and which have a UI consequence. The following descriptions are, therefore, mostly for the consumption of those who need to specify a UI design.
-
-### Note for Developers
-
-The default state of most of these properties may be set explicitly using the usual accessor syntax. It would, of course, be more usual to set the state based on underlying data, for example a Bean value rather than setting it explicitly. To take the selected state as an example:
+![A selected check box with its label](img/WCheckBox_checked.png)
 
 ``` java
 // Creating a WCheckBox selected by default:
@@ -119,7 +129,9 @@ cb.setSelected(true);
 // Unsetting the selected state of existing WCheckBox 'cb':
 cb.setSelected(false);
 ```
-To test if a WCheckBox is in a selected state use its accessor:
+
+The selected state of a WCheckBox may be interrogated to undertake conditional actions.
+
 ``` java
 // given WCheckBox 'cb'
 if (cb.isSelected()) {
@@ -127,66 +139,78 @@ if (cb.isSelected()) {
 }
 ```
 
-### The selected property
+## Grouping WCheckBoxes
 
-When this property is `true` the check box will be checked on load. This property is most usually set based on the state of the control in the underlying data system and should _only_ be specified if the initial state of a WCheckBox is to be `selected` _when presented to a new user for the first time_. This **must**, therefore, be explicitly specified.
+A WCheckBox may be placed into a group. A Group of WCheckBoxes is a multi-selection (0...n of n options) tool which supports [[implicit null selection|WComponents null selection]]. Check boxes would be grouped because:
 
-![A selected check box with its label](img/WCheckBox_checked.png)
+1. The check boxes form a set of non-mutually-exclusive responses to a given "question";
+ and (optionally)
+2. The check boxes may be controlled by [[another component|WSelectToggle]] to select and deselect all of them in a single action in which case they should be added to a WComponentGroup.
 
-### The disabled property
+If a set of check boxes are grouped then the appropriate grouping mechanisms are:
+
+1. a [[fieldset|WFieldSet]]; or
+2. a headed row or column of a [[table|WTable]]; or
+3. as the **only** content following a [[heading|WHeading]].
+
+A logical group of check boxes should be grouped even if they are not the target of a [[WSelectToggle]]. In most cases a logical group of check boxes is best implemented through [[WCheckBoxSelect]].
+
+To add a WCheckBox to a group for targeting by a [[WSelectToggle]]:
+
+```java
+// a WComponentGroup
+WComponentGroup<WCheckBox> group = new WComponentGroup<>();
+// WCheckBox cb
+cb.setGroup(group);
+// ... add more WCheckBoxes to the group
+
+// WSelectToggle to target group
+WSelectToggle toggle = new WSelectToggle(group);
+```
+
+### When to use a group of WCheckBoxes
+
+Logical groups of check boxes should be usually implemented using a [[WCheckBoxSelect]] which is a significantly lighter component for this purpose. The following circumstances are when a [[WCheckBoxSelect]] is not appropriate:
+
+  - The check boxes are not visually grouped within a single section of the UI which can contain a HTML fieldset element. For example if the check boxes occupy a column of a [[WTable]] or are dispersed in the UI (though this last case is problematic for usability and accessibility).
+  - The labels of the check boxes contain content other than plain text. In this case each WCheckBox will have to be associated with a [[WLabel]] as [[WCheckBoxSelect]] allows for only plain text labels of each option.
+
+If a group of WCheckBoxes must be used then they must be grouped in the UI as described [above](#grouping-wcheckboxes).
+
+## Disabling
 
 A WCheckBox may be disabled on page load. When disabled the WCheckBox will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] to enable or disable content without making another server call. In this case the state is managed by the [[WSubordinateControl]] and does not have to be set explicitly. The disabled state is ignored if the WCheckBox is also in a readOnly state.
 
 ![WCheckBox in the disabled state](img/WCheckBox_disabled.png)
 
-#### UI designer note
+### UI designer note
 
 A disabled check box has no rational checked state: a checked, disabled check box is the same as an unchecked disabled check box and **both** will be considered unchecked.
 
-### The hidden property
+## Hiding
 
 A WCheckBox may be hidden on page load. When hidden the WCheckBox is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WCheckBox is hidden a [[WLabel]] associated with it is also hidden.
 
-### The toolTip property
-
-See [[toolTip|WComponents toolTip property]]. A WCheckBox may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
-
-### The readOnly property
-
-The readOnly property changes the output rendering of the WCheckBox so that it appears as a graphical representation of the control in the state set when last updated. The control is not able to be interacted with by the user and does not return any value back to the application.
-
-A WCheckBox in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
-
-![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
-
-### The mandatory property
-
-This property marks a WCheckBox as being a mandatory field in the UI. The [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory. The primary UI indicator of a mandatory input is the `required` attribute on the HTML input element.
-
-![WCheckBoxes in the mandatory state](img/WCheckBox_mandatory.png)
-
-If a WCheckBox is marked as required then its only valid state which will allow completion of a form submission is that it is checked. If a WCheckBox is added to a component group then it should not be individually marked as required unless it is **always** required: **not** if any one checkbox in the group is required. [[WCheckBoxSelect]] allows a group of check boxes to be marked as required in a way which conforms with WCAG 2.0, WCheckBox does not.
-
-To indicate that a group of WCheckBox components is required (ie at least one WCheckBox must be selected) the group must be placed into a [[WFieldSet]]. The [[WFieldSet]] then has its required property set which indicates that at least one control within that [[WFieldSet]] must be complete.
-
-### The defaultSubmitButton
+## Default submit button
 
 A WCheckBox may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WCheckBox has focus then the nominated [[WButton]] will be deemed to be the control which submits the form to the server. This is discussed in more detail in [[Implicit form submission]].
 
-This setting is not used if the WCheckBox is in a [`readOnly` state](#the-readonly-property) or is also an [[AJAX controller|WAjaxControl]].
+```java
+// given WCheckBox cb and WButton button
+// set as button as the default submit button
+cb.setDefaultSubmitButton(button);
+```
 
-### Default focus
+This setting is not used if the WCheckBox is in a [read-only state](#read-only) or is a trigger for a [[WAjaxControl]].
+
+## Default focus
 
 A WCheckBox in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
 
-### The htmlClass property
-
-This property allows one or more values to be added to the component's input element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
-
-``` java
-WCheckBox cb = new WCheckBox();
-// to set class attribute values on the HTML output
-cb.setHtmlClass("myMagicClass anotherMagicClass");
+```java
+// given WCheckBox cb
+// set as default focus point
+cb.setFocussed();
 ```
 
 ## Testing
@@ -207,21 +231,36 @@ public void testFindByLabel() {
 
 The `SeleniumWCheckBoxWebElement` extension provides:
 
-  - `boolean isEnabled()`;
-  - `String getValue()`;
-  - `boolean isChecked()`;
-  - methods provided by [[SeleniumWComponentInputWebElement]]; and
-  - methods provided by [[SeleniumWComponentWebElement]].
+- `boolean isEnabled()`;
+- `String getValue()`;
+- `boolean isChecked()`;
+- methods provided by [[SeleniumWComponentInputWebElement]]; and
+- methods provided by [[SeleniumWComponentWebElement]].
+
+### Related Selenium components
+
+- [[SeleniumWComponentInputWebElement]]
+- [[SeleniumWComponentWebElement]]
+
+## Custom design and behaviour
+
+WCheckBox's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of a WCheckBox may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
+
+```java
+// given WCheckBox cb
+// to set class attribute values on the HTML output
+cb.setHtmlClass("myMagicClass anotherMagicClass");
+```
 
 ## Related components
 
-  - [[WCheckBoxSelect]]
-  - [[WRadioButton]]
-  - [[WToggleButton]]
-  - [[WComponent form controls]]
+- [[WCheckBoxSelect]]
+- [[WRadioButton]]
+- [[WToggleButton]]
+- [[WComponent form controls]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
-  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [[List of WComponents]].

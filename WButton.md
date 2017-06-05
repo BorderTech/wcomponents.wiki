@@ -16,6 +16,9 @@ The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButto
 - [Adding a button action](#adding-a-button-action)
 	- [Input validation](#input-validation)
 	- [Specifying validation](#specifying-validation)
+	- [Invoking UI commands](#invoking-ui-commands)
+		- [Setting the clientCommandOnly flag](#setting-the-clientcommandonly-flag)
+		- [Attaching a UI command](#attaching-a-ui-command)
 - [Rendering modes](#rendering-modes)
 	- [Screen shots](#screen-shots)
 - [Confirmation of actions](#confirmation-of-actions)
@@ -30,9 +33,6 @@ The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButto
 	- [The disabled property](#the-disabled-property)
 	- [The hidden property](#the-hidden-property)
 	- [The htmlClass property](#the-htmlclass-property)
-- [Invoking custom client commands](#invoking-custom-client-commands)
-	- [Setting the clientCommandOnly flag](#setting-the-clientcommandonly-flag)
-	- [Attaching a client-only command](#attaching-a-client-only-command)
 - [Styling](#styling)
 	- [Inbuilt optional style classes](#inbuilt-optional-style-classes)
 - [Related components](#related-components)
@@ -68,13 +68,15 @@ See [[toolTip|WComponents toolTip property]].
 
 If a WButton has an action which results in a [[WPopup]] being added to the view then the button **must** be flagged as having a pop-up. This property is set using `setPopupTrigger`. For details about the use of this property see [[WButton accessibility]].
 
+Note that this does not apply to [[WPrintButton]] which cannot invoke a [[WPopup]].
+
 ## WButton interactions
 
 Under normal (and therefore default) conditions a WButton is used to invoke a form submission which will cause a complete HTTPS post to the server application. The following settings will (in order) change this default interaction.
 
-1. If the [clientCommandOnly property](#the-clientcommandonly-property) is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
-2. If the WButton is a trigger for a [[WAjaxControl]] then the ajax request will be triggered and the button **will not** invoke a form submission.
-3. If the WButton is a child of a [[WDialog]] or is a [[WDialog]] trigger component it will launch the dialog but **not** POST the form.
+1. If the WButton is a trigger for a [[WAjaxControl]] then the ajax request will be triggered and the button **will not** invoke a form submission.
+2. If the WButton is a [[WDialog]] trigger component it will launch the dialog but **not** POST the form.
+3. If the [`clientCommandOnly` property](#invoking-ui-commands) is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
 4. If the WButton has its [`cancel`](#the-cancel-property) property set it will require confirmation before posting the form if either:
   - the user has made changes; or
   - there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [`unsavedChanges`](#setting-an-unsavedchanges-flag) property.
@@ -99,7 +101,7 @@ Unless the button has an [[Action]] set or is in one of the conditions outlined 
 
 ## Adding a button action
 
-Mostly we want our buttons to do something useful. This is _usually_ done by setting the button [[Action]]. Under some circumstances, though, the button is used to undertake a custom JavaScript action in the client only. In this case the [clientCommandOnly property](#the-clientcommandonly-property) is set `true` and the button has no [[Action]].
+Mostly we want our buttons to do something useful. This is _usually_ done by setting the button [[Action]]. Under some circumstances, though, the button is used to undertake a custom JavaScript action in the client only. In this case the [clientCommandOnly property](#invoking-ui-commands) is set `true` and the button has no [[Action]].
 
 For most common use-cases the button Action will be performed after POSTing the view back to the application server. If the button remains in the view which is shown after the action takes place it will usually gain focus. This may be adjusted if the view shows [[WValidationErrors]] or if another component is set as the component to focus.
 
@@ -112,6 +114,8 @@ button.setAction(new Action() {
   }
 });
 ```
+
+Note that this does not apply to [[WPrintButton]] which cannot invoke an [[Action]].
 
 ### Input validation
 
@@ -154,6 +158,70 @@ The form segment to validate is passed to the UI as the `validates` property. Th
 
 To reduce inconsistency and potential for error and to maximise accessibility one should **always** specify what part of a screen is subject to input validation. In many cases this will be the entire form.
 
+### Invoking UI commands
+
+A custom UI command may be attached to a WButton using [[custom JavaScript|Adding custom JavaScript]]. Such a command would commonly be attached as a click event handler on the document body element with a test for a particular button description using a [[static id|WComponents ID property]] or custom [[HTML class attribute value(s)|WComponents HTML class property]].
+
+Adding such a command to a UI will allow any button matching the selector for the event handler to invoke the command. WButton, under normal circumstances, will cause a submit action when it is invoked. There are two ways to prevent this:
+
+* mark the button as invoking a client side command only by using the [clientCommandOnly property](#invoking-ui-commands); or
+* ensure the invoked action prevents propagation or the default action of a button.
+
+If the button is to run a client command **and** make an Ajax call then one should not prevent propagation in the JavaScript click handler as this will also prevent the Ajax call being made.
+
+Note that this does not apply to [[WPrintButton]] which cannot invoke a UI command other than the browsers configured `print` dialog.
+
+#### Setting the clientCommandOnly flag
+
+This boolean property is used to tell the client code that the button should not fire a form submit action when it is invoked. It **does not** create a client command: that has to be attached to the UI as [[custom JavaScript|Adding custom JavaScript]].
+
+``` java
+WButton clientOnlyButton = new WButton(labelText);
+clientOnlyButton.setClientCommandOnly(true);
+// Some more work may be needed to ensure the command is fired only by
+// this button. One way to do this is to set a static id on the button.
+clientOnlyButton.setIdName("clientcommandbutton");
+```
+
+If this property is set `true` then the WButton _may_ still act as a trigger for a [[WAjaxControl]] but **will not** fire a server action. So doing something like the following is probably a waste of effort unless the button is also a trigger for a [[WAjaxControl]].
+
+``` java
+WButton clientOnlyButton = new WButton(labelText);
+clientOnlyButton.setClientCommandOnly(true);
+clientOnlyButton.setAction(new Action() {
+    @Override
+    public void execute(final ActionEvent event) {
+     // This action will never be invoked.
+    }
+  });
+```
+
+#### Attaching a UI command
+
+Commands run in the client are written in JavaScript and may be attached in any one of several ways. The preferred method is to write a JavaScript file and attach it to the application using [[WApplication]]'s `addJsFile()` methods. For more information see [[Adding custom JavaScript]].
+
+If a command is only required for a specific view it can be attached along with the command button. One might, for example, attach a JavaScript file to the UI when first preparing to paint a button instance:
+
+```Java
+WButton clientOnlyButton = new WButton(labelText) {
+  @Override
+  protected void preparePaintComponent(final Request request) {
+    if (!isInitialised()) {
+      // add a JavaScript resource to the WApplication ancestor
+      WebUtilities.getAncestorOfClass(WApplication.class, this)
+        .addJsFile(SCRIPT_RESOURCE_PATH_AND_FILE);
+      setInitialised(true);
+    }
+    super.preparePaintComponent(request);
+  }
+};
+clientOnlyButton.setClientCommandOnly(true);
+```
+
+The script element _could_ be added directly to the UI along with the button but this has a number of disadvantages so is not _generally_ recommended.
+
+One should **note** that whilst much of the discussion of client-only commands has assumed the button is clicked (or its equivalent to fire a click event) a command may be added to any event which is able to be fired on a button element so one could, for example, use a combination of touch, mouse and key events to provide rich, accessible interactions which are not built into a current WComponent. These actions may be attached to items which are not WButtons but only WButton requires the extra flag that it is not to submit the form when invoked.
+
 ## Rendering modes
 
 WButton may render as a regular button, which is the default and recommended rendering, or with the appearance of a link. Note that having a button take on the appearance of a link _may_ cause accessibility and usability problems so should be avoided where possible; this option is included to maintain compatibility with an obsolete design paradigm from a time when buttons were difficult to style and links were used to invoke commands.
@@ -180,6 +248,8 @@ It is recommended that this option not be used **except** when the button is to 
 ## Confirmation of actions
 
 There are two mechanisms which will result in a user being asked to confirm a button click. If the WButton has its [`cancel` property](#the-cancel-property) set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the button has its [`msg` property](#the-msg-property) set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property](#the-cancel-property) is also set in which case the action will only need to be confirmed if there are unsaved changes).
+
+Note that this does not apply to [[WPrintButton]] which does not implement any form of user confirmation.
 
 ### The cancel property
 
@@ -270,7 +340,7 @@ imgButton.setImagePosition(ImagePosition.WEST);
 
 ## HTML output
 
-WButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) of [type](https://html.spec.whatwg.org/multipage/forms.html#attr-button-type) submit or (if the [clientCommandOnly property](#the-clientcommandonly-property) is true) button.
+WButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) of [type](https://html.spec.whatwg.org/multipage/forms.html#attr-button-type) submit or (if the [clientCommandOnly property](#invoking-ui-commands) is true) button.
 
 ## UI-related Properties
 
@@ -311,68 +381,6 @@ WButton imgButton = new WButton("Help");
 // to set class attribute values on the HTML output
 cbSelect.setHtmlClass("wc-icon-after fa-question-circle");
 ```
-
-## Invoking custom client commands
-
-A custom client-side command may be attached to a WButton using [[custom JavaScript|Adding custom JavaScript]]. Such a command would commonly be attached as a click event handler on the document body element with a test for a particular button description using a [[static id|WComponents ID property]] or custom [[HTML class attribute value(s)|WComponents HTML class property]].
-
-Adding such a command to a UI will allow any button matching the selector for the event handler to invoke the command. WButton, under normal circumstances, will cause a submit action when it is invoked. There are two ways to prevent this:
-
-* mark the button as invoking a client side command only by using the [clientCommandOnly property](#the-clientcommandonly-property); or
-* ensure the invoked action prevents propagation or the default action of a button.
-
-If the button is to run a client command **and** make an Ajax call then one should not prevent propagation in the JavaScript click handler as this will also prevent the Ajax call being made.
-
-### Setting the clientCommandOnly flag
-
-This boolean property is used to tell the client code that the button should not fire a form submit action when it is invoked. It **does not** create a client command: that has to be attached to the UI as [[custom JavaScript|Adding custom JavaScript]].
-
-``` java
-WButton clientOnlyButton = new WButton(labelText);
-clientOnlyButton.setClientCommandOnly(true);
-// Some more work may be needed to ensure the command is fired only by
-// this button. One way to do this is to set a static id on the button.
-clientOnlyButton.setIdName("clientcommandbutton");
-```
-
-If this property is set `true` then the WButton _may_ still act as a trigger for a [[WAjaxControl]] but **will not** fire a server action. So doing something like the following is probably a waste of effort unless the button is also a trigger for a [[WAjaxControl]].
-
-``` java
-WButton clientOnlyButton = new WButton(labelText);
-clientOnlyButton.setClientCommandOnly(true);
-clientOnlyButton.setAction(new Action() {
-    @Override
-    public void execute(final ActionEvent event) {
-     // This action will never be invoked.
-    }
-  });
-```
-
-### Attaching a client-only command
-
-Commands run in the client are written in JavaScript and may be attached in any one of several ways. The preferred method is to write a JavaScript file and attach it to the application using [[WApplication]]'s `addJsFile()` methods. For more information see [[Adding custom JavaScript]].
-
-If a command is only required for a specific view it can be attached along with the command button. One might, for example, attach a JavaScript file to the UI when first preparing to paint a button instance:
-
-```Java
-WButton clientOnlyButton = new WButton(labelText) {
-  @Override
-  protected void preparePaintComponent(final Request request) {
-    if (!isInitialised()) {
-      // add a JavaScript resource to the WApplication ancestor
-      WebUtilities.getAncestorOfClass(WApplication.class, this)
-        .addJsFile(SCRIPT_RESOURCE_PATH_AND_FILE);
-      setInitialised(true);
-    }
-    super.preparePaintComponent(request);
-  }
-};
-clientOnlyButton.setClientCommandOnly(true);
-```
-
-The script element _could_ be added directly to the UI along with the button but this has a number of disadvantages so is not _generally_ recommended.
-
-One should **note** that whilst much of the discussion of client-only commands has assumed the button is clicked (or its equivalent to fire a click event) a command may be added to any event which is able to be fired on a button element so one could, for example, use a combination of touch, mouse and key events to provide rich, accessible interactions which are not built into a current WComponent. These actions may be attached to items which are not WButtons but only WButton requires the extra flag that it is not to submit the form when invoked.
 
 ## Styling
 

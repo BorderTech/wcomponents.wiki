@@ -1,4 +1,4 @@
-`com.github.bordertech.wcomponents.test.selenium.element.SeleniumWComponentInputWebElement` extends [[SeleniumWComponentWebElement]] to provide common means for testing [[simple Input controls|WComponent form controls#wcomponents-which-output-labelable-elements]] in WComponents such as [[WCheckBox]], [[WRadioButton]], or [[WTextField]].
+SeleniumWComponentInputWebElement extends [[SeleniumWComponentWebElement]] to provide common means for testing [[simple Input controls|WComponent form controls#wcomponents-which-output-labelable-elements]] in WComponents such as [[WCheckBox]], [[WRadioButton]], or [[WTextField]].
 
 ## Added functionality
 
@@ -16,20 +16,25 @@ From v1.4 onwards `SeleniumWComponentInputWebElement` also provides:
 
 ## Input WComponents
 
-The [[Input WComponents|WComponent form controls#wcomponents-which-output-labelable-elements]] which may be tested using `SeleniumWComponentInputWebElement` have an extension of this class to implement specific functionality. The documentation of this is in the `Testing` section of the individual component's wiki page:
+The [[Input WComponents|WComponent form controls#wcomponents-which-output-labelable-elements]] which may be tested using `SeleniumWComponentInputWebElement` have an extension of this class to implement specific functionality. The documentation of this is in the `Testing` section of the individual component's wiki page (w.i.p.):
 
-  - [[WCheckBox]]
-  - [[WEmailField]]
-  - [[WMultiSelect|WSingleSelect]] (v1.4 onwards)
-  - [[WPhoneNumberField]]
-  - [[WNumberField]] (v1.4 onwards)
-  - [[WRadioButton]]
-  - [[WSingleSelect]] (v1.4 onwards)
-  - [[WTextArea]]
-  - [[WTextField]]
+- [[WCheckBox]]
+- [[WEmailField]]
+- [[WMultiSelect|WSingleSelect]] (v1.4 onwards)
+- [[WPhoneNumberField]]
+- [[WNumberField]] (v1.4 onwards)
+- [[WRadioButton]]
+- [[WSingleSelect]] (v1.4 onwards)
+- [[WTextArea]]
+- [[WTextField]]
+
+## Related components
+
+- [[SeleniumWComponentsWebDriver]]
+- [[SeleniumWComponentWebElement]]
+- [[SeleniumGroupInputWebElement]]
+- [[SeleniumCheckableGroupInputWebElement]]
 
 ## Further information
 
-  - [[Testing]]
-  - [[SeleniumWComponentWebElement]]
-  - [[SeleniumWComponentsWebDriver]]
+- [[Testing]]

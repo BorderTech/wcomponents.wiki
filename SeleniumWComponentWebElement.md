@@ -1,4 +1,4 @@
-`com.github.bordertech.wcomponents.test.selenium.element.SeleniumWComponentWebElement` is an extension of `org.openqa.selenium.WebElement` which provides some basic, common functionality for testing WComponents. `SeleniumWComponentWebElement` overrides many of the members of `WebElement` to make them applicable to WComponents structure.
+SeleniumWComponentWebElement is an extension of `org.openqa.selenium.WebElement` which provides some basic, common functionality for testing WComponents. `SeleniumWComponentWebElement` overrides many of the members of `WebElement` to make them applicable to WComponents structure.
 
 ## Added functionality
 
@@ -10,8 +10,13 @@ From v1.4 onwards `SeleniumWComponentWebElement` also provides:
   - `String getActiveId()` which returns the ID of the wrapped HTML input element of a [[simple Input WComponent|WComponent form controls#wcomponents-which-output-labelable-elements]].
   - `WebElement getElement()` provides access to the backing `WebElement` without going through the `WebDriver` instance.
 
+## Related components
+
+- [[SeleniumWComponentsWebDriver]]
+- [[SeleniumWComponentInputWebElement]]
+- [[SeleniumGroupInputWebElement]]
+- [[SeleniumCheckableGroupInputWebElement]]
+
 ## Further information
 
 - [[Testing]]
-- [[SeleniumWComponentInputWebElement]]
-- [[SeleniumWComponentsWebDriver]]
