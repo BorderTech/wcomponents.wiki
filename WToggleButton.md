@@ -62,7 +62,7 @@ The following are the properties of WToggleButton which are available for manipu
 
   - the [[`defaultSubmitButton` property|WCheckBox#the-defaultsubmitbutton]] may not be set as the input is not a submitting control;
   - the [[`mandatory` property|WCheckBox#the-mandatory-property]] may not be set as a toggle switch which is mandatory is pointless - if the switch may not be turned off then it is not a switch;
-  - `submitOnChange` is not supported as
+  - `submitOnChange` is not supported as:
   1. a toggle button is not a submitting control, it is a toggle switch and
   2. `submitOnChange` is being phased out and will not be enabled on any new controls.
 

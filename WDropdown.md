@@ -151,7 +151,7 @@ The width of a WDropdown of type COMBO is determined by its `optionWidth` proper
 
 ## SubmitOnChange
 
-If set then changing the selected state of the WDropdown will cause a form submission unless the WDropdown is also a trigger of a [[WAjaxControl]]. This can cause a significant accessibility failure. You should consult the Submit on change documentation for more information before specifying this property be set. This is under review and _may_ be deleted without notice.
+If set then changing the selected state of the WDropdown will cause a form submission unless the WDropdown is also a trigger of a [[WAjaxControl]]. This can cause a significant accessibility failure. This is under review and _may_ be deleted without notice.
 
 ## Related components
 

@@ -129,7 +129,7 @@ Controls which are in closed [[WTab]] or [[WCollapsible]] content are currently 
 Client side validation occurs when:
 
   - a user fires a [[WButton]] or [[WConfirmButton|WButton]] to submit the page; or
-  - the user interacted with a control with its [[submitOnChange|Submit on change]] property set "true";
+  - the user interacted with a control with its `submitOnChange` property set "true";
 
 Validation does not take place if the control is a [[WAjaxControl]] trigger as the page is not 'submitted'.
 
