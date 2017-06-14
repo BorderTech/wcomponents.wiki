@@ -27,7 +27,7 @@ foo.setFocussed();
   Runnable later = new Runnable() {
   @Override
     public void run() {
-    focusMe();
+      focusMe();
     }
   };
   invokeLater(later);
@@ -91,7 +91,7 @@ If the element to be focussed is focusable, such as a [[button|WButton]] or [[li
 
   //...
   // All the application needs is for the first available button to have default
-  //focus so request focus for the WPanel
+  // focus so request focus for the WPanel
   buttonPanel.setFocussed();
   ```
 
