@@ -1,5 +1,18 @@
 WComponents provides a mechanism to request focus be set to any WComponent. Some components are not intrinsically focusable but may have focusable content and some just aren't focusable. There is also **no guarantee** that the focus request will be honoured by the client. This page explains how to request focus and how the client works out whether one may have it.
 
+## Contents
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
+- [Requesting focus](#requesting-focus)
+  - [Being Polite](#being-polite)
+  - [Autofocus](#autofocus)
+  - [What cannot be focussed](#what-cannot-be-focussed)
+- [Honouring the requested](#honouring-the-requested)
+  - [Determining focus](#determining-focus)
+
+<!-- /TOC -->
+
 ## Requesting focus
 
 Focus may be requested as part of any response - a full page load from a GET or POST or an ajax response. The mechanism is the same: call `setFocussed()`. This is most commonly done as part of an [[Action]] or as a `java.lang.Runnable` which can then be deferred using `AbstractWComponent.runLater(Runnable)`.
