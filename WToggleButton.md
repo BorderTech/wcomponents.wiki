@@ -128,7 +128,7 @@ A WToggleButton in a readOnly state may be the target of a [[WSubordinateControl
 
 ### Default focus
 
-A WToggleButton in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+A WToggleButton in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
 
 ### The htmlClass property
 

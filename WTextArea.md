@@ -294,7 +294,7 @@ This property is ignored if the WTextArea is in a [readOnly state](#the-readonly
 
 ### Default focus
 
-A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. This property will probably be ignored if the WTextArea is in [rich-text mode](#the-richtext-property). A WTextArea in a [readOnly state](#the-readonly-property) must not be set as the default focus point as it will not be focusable.
+A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. This property will probably be ignored if the WTextArea is in [rich-text mode](#the-richtext-property). A WTextArea in a [readOnly state](#the-readonly-property) must not be set as the default focus point as it will not be focusable. See [[Setting focus]] for more information.
 
 ### The htmlClass property
 

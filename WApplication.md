@@ -38,15 +38,11 @@ This property sends a message to the user agent that after loading the page a sp
 
 Default focus is **not** set directly on an instance of WApplication: the component to be focussed is set by calling `component.setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc). This should be done as late as possible in the cycle so that it is not overridden by the inbuilt focus management: `preparePaintComponent` is the recommended place for calling `setFocussed()`.
 
-If `setFocussed()` is called on a container component or any component which cannot receive focus then the UI theme will attempt to determine what should receive focus. For container components this is usually the first focusable element inside the container.
-
-A screen load triggered from a [[WButton]], [[WCollapsible]] or [[WTab]] will attempt to re-focus the trigger component if it is still in the UI of the subsequent screen.
-
-See [[WAjaxControl]] for information regarding setting focus after an AJAX action.
+See [[Setting focus]] for more information.
 
 #### Specifying default focus
 
-You should specify the default focus point for every screen in your application and every state of the screen. The default focus point must comply with accessibility requirements. In may cases there will not (or should not) be a default focus point for first load of a screen.
+The default focus point must comply with accessibility requirements. In many cases there will not (or should not) be a default focus point for load of a screen.
 
 ## Further information
 

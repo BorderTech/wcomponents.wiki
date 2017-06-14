@@ -135,7 +135,7 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 
 ### Default focus
 
-A WDropdown in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+A WDropdown in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
 
 ### The htmlClass property
 

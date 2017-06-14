@@ -60,7 +60,7 @@ Some container WComponents are interactive containers or containers which have t
 
 ## Setting focus
 
-A response from an AJAX action may try to reset the focus point in the UI. This is done by calling `setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc) on the component to be focussed. This request for focus is **not** guaranteed to be honoured. Indeed, in most cases it will be ignored.
+A response from an AJAX action may try to reset the focus point in the UI. This is done by calling `setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc) on the component to be focussed. This request for focus is **not** guaranteed to be honoured. Indeed, in most cases it will be ignored. See [[Setting focus]] for more information.
 
 Focus will **only** be set after an AJAX transaction if the user has lost focus so as to not interrupt the current work flow. Focus will be lost only if:
 
@@ -68,7 +68,7 @@ Focus will **only** be set after an AJAX transaction if the user has lost focus 
 2. the user has not refocussed on another component manually between the request being made and the response being received; or
 3. the user explicitly discards focus (for example by clicking on a non-interactive control or container) which is extremely unlikely.
 
-See [[WApplication]] for information regarding setting default focus on page load.
+See [[WApplication]] for information regarding setting [[default focus|Setting focus]] on page load.
 
 ## Related components
 

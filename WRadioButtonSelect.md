@@ -258,7 +258,7 @@ This setting is not used if the WRadioButtonSelect is in a [read-only state](#re
 
 ## Default focus
 
-A WRadioButtonSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. When the component is set as focussed the first available radio button will be focussed _or_ the selected radio button if a selection is made.
+A WRadioButtonSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. When the component is set as focussed the first available radio button will be focussed _or_ the selected radio button if a selection is made. See [[Setting focus]] for more information.
 
 ```java
 // given WRadioButtonSelect rbSelect

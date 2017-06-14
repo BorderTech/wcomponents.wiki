@@ -205,7 +205,7 @@ This setting is not used if the WCheckBox is in a [read-only state](#read-only) 
 
 ## Default focus
 
-A WCheckBox in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
+A WCheckBox in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
 
 ```java
 // given WCheckBox cb
