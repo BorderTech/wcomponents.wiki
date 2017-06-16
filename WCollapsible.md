@@ -2,24 +2,39 @@ WCollapsible is a component for adding a section of content which is able to be 
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Why use WCollapsible](#why-use-wcollapsible)
 - [Creating a WCollapsible](#creating-a-wcollapsible)
 - [Accessibility](#accessibility)
+  - [Keyboard control](#keyboard-control)
+  - [Using a heading as the label element](#using-a-heading-as-the-label-element)
 - [Usability](#usability)
 - [Appearance](#appearance)
+  - [Appearance of heading level](#appearance-of-heading-level)
 - [HTML output](#html-output)
-	- [Labelling element restrictions](#labelling-element-restrictions)
+  - [Labelling element restrictions](#labelling-element-restrictions)
 - [UI-related Properties](#ui-related-properties)
-	- [The open property](#the-open-property)
-	- [The hidden property](#the-hidden-property)
-	- [The HeadingLevel property](#the-headinglevel-property)
-	- [The mode property](#the-mode-property)
+  - [The open property](#the-open-property)
+  - [The hidden property](#the-hidden-property)
+  - [The mode property](#the-mode-property)
 - [Grouping WCollapsibles](#grouping-wcollapsibles)
-	- [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
+  - [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
 - [Naming contexts](#naming-contexts)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
+
+## Why use WCollapsible
+
+WCollapsible allows a chunk of optional UI to be moved out of the way. Whether this is a good thing is a matter of debate. Some possible uses of WCollapsible include:
+
+- hiding optional search criteria if the common use-case is for a simple search but there is a need for possible refinements;
+- hiding filter criteria or initial search criteria when showing a result set so that t he user can refer back to and potentially refine a search without having the search controls clutter the results view;
+- putting too much stuff into a single page.
+
+Using several WCollapsible components to simply place a whole lot of application information or controls into a single view is not uncommon but is not a good design paradigm. Using [[LAZY ajax mode|Ajax modes]] can help improve performance in cases where much of the UI is unnecessary for most common uses.
+
+If a UI design calls for a number of consecutive WCollapsible controls in a view it _may_ be more appropriate to use an [[accordion tabset|WTabSet]].
 
 ## Creating a WCollapsible
 
@@ -61,11 +76,27 @@ WCollapsible collapsible = new WCollapsible(collapsibleContent,
 
 ## Accessibility
 
-The open state of a WCollapsible may be toggled from the keyboard using the SPACE bar. The summary element has a role of `button` if the user agent has no native support for details/summary.
+### Keyboard control
 
-The summary content may be exposed as a heading using the [`headingLevel` property](#the-headinglevel-property) which may help some user agents and assistive technologies provide landmarks and navigation cues for complex interfaces.
+The open state of a WCollapsible may be toggled from the keyboard using the SPACE bar. If the user agent has no native support for details/summary then the summary element has a role of `button` and the open state of the details element is reflected in the `aria-expanded` attribute.
+
+The summary content may be exposed as a heading using the [`headingLevel` property](#using-a-heading-as-the-label-element) which may help some user agents and assistive technologies provide landmarks and navigation cues for complex interfaces.
 
 The summary is generated from WDecoratedLabel so _could_ contain complex content. This should be avoided and the summary content must comply with the content model of the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element). More importantly: the summary should stand as a brief and meaningful summation of the WCollapsible's content.
+
+### Using a heading as the label element
+
+The [[HeadingLevel]] property allows the WCollapsible's labelling component to be exposed as a [HTML heading element h1-h6](https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements). This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario _could_ be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems.
+
+If the headingLevel is set then the appropriate [[HeadingLevel]] must be used. A WCollapsible does not create a sectioning root. Therefore the [[HeadingLevel]] should almost certainly **not** be `HeadingLevel.H1`. The heading **must** be sequential within the nearest ancestor sectioning root. See [[specifying the HeadingLevel|HeadingLevel#specifying-the-headinglevel]] for more information.
+
+``` java
+// given a WCollapsible collapsible
+// set it's label content to be in a H2 element.
+collapsible.setHeadingLevel(HeadingLevel.H2);
+```
+
+**Note** that the [[labelling component|WDecoratedLabel]] of a WCollapsible will remain a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element). If the [[heading level|HeadingLevel]] is set then the content of the labelling component must comply with the content requirements and restrictions of both the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element) and a [heading element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
 
 ##  Usability
 
@@ -77,6 +108,13 @@ A view which has several or nested WCollapsibles may be too complex and be a can
 
 The default appearance of a WCollapsible is very simple to allow for themeing.
 ![A screenshot of WCollapsibles](img/WCollapsible.png)
+
+### Appearance of heading level
+
+The default theme styles all heading levels so that they appear exactly as a WCollapsible with no heading level set. This is done to ensure consistent UIs and to make theme overrides easier. The setting of a heading level is generally done to aid users of some assistive technologies by providing landmarks within a complex UI. As mentioned previously: this scenario _could_ be considered a design flaw. The first illustration below shows a WCollapsible with heading level set to `HeadingLevel.H2`, the second is a closed WCollapsible with no heading level as a comparison.
+
+![A screenshot of WCollapsible which is closed and has heading level H2](img/WCollapsible_h2.png)
+![A screenshot of WCollapsible which is closed](img/WCollapsible_closed.png)
 
 ## HTML output
 
@@ -119,7 +157,7 @@ To determine the open state of a WCollapsible:
 // given a WCollapsible collapsible
 collapsible.isCollapsed()
     ? /* do something if not open */
-	: /* do something if open */;
+  : /* do something if open */;
 ```
 
 #### Screenshots
@@ -132,29 +170,7 @@ collapsible.isCollapsed()
 
 A WCollapsible may be hidden on page load. When hidden the WCollapsible is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WCollapsible is hidden all of its content is hidden.
 
-### The HeadingLevel property
 
-The [[HeadingLevel]] property allows the WCollapsibles labelling component to be exposed as a HTML heading element H1-H6. This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario _could_ be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems.
-
-It is **extremely unlikely** that a well-designed, accessible UI would require a WCollapsible to be set to `HeadingLevel.H1`.
-``` java
-// given a WCollapsible collapsible
-// set it's label content to be in a H2 element.
-collapsible.setHeadingLevel(HeadingLevel.H2);
-```
-
-Note that the labelling component of a WCollapsible will remain a HTML summary element. If the heading level is set then the content of the labelling component must comply with the content requirements and restrictions of both the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element) and a [heading element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
-
-#### Accessibility of heading level
-
-If the headingLevel is set then the appropriate [[HeadingLevel]] must be used. A WCollapsible does not create a sectioning root. Therefore the [[HeadingLevel]] should almost certainly **not** be `HeadingLevel.H1`. The heading **must** be sequential within the nearest ancestor sectioning root. See [[specifying the HeadingLevel|HeadingLevel#specifying-the-headinglevel]] for more information.
-
-#### Appearance of heading level
-
-The default theme styles all heading levels so that they appear exactly as a WCollapsible with no heading level set. This is done to ensure consistent UIs and to make theme overrides easier. The setting of a heading level is generally done to aid users of some assistive technologies by providing landmarks within a complex UI. As mentioned previously: this scenario _could_ be considered a design flaw. The first illustration below shows a WCollapsible with heading level set to `HeadingLevel.H2`, the second is a closed WCollapsible with no heading level as a comparison.
-
-![A screenshot of WCollapsible which is closed and has heading level H2](img/WCollapsible_h2.png)
-![A screenshot of WCollapsible which is closed](img/WCollapsible_closed.png)
 
 ### The mode property
 
