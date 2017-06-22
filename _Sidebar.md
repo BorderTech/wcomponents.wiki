@@ -8,4 +8,3 @@
 * [[List of WComponents]]
 * [[Testing]]
 
-(Just a test)
