@@ -72,18 +72,18 @@ Here is a possible example of handling JSON data:
  e.g. might output "An error occurred 500"
  */
 require(["wc/config"], function(wcconfig){
-	wcconfig.set({ messages: {
-		error: function(response) {
-			var data;
-			try {
-				data = JSON.parse(response.responseText);
-				data = data.message;
-			} catch (ex) {
-				data = response.responseText;
-			}
-			return data + " " + response.status;
-		}
-	}
+  wcconfig.set({ messages: {
+    error: function(response) {
+      var data;
+      try {
+        data = JSON.parse(response.responseText);
+        data = data.message;
+      } catch (ex) {
+        data = response.responseText;
+      }
+      return data + " " + response.status;
+    }
+  }
 }, "wc/ui/xhr");});
 ```
 
