@@ -316,7 +316,7 @@ This property is ignored if the WTextField is in a [read only state](#read-only)
 Setting [columns](#setting-width-as-columns) _may_ result in the input element
 not being able to be resized to fit its container on small viewports. In such
 cases it _may_ be more appropriate to use
-[[WField's setInputWidth(int)|WField#the-inputwidth-property]] to control the
+[[WField's setInputWidth(int)|WField#controlling-input-width]] to control the
 width of a WTextField.
 
 ## Disabling

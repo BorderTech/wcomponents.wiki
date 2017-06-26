@@ -339,7 +339,7 @@ If the user agent supports native HTML date inputs then the whole component size
 is determined by the user agent.
 
 For user agents which do not support HTML date inputs the width may be modified
-using [[WField setInputWidth(int)|WField#the-inputwidth-property]]
+using [[WField setInputWidth(int)|WField#controlling-input-width]]
 and in most browsers a WDateField will be no wider than its containing element.
 
 Note, however, that unlike text inputs (such as [[WTextField]]) there is no

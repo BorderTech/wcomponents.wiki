@@ -375,7 +375,7 @@ greater absolute value (in capable user agents).
 
 ![A WNumberField with width set by min and/or max](img/WNumberField-minmax.png)
 
-The width may be modified using [[WField setInputWidth(int)|WField#the-inputwidth-property]]
+The width may be modified using [[WField setInputWidth(int)|WField#controlling-input-width]]
 and in most browsers a WNumberField will be no wider than its containing element.
 
 Note, however, that unlike text inputs (such as [[WTextField]]) there is no

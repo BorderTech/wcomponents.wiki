@@ -5,30 +5,23 @@ WField is the container for each individual label:control pair in a [[WFieldLayo
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Contents](#contents)
-- [Sample appearance](#sample-appearance)
 - [Why use WField](#why-use-wfield)
 - [Creating a WField](#creating-a-wfield)
-	- [Fields without labels](#fields-without-labels)
-	- [Fields with non-Input components](#fields-with-non-input-components)
+  - [Fields without labels](#fields-without-labels)
+  - [Fields with non-Input components](#fields-with-non-input-components)
+- [Sample appearance](#sample-appearance)
 - [Accessing the control and label](#accessing-the-control-and-label)
-	- [The control](#the-control)
-	- [The label](#the-label)
-	- [Label text](#label-text)
+  - [The control](#the-control)
+  - [The label](#the-label)
+  - [Label text](#label-text)
 - [Input validation](#input-validation)
-	- [Warning messages](#warning-messages)
-- [UI Properties](#ui-properties)
-	- [The inputWidth property](#the-inputwidth-property)
-	- [The hidden property](#the-hidden-property)
+  - [Warning messages](#warning-messages)
+- [Controlling input width](#controlling-input-width)
+- [Hiding](#hiding)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
-
-## Sample appearance
-
-WField is itself transparent and is used to arrange the labels and inputs in a consistent and accessible manner. The illustration shown a sample various WComponents added to WFields in a [[WFieldLayout]].
-
-![Sample WFields in a WFieldLayout](img/WField.png)
 
 ## Why use WField
 
@@ -50,7 +43,7 @@ WField anotherField = layout.addField(label, input);
 // common to add a button into the `input` column of a field layout
 // but the button is self labelling so should not have a WLabel
 // associated with it.
-WField buttonField = layout.addField(button)
+WField buttonField = layout.addField(button);
 ```
 
 Under most common circumstances there is no _absolute_ need to get a handle on the WField. This would be necessary if the WField was to be a target for a [[WSubordinateControl]] or [[WAjaxControl]] or if further methods were to be called on the WField.
@@ -97,6 +90,12 @@ If a WField should contain an unlabelled component which is not a WComponent for
 // and WFieldSet fieldset
 layout.addField((WLabel) null, fieldset);
 ```
+
+## Sample appearance
+
+WField is itself transparent and is used to arrange the labels and inputs in a consistent and accessible manner. The illustration shown a sample various WComponents added to WFields in a [[WFieldLayout]].
+
+![Sample WFields in a WFieldLayout](img/WField.png)
 
 ## Accessing the control and label
 
@@ -231,24 +230,19 @@ A warning level message agains a WField or its component (such as created by a F
 WFieldWarningIndicator = field.getWarningIndicator();
 ```
 
+## Controlling input width
 
-## UI Properties
+The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#label-control-split]]. Note that in the default theme only `inputWidth` `100` is explicitly supported. Any use of `inputWidth` will have the same effect as using `100`.
 
-The following are the properties of WField which are available for manipulation within an application and which have a UI consequence.
-
-### The inputWidth property
-
-This property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#the-labelwidth-property]].
-
-If this property is used at all then it is almost always set to 100 to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` 100 and neither [[WTextField]] has a predetermined size.
+If this property is used at all then it is almost always set to `100` to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` `100` and neither [[WTextField]] has a predetermined size.
 
 ![Screenshot showing two WTextFields the first is in a WField with inputWidth 100](img/WField-inputWidth.png)
 
 In most cases setting an `inputWidth` will make the control in the WField occupy the requested space. The following are exceptions:
 
-* radio buttons and check boxes are unaffected by this setting;
-* file upload fields are unaffected by these fields in all W3C standards compliant user agents;
-* [[dropdown lists|WDropdown]] (including [[multi-dropdown|WMultiDropdown]]) and [[list boxes|WSingleSelect]] may be rendered unusable or inaccessible if they are placed in a WField with this property set if the requested width is less than the native width of the element if the browser is Internet Explorer before version 9.
+- radio buttons and check boxes are unaffected by this setting;
+- file upload fields are unaffected by these fields in all W3C standards compliant user agents;
+- [[dropdown lists|WDropdown]] (including [[multi-dropdown|WMultiDropdown]]) and [[list boxes|WSingleSelect]] may be rendered unusable or inaccessible if they are placed in a WField with this property set if the requested width is less than the native width of the element if the browser is Internet Explorer before version 9.
 
 ``` java
 // given WField field
@@ -259,17 +253,17 @@ field.setInputWidth(100);
 layout.addField(someLabel, someInput).setInputWidth(100);
 ```
 
-### The hidden property
+## Hiding
 
 A WField may be hidden on page load. This property is determined by a [[WSubordinateControl]]. When hidden the WField is not available to any compliant user agent. It is present in the source and is not obscured in any way.
 
 ## Related components
 
-* [[WFieldLayout]]
-* [[WFieldSet]]
-* [[WLabel]]
+- [[WFieldLayout]]
+- [[WFieldSet]]
+- [[WLabel]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WField.html);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WField.html);
+- [[List of WComponents]].

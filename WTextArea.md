@@ -414,7 +414,7 @@ or in [rich text mode](#rich-text-mode).
 
 The width of a WTextArea's input control (when not in [rich text mode](#rich-text-mode))
 may be set using the [`cols` property](#width-in-columns), by CSS or by using
-[[WField setInputWidth(int)|WField#the-inputwidth-property]].
+[[WField setInputWidth(int)|WField#controlling-input-width]].
 
 It is, of course, possible to restrain textarea width using CSS in either a
 [[theme implementation|Creating a theme]] or as [[custom CSS|Adding custom CSS]].
