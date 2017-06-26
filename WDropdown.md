@@ -1,78 +1,176 @@
-WDropdown is a component used to make a space-limited (usually single line) single-select component. WDropdown does not support [[implicit null selection|WComponents null selection]]. If your application requires a null selection to be returned from WDropdown you must provide an explicit null option.
+WDropdown is a component used to make a space-limited (usually single line)
+single-select component. WDropdown does not support
+[[implicit null selection|WComponents null selection]]. To provide for a null
+selection to be returned from WDropdown an application must provide an
+[explicit null option](#allowing-no-selection).
 
-WDropdown _may_ be used to create combo-boxes but this is better implemented using [[WTextField]] with [[WSuggestions]].
+WDropdown _may_ be used to create [combo-boxes](#combo-form) but this is better
+implemented using [[WTextField]] with [[WSuggestions]].
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+## Contents
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
+- [Contents](#contents)
+- [Why use WDropdown](#why-use-wdropdown)
+- [Creating WDropdown](#creating-wdropdown)
+  - [Input constraints](#input-constraints)
+    - [Mandatory selection](#mandatory-selection)
+    - [Allowing no selection](#allowing-no-selection)
 - [Accessibility](#accessibility)
-	- [Custom combobox control](#custom-combobox-control)
-	- [Read-only](#read-only)
-	- [Labeling a WDropdown](#labeling-a-wdropdown)
-	- [Access Keys](#access-keys)
+  - [Labeling a WDropdown](#labeling-a-wdropdown)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Submit on change](#submit-on-change)
+- [Read only](#read-only)
 - [Sample screen captures](#sample-screen-captures)
 - [Performance optimisation](#performance-optimisation)
-- [No selection](#no-selection)
-- [UI properties](#ui-properties)
-	- [The type property](#the-type-property)
-	- [The optionWidth property](#the-optionwidth-property)
-	- [The disabled property](#the-disabled-property)
-	- [The hidden property](#the-hidden-property)
-	- [The required property](#the-required-property)
-	- [The readOnly property](#the-readonly-property)
-	- [The toolTip property](#the-tooltip-property)
-	- [Default focus](#default-focus)
-	- [The htmlClass property](#the-htmlclass-property)
-- [The size of a WDropdown](#the-size-of-a-wdropdown)
-- [SubmitOnChange](#submitonchange)
+- [COMBO form](#combo-form)
+  - [Combo width](#combo-width)
+- [Disabled](#disabled)
+- [Hiding](#hiding)
+- [Default focus](#default-focus)
+- [Design notes](#design-notes)
+  - [Customising based on HTML class](#customising-based-on-html-class)
+  - [The size of a WDropdown](#the-size-of-a-wdropdown)
 - [Related components](#related-components)
-	- [Alternate single selection components](#alternate-single-selection-components)
+  - [Alternate single selection components](#alternate-single-selection-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
+## Why use WDropdown
+
+WDropdown allows a user to select exactly one option from a list of (potentially
+grouped) options. It will **always** [[provide a selection|WComponents null
+selection]] even if the user has not interacted with the control. WDropdown is
+a common UI artefact and is moderately easy for people to use on a variety of
+platforms. It provides the best user experience for selecting a single option
+from a large list of options.
+
+## Creating WDropdown
+
+There are four constructors for WDropdown. The default constructor will create a
+WDropdown with no options. A WDropdown may also be created with default options
+based on a List, Object Array or table Object.
+
+``` java
+// default constructor - no options
+WDropdown dd = new WDropdown();
+```
+
+### Input constraints
+
+#### Mandatory selection
+
+A WDropdown may be marked as being a mandatory field in the UI. The primary
+indicator of this is the presence of the required attribute on the HTML select
+element. The [[WLabel]] for the component is decorated with a visual indicator
+that the component is mandatory as a secondary indicator.
+
+``` java
+// make WDropdown `field` mandatory
+field.setMandatory(true);
+```
+
+#### Allowing no selection
+
+WDropdown does not support [[implicit null selection|WComponents null selection]]
+therefore it is not practical to determine 'incompleteness'. To overcome this an
+option may be marked as being a `null` option which, if selected, is deemed to
+be the equivalent of no selection being made.
+
+When a null option is specified this is still a valid complete state for the
+component but will trigger a validation error (including
+[[client validation|Client side validation]] if enabled).
+
+An option of value `null` will be deemed to be a null option.
+
 ## Accessibility
 
-When in an interactive mode WDropdown will use the browser's native select unless the [type property](#the-type-property) is `COMBO`. When not in a [read-only mode](#the-readonly-property) the WDropdown **must** be labelled (see [below](#labeling-a-wdropdown)).
+When in an interactive mode WDropdown will use the browser's native select
+unless in the [COMBO form](#combo-form).
 
-### Custom combobox control
-
-If the [type property](#the-type-property) is `COMBO` a custom control set is provided which is completely keyboard driveable and implemented in accordance with [WAI-ARIA guidelines](http://www.w3.org/TR/wai-aria-practices/#combobox).
-
-### Read-only
-
-When [read-only](#the-readonly-property) the WDropdown's selected option is output in a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element).
+A custom control set is provided in the [COMBO form](#combo-form) which is
+completely keyboard driveable and implemented in accordance with [WAI-ARIA guidelines](http://www.w3.org/TR/wai-aria-practices/#combobox).
 
 ### Labeling a WDropdown
 
-All WDropdowns in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
+All WDropdowns in a UI must be associated with a label or otherwise have their
+usage and intent exposed to all users. This may be done using
+(in order of preference):
 
-  - [[WLabel]] or by using the WDropdown in a [[WField]] (preferred) this is required if the label must be visible in the
-UI; or
-  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-  - using the [[accessibleText|WComponents accessibleText property]] property of WDropdown.
+- [[WLabel]] or by using the WDropdown in a [[WField]] (preferred) this is
+  required if the label must be visible in the UI; or
+- using the [[toolTip|WComponents toolTip property]] property if the label does
+  not have to be visible in the UI; or
+- using the [[accessibleText|WComponents accessibleText property]] property of
+  WDropdown.
 
-When designing a UI containing a WDropdown the [[WLabel]] **must** be placed immediately **before or above** the control.
+When designing a UI containing a WDropdown the [[WLabel]] **must** be placed
+immediately **before or above** the control.
 
-A WDropdown which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+A WDropdown which is _not_ appropriately labelled may display an
+[[unlabelled control warning|unlabelled inputs]].
+
+### Setting a toolTip
+
+See [[toolTip|WComponents toolTip property]]. A WDropdown may use the toolTip
+property if it is not possible to include a label in the UI. This should be a
+last resort.
+
+```java
+// with WDropdown field
+field.setToolTip("Some further context to this selection.");
+```
+
+### Additional labelling text
+
+WDropdown may have [[accessible text|WComponents accessibleText property]]
+applied as information additional to the visible label text. This
+should be used with care and restraint as it may result in less accessible
+applications.
+
+```java
+// with WDropdown field
+field.setAccessibleText("Some further context to this selection.");
+```
 
 ### Access Keys
 
-A [[WLabel]] for a WDropdown may be given an [[access key|Using access keys]] to provide rapid keyboard access.
+A [[WLabel]] for a WDropdown may be given an [[access key|Using access keys]] to
+provide rapid keyboard access.
+
+### Submit on change
+
+Up to and including WComponents 1.4.x WDropdown supported the notion of [[SubmitOnChange]]. This should be avoided as much as possible.
+
+## Read only
+
+In a read-only state the output rendering of the WDropdown changes so that it
+appears as a text output of the value of the control. The control is not able to
+be interacted with by the user and does not return any value back to the
+application.
+
+A WDropdown in a read-only state may be the target of a [[WSubordinateControl]]
+or [[WAjaxControl]]. If it is the target of an AJAX action its state may be
+changed to remove the read-only setting.
 
 ## Sample screen captures
 
 The images in this document show how WDropdown is rendered in Safari on OS X.
 
-  - Editable
+- Editable
 
   ![Screen shot of WDropdown](img/WDropdown.png)
-  - Editable with [type property](#the-type-property) `COMBO`:
+- Editable with `COMBO` form:
 
   ![Screen shot of WDropdown with type COMBO](img/WDropdown_combo.png)
-  - Disabled:
+- Disabled:
 
   ![Screen shot of disabled WDropdown](img/WDropdown_disabled.png)
-  - Open with many options:
+- Open with many options:
 
   ![Screen shot of open WDropdown with many options](img/WDropdown_big_open.png)
 
@@ -82,81 +180,69 @@ The performance of WDropdowns which share a common list of selectable options ca
 
 ![Screen shot of open WDropdown with many options](img/WDropdown_big_open.png)
 
-## No selection
+## COMBO form
 
-WDropdown does not support [[implicit null selection|WComponents null selection]] therefore it is not practical to determine 'incompleteness' unless the [type property](#the-type-property) is `COMBO`. To overcome this an option may be marked as being a `null` option which, if selected, is deemed to be the equivalent of no selection being made.
+This feature is deprecated and WDropdown with `Type.COMBO` should be replace
+with [[WTextField]] and [[WSuggestions]].
 
-When a null option is specified this is still a valid complete state for the component but will trigger a validation error (includung client validation if enabled).
-
-## UI properties
-
-The following are the properties of WDropdown which are available for manipulation within an application and which have a UI consequence.
-
-### The type property
-
-This feature is deprecated and Type.COMBO should be replace with [[WTextField]] and [[WSuggestions]].
-
-The type property determines the output and interaction model for WDropdown. The default is to not set a type. This results in WDropdown creating a standard HTML select element and is the default for this property. This should be used for most WDropdowns as it provides the best performance and produces a commonly used and easily recognised form control.
-
-#### Type COMBO
-
-This type will produce a compound widget which corresponds to the WAI-ARIA role of combo. The output of this type allows the user to add values which are not in the data list for the component. Selectable Option Groups are ignored and all Selectable Options are placed in a single list.
-
-![Screen shot of open WDropdown with type COMBO](img/WDropdown_combo.png)
-
-### The optionWidth property
+### Combo width
 
 This feature is deprecated. This property applies only to WDropdowns of type COMBO and is used to specify the wrap point within the options and width of the compound control.
 
-### The disabled property
+## Disabled
 
-A WDropdown may be disabled on page load. When disabled the WDropdown will not respond to user input or interaction.
+A WDropdown may be disabled on page load. When disabled the WDropdown will not
+respond to user input or interaction. This property may be used in conjunction
+with [[WSubordinateControl]] controls to enable or disable content without
+making another server call.
 
-This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
-![Screen shot of dusbaled WDropdown](img/WDropdown_disabled.png)
+![Screen shot of disabled WDropdown](img/WDropdown_disabled.png)
 
-### The hidden property
+## Hiding
 
-A WDropdown may be hidden on page load. When hidden the WDropdown is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WDropdown is hidden a [[WLabel]] associated with it is also hidden.
+A WDropdown may be hidden on page load. When hidden the WDropdown is not
+available to any compliant user agent. It is present in the source and is not
+obscured in any way. This property is determined by a [[WSubordinateControl]].
+When a WDropdown is hidden a [[WLabel]] associated with it is also hidden.
 
-### The required property
+## Default focus
 
-This property marks a WDropdown as being a mandatory field in the UI. The primary indicator of this is the presence of the required attribute on the HTML select element. The [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory as a secondary indicator.
+A WDropdown in an enabled, interactive state may be set as the default focus
+point for a page. If this is specified it **must** comply with accessibility
+principles regarding focus and not put users into a position where they may skip
+content required for full understanding of the current view. See
+[[Setting focus]] for more information.
 
-### The readOnly property
+## Design notes
 
-The readOnly property changes the output rendering of the WDropdown so that it appears as a appears as text output of the value of the control. The control is not able to be interacted with by the user and does not return any value back to the application.
+### Customising based on HTML class
 
-A WDropdown in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
+WDropdown may have one or more values to be added to the component's wrapper
+element. This can be used for fine-grain styling of specific components but
+should be used with care.
 
-### The toolTip property
+For more information see [[WComponents HTML class property]].
 
-See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+### The size of a WDropdown
 
-### Default focus
+A WDropdown will occupy a content box with height determined by the user agent
+but which is usually slightly larger than the content box of a line of text. The
+baseline and text-top of a line of text in a `select` element correspond with
+the baseline and text-top of text content in the same line and block.
 
-A WDropdown in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
+The width of a WDropdown in its normal interactive state is determined by the
+width of the longest option in that WDropdown and the widget set of the user
+agent displaying the dropdown. In modern browsers this width is limited to the
+width of the parent container's content box. This is not possible in Internet
+Explorer before version 9 due to creating significant usability flaws.
 
-### The htmlClass property
-
-This property allows one or more values to be added to the component's select element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
-
-## The size of a WDropdown
-
-A WDropdown will occupy a content box with height determined by the user agent but which is usually slightly larger than the content box of a line of text. The baseline and text-top of a line of text in a SELECT element correspond with the baseline and text-top of text content in the same line and block.
-
-The width of a WDropdown with no type is determined by the width of the longest option in that WDropdown and the widget set of the user agent displaying the dropdown. In modern browsers this width is limited to the width of the parent container's content box. This is not possible in Internet Explorer before version 9 due to creating significant usability flaws.
-
-The width of a WDropdown of type COMBO is determined by its `optionWidth` property.
-
-## SubmitOnChange
-
-If set then changing the selected state of the WDropdown will cause a form submission unless the WDropdown is also a trigger of a [[WAjaxControl]]. This can cause a significant accessibility failure. This is under review and _may_ be deleted without notice.
+The width of a WDropdown in [COMBO form](#combo-form) is determined by its
+[`optionWidth` property](#combo-width).
 
 ## Related components
 
   - [[WMultiDropdown]]
-  - [[WSuggestions]]
+  - [[WSuggestions]] and [[WTextField]]
   - [[WComponent form controls]]
 
 ### Alternate single selection components

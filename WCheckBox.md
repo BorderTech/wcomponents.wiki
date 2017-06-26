@@ -48,19 +48,6 @@ layout.addField("Send me spam", cbSelected);
 [[WFieldLayout]]'s `addField` methods ensure the label always appears in the
 correct position relative to the check box.
 
-## HTML output
-
-A WCheckBox will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element)
-in the checkbox state.
-
-![A check box with its label](img/WCheckBox.png)
-
-When a WCheckBox is in a read-only state the output is a span element decorated
-to indicate the selected state of the control and with appropriate exposure of
-the state to assistive technologies.
-
-![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
-
 ## Accessibility
 
 ### Labeling a WCheckBox
@@ -98,7 +85,7 @@ cb.setToolTip("Some further context to this selection.");
 ### Additional labelling text
 
 WCheckBox may have [[accessible text|WComponents accessibleText property]]
-applied as information additional to the visible legend/pseudo-label text. This
+applied as information additional to the visible label text. This
 should be used with care and restraint as it may result in less accessible
 applications.
 
@@ -111,6 +98,19 @@ cb.setAccessibleText("Some further context to this selection.");
 
 A [[WLabel]] for a WCheckBox may be given an [[access key|Using access keys]] to
 provide rapid keyboard access.
+
+## HTML output
+
+A WCheckBox will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element)
+in the checkbox state wrapped in a HTML `span` element.
+
+![A check box with its label](img/WCheckBox.png)
+
+When a WCheckBox is in a [read-only state](#read-only) the output is a span
+element decorated to indicate the selected state of the control and with
+appropriate exposure of the state to assistive technologies.
+
+![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
 ## Read-only
 

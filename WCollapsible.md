@@ -6,17 +6,15 @@ WCollapsible is a component for adding a section of content which is able to be 
 - [Creating a WCollapsible](#creating-a-wcollapsible)
 - [Accessibility](#accessibility)
   - [Keyboard control](#keyboard-control)
-  - [Using a heading as the label element](#using-a-heading-as-the-label-element)
-- [Usability](#usability)
-- [Appearance](#appearance)
-  - [Appearance of heading level](#appearance-of-heading-level)
-- [HTML output](#html-output)
   - [Labelling element restrictions](#labelling-element-restrictions)
-- [UI-related Properties](#ui-related-properties)
-  - [The open property](#the-open-property)
-  - [The hidden property](#the-hidden-property)
-  - [The mode property](#the-mode-property)
-- [Grouping WCollapsibles](#grouping-wcollapsibles)
+- [Usability](#usability)
+  - [Open state](#open-state)
+  - [Expansion modes](#expansion-modes)
+- [Appearance](#appearance)
+  - [Headings](#headings)
+- [HTML output](#html-output)
+- [Hiding](#hiding)
+- [Grouping](#grouping)
   - [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
 - [Naming contexts](#naming-contexts)
 - [Related components](#related-components)
@@ -84,7 +82,19 @@ The summary content may be exposed as a heading using the [`headingLevel` proper
 
 The summary is generated from WDecoratedLabel so _could_ contain complex content. This should be avoided and the summary content must comply with the content model of the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element). More importantly: the summary should stand as a brief and meaningful summation of the WCollapsible's content.
 
-### Using a heading as the label element
+### Labelling
+
+The WCollapsible's labelling element must comply with the following requirements:
+
+- the content must provide an adequate short summary of or caption for the WCollapsible's content;
+- the content must include palpable content;
+- the content must include content which is available to assistive technologies, for example if the labelling element contains only an image then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the WCollapsible's labelling element and content;
+- the content must contain only phrasing content;
+- the content must be suitable for a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
+
+It is recommended that the [[labelling element|WDecoratedLabel]] should not contain any [[interactive content|WComponent content models#interactive-components]] as this may lead to usability problems when the interactions with the [[labelling element|WDecoratedLabel]] which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
+
+#### Using a heading as the label element
 
 The [[HeadingLevel]] property allows the WCollapsible's labelling component to be exposed as a [HTML heading element h1-h6](https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements). This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario _could_ be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems.
 
@@ -104,45 +114,9 @@ You should refrain from putting _mandatory_ form controls into the content of a 
 
 A view which has several or nested WCollapsibles may be too complex and be a candidate for redesign. Any view which contains nested WCollapsibles or more than approximately 3-5 WCollapsibles should undergo further user testing.
 
-## Appearance
+### Open state
 
-The default appearance of a WCollapsible is very simple to allow for themeing.
-![A screenshot of WCollapsibles](img/WCollapsible.png)
-
-### Appearance of heading level
-
-The default theme styles all heading levels so that they appear exactly as a WCollapsible with no heading level set. This is done to ensure consistent UIs and to make theme overrides easier. The setting of a heading level is generally done to aid users of some assistive technologies by providing landmarks within a complex UI. As mentioned previously: this scenario _could_ be considered a design flaw. The first illustration below shows a WCollapsible with heading level set to `HeadingLevel.H2`, the second is a closed WCollapsible with no heading level as a comparison.
-
-![A screenshot of WCollapsible which is closed and has heading level H2](img/WCollapsible_h2.png)
-![A screenshot of WCollapsible which is closed](img/WCollapsible_closed.png)
-
-## HTML output
-
-WCollapsible outputs a [HTML details element](https://html.spec.whatwg.org/multipage/forms.html#the-details-element). The WCollapsible's labelling element outputs a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
-
-Any WComponent may be added to the content of a WCollapsible.
-
-### Labelling element restrictions
-
-The WCollapsible's labelling element must comply with the following requirements:
-
-  - the content must provide an adequate short summary of or caption for the WCollapsible's content;
-  - the content must include palpable content;
-  - the content must include content which is available to assistive technologies, for example if the labelling element contains only an image then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the WCollapsible's labelling element and content;
-  - the content must contain only phrasing content;
-  - the content must be suitable for a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
-
-It is recommended that the [[labelling element|WDecoratedLabel]] should not contain any [[interactive content|WComponent content models#interactive-components]] as this may lead to usability problems when the interactions with the [[labelling element|WDecoratedLabel]] which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
-
-## UI-related Properties
-
-### The open property
-
-This property indicates whether a WCollapsible is 'open' on page load. The default is to be closed/collapsed (i.e. not open). The open state of any WCollapsible has no impact on the open state of other WCollapsibles in the UI.
-
-When specifying a WCollapsible you must indicate the conditions under which it should be open on page load.
-
-This property, whilst exposed as `@open` is set in reverse using the set/isCollapsed accessors.
+The collapsed state of a WCollapsible will reflect the last used state in the current session: but what if there is a new session? The open state can be set using the `collapsed` property. The default is to be collapsed, therefore when specifying a WCollapsible one should indicate the conditions under which it should be open on page load.
 
 ``` java
 // given a WComponent collapsibleContent,
@@ -153,30 +127,49 @@ collapsible.setCollapsed(false);
 ```
 
 To determine the open state of a WCollapsible:
+
 ``` java
 // given a WCollapsible collapsible
 collapsible.isCollapsed()
     ? /* do something if not open */
-  : /* do something if open */;
+    : /* do something if open */;
 ```
 
-#### Screenshots
-
-![A screenshot of WCollapsible which is closed](img/WCollapsible_closed.png)
-
-![A screenshot of WCollapsible which is open](img/WCollapsible_open.png)
-
-### The hidden property
-
-A WCollapsible may be hidden on page load. When hidden the WCollapsible is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WCollapsible is hidden all of its content is hidden.
-
-
-
-### The mode property
+### Expansion modes
 
 WCollapsible has a `mode` property which indicates how the WCollapsible's content is loaded, including [[Ajax modes]]. This is important in ensuring optimal performance of your applications and the mode should be explicitly specified for every WCollapsible. All modes outlined in [[Ajax modes]] are available to WCollapsible.
 
-## Grouping WCollapsibles
+## Appearance
+
+The default appearance of a WCollapsible is very simple to allow for themeing.
+![A screenshot of WCollapsibles](img/WCollapsible.png)
+
+- when in a collapsed state:
+
+  ![A screenshot of WCollapsible which is closed](img/WCollapsible_closed.png)
+- when in an open state:
+
+  ![A screenshot of WCollapsible which is open](img/WCollapsible_open.png)
+
+### Headings
+
+The default theme styles all heading levels so that they appear exactly as a WCollapsible with no heading level set. This is done to ensure consistent UIs and to make theme overrides easier. The setting of a heading level is generally done to aid users of some assistive technologies by providing landmarks within a complex UI. As mentioned previously: this scenario _could_ be considered a design flaw. The first illustration below shows a WCollapsible with heading level set to `HeadingLevel.H2`, the second is a closed WCollapsible with no heading level as a comparison.
+
+![A screenshot of WCollapsible which is closed and has heading level H2](img/WCollapsible_h2.png)
+
+![A screenshot of WCollapsible which is closed](img/WCollapsible_closed.png)
+
+## HTML output
+
+WCollapsible outputs a [HTML details element](https://html.spec.whatwg.org/multipage/forms.html#the-details-element). The WCollapsible's labelling element outputs a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
+
+Any WComponent may be added to the content of a WCollapsible.
+
+## Hiding
+
+A WCollapsible may be hidden on page load. When hidden the WCollapsible is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WCollapsible is hidden all of its content is hidden.
+
+## Grouping
 
 WCollapsibles may be grouped so that they can be controlled by a [[WCollapsibleToggle]]. This is done by adding each WCollapsible to a [[CollapsibleGroup]]. The important part of this for UI analysts and designers is that if a [[WCollapsibleToggle]] is included in your UI you must indicate every WCollapsible included in the group. For more information see [[CollapsibleGroup]].
 
@@ -212,7 +205,7 @@ group.addCollapsible(collapsible);
 
 ### Grouped behaviour for nested WCollapsibles
 
-A WCollapsibleToggle will only act on WCollapsibles explicitly added to its group. If a WCollapsible in a [[CollapsibleGroup]] has WCollapsibles in its content they will not be affected by the [[WCollapsibleToggle]] unless they are also in the same group.
+A [[WCollapsibleToggle]] will only act on WCollapsibles explicitly added to its group. If a WCollapsible in a [[CollapsibleGroup]] has WCollapsibles in its content they will not be affected by the [[WCollapsibleToggle]] unless they are also in the same group.
 
 ## Naming contexts
 
@@ -220,14 +213,14 @@ WCollapsible may be used to create a [[naming context|WNamingContext#using-namin
 
 ## Related components
 
-  - [[WPanel]]
-  - [[WSection]]
-  - [[WCollapsibleToggle]]
-  - [[CollapsibleGroup]]
-  - [[WTabSet]] which can be rendered as an `ACCORDION` which has intrinsic "groupiness".
+- [[WPanel]]
+- [[WSection]]
+- [[WCollapsibleToggle]]
+- [[CollapsibleGroup]]
+- [[WTabSet]] which can be rendered as an `ACCORDION` which has intrinsic "groupiness".
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsible.html);
-  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-details-element);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsible.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-details-element);
+- [[List of WComponents]].
