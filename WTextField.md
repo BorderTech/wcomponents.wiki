@@ -1,5 +1,11 @@
 WTextField is a component for creating a text input control.
 
+Many of the methods and properties of WTextField also apply to [[WEmailField]],
+[[WPasswordField]] and [[WPhoneNumberField]] and documentation of those pages
+may redirect readers here. In these cases references to WTextField may be read
+as applying equally to these other input components as exceptions are
+documented in those components' pages.
+
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -7,9 +13,9 @@ WTextField is a component for creating a text input control.
 - [Why use WTextField](#why-use-wtextfield)
   - [When not to use](#when-not-to-use)
 - [Creating a WTextField](#creating-a-wtextfield)
-- [Setting value](#setting-value)
-  - [Set text value](#set-text-value)
-  - [Set data value](#set-data-value)
+  - [Setting value](#setting-value)
+    - [Set text value](#set-text-value)
+    - [Set data value](#set-data-value)
   - [Input constraints](#input-constraints)
     - [Mandating a WTextField](#mandating-a-wtextfield)
     - [Maximum length](#maximum-length)
@@ -70,20 +76,20 @@ WTextField has a single constructor. No default value can be set at this time.
 WTextField field = new WTextField();
 ```
 
-## Setting value
+### Setting value
 
 The value of a WTextField is retained from user input during a session. A
 default or initial value may be set from a [[data source|Bean binding]] or
 manually.
 
-### Set text value
+#### Set text value
 
 ``` java
 // with WTextField `field`
 field.setText("Some text");
 ```
 
-### Set data value
+#### Set data value
 
 ``` java
 // with WTextField `field` and a data object `obj`
@@ -398,7 +404,9 @@ This property is ignored if the WTextField is in a [read only state](#read-only)
 
 ## Suggestions
 
-WTextField, [[WPhoneNumberField]] and [[WEmailField]] (not in a [read only state](#read-only)) may be made to have a combo-box-like nature by associating them with a [[WSuggestions]].
+WTextField, [[WPhoneNumberField]] and [[WEmailField]] (not in a
+[read only state](#read-only)) may be made to have a combo-box-like nature by
+associating them with a [[WSuggestions]].
 
 ``` java
 // given WTextField field and WSuggestions sugg:

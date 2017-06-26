@@ -320,7 +320,7 @@ will be deemed to be the control which submits the form to the server. This is
 discussed in more detail in [[Implicit form submission]].
 
 This property does not apply if the WDateField is in a [read-only
-state](#read-only) or is also a trigger for a [[WAjaxControl]].
+state](#read-only) or is a trigger for a [[WAjaxControl]].
 
 ## Default focus
 
@@ -329,6 +329,25 @@ point for a page. If this is specified it **must** comply with accessibility
 principles regarding focus and not put users into a position where they may skip
 content required for full understanding of the current view. See
 [[Setting focus]] for more information.
+
+## Setting input size
+
+The width of the input element of a WDateField is determined for the most part
+by the user agent.
+
+If the user agent supports native HTML date inputs then the whole component size
+is determined by the user agent.
+
+For user agents which do not support HTML date inputs the width may be modified
+using [[WField setInputWidth(int)|WField#the-inputwidth-property]]
+and in most browsers a WDateField will be no wider than its containing element.
+
+Note, however, that unlike text inputs (such as [[WTextField]]) there is no
+supported `size` or `columns` attribute on a WDateField.
+
+It is, of course, possible to restrain custom date input width using CSS in
+either a [[theme implementation|Creating a theme]] or as
+[[custom CSS|Adding custom CSS]].
 
 ## Customising based on HTML class
 
