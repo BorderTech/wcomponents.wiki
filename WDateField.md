@@ -24,10 +24,12 @@ WDateField is a component for creating a date input field or reporting a date.
 - [HTML output](#html-output)
 - [Supported date formats](#supported-date-formats)
 - [Read-only](#read-only)
+- [Change action](#change-action)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
 - [Default focus](#default-focus)
+- [Setting input size](#setting-input-size)
 - [Customising based on HTML class](#customising-based-on-html-class)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -206,18 +208,18 @@ OS X unless specified otherwise.
 
 The screen captures in this section are from Firefox 52 on OS X.
 
-  - Editable with no content:
+- Editable with no content:
 
   ![Screen shot of WDateField custom control with no content](img/WDateField-custom.png)
-  - Editable with content:
+- Editable with content:
 
   ![Screen shot of WDateField custom control with content](img/WDateField-custom-filled.png)
 
-  - Editable, no content, calendar date picker open:
+- Editable, no content, calendar date picker open:
 
   ![Screen shot of open WDateField custom control with no content](img/WDateField-custom-open.png)
 
-  - Editable with input suggestions:
+- Editable with input suggestions:
 
   ![Screen shot of WDateField custom control with input](img/WDateField-custom-suggestions.png)
 
@@ -249,30 +251,30 @@ entry and display are dependent on the language being used and dates are
 displayed in the unambiguous format `dd MON yyyy`. In English entry formats for
 full dates are:
 
-  - d M yy,
-  - M d yy,
-  - d M yyyy,
-  - M d yyyy,
-  - d MON yy,
-  - d MON yyyy,
-  - dd MON yy,
-  - dd MON yyyy,
-  - dMyy,
-  - ddMMyyyy,
-  - ddMMyy,
-  - ddMMyyyy,
-  - dMONyy,
-  - dMONyyyy,
-  - yyyy-MM-dd,
-  - yyyyMMdd,
-  - d/M/yy,
-  - d/M/yyyy,
-  - M/d/yy,
-  - M/d/yyyy,
-  - MMddyy,
-  - MMddyyyy,
-  - Mdyy,
-  - Mdyyyy
+- d M yy,
+- M d yy,
+- d M yyyy,
+- M d yyyy,
+- d MON yy,
+- d MON yyyy,
+- dd MON yy,
+- dd MON yyyy,
+- dMyy,
+- ddMMyyyy,
+- ddMMyy,
+- ddMMyyyy,
+- dMONyy,
+- dMONyyyy,
+- yyyy-MM-dd,
+- yyyyMMdd,
+- d/M/yy,
+- d/M/yyyy,
+- M/d/yy,
+- M/d/yyyy,
+- MMddyy,
+- MMddyyyy,
+- Mdyy,
+- Mdyyyy
 
 The input field provides suggestions on user input. These suggestions are made
 using all of the [supported date formats](#supported-date-formats) which apply
@@ -291,6 +293,23 @@ to the application.
 A WDateField in a rad-only state may be the target of a [[WSubordinateControl]]
 or [[WAjaxControl]]. If it is the target of a [[WAjaxControl]] its state may be
 changed to an interactive state.
+
+## Change action
+
+A WDateField may be used to trigger an [[Action]] which runs if the field's
+value changes. This will trigger any time the value changes and the server
+application is informed, not only if the WDateField triggers the call back
+to the server by being a trigger for a [[WAjaxControl]].
+
+``` java
+// with WDateField `field`
+field.setActionOnChange(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
+```
 
 ## Disabling
 

@@ -21,6 +21,7 @@ controls in an address block or credit card details block.
   - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
 - [Margins](#margins)
+- [Default focus](#default-focus)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -303,6 +304,17 @@ obscured in any way. This property is determined by a [[WSubordinateControl]].
 ## Margins
 
 WFieldSet is a [[marginable|Margin]] component.
+
+## Default focus
+
+A WFieldSet may be set as the default focus point for a page and if the
+focus request is able to be honoured the first focusable element within the
+WFieldSet will receive focus.
+
+If this is specified it **must** comply with accessibility principles regarding
+focus and not put users into a position where they may skip content required for
+full understanding of the current view. See [[Setting focus]] for more
+information.
 
 ## Related components
 

@@ -29,6 +29,7 @@ line with modern HTML5 implementations of number fields.
 - [Read only](#read-only)
 - [Sample appearance](#sample-appearance)
 - [HTML output](#html-output)
+- [Change action](#change-action)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
@@ -329,6 +330,23 @@ When a WNumberField is in a read-only state the output is a span element
 containing the value of the field (if any).
 
 ![A read only WNumberField](img/WNumberField-ro.png)
+
+## Change action
+
+A WNumberField may be used to trigger an [[Action]] which runs if the field's
+value changes. This will trigger any time the value changes and the server
+application is informed, not only if the WNumberField triggers the call back
+to the server by being a trigger for a [[WAjaxControl]].
+
+``` java
+// with WNumberField `field`
+field.setActionOnChange(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
+```
 
 ## Disabling
 

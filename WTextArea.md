@@ -24,6 +24,7 @@ convenience we will refer to as "rich-text mode".
   - [Access Keys](#access-keys)
   - [User override of width and height](#user-override-of-width-and-height)
 - [HTML output](#html-output)
+- [Change action](#change-action)
 - [Rich text mode](#rich-text-mode)
   - [Setting a tinyMCE configuration](#setting-a-tinymce-configuration)
 - [Read only](#read-only)
@@ -288,6 +289,23 @@ HTML content of that WTextArea. The HTML content is not escaped but _may_ be
 sanitized.
 
 ![example WTextArea in read-only mode](img/WTextArea-readonly.png)
+
+## Change action
+
+A WTextArea may be used to trigger an [[Action]] which runs if the field's
+value changes. This will trigger any time the value changes and the server
+application is informed, not only if the WTextArea triggers the call back
+to the server by being a trigger for a [[WAjaxControl]].
+
+``` java
+// with WTextArea `field`
+field.setActionOnChange(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
+```
 
 ## Rich text mode
 

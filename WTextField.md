@@ -30,6 +30,7 @@ documented in those components' pages.
 - [HTML output](#html-output)
 - [Read only](#read-only)
 - [Sample appearance](#sample-appearance)
+- [Change action](#change-action)
 - [Setting the size of a WTextField](#setting-the-size-of-a-wtextfield)
   - [Setting width as columns](#setting-width-as-columns)
   - [Using WField input width](#using-wfield-input-width)
@@ -283,6 +284,23 @@ document were all created using Google Chrome on OS X.
 - a WTextField with user input
 
   ![A typical WTextField with user input](img/WTextField-content.png)
+
+## Change action
+
+A WTextField may be used to trigger an [[Action]] which runs if the field's
+value changes. This will trigger any time the value changes and the server
+application is informed, not only if the WTextField triggers the call back
+to the server by being a trigger for a [[WAjaxControl]].
+
+``` java
+// with WTextField `field`
+field.setActionOnChange(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
+```
 
 ## Setting the size of a WTextField
 

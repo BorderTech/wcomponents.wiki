@@ -129,7 +129,7 @@ See [[toolTip|WComponents toolTip property]]. This property may be used to creat
 
 This property is used to create a relationship between the WPartialDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This is discussed in more detail in [[Implicit form submission]].
 
-This setting is not used if the WPartialDateField is in a [`readOnly` state](#the-readonly-property) or is also a trigger for a [[WAjaxControl]].
+This setting is not used if the WPartialDateField is in a [`readOnly` state](#the-readonly-property) or is a trigger for a [[WAjaxControl]].
 
 ## Related components
 

@@ -3,15 +3,16 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Creating a WCheckBox](#creating-a-wcheckbox)
-- [HTML output](#html-output)
 - [Accessibility](#accessibility)
   - [Labeling a WCheckBox](#labeling-a-wcheckbox)
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
+- [HTML output](#html-output)
 - [Read-only](#read-only)
 - [Mandatory selection](#mandatory-selection)
 - [Selected state](#selected-state)
+- [Change action](#change-action)
 - [Grouping WCheckBoxes](#grouping-wcheckboxes)
   - [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
 - [Disabling](#disabling)
@@ -176,6 +177,21 @@ actions.
 if (cb.isSelected()) {
   // do stuff
 }
+```
+
+## Change action
+
+A WCheckBox may be used to trigger an [[Action]] which runs if the field's
+[selected state](#selected-state) changes.
+
+``` java
+// with WCheckBox `field`
+field.setActionOnChange(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
 ```
 
 ## Grouping WCheckBoxes
