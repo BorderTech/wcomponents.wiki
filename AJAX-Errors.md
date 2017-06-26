@@ -49,7 +49,32 @@ require(["wc/config"], function(wcconfig){
 }, "wc/ui/xhr");});
 ```
 
-The example above provides a specific message for 404s and a generic message for all other errors.
+**Since 1.4.4** the configuration can contain either a string as shown above or a function that is passed a raw [XHR](https://developer.mozilla.org/en/docs/Web/API/XMLHttpRequest) and returns a string.
+This effectively allows the ability to handle **ANY** response format, be it XML, JSON, plain text, HTML, protobufs, binary data, _anything_. Here is a possible example of handling JSON data:
+
+```javascript
+/*
+ Handles JSON response object with a "message" property,
+ e.g. { "message": "An error occurred" }.
+ Responds with the message and status code,
+ e.g. might output "An error occurred 500"
+ */
+require(["wc/config"], function(wcconfig){
+	wcconfig.set({ messages: {
+		error: function(response) {
+			var data;
+			try {
+				data = JSON.parse(response.responseText);
+				data = data.message;
+			} catch (ex) {
+				data = response.responseText;
+			}
+			return data + " " + response.status;
+		}
+	}
+}, "wc/ui/xhr");
+```
+
 
 ## Fallback Error Message
 
