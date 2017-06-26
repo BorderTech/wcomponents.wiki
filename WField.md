@@ -1,4 +1,6 @@
-WField is the container for each individual label:control pair in a [[WFieldLayout]]. It is a simple container for labels and form controls. WField may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
+WField is the container for each individual label:control pair in a
+[[WFieldLayout]]. It is a simple container for labels and form controls. WField
+may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
 
 ## Contents
 
@@ -25,11 +27,18 @@ WField is the container for each individual label:control pair in a [[WFieldLayo
 
 ## Why use WField
 
-WField is merely a part of [[WFieldLayout]]. [[WFieldLayout]] is the primary and recommended tool for adding label:control pairs to a WComponents [[application|WApplication]]. See [[Why use WFieldLayout|WFieldLayout#why-use-wfieldlayout]] for more information.
+WField is merely a part of [[WFieldLayout]]. [[WFieldLayout]] is the primary and
+recommended tool for adding label:control pairs to a WComponents
+[[application|WApplication]].
+
+See [[Why use WFieldLayout|WFieldLayout#why-use-wfieldlayout]] for more information.
 
 ## Creating a WField
 
-WField does not have a public constructor and may be instantiated only from [[WFieldLayout]] using one of the `addField` methods. WFields are always created in the same way: [[WFieldLayout]] will determine the correct order of label and input.
+WField does not have a public constructor and may be instantiated only from
+[[WFieldLayout]] using one of the `addField` methods. WFields are always created
+in the same way: [[WFieldLayout]] will determine the correct order of label and
+input.
 
 ``` java
 // Given WFieldLayout `layout`
