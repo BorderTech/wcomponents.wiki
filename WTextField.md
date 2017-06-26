@@ -142,7 +142,7 @@ This property is ignored if the WTextField is in a [read only state](#read-only)
 field.setMinLength(10);
 ```
 
-##### `minLength` does not imply mandatory
+##### Minimum length does not imply mandatory
 
 Setting a minLength will not automatically make the WTextField mandatory. The
 `minLength` is validated only if the WTextField has user input. To make a
