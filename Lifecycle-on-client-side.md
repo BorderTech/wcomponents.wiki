@@ -19,10 +19,10 @@ The module `wc/dom/initialise` allows you to register a script that will run whe
     * you could even re-register from within your registered callback - this will queue a future iteration.
 
 ## Initialise API
-The `wc/dom/initialise` module allows you to register callbacks which will be called at three different stages:
+The `wc/dom/initialise` module allows you to register callbacks which will be called at three different stages and passed the `document.body` element:
 
 1. `preInit` called early, before WComponents client side modules have done their main initialisation.
-2. `initialise` the main initialisation stage, callbacks will be passed the `document.body` element.
+2. `initialise` the main initialisation stage, this is intended for hooking up event listeners and interacting with the DOM.
 3. `postInit` called after the main initialisation stage 
     * **postInit is what we would expect most custom scripts to use**
 
@@ -32,21 +32,21 @@ To register with any of these phases call the `register` method on the `wc/dom/i
 /**
  * Demonstrates registering on all three phases.
  * Will log:
-	Phase: preInit
-	Phase: initialise, got the body
-	Phase: postInit
+	Phase: preInit BODY
+	Phase: initialise BODY
+	Phase: postInit BODY
  * You can choose any combination.
  */
 require(["wc/dom/initialise"], function(initialise) {
 	initialise.register({
-		initialise: function(body) {
-			console.log("Phase: initialise, got the body");
+		initialise: function(element) {
+			console.log("Phase: initialise " + element.tagName);
 		},
-        	preInit: function() {
-            		console.log("Phase: preInit");
+        	preInit: function(element) {
+            		console.log("Phase: preInit " + element.tagName);
         	},
-        	postInit: function() {
-            		console.log("Phase: postInit");
+        	postInit: function(element) {
+            		console.log("Phase: postInit " + element.tagName);
         	}
 	});
 });
