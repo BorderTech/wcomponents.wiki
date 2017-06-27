@@ -2,6 +2,10 @@
 
 This section discusses the lifecycle in the browser. It is intended to assist those who wish to author javascript modules that integrate with WComponents in the browser.
 
+It focuses on the key topics of:
+* Running a script when the "page" is "ready"
+* Adding parameters when posting back to the server
+
 # Script initialisation
 The module `wc/dom/initialise` allows you to register a script that will run when the "page" is "ready".
 This is similar to waiting for the `load` event but your script is guaranteed to run even if the `load` event has already fired. 
