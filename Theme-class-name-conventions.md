@@ -299,7 +299,6 @@ define(["wc/ui/controller"],
 
 1. <a name="n1">When</a> [[WButton]] has `renderAsLink == true` then the class value output includes `wc-linkbutton`. <a href="#user-content-a1">Back to WButton properties</a>.
 2. <a name="n2">When</a> a container supports an Alignment and the `@align` attribute is not set in the XML then the default alignment of the theme locale is used. In wcomponents-theme this is `left` and the value `wc-align-left` is included in the container's outer element's class attribute.
-  - <a href="#user-content-a2">Back to WColumn properties</a>
   - <a href="#user-content-a4">Back to WList properties</a>
   - <a href="#user-content-a5">Back to ColumnLayout properties</a>.
   - <a href="#user-content-a7">Back to ListLayout properties</a>.
