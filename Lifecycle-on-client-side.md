@@ -19,6 +19,7 @@ Your callback will be called even if you register long after the page has finish
 
 ## wc/dom/initialise API
 Here we discuss only simple usage. Full details are in the JSDoc.
+
 The `wc/dom/initialise` module allows you to register callbacks which will be called at three different stages:
 
 1. `preInit` called early, before WComponents client side modules have done their main initialisation.
