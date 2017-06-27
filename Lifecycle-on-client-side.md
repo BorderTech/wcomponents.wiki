@@ -21,7 +21,8 @@ The `wc/dom/initialise` module allows you to register callbacks which will be ca
 
 1. `preInit` called early, before WComponents client side modules have done their main initialisation.
 2. `initialise` the main initialisation stage, callbacks will be passed the `document.body` element.
-3. `postInit` called after the main initialisation stage (**this is what we would expect most custom scripts to use**)
+3. `postInit` called after the main initialisation stage 
+    * **postInit is what we would expect most custom scripts to use**
 
 To register with any of these phases call the `register` method on the `wc/dom/initialise` module with an object that has methods corresponding to the phases you wish to use. For example:
 
@@ -48,6 +49,9 @@ require(["wc/dom/initialise"], function(initialise) {
 	});
 });
 ```
+> Advanced Tip: the lifecycle can be paused and even aborted by returning a `thenable` (e.g. a Promise) from your callback. The current phase will not end until all returned `thenables` have been resolved. **You should not do this unless you know what you are doing.**
+_For example [the i18n module returns a promise](https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/i18n/i18n.js#L87) in `preInit` to pause the lifecycle until it has loaded its translation bundle._
+
 
 # Posting back to the server
 Posting user input back to the server may occur via full page round trip (form submit) or XHR (AJAX POST).
@@ -67,7 +71,7 @@ OR
 </form>
 ```
 
-> _Note_: because we rely on native serialization you need to understand the [rules of form serialization](https://www.w3.org/TR/html5/forms.html#constructing-form-data-set), for example the state of disabled form components is not included in the post.
+> Note: because we rely on native serialization you need to understand the [rules of form serialization](https://www.w3.org/TR/html5/forms.html#constructing-form-data-set), for example the state of disabled form components is not included in the post.
 
 ## ARIA Form Components
 WComponents ensures that ARIA widgets post their values back to the server with no additional scripting.
