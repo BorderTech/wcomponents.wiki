@@ -113,3 +113,4 @@ WComponents has supported the use of velocity templates for some time and a new 
 
 * [[Adding custom CSS]]
 * [[Creating a theme]]
+* [[Lifecycle on client side]]
