@@ -7,19 +7,16 @@ It focuses on the key topics of:
 * Adding parameters when posting back to the server
 
 # Script initialisation
-The module `wc/dom/initialise` allows you to register a script that will run when the "page" is "ready".
-This is similar to waiting for the `load` event but your script is guaranteed to run even if the `load` event has already fired. 
+The module `wc/dom/initialise` allows you to register a script that will run when the document is "ready". There are many benefits to using this module instead of listening to the `load` event or similar yourself.
 
 ## wc/dom/initialise lifecycle
 `wc/dom/initialise` allows you to register a callback function which is:
 * guaranteed to be called
+    * guaranteed even if you register long after the page has finished loading, for example when a script is fetched asynchronously via a module loader like requirejs
 * guaranteed to be called only once 
-
-Your callback will be called even if you register long after the page has finished loading.
+    * you could re-register from your callback if necessary, it will be executed in the "future" - not the currently executing iteration.
 
 ## wc/dom/initialise API
-Here we discuss only simple usage. Full details are in the JSDoc.
-
 The `wc/dom/initialise` module allows you to register callbacks which will be called at three different stages:
 
 1. `preInit` called early, before WComponents client side modules have done their main initialisation.
