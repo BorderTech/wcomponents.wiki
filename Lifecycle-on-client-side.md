@@ -2,15 +2,57 @@
 
 This section discusses the lifecycle in the browser. It is intended to assist those who wish to author javascript modules that integrate with WComponents in the browser.
 
-## Script initialisation
+# Script initialisation
+The module `wc/dom/initialise` allows you to register a script that will run when the "page" is "ready".
+This is similar to waiting for the `load` event but your script is guaranteed to run even if the `load` event has already fired. 
 
+## wc/dom/initialise lifecycle
+`wc/dom/initialise` allows you to register a callback function which is:
+* guaranteed to be called
+* guaranteed to be called only once 
 
-## Posting back to the server
+Your callback will be called even if you register long after the page has finished loading.
+
+## wc/dom/initialise API
+Here we discuss only simple usage. Full details are in the JSDoc.
+The `wc/dom/initialise` module allows you to register callbacks which will be called at three different stages:
+
+1. `preInit` called early, before WComponents client side modules have done their main initialisation.
+2. `initialise` the main initialisation stage, callbacks will be passed the `document.body` element.
+3. `postInit` called after the main initialisation stage (**this is what we would expect most custom scripts to use**)
+
+To register with any of these phases call the `register` method on the `wc/dom/initialise` module with an object that has methods corresponding to the phases you wish to use. For example:
+
+``` javascript
+/**
+ * Demonstrates registering on all three phases.
+ * Will log:
+	Phase: preInit
+	Phase: initialise, got the body
+	Phase: postInit
+ * You can choose any combination.
+ */
+require(["wc/dom/initialise"], function(initialise) {
+	initialise.register({
+		initialise: function(body) {
+			console.log("Phase: initialise, got the body");
+		},
+        	preInit: function() {
+            		console.log("Phase: preInit");
+        	},
+        	postInit: function() {
+            		console.log("Phase: postInit");
+        	}
+	});
+});
+```
+
+# Posting back to the server
 Posting user input back to the server may occur via full page round trip (form submit) or XHR (AJAX POST).
 
 The module `wc/dom/formUpdateManager` is responsible for orchestrating state writing of any arbitrary state that needs to be included when posting back to the server.
 
-### Submittable HTML form components
+## Submittable HTML form components
 [Submittable HTML form components](https://www.w3.org/TR/html5/forms.html#category-submit) require no scripting to have their state included when posting back to the server, these will be automatically included either:
 * natively, by the browser, on page round trip
 OR
@@ -25,7 +67,7 @@ OR
 
 > _Note_: because we rely on native serialization you need to understand the [rules of form serialization](https://www.w3.org/TR/html5/forms.html#constructing-form-data-set), for example the state of disabled form components is not included in the post.
 
-### ARIA Form Components
+## ARIA Form Components
 WComponents ensures that ARIA widgets post their values back to the server with no additional scripting.
 This is handled by the module `wc/dom/ariaAnalog` and it's subclasses (for example `wc/ui/checkboxAnalog`).
 There are some basic conventions that must be adhered to:
@@ -39,7 +81,7 @@ There are some basic conventions that must be adhered to:
 </form>
 ```
 
-### Custom Widgets
+## Custom Widgets
 If you create a custom widget that needs to write state you should not explicitly listen to submit events and AJAX posts.
 Instead you should subscribe to `wc/dom/formUpdateManager`.
 
