@@ -12,7 +12,8 @@ The module `wc/dom/initialise` allows you to register a script that will run whe
 ## Initialise lifecycle
 `wc/dom/initialise` allows you to register a callback function which is:
 * guaranteed to be called
-    * guaranteed even if you register long after the page has finished loading, for example when a script is fetched asynchronously via a module loader like requirejs
+    * as soon as the document becomes "ready"
+    * any time after the document is ready if you register late, for example when a script is fetched asynchronously via a module loader like requirejs
 * guaranteed to be called only once
     * you could re-register and it will be executed in the "future"
     * you could even re-register from within your registered callback - this will queue a future iteration.
