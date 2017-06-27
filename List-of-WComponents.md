@@ -1,4 +1,6 @@
-The following are the WComponents which output UI controls and features. Note: as you can see from all the missing pages this is a work in progress. Please feel free to help. The pages which have been created may not contain all expected images and examples and mostly do not contain code samples - so if you want to help feel free!
+The following are the WComponents which output UI controls and features. This is a work in progress:
+the pages which have been created may not contain all expected images and examples and mostly do not
+contain code samples. Help is always appreciated.
 
 ## Contents
 
@@ -19,6 +21,7 @@ The following are the WComponents which output UI controls and features. Note: a
 
 ## UI controls and features
 
+- [[WComponent form controls]]
 - [[RadioButtonGroup|WRadioButton#radiobuttongroup]]
 - [[WAbbrText]];
 - [[WAjaxControl]];
@@ -141,7 +144,8 @@ These are properties that are common to many components.
 
 ## Non-UI components
 
-These components are involved in server-side processing and data management. They have an impact on UI but are not directly responsible for UI controls or features.
+These components are involved in server-side processing and data management. They have an impact on
+UI but are not directly responsible for UI controls or features.
 
 - [[Action]];
 - [[FatalErrorPage]];
@@ -155,7 +159,8 @@ These components are involved in server-side processing and data management. The
 
 ## Client constructs
 
-These pages discuss some aspects of WComponents' client side code which may be useful for UI specification or Java developers building applications using WComponents.
+These pages discuss some aspects of WComponents' client side code which may be useful for UI
+specification or Java developers building applications using WComponents.
 
 ### Accessibility and usability
 
