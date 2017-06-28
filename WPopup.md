@@ -2,7 +2,7 @@ WPopup is currently under review because of significant accessibility failings. 
 
 ## IE on Windows Mobile 8
 
-No popups will work on Windows Mobile 8\. If your application has an external audience or an audience which includes users of Windows Mobile 8 then it cannot use WPopup.
+No popups will work on Windows Mobile 8. If an application has an external audience or an audience which includes users of Windows Mobile 8 then it cannot use WPopup. This could be considered a good thing.
 
 ## Further information
 

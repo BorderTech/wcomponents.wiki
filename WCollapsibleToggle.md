@@ -3,6 +3,7 @@ WCollapsibleToggle is a component which outputs a tool used to expand or collaps
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Why use WCollapsibleToggle](#why-use-wcollapsibletoggle)
 - [Creating a WCollapsibleToggle](#creating-a-wcollapsibletoggle)
 - [Accessibility](#accessibility)
 	- [Positioning WCollapsibleToggle](#positioning-wcollapsibletoggle)
@@ -30,7 +31,7 @@ It could be argues that these two conditions indicate a usability problem in the
 
 WCollapsibleToggle has two constructors. The default constructor and one which takes a [[CollapsibleGroup]] as an argument.
 
-```java
+``` java
 WCollapsibleToggle toggle = new WCollapsibleToggle();
 // toggle will have to be associated with a group at some point.
 
