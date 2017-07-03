@@ -1,7 +1,6 @@
-# Handling user input
-
 The WComponents library includes a large range of components to obtain user input. The various components may
 function very differently from each other when interacted with by the user, but all provide a similar developer API.
+
 Common developer functions include:
 
 * reading and modifying input values;

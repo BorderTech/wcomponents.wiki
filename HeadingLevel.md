@@ -15,6 +15,7 @@ The HeadingLevel determines the type of heading element output:
 * [[WHeading]]
 
 ## Specifying the HeadingLevel
+
 Headings must be sequential within a piece of sectioning content. Try this: [4.3.11 Headings and sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections)
 
 A HeadingLevel applied to a [[WHeading]] is a heading for **all subsequent content** until either the next heading ([[WHeading]] or [[WCollapsible]] with HeadingLevel set) **of the same or greater HeadingLevel** _or_ the next start of sectioning content.
@@ -26,6 +27,7 @@ For example within any section a [[WHeading]] of HeadingLevel.H3 (equivalent to 
 It may help to consider each heading and its non-heading content as part of a tree and the heading should be appropriate for the nesting level. The occurrence of a new section within the "tree" starts a new tree at that section.
 
 ### Sectioning content
+
 The components which create sections within a WComponents application are:
 
 * [[WApplication]]
@@ -39,6 +41,7 @@ The components which create sections within a WComponents application are:
 [[WApplication]] should also contain either a [[WHeading]] of HeadingLevel.H1 which is **not** nested within another section; _or_ another sectioning component with a heading (such as [[WSection]]). In effect this means that only a [[WPanel]] of type `HEADER` should ever contain a [[WHeading]] of [[HeadingLevel]].H1 since this is normally the first content container within a [[WApplication]].
 
 ## Further Reading
+
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/HeadingLevel.html);
 * [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
 * [[List of WComponents]].
