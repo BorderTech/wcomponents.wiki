@@ -6,6 +6,7 @@ This page is intended for WComponents framework developers with authority to dep
 	- [OS X](#os-x)
 - [Building](#building)
 - [Releasing](#releasing)
+- [Release Notes](#release-notes)
 - [Dealing with failure](#dealing-with-failure)
 	- [Clean up steps](#clean-up-steps)
 	- [Some common gotchas](#some-common-gotchas)
@@ -81,6 +82,10 @@ The release process clones WComponents from GitHub to ensure that the clean code
 ## Releasing
 
 http://central.sonatype.org/pages/releasing-the-deployment.html
+
+## Release Notes
+
+Once you have successfully completed the release you should head over to https://github.com/BorderTech/wcomponents/tags and publish release notes. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes). 
 
 ## Dealing with failure
 
