@@ -16,7 +16,7 @@ import com.github.bordertech.wcomponents.util.StringEscapeHTMLToXMLUtil;
 XmlStringBuilder xml = renderContext.getWriter();
 // Let us assume the component being implemented has
 // method to get its content as a String
-String outputHtml = myComponent.getDataAsString(); //
+String outputHtml = myComponent.getDataAsString();
 // then we need to make sure it is valid XML.
 if (outputHtml != null) {
   xml.print(StringEscapeHTMLToXMLUtil.unescapeToXML(outputHtml));

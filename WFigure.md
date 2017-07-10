@@ -8,7 +8,7 @@ WFigure is a component for adding a section of content, usually graphical, which
 - [Creating WFigure](#creating-wfigure)
 - [HTML output](#html-output)
 	- [Content restrictions](#content-restrictions)
-- [The hidden property](#the-hidden-property)
+- [Hiding](#hiding)
 - [Performance optimisation](#performance-optimisation)
 - [Margins](#margins)
 - [Further information](#further-information)
@@ -80,7 +80,7 @@ The WFigure's [[labelling element|WDecoratedLabel]] must comply with the followi
 - the content must comply with all restrictions and requirements of the [HTML figcaption element](https://html.spec.whatwg.org/multipage/semantics.html#the-figcaption-element);
 - the content must provide an adequate caption for the WFigure's content.
 
-## The hidden property
+## Hiding
 
 A WFigure may be hidden on page load. When hidden the WFigure is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WFigure is hidden all of its content is hidden.
 
