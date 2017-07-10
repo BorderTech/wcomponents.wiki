@@ -1,4 +1,4 @@
-When an AJAX enabled UI component encounters an AJAX error it will attempt to display a message to the user.
+When an AJAX enabled UI component encounters an AJAX error it will attempt to display a message to the user in place of the target UI widget.
 
 ## Contents
 
@@ -14,8 +14,7 @@ When an AJAX enabled UI component encounters an AJAX error it will attempt to di
 ##  Message in HTTP error response
 
 This is the default behavior when an AJAX error is encountered. The message in
-the response body will be displayed to the user in place of the target UI
-widget.
+the response body will be displayed to the user.
 
 ```
 HTTP/1.1 403 Forbidden
