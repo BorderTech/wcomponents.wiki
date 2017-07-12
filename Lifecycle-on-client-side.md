@@ -51,7 +51,8 @@ require(["wc/dom/initialise"], function(initialise) {
 	});
 });
 ```
-> Advanced Tip: the lifecycle can be paused and even aborted by returning a `thenable` (e.g. a Promise) from your callback. The current phase will not end until all returned `thenables` have been resolved. **You should not do this unless you know what you are doing.**
+> Advanced Tip: the lifecycle can be paused by returning a `thenable` (e.g. a Promise) from your callback. The current phase will not end until all returned `thenables` have been resolved. 
+
 _For example [the i18n module returns a promise](https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/i18n/i18n.js#L87) in `preInit` to pause the lifecycle until it has loaded its translation bundle._
 
 
