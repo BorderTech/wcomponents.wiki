@@ -1,13 +1,10 @@
 ## Java coding conventions
 
-The Java coding conventions are found in `sun_checks_wc.xml`. The conventions mostly follow
-CheckStyle default conventions  Variations from the CheckStyle defaults are marked in
-`sun_checks_wc.xml` with a comment marker `<!-- WC -->`
+The Java coding conventions are found in `sun_checks_wc.xml`. The conventions mostly follow CheckStyle default conventions  Variations from the CheckStyle defaults are marked in `sun_checks_wc.xml` with a comment marker `<!-- WC -->`
 
 ## Theme code conventions
 
-The following comprises the expected code standards for the core WComponents theme code. This is a
-work in progress.
+The following comprises the expected code standards for the core WComponents theme code. This is a work in progress.
 
 ### General theme coding conventions
 
@@ -20,13 +17,8 @@ In the WComponents default theme code should comply with relevant standards as d
 
 ### JavaScript coding conventions
 
-The JavaScript coding standards are described in the file `wcomponents-theme/src/main/js/wc/README.md`.
-The actual rules are in the `wcomponents-theme/.eslintrc` file.
+The JavaScript coding standards are described in the file `wcomponents-theme/src/main/js/wc/README.md`. The actual rules are in the `wcomponents-theme/.eslintrc` file.
 
 ### Sass coding conventions
 
-The Sass coding standards are described in the file `wcomponents-theme/src/main/sass/README.md`. We
-do not currently lint on build the way we do for JavaScript but we recommend linting using
-[sass-lint](https://github.com/sasstools/sass-lint).
-Sass lint rules are in the `wcomponents-theme/.sass-lint.yml` file and mostly comply with sass-lint
-defaults.
+The Sass coding standards are described in the file `wcomponents-theme/src/main/sass/README.md`. We do not currently lint on build the way we do for JavaScript but we recommend linting using [sass-lint](https://github.com/sasstools/sass-lint). Sass lint rules are in the `wcomponents-theme/.sass-lint.yml` file and mostly comply with sass-lint defaults.

@@ -75,9 +75,10 @@ WAbbrText may get its data from a lookup table for use as a repeated component i
 // com.github.bordertech.wcomponents.util.Factory; and a
 // WPanel with a ListLayout:
 LookupTable lookup = Factory.newInstance(LookupTable.class);
+WAbbrText abbr;
 
 for (Object entry : lookup.getTable("table_name")) {
-  WAbbrText abbr = new WAbbrText();
+  abbr = new WAbbrText();
   abbr.setTextWithCode(entry);
   listPanel.add(abbr);
 }

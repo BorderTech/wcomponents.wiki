@@ -1,6 +1,7 @@
-WComponents provides a mechanism to request focus be set to any WComponent. Some components are not intrinsically focusable but may have focusable content and some just aren't focusable. There is also **no guarantee** that the focus request will be honoured by the client. This page explains how to request focus and how the client works out whether one may have it.
+WComponents provides a mechanism to request focus be set to any WComponent. Some components are not intrinsically focusable but may have focusable content and some just aren't focusable. There is also **no guarantee** that the focus request will be honoured by the client. This page explains how to request focus and how the client works out whether the request should be honoured.
 
 ## Contents
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Contents](#contents)
@@ -8,7 +9,7 @@ WComponents provides a mechanism to request focus be set to any WComponent. Some
   - [Being Polite](#being-polite)
   - [Autofocus](#autofocus)
   - [What cannot be focussed](#what-cannot-be-focussed)
-- [Honouring the requested](#honouring-the-requested)
+- [Honouring the request](#honouring-the-request)
   - [Determining focus](#determining-focus)
 
 <!-- /TOC -->
@@ -66,9 +67,9 @@ Some components will attempt to refocus themselves under some conditions. This h
 
 Any component which implements `com.github.bordertech.wcomponents.WComponent` will have `setFocussed()`. It makes no sense to try to focus a component which has no [[UI artefact|WComponents without UI artefacts]]. It may also appear counter-productive to try to focus a container such as [[WPanel]]. The client code will make a decent fist of trying to work out what the application wants to have focused so if focus is requested on a non-focusable component it will try other options as explained below.
 
-## Honouring the requested
+## Honouring the request
 
-Calling setFocussed() is a request for focus. It may not be acceptable. The main aim of the UI code is to provide the required functionality but tempered with [[Accessibility]] and usability concerns. So this is a thumbnail of how acceptance of a focus request is determined:
+Calling `setFocussed()` is a request for focus. It may not be acceptable. The main aim of the UI code is to provide the required functionality but tempered with [[Accessibility]] and usability concerns. So this is a thumbnail of how acceptance of a focus request is determined:
 
 - If there is already something in the UI which has focus then the focus request is ignored so that the user does not have a sudden change of focus - very annoying if one is entering text and suddenly it is going into the wrong field. This is most likely the case when the response is an AJAX response.
 - If the focus request is part of a full page load then the request will be ignored if there is an [[error message box|WValidationErrors]] on the page - in this case the error box may receive focus instead.
@@ -78,7 +79,7 @@ Calling setFocussed() is a request for focus. It may not be acceptable. The main
 
 If the element to be focussed is focusable, such as a [[button|WButton]] or [[link|WLink]], then it will get focus. If the element is not intrinsically focusable then the following occurs:
 
-1. If the element has focusable content then focus will be set to the first focusable descendant. This is the case for all [[complex Input controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] (not in a read-only state) and _may_ be the case for generic containers is the container has focusable content.
+1. If the element has focusable content then focus will be set to the first focusable descendant. This is the case for all [[complex Input controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] (not in a read-only state) and _may_ be the case for generic containers if the container has focusable content.
 
   ``` java
   WPanel buttonPanel = new WPanel();

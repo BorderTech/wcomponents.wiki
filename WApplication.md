@@ -1,24 +1,31 @@
-WApplication is the fundamental WComponent of each application. All WComponents in an application are added to WApplication or a descendant of WApplication. WApplication is not able to be specified or manipulated directly. It does, however, have some properties which have an impact on interaction.
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+WApplication is the fundamental WComponent of each application. All WComponents in an application are added to WApplication or a descendant of WApplication.
 
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+- [Creating WApplication](#creating-wapplication)
+- [UI aspects of WApplication](#ui-aspects-of-wapplication)
+  - [Warning of unsaved changes](#warning-of-unsaved-changes)
+  - [Default focus](#default-focus)
 - [HTML output](#html-output)
-- [UI-related Properties](#ui-related-properties)
-	- [The unsavedChanges property](#the-unsavedchanges-property)
-	- [The defaultFocusId property](#the-defaultfocusid-property)
-		- [Setting default focus](#setting-default-focus)
-		- [Specifying default focus](#specifying-default-focus)
 - [Further information](#further-information)
 
 <!-- /TOC -->
-## HTML output
 
-WApplication outputs a [HTML form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).
+## Creating WApplication
 
-## UI-related Properties
+The application's primary UI class should extend WApplication. All other components are then added to this extension of WApplication.
 
-### The unsavedChanges property
+``` java
+public class MyApp extends WApplication {
+  // do stuff
+}
 
-This property should be set if the current process is the second or subsequent step of a multi step process and the first step has not yet been committed to the database. If this property is set and a user triggers a [[WButton]] or [[WMenuItem]] with its `cancel` property set they will receive the unsaved changes warning even if they have not made any changes to the current page.
+```
+
+## UI aspects of WApplication
+
+### Warning of unsaved changes
+
+If the current process is the second or subsequent step of a multi-step process and the first step has not yet been committed to the database then the user should be warned if they invoke a cancel [[Action]] such as through [[WCanceButton|WButton]] or a [[WMenuItem]] in the `cancel` state. This can be done by setting the WApplication's `unsavedChanges` flag:
 
 ``` java
 // assume WApplication application has been instantiated
@@ -30,22 +37,18 @@ application.setUnsavedChanges(true);
 application.setUnsavedChanges(false);
 ```
 
-### The defaultFocusId property
+### Default focus
 
-This property sends a message to the user agent that after loading the page a specific component should be given focus. This is set automatically under some conditions.
+A WApplication may request that focus is set to a particular component on page load. This is actually done on the component to focus but is submitted to the client on the application. This is set automatically under some conditions.
 
-#### Setting default focus
+Default focus is **not** set directly on an instance of WApplication: the focus request is set by calling `.setFocussed()` on the instance of the component to focus. See [[Setting focus]] for more information.
 
-Default focus is **not** set directly on an instance of WApplication: the component to be focussed is set by calling `component.setFocussed()` (see com.github.bordertech.wcomponents.AbstractWComponent for JavaDoc). This should be done as late as possible in the cycle so that it is not overridden by the inbuilt focus management: `preparePaintComponent` is the recommended place for calling `setFocussed()`.
+## HTML output
 
-See [[Setting focus]] for more information.
-
-#### Specifying default focus
-
-The default focus point must comply with accessibility requirements. In many cases there will not (or should not) be a default focus point for load of a screen.
+WApplication outputs a [HTML form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WApplication.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-form-element);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WApplication.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-form-element);
+- [[List of WComponents]].

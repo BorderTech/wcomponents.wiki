@@ -1,5 +1,7 @@
 The following is the list of English-language [[Client side validation]] messages. The messages are part of the wcomponents-i18n project and may be overridden per application.
 
+**TODO** This is now part of the components-i18n module and should be updated accordingly. The content is still applicable as at 1.4.
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [The messages](#the-messages)

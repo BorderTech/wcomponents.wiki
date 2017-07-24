@@ -2,17 +2,17 @@ HeadingLevel is an enum used by a number of components which output HTML heading
 
 The HeadingLevel determines the type of heading element output:
 
-* HeadingLevel.H1 will output a h1 element;
-* HeadingLevel.H2 will output a h2 element;
-* HeadingLevel.H3 will output a h3 element;
-* HeadingLevel.H4 will output a h4 element;
-* HeadingLevel.H5 will output a h5 element;
-* HeadingLevel.H6 will output a h6 element;
+- HeadingLevel.H1 will output a h1 element;
+- HeadingLevel.H2 will output a h2 element;
+- HeadingLevel.H3 will output a h3 element;
+- HeadingLevel.H4 will output a h4 element;
+- HeadingLevel.H5 will output a h5 element;
+- HeadingLevel.H6 will output a h6 element;
 
 ## WComponents which use HeadingLevel
 
-* [[WCollapsible]]
-* [[WHeading]]
+- [[WCollapsible]]
+- [[WHeading]]
 
 ## Specifying the HeadingLevel
 
@@ -30,11 +30,11 @@ It may help to consider each heading and its non-heading content as part of a tr
 
 The components which create sections within a WComponents application are:
 
-* [[WApplication]]
-* [[WPanel]] of type `ACTION`;
-* [[WPanel]] of type `CHROME`;
-* [[WSection]]; and
-* [[WDialog]].
+- [[WApplication]]
+- [[WPanel]] of type `ACTION`;
+- [[WPanel]] of type `CHROME`;
+- [[WSection]]; and
+- [[WDialog]].
 
 [[WPanel]] of type `ACTION`, [[WPanel]] of type `CHROME`, [[WSection]] and [[WDialog]] each contain a heading which is a `h1` element. The top level heading within the component's content should, therefore, have HeadingLevel.H2.
 
@@ -42,6 +42,6 @@ The components which create sections within a WComponents application are:
 
 ## Further Reading
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/HeadingLevel.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/HeadingLevel.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
+- [[List of WComponents]].

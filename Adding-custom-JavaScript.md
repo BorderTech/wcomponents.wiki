@@ -2,13 +2,15 @@ It is possible to add application-specific JavaScript to a WComponents applicati
 
 1. the functionality one is trying to implement is already available in the theme; and
 2. if not then should it be added to the theme?
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Adding a cacheable JavaScript file](#adding-a-cacheable-javascript-file)
 	- [Using `WApplication`](#using-wapplication)
 	- [Using `Headers`](#using-headers)
-- [Adding inline script using WText](#adding-inline-script-using-wtext)
-- [Using templates](#using-templates)
+- [Adding inline JavaScript](#adding-inline-javascript)
+  - [Using WText](#using-wtext)
+  - [Using WTemplate](#using-wtemplate)
 - [Related topics](#related-topics)
 
 <!-- /TOC -->
@@ -19,12 +21,10 @@ The most efficient way to add JavaScript is usually using a cacheable script fil
 
 ### Using `WApplication`
 
-This is new and not yet in a released version of WComponents (release 1.0.2). If you build from source you will have this method available to you.
-
 `WApplication` has these methods which may be used to add a script element to the page head element:
 
-* `addJsUrl(String url)`; and
-* `addJsFile(String fileName)`.
+- `addJsUrl(String url)`; and
+- `addJsFile(String fileName)`.
 
 Each of these methods has the same net effect: a HTML script element will be added to the head with the src set to the url or file resource. The script element is placed after the inclusion of WComponents scripts and `requirejs` configuration and inclusion therefore you _should_ be able to rely on the presence of `requirejs` and if you build your script as an AMD module you will be able to use WComponents modules.
 
@@ -44,7 +44,7 @@ This technique is **being phased out** in favour of that outlined above but is a
 
 A JavaScript file can be added to an application using [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String type, String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-) or [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-).
 
-**One possible** method of doing this could be by using WContent and an internal resource :
+**One possible** method of doing this could be by using WContent and an internal resource:
 
 ```java
 private final WContent js = new WContent();
@@ -75,8 +75,8 @@ protected void preparePaintComponent(final Request request) {
         // ...
 
        js.setContentAccess(new InternalResource(
-                "/path/to/resource/my_custom_script.js",
-                "my_custom_script.js"));
+            "/path/to/resource/my_custom_script.js",
+            "my_custom_script.js"));
         setInitialised(true);
     }
 
@@ -85,12 +85,16 @@ protected void preparePaintComponent(final Request request) {
     // Finally use addUniqueHeadLine To attach the script
     UIContext uic = UIContextHolder.getCurrent();
     uic.getHeaders().addUniqueHeadLine(
-        "<script type='text/javascript' " +
-        "src='" + WebUtilities.encode(js.getUrl()) + "'></script>");
+        "<script type='text/javascript' " 
+        + "src='" 
+        + WebUtilities.encode(js.getUrl()) 
+        + "'></script>");
 }
 ```
 
-## Adding inline script using WText
+## Adding inline JavaScript
+
+### Using WText
 
 [[WText]] may be used to output _any_ HTML element(s) including a script element. You must turn off output escaping (doing this is considered harmful) and you are _completely_ responsible for ensuring your HTML snippet is XML compliant. This **includes** knowing what to escape _or_ enclosing your script in a CDATA block.
 
@@ -105,9 +109,9 @@ add(jsText);
 
 The script element will be echoed to the output stream (HTML) in the position in which it is added to the component tree.
 
-## Using templates
+### Using WTemplate
 
-WComponents has supported the use of velocity templates for some time and a new templating component is to be launched very soon. Custom JavaScript may be included in a view by adding it to such a template.
+Custom JavaScript may be included in a view by adding it to a [[WTemplate]]. The same caveats apply as for [using WText](#using-wtext).
 
 ## Related topics
 

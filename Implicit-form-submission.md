@@ -1,9 +1,14 @@
+Some WComponents produce [HTML input elements](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) which allow the encompassing [form](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) to be submitted by pressing the `ENTER` key (referred to as [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission)).
+
+The default behaviour for this is for the [form](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) to be deemed to be submitted by the first [submit button](https://html.spec.whatwg.org/multipage/forms.html#concept-submit-button) in the form (in [tree order](https://dom.spec.whatwg.org/#concept-tree-order)).
+
+This default behaviour is not necessarily the desired or expected behaviour, therefore WComponents provides a mechanism to change this in-built behaviour of web browsers by specifying an explicit default button for some components.
+
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Contents](#contents)
-- [Introduction](#introduction)
 - [The default submit button](#the-default-submit-button)
 - [Using a default submit button](#using-a-default-submit-button)
 	- [Use with WPanel](#use-with-wpanel)
@@ -12,14 +17,6 @@
 - [Internet Explorer](#internet-explorer)
 
 <!-- /TOC -->
-
-## Introduction
-
-Some WComponents produce [HTML input elements](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) which allow the encompassing [form](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) to be submitted by pressing the `ENTER` key (referred to as [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission)).
-
-The default behaviour for this is for the [form](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) to be deemed to be submitted by the first [submit button](https://html.spec.whatwg.org/multipage/forms.html#concept-submit-button) in the form (in [tree order](https://dom.spec.whatwg.org/#concept-tree-order)).
-
-This default behaviour is not necessarily the desired or expected behaviour, therefore WComponents provides a mechanism to change this in-built behaviour of web browsers by specifying an explicit default button for some components.
 
 ## The default submit button
 
@@ -82,7 +79,7 @@ searchButton.setHtmlClass(HtmlClassProperties.ICON_SEARCH);
 // we need to make sure the button is accessible. Use toolTip rather
 // than setAccessibleText as this will also give a visual indicator
 // to mouse users.
-searchButton.setToolTip("go");
+searchButton.setToolTip("search");
 // ...
 // searchButton would need an Action
 // ...
@@ -99,20 +96,20 @@ If the user pressed the `ENTER` key with the `searchField` [[WTextField]] focuss
 
 At the time of writing (WComponents 1.3.x) `setDefaultSubmitButton` is available on all WComponents which extend [AbstractInput](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html). Not all of these components can actually cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) as they do not output a HTML element which allows it. The following WComponents are those which allow [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission):
 
-  - [[WDateField]];
-  - [[WEmailField]];
-  - [[WMultiTextField]];
-  - [[WNumberField]];
-  - [[WPartialDateField]];
-  - [[WPasswordField]]; and
-  - [[WPhoneNumberField]].
+- [[WDateField]];
+- [[WEmailField]];
+- [[WMultiTextField]];
+- [[WNumberField]];
+- [[WPartialDateField]];
+- [[WPasswordField]]; and
+- [[WPhoneNumberField]].
 
-In many common browsers checkboxes and radio-buttons also cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) which adds the following as supported components:
+In most common browsers checkboxes and radio-buttons also cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) which adds the following as supported components:
 
-  - [[WCheckBox]];
-  - [[WCheckBoxSelect]];
-  - [[WRadioButton]]; and
-  - [[WRadioButtonSelect]].
+- [[WCheckBox]];
+- [[WCheckBoxSelect]];
+- [[WRadioButton]]; and
+- [[WRadioButtonSelect]].
 
 ## Internet Explorer
 
@@ -120,7 +117,7 @@ Internet Explorer takes an interesting approach to [implicit submission](https:/
 
 WComponents attempts to capture this and prevent [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) if the component which has focus (or implicit focus) is not one of those [listed above](#input-components-which-support-defaultsubmitbutton). This is done for two reasons:
 
-  1. this brings the behaviour of IE into line with more commonly used browsers; and
-  2. this prevents **unexpected** [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) when no form component has **explicit** focus.
+1. this brings the behaviour of IE into line with more commonly used browsers; and
+2. this prevents **unexpected** [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) when no form component has **explicit** focus.
 
 In this section "implicit focus" is a state in which a non-focusable element (such as a [div](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) which has does not have `tabindex`set) behaves as if it has focus. This can be achieved by clicking on a non-focusable element. It is a "feature" both amusing and annoying.

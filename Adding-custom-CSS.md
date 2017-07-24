@@ -1,4 +1,5 @@
 There are several ways to add custom CSS to one's WComponents application. Under most circumstances this _should_ be unnecessary as the theme _should_ provide a common look and feel for the application suite.
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Some reasons for custom CSS](#some-reasons-for-custom-css)
@@ -6,8 +7,7 @@ There are several ways to add custom CSS to one's WComponents application. Under
 - [Adding a cacheable stylesheet](#adding-a-cacheable-stylesheet)
 	- [Using `WApplication`](#using-wapplication)
 	- [Using `Headers`](#using-headers)
-	- [Using WText to add a link to a stylesheet](#using-wtext-to-add-a-link-to-a-stylesheet)
-	- [Using a template](#using-a-template)
+	- [Using `WText`](#using-wtext)
 - [Adding inline CSS](#adding-inline-css)
 - [Building CSS selectors](#building-css-selectors)
 	- [ID selectors](#id-selectors)
@@ -111,11 +111,11 @@ protected void preparePaintComponent(final Request request) {
 }
 ```
 
-### Using WText to add a link to a stylesheet
+### Using `WText`
 
 **WARNING** this could be considered a dirty hack and _your_ particular theme _may_ not support it, but it will work in the default theme.
 
-If the stylesheet is at a fixed URL it may be able to add it to the application by building a HTML link element. To do this one could use [[WText]] as per the example below:
+If the stylesheet is at a fixed URL it may be able to add it to the application by building a HTML `link` element. To do this one could use [[WText]] as per the example below:
 
 ``` java
 // NOTE that the link element must be XML compliant so must be self closing.
@@ -136,15 +136,9 @@ This will write a HTML link element to the output stream. The default theme XSLT
 
 The main downside of this method (and why it is a _dirty hack_ is that one has to be aware of what the consequences will be of adding a WText with no UI artefact to any given container. If the [[WText]] is added to a [[WPanel]] layout it will reserve a cell for the [[WText]]. This may result in unexpected alignment or spacing. If, for example, the [[WText]] is added to a [[ColumnLayout|WPanel ColumnLayout]] then it will result in an empty cell in the row and column into which the [[WText]] is added. There are simple techniques for avoiding this.
 
-### Using a template
-
-As at January 2016 WComponents supports Velocity templates through a package protected method exposed in [[WContainer]] (and therefore [[WPanel]]). We are working on a replacement for this which should make adding custom templates easier and more efficient. If a [[WPanel]] has a Velocity template then that template is used to render the panel, not its XML renderer. All components added to the [[WPanel]] have to be tagged for inclusion in the velocity template.
-
-It would probably be overkill to create a [[WPanel]] with a velocity template just to add a CSS link but it is feasible.
-
 ## Adding inline CSS
 
-Sometimes a little bit of CSS has to be added to particular renderings or user contexts. We are also working on ways to make this easier but the current method is to use [[WText]] or a Velocity template.
+Sometimes a little bit of CSS has to be added to particular renderings or user contexts. We are also working on ways to make this easier but the current method is to use [[WText]] or a [[WTemplate]].
 
 An example of using [[WText]] is shown below. A **much** more convoluted example is in the wcomponents-examples `com.github.bordertech.wcomponents.examples.theme.WRowExample.addAppLevelCSSExample()`.
 
@@ -190,43 +184,47 @@ If the component being styled has has its htmlClass property set then this can b
 
 ### ID selectors
 
-The simplest selector is an ID selector as it will always be more specific than any selector in the WComponents theme. Even here it may sometimes be necessary to set some rules as `!important` in order to override the inline styles we sometimes have to write in order to support structural layout abstractions such as column widths, `hgap` and `vgap`.
+The simplest selector is an ID selector as it will always be more specific than any selector in the WComponents theme.
 
-The main problem with ID selectors is that a WComponent's ID is not necessarily fixed. Even if a static ID is set using `setId(String id)` it cannot be guaranteed that the CSS selector `#SOME_ID` will work as IDs are modified if the component is nested within a naming context. There are two ways around this issue.  One, which is guaranteed to always work but which is less efficient is to write the CSS inline and use `getId()` during `preparePaintComponent` to build the selector. This is illustrated in [the section on inline CSS](#adding-inline-css).
+The main problem with ID selectors is that a WComponent's ID is not _necessarily_ fixed. Even if a static ID is set using `setId(String id)` it cannot be guaranteed that the CSS selector `#SOME_ID` will work as IDs are modified if the component is nested within a [[naming context|WNamingContext]]. There are two ways around this issue.  One, which is guaranteed to always work but which is less efficient is to write the CSS inline and use `getId()` during `preparePaintComponent` to build the selector. This is illustrated in [the section on inline CSS](#adding-inline-css).
 
 #### Trying to determine ID selectors from static component IDs
 
 An alternative which allows for cacheable style sheets depends on the full structure of all uses of a component being known. This is **extremely fragile**  and is **not recommended**.
 
-If this structure is known **and** the component is either _never_ in a naming context (other than the default [[WApplication]]) or is _always_ in a known nesting of naming context(s) where the context ID prefixes are known then the ID will not change.
+If this structure is known **and** the component is either _never_ in a [[naming context|WNamingContext]] (other than the default [[WApplication]]) or is _always_ in a known nesting of [[naming context(s)|WNamingContext]] where the context ID prefixes are known then the ID will not change.
 
 Given a [[WButton]], for example, where the button has been given the ID "fancySubmitButton" we have two possible fixed ID selectors:
 
-1. if the button is _never_ in a naming context then the selector will be `#fancySubmitButton`;
-2. if the button is _always_ in a known naming content "someContext" and a nested naming context "someSubContext" then the selector will be `#someContext-someSubContext-fancySubmitButton`.
+1. if the button is _never_ in a [[naming context|WNamingContext]] then the selector will be `#fancySubmitButton`;
+2. if the button is _always_ in a known [[naming context|WNamingContext]] "someContext" and a nested [[naming context|WNamingContext]] "someSubContext" then the selector will be `#someContext-someSubContext-fancySubmitButton`.
 
-I told you it was fragile! Maybe go look at [[WComponents ID property]] it _might_ help.
+I told you it was fragile! Maybe go look at [[WComponents ID property]] and [[WNamingContext]]: it _might_ help.
 
 ### Attribute selectors
 
-WComponents default theme uses a _lot_ of attribute selectors. Many of these selectors (indeed, most of them) are tied to [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def). These WAI-ARIA based attribute selectors are as safe as any for use in custom styles.
+WComponents default theme uses a number of attribute selectors. Most of these selectors are tied to [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def). These WAI-ARIA based attribute selectors are as safe as any for use in custom styles.
 
-Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
+Given a [[WTab]], for example, it is safer to create a CSS selector using the attribute selector `[role='tab']` than to rely on the XML element local name `tab` to build a class selector `.wc-tab`. Wherever possible WComponents will use  [WAI-ARIA](https://www.w3.org/TR/wai-aria-1.1/) [roles](https://www.w3.org/TR/wai-aria-1.1/#role_definitions), [states and properties](https://www.w3.org/TR/wai-aria-1.1/#state_prop_def) as the basis for JavaScript functionality and default styling so if something loses its role of `tab` it will stop behaving like a tab as well as no longer looking like a tab.
 
 ### Class selectors
+
 Class selectors should only be used to add _additional_ styles to a component. Class selectors are much easier to deal with than ID selectors but are much less specific. One may have to use some cunning to get a selector specific enough to override theme determined styles. Knowledge of the CSS selectors used in the default WComponents theme may (should) help but these are not _strictly_ enforceable in any application theme as the rendering is done in XSLT which is itself part of the theme and may be overridden.
 
 #### Inbuilt classes
-There are a few groups of inbuilt classes; these are discussed _at some length_ in [[Theme class name conventions]]. It must be noted that there is no guarantee _your_ theme will support any of these, even support for the first is _recommended_ and never _enforced_.
+
+There are a few groups of inbuilt classes; these are discussed _at some length_ in [[Theme class name conventions]]. It must be noted that there is no guarantee _any_ extension theme will support any of these, even support for the first is _recommended_ and never _enforced_.
 
 #### Adding a custom class
+
 WComponents which extend `AbstractWComponent` have methods `setHtmlClass(String htmlClass)` and `addHtmlClass(String className)` to add a value to the class attribute of the root output element. [[More information may be found here|WComponents HTML class property]].
 
 It is possible to add several values the class attribute using `addHtmlClass` giving one the option to create quite specific selectors but if one needs to go to these lengths it may be worthwhile revisiting one's theme.
 
 ## Related topics
-* [[Creating a theme]]
-* [[WComponents ID property]]
-* [[WComponents HTML class property]]
-* [[Adding custom JavaScript]]
-* [[Theme class name conventions]]
+
+- [[Creating a theme]]
+- [[WComponents ID property]]
+- [[WComponents HTML class property]]
+- [[Adding custom JavaScript]]
+- [[Theme class name conventions]]
