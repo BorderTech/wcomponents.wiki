@@ -20,6 +20,7 @@ may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
   - [Warning messages](#warning-messages)
 - [Controlling input width](#controlling-input-width)
 - [Hiding](#hiding)
+- [Theme development](#theme-development)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -118,10 +119,10 @@ Note that `null` checks should always be implemented before using the result of 
 // with WFieldLayout layout
 WComponent someComponent = layout.getChildAt(0);
 if (someComponent != null) {
-	WField someField = (WField) someComponent;
-	WLabel someFieldLabel = someField.getLabel();
-	String someFieldLabelText = someField.getLabelText();
-	WComponent someFieldComponent = someField.getField();
+  WField someField = (WField) someComponent;
+  WLabel someFieldLabel = someField.getLabel();
+  String someFieldLabelText = someField.getLabelText();
+  WComponent someFieldComponent = someField.getField();
 }
 ```
 
@@ -241,7 +242,7 @@ WFieldWarningIndicator = field.getWarningIndicator();
 
 ## Controlling input width
 
-The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#label-control-split]]. Note that in the default theme only `inputWidth` `100` is explicitly supported. Any use of `inputWidth` will have the same effect as using `100`.
+The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#label-control-split]]. Note that in the default theme **only `inputWidth` `100` is explicitly supported**. Any use of `inputWidth` will have the same effect as using `100`. To extend this see [theme development](#theme-development) below.
 
 If this property is used at all then it is almost always set to `100` to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` `100` and neither [[WTextField]] has a predetermined size.
 
@@ -265,6 +266,10 @@ layout.addField(someLabel, someInput).setInputWidth(100);
 ## Hiding
 
 A WField may be hidden on page load. This property is determined by a [[WSubordinateControl]]. When hidden the WField is not available to any compliant user agent. It is present in the source and is not obscured in any way.
+
+## Theme development
+
+Support for `inputWidth` may be extended. Each WField which has inputWidth set has a class value `wc_fld_inpw_NNN` where `NNN` is a number from 1 to 100. These classes may be used to set a width and max-width on the `input` part of the field's output. The default Sass has a skeleton to do this based on variables see `$wc-fld-use-inputwidth` in `/src/main/sass/vars/_fieldlayout.scss`.
 
 ## Related components
 
