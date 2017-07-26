@@ -1,4 +1,4 @@
-The `com.github.bordertech.wcomponents.Size` enum is used to enforce consistent spaces between (using [[Margin]]) and amongst (see [[[Theme intra component spacing]]]) components.
+The `com.github.bordertech.wcomponents.Size` enum is used to enforce consistent spaces between (using [[Margin]]) and amongst (see [[Theme intra component spacing]]) components.
 
 The `Size` enum has the following settings:
 
