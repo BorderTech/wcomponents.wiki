@@ -62,3 +62,8 @@ Some compound components which are not containers (for example [[WCheckBoxSelect
 ### Theme development
 
 The spaces internal to the default theme are set in a set of Sass variables. The easiest and most consistent manner to change spaces is to change the value of one or more of these variables. It is a simple matter to add new variables for re-usable spaces. It is suggested one ought avoid specifying an explicit space size within a component's Sass but there is nothing to stop one doing this.
+
+## Further information
+
+- [[Margin]]
+- [[Size]]

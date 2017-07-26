@@ -4,18 +4,18 @@ Margin is used to set space around a container component. It is usually better t
 ## Contents
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+
 - [Contents](#contents)
 - [Introduction](#introduction)
 - [Why use Margin](#why-use-margin)
 - [Adding margin](#adding-margin)
 - [Implementing Margin](#implementing-margin)
-	- [Margin sizes](#margin-sizes)
+  - [Margin sizes](#margin-sizes)
 - [Marginable WComponents](#marginable-wcomponents)
 - [Using margin classes in templates](#using-margin-classes-in-templates)
 - [Theme developers](#theme-developers)
-	- [Templates](#templates)
+  - [Templates](#templates)
 - [Older versions](#older-versions)
-- [Related topics](#related-topics)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -81,22 +81,14 @@ If a Margin is applied to a WComponent it is exposed as a class value with the p
 |`BOTTOM`    |`wc-margin-s-`  |
 |`LEFT`      |`wc-margin-w-`  |
 
-The suffix is one of four values where an integer value for margin is converted to a class in order to enforce UI consistency and design standards. This uses the same size determination as `gap`, `vgap` and `hgap` as outlined in [[Theme intra component spacing]].
+The suffix is one of four values where [[Size]] of margin is converted to a class in order to enforce UI consistency and design standards. This uses the same size determination as `gap`, `vgap` and `hgap` as outlined in [[Theme intra component spacing]].
 
 - `sm` for a small margin;
 - `med` for a medium margin;
 - `lg` for a large margin; and
 - `xl` for a very large margin.
 
-The actual cut-off points and sizes of these margins are theme dependent. In the default theme the cut offs are as shown in the table below. Some themes may apply in-built [[Responsive design]] to reduce the actual size of margin represented by each class when the UI is viewed on a small screen.
-
-|suffix|Margin     int|margin size applied|
-|------|--------------|-------------------|
-|`sm`  | Size.SMALL   | 0.25rem           |
-|`med` | Size.MEDIUM  | 0.5rem            |
-|`lg`  | Size.LARGE   | 1rem              |
-|`xl`  | Size.XL      | 1.5rem            |
-
+The actual cut-off points and sizes of these margins are theme dependent. See [[Size]] for more information.
 It may be more appropriate to specify common inter-block margins in a theme or by using application level CSS; see:
 
 - [[WComponents HTML class property]];
@@ -131,20 +123,7 @@ The classes used to set margins around a HTML element, as described [above](#mar
 
 ## Theme developers
 
-The Sass used to generate the margin classes and sizes are controlled by a set of variables (all of which may be overridden). **Note** that these variables and associated classes are also key to [[intra-component spacing|Theme-intra-component-spacing]].
-
-| Variable                    | Purpose.                                                                                        |
-|-----------------------------|-------------------------------------------------------------------------------------------------|
-| `$wc-gap-suffix-list`       | This list provides **all** of the class suffixes which will be built into the CSS.              |
-| `$wc-gap-small`             | The size of a small gap between elements, used for many gaps including small margins.           |
-| `$wc-gap-normal`            | The size of a regular gap between elements, used for many gaps including medium margins.        |
-| `$wc-gap-large`             | The size of a large gap between elements, used for many gaps including large margins.           |
-| `$wc-gap-xl`                | The size of a very large gap between elements, used for many gaps including extra-large margins.|
-| `$wc-gap-reduce-when-narrow`| Allow margin, `hgap`and `vgap` gaps to shrink when viewed on a small screen. Set -1 to disable. This and all following are ignored if [[inbuilt responsive design|Responsive Design]] is disbabled in the theme.|
-| `$wc-phone-gap-small`       | Size of a small gap on a small screen (unless `$wc-gap-reduce-when-narrow == -1`).              |
-| `$wc-phone-gap-normal`      | Size of a regular gap on a small screen (unless `$wc-gap-reduce-when-narrow == -1`).            |
-| `$wc-phone-gap-large`       | Size of a large gap on a small screen (unless `$wc-gap-reduce-when-narrow == -1`).              |
-| `$wc-phone-gap-xl`          | Size of a very large gap on a small screen (unless `$wc-gap-reduce-when-narrow == -1`).         |
+The Sass used to generate the margin classes and sizes are controlled by a set of variables (all of which may be overridden). **Note** that these variables and associated classes are also key to [[intra-component spacing|Theme-intra-component-spacing]]. See [[Size]] for more information.
 
 ### Templates
 
@@ -154,13 +133,11 @@ If the list values in variable `$wc-gap-suffix-list` are changed then the templa
 
 Before v1.4 Margins were set as integers but then manipulated in the client code to emit a limited set of margin sizes as HTML class attribute values. This was done to enforce consistency and allow easier responsive design. From WComponents 1.4 Margins are instantiated using a size enum to bring the Java API and UI back into a consistent state.
 
-## Related topics
+## Further information
 
+- [[Size]]
 - [[Theme intra component spacing]]
 - [[Adding custom CSS]]
 - [[WComponents HTML class property]]
-
-## Further information
-
 - [JavaDoc](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Marginable.html)
 - [[List of WComponents]]
