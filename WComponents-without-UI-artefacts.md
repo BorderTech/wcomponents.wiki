@@ -137,7 +137,7 @@ _almost always_ be a [[WContainer]].
 ## "Empty" repeated controls
 
 **None of the listed components** (or any number in any combination) should be the **repeated
-component** in a [[WList|WPanel ListLayout#wlist]], [[WRepeater]] or [[WTableColumn|WTable]]. The
+component** in a [[WList|WPanel ListLayout#wlist]], [[WRepeater]] or [[WTableColumn]]/[[WTable]]. The
 repeated component will generate a row/wrapper for each iteration of the repeater. This would, for
 example, result in a completely empty table column.
 

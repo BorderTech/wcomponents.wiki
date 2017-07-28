@@ -32,7 +32,7 @@ There is a brief discussion of setting a custom component id in [[WComponents ID
 
 This may seem make it difficult to use static IDs:
 
-- in repeated components such as those in a column of a [[WTable]];
+- in repeated components such as those in a [[column|WTableColumn]] of a [[WTable]];
 - when components are re-used several times in a view; or
 - when parts of a view are produced at different times by different people working from different (or absent) specifications increasing the risk of the same ID string being used.
 

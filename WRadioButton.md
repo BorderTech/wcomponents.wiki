@@ -46,7 +46,7 @@ adequate selection mechanism when the number of options is small
 ([see below](#how-many-is-small)). For _many_ `1 of n` selections a [[WDropdown]]
 or [[WSingleSelect]] may be more appropriate than a group of WRadioButtons.
 The main exception to this is when the selectable options are presented in a row
-or column of a [[WTable]].
+or [[column|WTableColumn]] of a [[WTable]].
 
 Most logical groups of [radio buttons](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio))
 should be implemented using a [[WRadioButtonSelect]] which is a significantly
@@ -55,7 +55,7 @@ lighter component for this purpose. The following circumstances are when a
 
 - the radio buttons are not visually grouped within a single section of the UI
   which can contain a [HTML Fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element),
-  for example if the radio buttons occupy a row or column of a [[WTable]] or are
+  for example if the radio buttons occupy a row or [[column|WTableColumn]] of a [[WTable]] or are
   dispersed in the UI; or
 - the [[labels|WLabel]] of the [radio buttons](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio))
   contain content other than plain text as [[WRadioButtonSelect]] allows for
@@ -133,7 +133,7 @@ layout.addField("To imbibe the whole ale", rb3);
 
 As a rule of thumb a group of WRadioButtons should number less than about seven
 unless the WRadioButtons can be laid out in a set of [[rows|WRow]] and
-[[columns|WColumn]] or in a single row or column of a [[WTable]]. If the
+[[columns|WColumn]] or in a single row or [[column|WTableColumn]] of a [[WTable]]. If the
 WRadioButtons are laid out in [[rows and columns|WPanel ColumnLayout]] then a
 rough maximum is around no more than three to five rows of no more than three to
 five columns and a total number of radio button/label pairs of no more than
@@ -235,7 +235,7 @@ same as a RadioButtonGroup which is a programatic group. There are exactly three
 appropriate grouping paradigms for a set of WRadioButtons:
 
 - they all appear in a single WFieldSet (preferred); or
-- they all appear in a single column of a [[WTable]] **and** the column header
+- they all appear in a single [[column|WTableColumn]] of a [[WTable]] **and** the column header
   provides a suitable "question" for which the WRadioButtons provide optional
   "answers"; or
 - they all appear in a single row of a [[WTable]] **and** that [[WTable]] has
@@ -286,7 +286,7 @@ component which provides the 'question' for the WRadioButtons. In most cases
 this should be a [[WFieldSet]] in which case setting the WFieldSet's mandatory
 property as described above is all that needs be done. The only other grouping
 mechanism which provides adequate accessibility is to place the WRadioButtons
-into cells in a single row or column of a [[WTable]] and to ensure that the row
+into cells in a single row or [[column|WTableColumn]] of a [[WTable]] and to ensure that the row
 or column header (as appropriate) contains the 'question' and, if preferred, a
 [[WStyledText]] of Type.MANDATORY_INDICATOR to indicate that exactly one of the
 radio buttons in the row/column must be selected.
