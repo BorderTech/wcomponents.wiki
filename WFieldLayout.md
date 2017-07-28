@@ -10,10 +10,10 @@ WFieldLayout is a component for setting a consistent layout for a group of form 
   - [Choosing an appropriate layout](#choosing-an-appropriate-layout)
 - [Sample appearance](#sample-appearance)
 - [Layouts](#layouts)
-    - [Theme support](#theme-support)
+  - [Theme support](#theme-support)
 - [Label control split](#label-control-split)
   - [Interaction of labelWidth and layout](#interaction-of-labelwidth-and-layout)
-  - [Theme support](#theme-support)
+  - [Theme support for labelWidth](#theme-support-for-labelwidth)
 - [Hiding](#hiding)
 - [Responsive design](#responsive-design)
 - [Margins](#margins)
@@ -179,7 +179,7 @@ their labels. Available settings for this property are:
 **Note:** In all layouts the label for a radio button or for a check box will be
 placed in line with and immediately after the form control.
 
-#### Theme support
+### Theme support
 
 If building a WComponents theme the level of support for `layout` is set using
 Sass variables.
@@ -232,7 +232,7 @@ the form controls in the `LAYOUT_STACKED` WFieldLayout.
 
 ![Example showing the effect of labelWidth](img/WFieldLayout-labelWidth.png)
 
-### Theme support
+### Theme support for labelWidth
 
 If building a WComponents theme the level of support for `labelWidth` is set
 using several Sass variables.
