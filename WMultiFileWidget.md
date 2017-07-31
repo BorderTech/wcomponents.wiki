@@ -290,6 +290,14 @@ upload.setDisabled(true);
 
 A WMultiFileWidget may be hidden on page load. When hidden the WMultiFileWidget is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WMultiFileWidget is hidden its file and any [[WLabel]]s associated with it are also hidden.
 
+## Upload actions
+
+WMultiFileWidget may be a trigger for a WAjaxControl when the control will fire when a file is added, removed, selected or deselected. In addition there is a secondary action available when a file is uploaded.
+
+TODO: extend this and add code sample.
+
+See `com.github.bordertech.wcomponents.examples.WMultiFileWidgetAjaxExample`.
+
 ## Related components
 
 - [[WFileWidget]]
