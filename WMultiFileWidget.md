@@ -59,13 +59,16 @@ Files are usually added by the user but may be added and removed programmaticall
 
 ### Accessing files
 
+TODO: write me!
 
 ### Adding files
 
 Files may be added using `addFile()`.
+TODO: write me!
 
 ### Removing files
 
+TODO: write me!
 
 ## Input constraints
 
