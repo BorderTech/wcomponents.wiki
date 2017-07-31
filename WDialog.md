@@ -320,7 +320,7 @@ There are two aspects of WDialog's JavaScript which can be changed through confi
 - a function name representing the size of the viewport at which all dialogs are fullscreen (property `vpUtil` default value "`isPhoneLike`"); and
 - the vertical offset of the dialog relative to the viewport when a dialog is opened or dynamically positioned (property `offset` default `0.33`).
 
-One should note that these are configuration options for the `wc/ui/dialogFrame` module which means they may also apply to [[WMultiFileWidget]]'s' image editor.
+One should note that these are configuration options for the `wc/ui/dialogFrame` module which means they may also apply to [[WMultiFileWidget]]'s image editor.
 
 ``` JavaScript
 require(["wc/config"], function(wcconfig) {
