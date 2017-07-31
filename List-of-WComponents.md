@@ -65,7 +65,7 @@ contain code samples. Help is always appreciated.
 - [[WMessageBox]];
 - [[WMessages]];
 - [[WMultiDropdown]];
-- [[WMultiFileWidget|WFileWidget]];
+- [[WMultiFileWidget]];
 - [[WMultiSelect|WSingleSelect]];
 - [[WMultiSelectPair]];
 - [[WMultiTextField]];

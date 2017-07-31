@@ -109,7 +109,7 @@ care of ensuring the correct semantic HTML is used and
 
 - [[WCheckBoxSelect]]
 - [[WDateField]]
-- [[WMultiFileWidget|WFileWidget]]
+- [[WMultiFileWidget]]
 - [[WMultiDropdown]]
 - [[WMultiTextField]]
 - [[WMultiSelectPair]]

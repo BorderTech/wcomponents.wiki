@@ -61,8 +61,8 @@ Dialogs can cause some [accessibility](#accessibility) and usability issues for 
 
 Dialogs should not be used for:
 
-- large form segments; or 
-- form segments which will then create other (native) dialog-like entities such as those created during interaction with [[WFileWidget]], [[WMultiFileWidget|WFileWidget]], [[WButton]] with its `cancel` state (`WCancelButton`) or `message` property (`WConfirmButton`) set, or [[WImage]] in an `editable` state; or
+- large form segments; or
+- form segments which will then create other (native) dialog-like entities such as those created during interaction with [[WFileWidget]], [[WMultiFileWidget]], [[WButton]] with its `cancel` state (`WCancelButton`) or `message` property (`WConfirmButton`) set, or [[WImage]] in an `editable` state; or
 - processes which are part of the main flow of an application.
 
 It is **strongly recommended** that WDialog be avoided for any application which is expected to be used on a small screen device such as a smartphone. This is due to the significant accessibility and usability issues inherent in using out-of-flow content blocks on these small screens.
@@ -98,7 +98,7 @@ A WDialog may contain almost any other WComponents with the following exceptions
 
 - a WDialog must not contain another [[WApplication]] as a [[WApplication]] may not contain another [[WApplication]];
 - a WDialog must not contain another WDialog as **WDialogs may not be nested** and any attempt to open a WDialog from the content of another WDialog will fail; and
-- a WDialog may not contain a [[WMultiFileWidget|WFileWidget]] with image editing capabilities or any [[WImage]] in an editable state as an attempt to invoke the image editor from an open WDialog will fail as the image editor uses the same dialog control frame as WDialog and this condition is not expected to change.
+- a WDialog may not contain a [[WMultiFileWidget]] with image editing capabilities or any [[WImage]] in an editable state as an attempt to invoke the image editor from an open WDialog will fail as the image editor uses the same dialog control frame as WDialog and this condition is not expected to change.
 
 ## Appearance
 
@@ -192,7 +192,7 @@ searchDialog.setTitle("Search");
 
 WDialog may be (pseudo-)modal. This means that we make every possible attempt to ensure that the focus point stays inside the dialog and that the user is not able to interact with the underlying form. We are able to prevent access to controls in the underlying form but we are not able to prevent access to the browser chrome in all browsers. Refer to the WAI-AIA authoring practices:
 
-``` java 
+``` java
 // Given WDialog dialog
 dialog.setModal(true);
 ```
@@ -296,7 +296,7 @@ The structure of the dialog frame should be left as-is. The following Sass vars 
 
 #### Colours
 
-The header and footer foreground and background colours may be configured either together or individually. 
+The header and footer foreground and background colours may be configured either together or individually.
 
 - header foreground colour: `$wc-color-dialog-header-fg`
 - header background colour: `$wc-color-dialog-header-bg`
@@ -320,7 +320,7 @@ There are two aspects of WDialog's JavaScript which can be changed through confi
 - a function name representing the size of the viewport at which all dialogs are fullscreen (property `vpUtil` default value "`isPhoneLike`"); and
 - the vertical offset of the dialog relative to the viewport when a dialog is opened or dynamically positioned (property `offset` default `0.33`).
 
-One should note that these are configuration options for the `wc/ui/dialogFrame` module which means they may also apply to [[WMultiFileWidget's|WFileWidget]] image editor.
+One should note that these are configuration options for the `wc/ui/dialogFrame` module which means they may also apply to [[WMultiFileWidget]]'s' image editor.
 
 ``` JavaScript
 require(["wc/config"], function(wcconfig) {
@@ -362,7 +362,7 @@ Then the Sass override should include:
 	}
 }
 
-// and the override file should not include the 
+// and the override file should not include the
 // call to the mixin respond-phonelike as that
 // changeover is no longer required.
 ```
@@ -374,7 +374,7 @@ We will try to make all responsive Sass blocks variable configurable in the futu
 This is much simpler than changing the fullscreen changeover point as it exists only in JavaScript. The offset is the proportion of the space available above and below a dialog which is allocated to above the dialog. This is probably easier to explain by example.
 
 1. If a WDialog has a calculated height of `300px` and the viewport has a calculated height of `600px` then the available space above and below the WDialog is, of course, `300px`. The default offset is 0.33 this means that the top of the dialog will be placed at 99px (`(0.33 * 300)px`) and the dialog will be a bit above center.
-2. If offset is &lt; 0.5 the dialog will be closer to the top. 
+2. If offset is &lt; 0.5 the dialog will be closer to the top.
 3. If offset &gt; 0.5 the dialog will be closer to the bottom and will probably look a bit unfortunate.
 4. If the offset was set to 0.25 then the top of the dialog would be placed at 75px (`(0.25 * 300)px`) from the top of the viewport (so there would be 225px below the dialog).
 5. If the offset was 0.5 then the top of the dialog would be positioned at 150px (`(300 * 0.5)px`) and there would be the same amount of space above and below the dialog.

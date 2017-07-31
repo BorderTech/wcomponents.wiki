@@ -1,28 +1,23 @@
-**WFileWidget** is a component for creating file upload fields. **WMultiFileWidget** is a component for creating a multi file upload tool and their associated file management list. All of this documentation applies to both except where explicitly stated otherwise.
+**WFileWidget** is a component for creating file upload fields. Under most circumstances [[WMultiFileWidget]] should be used instead.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [WMultiFileWidget](#wmultifilewidget)
-	- [Advantages of WMultiFileWidget](#advantages-of-wmultifilewidget)
+- [Creating WFileWidget](#creating-wfilewidget)
+- [Input constraints](#input-constraints)
+  - [Mandatory](#mandatory)
+  - [Limit file types](#limit-file-types)
+  - [Limit file size](#limit-file-size)
 - [Accessibility](#accessibility)
-	- [Labeling a file upload](#labeling-a-file-upload)
-	- [Access Keys](#access-keys)
-- [Appearance](#appearance)
+  - [Labeling](#labeling)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
 - [HTML output](#html-output)
-	- [Read only mode](#read-only-mode)
-- [UI Properties](#ui-properties)
-	- [The acceptedMimeTypes property](#the-acceptedmimetypes-property)
-	- [The maxFileSize property](#the-maxfilesize-property)
-	- [The maxFiles property](#the-maxfiles-property)
-	- [The columns property](#the-columns-property)
-	- [The useThumbnails property](#the-usethumbnails-property)
-	- [The thumbnailSize property](#the-thumbnailsize-property)
-	- [The dropzone property](#the-dropzone-property)
-	- [The disabled property](#the-disabled-property)
-	- [The hidden property](#the-hidden-property)
-	- [The readOnly property](#the-readonly-property)
-	- [The toolTip property](#the-tooltip-property)
-	- [The required property](#the-required-property)
+  - [Read only mode](#read-only-mode)
+- [Appearance](#appearance)
+- [Disabling](#disabling)
+- [Hiding](#hiding)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -30,94 +25,31 @@
 
 ## WMultiFileWidget
 
-Under most circumstances WMultiFileWidget should be preferred to WFileWidget, even if the upload is to be [limited](#the-maxfiles-property) to a single file. WMultiFileWidget provides for asynchronous and drag-and-drop upload including setting a [custom dropzone](#the-dropzone-property) for the upload action.
+Under most circumstances [[WMultiFileWidget]] should be preferred to WFileWidget, even if the upload is to be [limited](#the-maxfiles-property) to a single file. [[WMultiFileWidget]] provides for asynchronous and drag-and-drop upload including setting a [custom dropzone](#the-dropzone-property) for the upload action.
 
-### Advantages of WMultiFileWidget
+## Creating WFileWidget
 
-- asynchronous upload;
-- support for drag and drop upload;
-- display of uploaded file's filename and/or icon;
-- optional pre-upload image editor to do simple resizing, cropping, rotation and zoom of the image including customisable masks.
+WFileWidget has only a default constructor. This will create an empty, interactive multi file upload with no constraints.
 
-## Accessibility
+``` java
+WFileWidget upload = new WFileWidget();
+```
 
-All file upload components must be adequately labelled (see below).
+## Input constraints
 
-WMultiFileWidget allows files to be uploaded when they are dropped onto the component's dropzone. The default dropzone is the component itself. This is _not available_ to keyboard-only users but it does not remove or replace the normal multi-file upload capability of the browser which is keyboard drivable. It does not, therefore, contravene accessibility norms.
+### Mandatory
 
-### Labeling a file upload
+A WFileWidget may be marked as being a mandatory field in the UI. The input element will be marked `required` and the [[WLabel]] for the component, if present, will be decorated with a visual indicator that the component is mandatory.
 
-All WFileWidgets and WMultiFileWidgets in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
+``` java
+// given WFileWidget `upload`
+// make the component mandatory
+upload.setMandatory(true);
+```
 
-- [[WLabel]] or by using the component in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
-- using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-- using the [[accessibleText|WComponents accessibleText property]] property.
+### Limit file types
 
-When designing a UI containing a file upload component and a visible label the [[WLabel]] **must** be placed immediately **before** the file upload component. This is done automatically by [[WFieldLayout]].
-
-### Access Keys
-
-A [[WLabel]] for a WFileWidget may be given an [[access key|Using access keys]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
-
-## Appearance
-
-WFileWidget and WMultiFileWidget, when presented as an editable control with no files present, are identical:
-
-- ![File upload with no file present](img/WFileWidget.png)
-
-When a file is added to the control WFileWidget simply shows the file name in the input field whereas WMultiFileWidget provides the file name or thumbnail with a link and delete control:
-
-- WFileWidget
-
-  ![WFileWidget with a file ready to upload](img/WFileWidget-filled.png)
-
-- WMultiFileWidget
-
-  ![WMultiFileWidget with a file ready to upload](img/WMultiFileWidget-filled.png)
-
-- WMultiFileWidget with thumbnails
-
-  ![WMultiFileWidget with two files showing thumbnails](img/WMultiFileWidget-thumbs.png)
-
-The presentation of the file list or thumbnails of WMultiFileWidget are determined by the [columns property](#the-columns-property).
-
-- No columns set
-
-  ![WMultiFileWidget with columns unsset](img/WMultiFileWidget-column.png)
-
-- Three columns set
-
-  ![WMultiFileWidget with columns set to 3](img/WMultiFileWidget-columns.png)
-
-- Columns set explicitly to 0
-
-  ![WMultiFileWidget with columns set to 0](img/WMultiFileWidget-row.png)
-
-When [read-only](#the-readonly-property) WMultiFileWidget shows uploaded files (optionally as thumbnails) but without the upload and delete controls:
-
-- ![WMultiFileWidget in read-only mode](img/WMultiFileWidget-column-ro.png)
-- ![WMultiFileWidget in read-only mode](img/WMultiFileWidget-columns-ro.png)
-- ![WMultiFileWidget in read-only mode](img/WMultiFileWidget-row-ro.png)
-
-## HTML output
-
-WFileWidget outputs a HTML input element of type="file".
-
-WMultiFileWidget outputs a HTML fieldset element containing form-related interactive content and must not be used in any context which [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
-
-### Read only mode
-
-When in read-only mode the WFileWidget will output a HTML span element.
-
-When in read-only mode the WMultiFileWidget will output a HTML div element containing one or more lists of the uploaded files (if any) as determined by the `useThumbnails` property. This is non-phrasing content.
-
-## UI Properties
-
-The following are the properties of WFileWidget which are available for manipulation within an application and which have a UI or interaction consequence.
-
-### The acceptedMimeTypes property
-
-This is a list of all MIME types which may be uploaded using the WFileWidget. This is an optional property with no default. If nothing is specified then any file type may be uploaded. If your application is required to limited the types of files uploaded then this must be explicitly specified for each WFileWidget.
+A list of all MIME types which may be uploaded using the WFileWidget may be set. If nothing is specified then any file type may be uploaded. If an application is required to limited the types of files uploaded then this must be explicitly specified for each WFileWidget.
 
 Valid values for this property are:
 
@@ -129,67 +61,106 @@ Valid values for this property are:
 
 If the user attempts to upload a file which is in conflict with this setting they will receive an error message indicating the file type is not supported and cannot be uploaded.
 
-### The maxFileSize property
+The acceptable file types are set using a `String array` or `Collection` of `Strings`.
 
-This specifies the largest file size (in bytes) allowed by the WFileWidget. This is an optional property with no default. If not specified the largest file size will be determined by the host web server application. It is recommended that this property be specified for each WFileWidget in your application.
+``` java
+// Given WFileWidget `upload`
+// set acceptable file type to `PDF`
+upload.setFileTypes(new String[]{"application/pdf"});
+
+// set acceptable types to pdf, jpg or png:
+upload.setFileTypes(new String[]{"application/pdf", "image/jpeg", "image/png"});
+```
+
+### Limit file size
+
+It is possible to limit the largest file size (in bytes, as a `long`) allowed by the WFileWidget. This is an optional property with no default. If not specified the largest file size will be determined by the host web server application. It is recommended that this property be specified for each WFileWidget in an application.
 
 If the user attempts to upload a file which is in conflict with this setting they will receive an error message indicating the file is too big and cannot be uploaded.
 
-### The maxFiles property
+``` java
+// Given WFileWidget `upload`
+// set max file size to 5MB (1E6 byters)
+upload.setMaxFileSize(5* 1000 * 1000);
+// Note to grumpy old nerds: 1 Kb is 1000 bytes NOT 1024 bytes (etc)
+```
 
-This property determines how many files may be uploaded using a single WMultiFileWidget. This is an optional property with no default setting. The consequence of this property is:
+## Accessibility
 
-if this property is not specified then the WMultiFileWidget has no limit on the number of files which may be uploaded;
+All file upload components must be adequately labelled (see below).
 
-#### Potential point of failure
+### Labeling
 
-WComponents will attempt to process all uploaded files according to the action determined within the application but will take steps to preserve the memory and stability of the application server. Therefore if a WMultiFileWidget is allowed to upload an unlimited number of files some files may not be processed depending upon the size and number of files uploaded.
+All WFileWidgets in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-### The columns property
+- [[WLabel]] or by using the component in a [[WFieldLayout]] (preferred) this is _required_ if the label must be visible in the UI; or
+- using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+- using the [[accessibleText|WComponents accessibleText property]] property.
 
-This property applies only to WMultiFileWidget. It determined the arrangement of uploaded files. The value indicates the number of columns into which the files are arranged. If it is not set then the files are output in a single column. If set to 0 then the files are output in a row.
+When designing a UI containing a file upload component and a visible label the [[WLabel]] **must** be placed immediately **before** the file upload component. This is done automatically by [[WFieldLayout]].
 
-### The useThumbnails property
+### Setting a toolTip
 
-This property applies only to WMultiFileWidget. This is a Boolean property which if set `true` indicates that uploaded files should display a thumbnail pertinent to the uploaded file. Otherwise uploaded files will display the file name as a link.
+See [[toolTip|WComponents toolTip property]]. A WFileWidget may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
 
-### The thumbnailSize property
+``` java
+// given WFileWidget `field`
+// to set the toolTip
+field.setToolTip("this is a toolTip");
+```
 
-This property applies only to WMultiFileWidget. This property is a Dimension which provides the size of thumbnail if the `useThumbnails` property is `true`.
+### Additional labelling text
 
-### The dropzone property
+WFileWidget may have [[accessible text|WComponents accessibleText property]] applied as information additional to the visible label text. This should be used with care and restraint as it may result in less accessible applications.
 
-This property applies only to WMultiFileWidget. It is used to set a dropzone for uploading files to the `id` property of another WComponent in the current view. If it is not set the WMultiFileWidget is its own dropzone.
+```java
+// with WFileWidget `field`
+field.setAccessibleText("Some further context to this file upload.");
+```
 
-### The disabled property
+### Access Keys
 
-A WFileWidget or WMultiFileWidget may be disabled on page load. When disabled the component will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] to enable or disable content without making another server call.
+A [[WLabel]] for a WFileWidget may be given an [[access key|Using access keys]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
 
-### The hidden property
+## HTML output
 
-A WFileWidget may be hidden on page load. When hidden the WFileWidget is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WFileWidget is hidden a [[WLabel]] associated with it is also hidden.
+WFileWidget outputs a HTML input element of type="file" which is wrapped in a span element.
 
-### The readOnly property
+### Read only mode
 
-The `readOnly` property changes the output rendering of the WFileWidget so that it displays any uploaded file(s) but does not allow for addition, removal or update of these.
+When in read-only mode the WFileWidget will output a HTML span element.
 
-A WFileWidget in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
+## Appearance
 
-### The toolTip property
+WFileWidget when presented as an editable control with no files present:
 
-See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
+- ![File upload with no file present](img/WFileWidget.png)
 
-### The required property
+When a file is added to the control WFileWidget simply shows the file name in the input field:
 
-This property marks a WFileWidget as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory.
+- ![WFileWidget with a file ready to upload](img/WFileWidget-filled.png)
+
+## Disabling
+
+A WFileWidget may be disabled on page load. When disabled the WFileWidget will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. This property is ignored if the WFileWidget is in a [read only state](#read-only).
+
+``` java
+// given WFileWidget `upload`
+// make it disabled
+upload.setDisabled(true);
+```
+
+## Hiding
+
+A WFileWidget may be hidden on page load. When hidden the WFileWidget is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WFileWidget is hidden any [[WLabel]]s associated with it are also hidden.
 
 ## Related components
 
+- [[WMultiFileWidget]]
 - [[WComponent form controls]]
 
 ## Further information
 
-- [JavaDoc for WFileWidget](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFileWidget.html);
-- [JavaDoc for WMultiFileWidget](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiFileWidget.html);
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFileWidget.html);
 - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
 - [[List of WComponents]].

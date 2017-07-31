@@ -66,7 +66,7 @@ Most UI components have an XML schema which defines the output element for that 
 |[[WMenuItem]]                   |`wc-menuitem`         |
 |[[WMessageBox]]                 |`wc-messagebox`       |
 |[[WMultiDropdown]]              |`wc-multidropdown`    |
-|[[WMultiFileWidget|WFileWidget]]|`wc-fileupload`       |
+|[[WMultiFileWidget]]            |`wc-fileupload`       |
 |[[WMultiSelect| WSingleSelect]] |`wc-listbox`          |
 |[[WMultiSelectPair]]            |`wc-multiselectpair`  |
 |[[WMultiTextField]]             |`wc-multitextfield`   |
