@@ -1,4 +1,4 @@
-**WMultiFileWidget** is a component for creating a multi file upload tool and their associated file management list.
+**WMultiFileWidget** is a component for creating a multi file upload tool and its associated file list.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -9,6 +9,7 @@
   - [Accessing files](#accessing-files)
   - [Adding files](#adding-files)
   - [Removing files](#removing-files)
+    - [Removing all files](#removing-all-files)
 - [Input constraints](#input-constraints)
   - [Mandatory](#mandatory)
   - [Limit file types](#limit-file-types)
@@ -29,6 +30,8 @@
 - [Setting a dropzone](#setting-a-dropzone)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
+- [Upload actions](#upload-actions)
+- [FileWidgetUpload](#filewidgetupload)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -59,16 +62,47 @@ Files are usually added by the user but may be added and removed programmaticall
 
 ### Accessing files
 
-TODO: write me!
+The files added to the WMultiFileUpload may be accessed for processing and manipulation. The method `getFiles()` returns a List of `FileWidgetUpload` instances which refer to the original files. Each FileWidgetUpload has an identifier which is generated during the upload process. If this identifier is available then the FileWidgetUpload may be accessed using the identifier as a key.
+
+``` java
+// Given WMultiFileUpload `upload`
+// get the list of uploaded files
+List<FileWidgetUpload> files = upload.getFiles();
+
+// if we have a file ID `fileId` available
+// we can get a sinfle FileWidgetUpload
+FileWidgetUpload file = upload.getFile(fileId);
+```
 
 ### Adding files
 
-Files may be added using `addFile()`.
-TODO: write me!
+Files are usually added by the user but may be added programmatically to represent files previously uploaded or the default files for a particular instance. Files may be added using `addFile`.
+
+``` java
+// Given WMultiFileUpload `upload`
+// Add a file `file`
+upload.addFile(new FileWidgetUpload(null, file));
+```
 
 ### Removing files
 
-TODO: write me!
+Each file added to the WMultiFileUpload may be removed. To do this one must have a handle to the file. This can be by using the FileWidgetUpload instance or by extracting the FileWidgetUpload instance from the List returned by `getFiles()`.
+
+``` java
+// Given WMultiFileUpload `upload` and FileWidgetUpload `file`
+// remove `file` from the list of files
+upload.removeFile(file);
+```
+
+#### Removing all files
+
+The component can be reset, removing all uploaded files, using `clearFiles()`.
+
+``` java
+// Given WMultiFileUpload `upload`
+// remove all uploaded files
+upload.clearFiles();
+```
 
 ## Input constraints
 
@@ -228,7 +262,7 @@ upload.setColumns(3);
 
 ### Displaying thumbnails
 
-Uploaded files may be displayed as a filename or a thumbnail. When displaying thumbnails WComponents can use a default thumbnail, generate thumbnails for image files, or use an application-defined thumbnail for particular file types.
+Uploaded files may be displayed as a filename or a thumbnail. When displaying thumbnails WComponents can use a default thumbnail, generate thumbnails for image files, or use an application-defined thumbnail for particular file types. Generated thumbnails are cached for reuse (but may be cleared, see below).
 
 ``` java
 // Given WMultiFileUpload `upload`
@@ -237,6 +271,14 @@ upload.setUseThumbnails(true);
 
 // show the files as text names
 upload.setUseThumbnails(false);
+```
+
+If thumbnails are to be removed or re-built (for example if the thumbnail size is changed), this is done by clearing the current thumbnails. If thumbnails are re-requested after clearing they will be re-generated.
+
+``` java
+// Given WMultiFileUpload `upload`
+// remove thumbnails
+upload.clearThumbnails();
 ```
 
 #### Thumbnail size
@@ -292,11 +334,34 @@ A WMultiFileWidget may be hidden on page load. When hidden the WMultiFileWidget 
 
 ## Upload actions
 
-WMultiFileWidget may be a trigger for a WAjaxControl when the control will fire when a file is added, removed, selected or deselected. In addition there is a secondary action available when a file is uploaded.
+WMultiFileWidget may be a trigger for a [[WAjaxControl]] when the control will fire when a file is added, removed, selected or deselected. In addition there is a secondary action available when a file is uploaded.
 
 TODO: extend this and add code sample.
 
 See `com.github.bordertech.wcomponents.examples.WMultiFileWidgetAjaxExample`.
+
+## FileWidgetUpload
+
+The `FileWidgetUpload` class is a static inner class of WMultiFileWidget used to represent uploaded files. It is used when adding, accessing and removing files from a WMultiFileWidget instance. The file represented by an instance of FileWidgetUpload is a [`com.github.bordertech.wcomponents.file.File`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/file/File.html), most commonly (and simply) implemented via [`com.github.bordertech.wcomponents.file.FileItemWrap`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/file/FileItemWrap.html)
+
+``` java
+// Given a file `file` create an instance of FileWidgetUpload
+// with a generated unique id
+FileWidgetUpload fwu = new FileWidgetUpload(null, file);
+// Create an instance of FileWidgetUpload with a
+// specified file ID 'myFileId'
+fwu = new FileWidgetUpload("myFileId", file);
+```
+
+The file may be accessed from a FileWidgetUpload using `getFile()` and the file ID using `getFileId()`.
+
+``` java
+// Given a FileWidgetUpload `fwu`
+// get the file ID
+String fileId = fwu.getFileId();
+// get the file
+File file = fwu.getFile();
+```
 
 ## Related components
 
