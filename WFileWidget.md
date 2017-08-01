@@ -29,7 +29,7 @@ Under most circumstances [[WMultiFileWidget]] should be preferred to WFileWidget
 
 ## Creating WFileWidget
 
-WFileWidget has only a default constructor. This will create an empty, interactive multi file upload with no constraints.
+WFileWidget has only a default constructor. This will create an empty, interactive file upload with no constraints.
 
 ``` java
 WFileWidget upload = new WFileWidget();
