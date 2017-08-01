@@ -1,4 +1,4 @@
-**WFileWidget** is a component for creating file upload fields. Under most circumstances [[WMultiFileWidget]] should be used instead.
+**WFileWidget** is a component for creating file upload fields. Under most circumstances [[WMultiFileWidget]] should be used instead. WFileWidget is limited to a single, synchronous file upload though a HTTP post.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
