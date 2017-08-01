@@ -64,7 +64,7 @@ There are genuine use-cases where a group of data input controls may include con
 
 ![A typical address block](img/WFieldSet.png)
 
-Initially it may seem that the WFields in the illustrated WFieldLayout are created without a [[label|WLabel]] for the second [[input|WTextField]]. This is not the case; in fact the [label|WLabel]] for the second [[input|WTextField]] is hidden. For more details see [[WLabel's `hidden` property|WLabel#the-hidden-property]].
+Initially it may seem that the WFields in the illustrated WFieldLayout are created without a [[label|WLabel]] for the second [[input|WTextField]]. This is not the case; in fact the [label|WLabel]] for the second [[input|WTextField]] is hidden. For more details see [[hiding WLabel|WLabel#hiding]].
 
 ``` java
 // with WFieldLayout layout
@@ -198,7 +198,7 @@ String labelText = field.getLabelText();
 field.setLabelText("Some new label text");
 ```
 
-There is no shorthand for setting a [[WLabel hint|WLabel#the-hint-property]] in WField so this would have to be done by accessing the [[WLabel]].
+There is no shorthand for setting a [[WLabel hint|WLabel#hints]] in WField so this would have to be done by accessing the [[WLabel]].
 
 ``` java
 // given WField field:

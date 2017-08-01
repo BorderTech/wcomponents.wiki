@@ -4,23 +4,23 @@ WindowAttributes is a sub-component of [[WLink]], [[WInternalLink|WLink]] and [[
 
 - [Using WindowAttributes](#using-windowattributes)
 - [Usability](#usability)
-	- [Mobile usability](#mobile-usability)
-	- [IE on Windows Mobile 8](#ie-on-windows-mobile-8)
+  - [Mobile usability](#mobile-usability)
+  - [IE on Windows Mobile 8](#ie-on-windows-mobile-8)
 - [Accessibility](#accessibility)
 - [Properties of WindowAttributes](#properties-of-windowattributes)
-	- [Use of pop up features to provide 'security'](#use-of-pop-up-features-to-provide-security)
-	- [User overrides](#user-overrides)
-	- [WindowName](#windowname)
-	- [Top](#top)
-	- [Left](#left)
-	- [Width](#width)
-	- [Height](#height)
-	- [Resizeable](#resizeable)
-	- [Menubar](#menubar)
-	- [Toolbar](#toolbar)
-	- [Location](#location)
-	- [Status](#status)
-	- [Scrollbars](#scrollbars)
+  - [Warning](#warning)
+  - [User overrides](#user-overrides)
+  - [WindowName](#windowname)
+  - [Top](#top)
+  - [Left](#left)
+  - [Width](#width)
+  - [Height](#height)
+  - [Resizeable](#resizeable)
+  - [Menubar](#menubar)
+  - [Toolbar](#toolbar)
+  - [Location](#location)
+  - [Status](#status)
+  - [Scrollbars](#scrollbars)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -94,9 +94,9 @@ When a [[Wlink]] has WindowAttributes with properties in addition to [windowName
 
 The following properties are used to determine specific options in the pop-up window. Only the name property is required and if it is the only property specified then all other properties are ignored and the user agent will determine how to open and decorate the pop-up window. If any property is specified in addition to the name property then all unspecified properties will be given their default value.
 
-### Use of pop up features to provide 'security'
+### Warning
 
-The properties which effect the visibility of certain browser components are all commonly ignored by many user agents and are able to be easily overridden. These must never be relied upon to provide isolation of the pop-up window for 'security' purposes or to disable browser function simply because **this will not work**.
+The properties which effect the visibility of certain browser components are all commonly ignored by many user agents and are able to be easily overridden. These **must never** be relied upon to provide isolation of the pop-up window for 'security' purposes or to disable browser function simply because **this will not work**.
 
 This includes turning off the location bar to 'hide' the URL of a particular page. This is simply a pointless exercise. If you are intending to turn off browser components in a pop up you should do so purely for aesthetic reasons and in the full knowledge that all of these properties are easily over-ridden.
 

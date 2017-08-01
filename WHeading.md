@@ -6,17 +6,18 @@ WHeading is a component for creating headings.
 - [Appearance](#appearance)
 - [HTML output](#html-output)
 - [Creating a WHeading](#creating-a-wheading)
-- [The HeadingLevel](#the-headinglevel)
-- [Unescaped text content](#unescaped-text-content)
+  - [Heading level](#heading-level)
+- [Content of a WHeading](#content-of-a-wheading)
+- [Unescaped text](#unescaped-text)
 - [Margins](#margins)
 - [WComponents which are not headings](#wcomponents-which-are-not-headings)
 - [Theme developers notes](#theme-developers-notes)
-	- [Sass](#sass)
-		- [Default heading states](#default-heading-states)
-		- [Page headers](#page-headers)
-		- [Section headings](#section-headings)
-		- [WCollapsible headings](#wcollapsible-headings)
-		- [WDialog headings](#wdialog-headings)
+  - [Sass](#sass)
+    - [Default heading states](#default-heading-states)
+    - [Page headers](#page-headers)
+    - [Section headings](#section-headings)
+    - [WCollapsible headings](#wcollapsible-headings)
+    - [WDialog headings](#wdialog-headings)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -52,7 +53,7 @@ WHeading internationalisableHeading = new WHeading(HeadingLevel.H2, I18N_HEADING
 WHeading containerHeading = new WHeading(HeadingLevel.H2, headingLabel);
 ```
 
-## The HeadingLevel
+### Heading level
 
 The [[HeadingLevel]] is used to indicate the level of the heading within the section hierarchy. This is a required property and has no default. You must explicitly specify the [[HeadingLevel]] of all WHeadings used in an application. For more information see [[specifying the HeadingLevel|HeadingLevel#specifying-the-headinglevel]].
 
@@ -66,7 +67,13 @@ WHeading mainHeading = new WHeading(HeadingLevel.H1, HEADING_TEXT);
 mainHeading.setHeadingLevel(HeadingLevel.H2);
 ```
 
-## Unescaped text content
+## Content
+
+The content of a WHeading must be appropriate for a heading and must describe the content to which the heading forms the header. For more information see [HTML specification](https://html.spec.whatwg.org/multipage/sections.html#headings-and-sections), [WCAG 2 SC 2.4.6](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-descriptive.html) and [WCAG G130](https://www.w3.org/TR/2016/NOTE-WCAG20-TECHS-20161007/G130).
+
+A WHeading may contain simple text (which may be [unescaped](#unescaped-text)) or a [[WDecoratedLabel]]. When using [unescaped text](#unescaped-text) or [[WDecoratedLabel]] the content must still be appropriate for a heading and be phrase content only (see [[WComponent content models|WComponent content models|#phrasing-content]]).
+
+## Unescaped text
 
 WHeading supports unescaped content. This means it is possible to have raw HTML in a WComponent. This is best avoided, for example the following option for creating a coloured heading is usually a **very bad idea**:
 
@@ -75,11 +82,11 @@ WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "<span style='color:re
 unescapedHeading.setEncodeText(false);
 ```
 
-If a heading contains punctuation enescaped content may be appropriate:
+If a heading contains punctuation unescaped content may be appropriate:
 
 ```java
 WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "The User‘s Details");
-// if not unescaped would output "The User‘s Details"
+// if not unescaped would output "The User&quot;s Details"
 unescapedHeading.setEncodeText(false);
 // will now output "The User’s Details"
 ```
@@ -152,4 +159,6 @@ Variable                 | Notes
 - [[HeadingLevel]]
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHeading.html);
 - [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
+- [WCAG SC 2.4.6](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-descriptive.html);
+- [WCAG G130](https://www.w3.org/TR/2016/NOTE-WCAG20-TECHS-20161007/G130);
 - [[List of WComponents]].

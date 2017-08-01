@@ -2,52 +2,36 @@ WImage is a component for adding content images to an application. WImage output
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Sample Image](#sample-image)
+- [Creating WImage](#creating-wimage)
+  - [Attaching an image](#attaching-an-image)
+  - [Caching](#caching)
 - [Accessibility](#accessibility)
-- [Creating a WImage](#creating-a-wimage)
-- [Attaching an image](#attaching-an-image)
+  - [Text equivalent](#text-equivalent)
+  - [Size](#size)
 - [Accessing the image](#accessing-the-image)
-- [Cache control](#cache-control)
-- [UI Properties](#ui-properties)
-	- [The image description](#the-image-description)
-	- [Dimensions](#dimensions)
-	- [The hidden property](#the-hidden-property)
+- [Dimensions](#dimensions)
+  - [Size overrides considered harmful](#size-overrides-considered-harmful)
+- [Hiding](#hiding)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
-## Sample Image
+## Creating WImage
 
-Some of the UI properties of WImage may change the appearance of the image. In this document a sample image is used which in its unaltered state (or default state as it was itself implemented using WImage) is as shown below:
+WImage has three constructors. The default constructor creates a WImage which has no actual image. A WImage may be created using an ImageResource or with a `String` path to a resource on the classpath and a `String` [description](#text-equivalent).
 
-![A Sample WImage](img/WImage.png)
-
-## Accessibility
-
-The main accessibility issues surrounding WImage are those which apply to [non-text content](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html). Most simply [the image description](#the-image-description) must be appropriate for the image and its use-case. For example, where a WImage is used as a decorative icon on a [[WButton]] which also has a text label the most appropriate description is probably an empty string. For more information see [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html).
-
-Another issue which is often overlooked is the use of images of an inappropriate [size](#dimensions). If a WImage is used as the _only_ visible content of a [[Wlink]], for example, then it should be large enough to both be easily discernible and make the link hit zone a reasonable size; it should not, however, be so big that it causes wrapping or overflow issues on small screened devices.
-
-## Creating a WImage
-
-A WImage is created without a reference to an image at all (which can then be set dynamically); from an [[ImageResource]]; _or_ a string reference to an image and a description.
-
-```java
-// Construct a WImage without referencing an image at all:
-WImage dynamicImage = new WImage();
-
-// Construct with an ImageResource 'res':
-WImage resourceImage = new WImage(res);
-
-// Construct with a reference to a local resource and a description:
-// where
-// string IMAGE_RESOURCE_PATH points at the local resource path,
-// string IMAGE_DESCRIPTION describes the image:
-WImage linkImage = new WImage(IMAGE_RESOURCE_PATH, IMAGE_DESCRIPTION);
+``` java
+// Create an empty WImage
+WImage img = new WImage(); // useless at this stage
+// Create a WImage using an existing
+// ImageResource `imgResource`
+img = new WImage(imgResource);
+// Create a WImage based on an application resource
+img = new WImage("/path/to/image/file", "description of image");
 ```
 
-## Attaching an image
+### Attaching an image
 
 An image may be added to a WImage after construction. This is done using an [[ImageResource]] (or an instance of any class which implements [[Image]]).
 
@@ -69,22 +53,13 @@ A WImage can use an external image accessed through a URL.
 dynamicImage.setImageUrl(URL);
 ```
 
-## Accessing the image
-
-If one needs to access the raw image from a WImage it is done by `getImage`
-
-```java
-// given WImage wImage:
-Image theImage = wImage.getImage();
-```
-
-## Cache control
+### Caching
 
 WImage will output an image which is not cacheable unless a cache-key is set. If an image is not limited to a particular state or otherwise restricted (e.g. a particular user's portrait photograph) then a cache key should be set and the image will be cached.
 
 If a cache key is set the image will be cached "permanently" i.e. no expiry will be set and the cached image used until it falls out of the user's cache or the cache-key is changed.
 
-```java
+``` java
 // set a cache key which is `permanent`
 wImage.setCacheKey("some-key");
 
@@ -101,13 +76,13 @@ wImage.setCacheKey(format1.format(cal.getTime()));
 wImage.setCacheKey(VERSION);
 ```
 
-## UI Properties
+## Accessibility
 
-The following are the properties of WImage which are available for manipulation within an application and which have a UI or interaction consequence.
+The main accessibility issues surrounding WImage are those which apply to [non-text content](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html). Most simply [the image description](#text-equivalent) must be appropriate for the image and its use-case. For example, where a WImage is used as a decorative icon on a [[WButton]] which also has a text label the most appropriate description is probably an empty string. For more information see [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html).
 
-### The image description
+### Text equivalent
 
-This property sets the HTML img element's `alt` attribute. This is a mandatory attribute in the HTML5 specification for all images with a content implication and is required to provide a text alternative to indicate the content and purpose of the image (see the [HTML5 specification](https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-alt) and [WCAG 2.0 guidelines](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html)).
+The WImage description sets the HTML img element's `alt` attribute. This is a mandatory attribute in the HTML5 specification for all images with a content implication and is required to provide a text alternative to indicate the content and purpose of the image (see the [HTML5 specification](https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-alt) and [WCAG 2.0 guidelines](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html)).
 
 If the image is part of the page content (such as an identification photograph) then the `alt` property **must** be specified and **specified appropriately**. The `alt` property is expected to provide a text equivalent for the image, not a complete description. The text equivalent should be as brief as possible whilst still supplying the information needed so that the page's meaning does not change if the image is replaced by its text equivalent.
 
@@ -120,11 +95,27 @@ If a WImage is created without a description it may be added using `setAlternati
 ```java
 // with WImage image and String DESCRIPTION:
 wImage.setAlternativeText(DESCRIPTION);
+
+// for a decorative image
+wImage.setAlternativeText("");
 ```
 
 For more information about image descriptions see [the WCAG 2.0 guidelines for text equivalence](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html).
 
-### Dimensions
+### Size
+
+Another issue which is often overlooked is the use of images of an inappropriate [size](#dimensions). If a WImage is used as the _only_ visible content of a [[Wlink]], for example, then it should be large enough to both be easily discernible and make the link hit zone a reasonable size; it should not, however, be so big that it causes wrapping or overflow issues on small screened devices.
+
+## Accessing the image
+
+If one needs to access the raw image from a WImage it is done by `getImage`
+
+```java
+// given WImage wImage:
+Image theImage = wImage.getImage();
+```
+
+## Dimensions
 
 The image may have its default size and proportions modified using the `width` and/or `height` properties. These properties are usually determined by inspection of the image but may be over-ridden. If you require an override of the image size you must specify `width` and /or `height` explicitly and provide a reason why the image cannot be supplied in the desired size.
 
@@ -135,9 +126,14 @@ wImage.setSize(new Dimension(WIDTH, HEIGHT));
 
 One would not _normally_ set an image's dimensions to their native/original dimensions as this would be redundant. The only use case for this is if resetting the dimensions after setting them to a different size.
 
-#### Size overrides considered harmful
 
-There are **no** circumstances where it is not better to have an image of the correct size rather than resizing an existing image in the browser. User agents may choose to ignore image size overrides or may give the user the option to rescale the image to the original size. If exactly one of the `height` or `width` are set then the image will scale proportionally.
+### Size overrides considered harmful
+
+**NOTE** custom dimensions may change the appearance of the image. In the following examples a sample image is used which in its unaltered state (or default state as it was itself implemented using WImage) is as shown below:
+
+![A Sample WImage](img/WImage.png)
+
+There are **no** circumstances where it is **not** better to have an image of the correct size rather than resizing an existing image in the browser. User agents may choose to ignore image size overrides or may give the user the option to rescale the image to the original size. If exactly one of the `height` or `width` are set then the image will scale proportionally.
 
 - Making the image larger may result in a visible reduction in quality:
 
@@ -151,7 +147,7 @@ There are **no** circumstances where it is not better to have an image of the co
 
   ![A Sample WImage with distorion caused by setting dimensions](img/WImage-distorted.png)
 
-### The hidden property
+## Hiding
 
 A WImage may be hidden on page load. When hidden the WImage is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]].
 

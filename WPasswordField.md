@@ -39,7 +39,7 @@ apply to WPasswordField.
 
 If there are specific constraints on a password (for example a requirement for
 particular combinations of character types) then this constraint should _only_
-be included in the [[WLabel]] (usually in the [[`hint`|WLabel#the-hint-property]])
+be included in the [[WLabel]] (usually in a [[`hint`|WLabel#hints]])
 for the WPasswordField in situations where the password is being set or reset.
 They **should not** be included as a matter of course when a WPasswordField is
 being used as part of a log-in scenario.

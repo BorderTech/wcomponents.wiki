@@ -66,7 +66,7 @@ Emphasised text is created using [`Type`](#the-type-property) `EMPHASISED` and i
 
 The [`Type`](#the-type-property) `MANDATORY_INDICATOR` has a **very specific** use. It **should** only be used to:
 
-  - provide a key on a view which contains mandatory inputs to indicate to users that a label|WLabel marked by a mandatory indicator indicates that the control associated with that label is `required` (See [[WLabel|WLabel#mandatory-field-indicators]] for more information); or
+  - provide a key on a view which contains mandatory inputs to indicate to users that a [[label|WLabel]] marked by a [[mandatory indicator|WLabel#mandatory-field-indicators]] indicates that the control associated with that label is `required`; or
   - as part of a [[WTable]] column (or row) header if (and only if)
     - the column (or row for row header) consists of input controls where **every** input control is mandatory **and**
 	- each individual control has been made mandatory in its own right **and**
