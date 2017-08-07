@@ -5,7 +5,10 @@ This page is intended for WComponents framework developers with authority to dep
 - [Configuring the build machine - One time setup](#configuring-the-build-machine-one-time-setup)
 	- [OS X](#os-x)
 - [Building](#building)
-- [Releasing](#releasing)
+	- [Create Release Activity Branch](#create-release-activity-branch)
+	- [mvn commands](#mvn-commands)
+- [Releasing to Central](#releasing-to-central)
+- [Pull Request](#pull-request)
 - [Release Notes](#release-notes)
 - [Dealing with failure](#dealing-with-failure)
 	- [Clean up steps](#clean-up-steps)
@@ -70,7 +73,13 @@ To build the release on OS X you will need the [Xcode command line tools](https:
 
 Please ensure you are building using the correct versions of Java and Maven. For example: Java `1.7.0_79` and Maven `3.2.2`.
 
-**Warning** - running the commands below makes changes in Git including your remote repository. **Make sure you create a new activity branch before running these commands.**
+### Create Release Activity Branch
+
+Running the mvn release commands below makes changes in Git including your remote repository. Therefore, make sure you create a new activity branch before running these commands. This also helps for rolling back unsuccessful builds and deploys.
+
+### mvn commands
+
+**Make sure you create a new activity branch before running these commands.**
 
 Three release goals are needed and you should ensure you activate the correct profile in your settings.xml. For example if your profile is `sonatype-oss-release`.
 
@@ -79,13 +88,25 @@ Three release goals are needed and you should ensure you activate the correct pr
 Tests can be skipped because they are run prior to any pull request being merged.
 The release process clones WComponents from GitHub to ensure that the clean code is being released, ensuring the tests have been run.
 
-## Releasing
+## Releasing to Central
 
-http://central.sonatype.org/pages/releasing-the-deployment.html
+The mvn release commands will have created a staging repository in [sonatype](https://oss.sonatype.org/). This needs to be `released` into the central repository.
+
+Steps to Release the Deployment:-
+* Login into https://oss.sonatype.org/
+* Locate and Examine the `comgithubbordertech-*` repository under `Staging Repository`
+* Select the repository and click `Close` action
+* Select the repository and click `Release` action
+
+Refer to http://central.sonatype.org/pages/releasing-the-deployment.html for more detail.
+
+## Pull Request
+
+The [building](#building) step will have committed the updated `pom.xml` files into your release activity branch. Create a `pull request` from this branch and merge.
 
 ## Release Notes
 
-Once you have successfully completed the release you should head over to https://github.com/BorderTech/wcomponents/tags and publish release notes. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes). 
+Once you have successfully completed the release you should head over to https://github.com/BorderTech/wcomponents/tags and publish release notes on the `TAG` created by the `Building` step. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes). 
 
 ## Dealing with failure
 
