@@ -25,7 +25,7 @@
 
 ## WMultiFileWidget
 
-Under most circumstances [[WMultiFileWidget]] should be preferred to WFileWidget, even if the upload is to be [limited](#the-maxfiles-property) to a single file. [[WMultiFileWidget]] provides for asynchronous and drag-and-drop upload including setting a [custom dropzone](#the-dropzone-property) for the upload action.
+Under most circumstances [[WMultiFileWidget]] should be preferred to WFileWidget, even if the upload is to be [[limited|WMultiFileWidget#number-of-files-allowed]] to a single file.
 
 ## Creating WFileWidget
 
@@ -87,7 +87,7 @@ upload.setMaxFileSize(5* 1000 * 1000);
 
 ## Accessibility
 
-All file upload components must be adequately labelled (see below).
+WFileWidget uses a native file upload input to maximise cross platform compatibility and accessibility. All interactive WFileWidget controls are keyboard operable and exposed to assistive technologies. All file upload components must be adequately labelled.
 
 ### Labeling
 
