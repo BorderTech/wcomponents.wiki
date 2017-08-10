@@ -59,8 +59,8 @@ WComponents which output content which is not [phrasing content (see below)](#fl
 The following WComponents are able to accept other components as content but which may not contain
 any of the form bound controls listed on [[this page|WComponent form controls]].
 
-- the [[title component|WDecoratedLabel]] of a WSubMenu;
-- the [[title component|WDecoratedLabel]] of a WMenuItem;
+- the [[title component|WDecoratedLabel]] of a [[WSubMenu]];
+- the [[title component|WDecoratedLabel]] of a [[WMenuItem]];
 - the [[title component|WDecoratedLabel]] of a [[WTab]] before v1.2.3;
 - [[WLabel]] (with some exceptions which are harder to implement than not).
 
@@ -131,7 +131,7 @@ required.
 
 The following components will output sectioning content:
 
-- [[WPanel]] (and therefore [[WAjaxPollingRegion]]) if the `Type` property is `ACTION` or `CHROME`;
+- [[WPanel]] (and therefore [[WAjaxPollingRegion]]) with `PanelType.ACTION` or `PanelType.CHROME`;
 - [[WSection]].
 
 #### Sectioning roots

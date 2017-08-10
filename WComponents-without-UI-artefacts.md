@@ -26,11 +26,11 @@ The list of WComponents below: don't add them by themselves or stuff could look 
 
 These components do not have any in-situ UI artefacts:
 
-- [[RadioButtonGroup|WRadioButton]];
+- [[RadioButtonGroup|WRadioButton#radiobuttongroup]];
 - [[WAjaxControl]];
 - [[WContent]];
 - [[WDialog]];
-- [[WLabel]] which is hidden using `WLabel.setHidden(true)` ([see below](#special-conditions-for-wlabel));
+- [[WLabel]] which is hidden ([see below](#special-conditions-for-wlabel));
 - [[WMessages]] when no messages are available for display;
 - [[WPopup]];
 - [[WSubordinateControl]];
@@ -62,7 +62,7 @@ determining where they are added.
   - [[WPanel FlowLayout]];
   - [[WPanel GridLayout]];
   - [[WPanel ListLayout]];
-- a [[WDecoratedLabel]] as part of the constructor or as the _sole_ content of any of its segment sub-components;
+- a [[WDecoratedLabel]], as part of the constructor or as the _sole_ content of any of its segment sub-components;
 - a data component of a [[WDefinitionList]].
 
 The reason for this is that the no-UI-component will reserve a cell for itself in each of these
@@ -80,8 +80,7 @@ region**.
 
 ### How to add these components
 
-[[WContainer]] is transparent in the UI so it will appear to the client rendering that the two (or
-	more) components are both in the same wrapper and there will not be any empty wrappers.
+[[WContainer]] is transparent in the UI so it will appear to the client rendering that the two (or more) components are both in the same wrapper and there will not be any empty wrappers.
 
 If your non-UI-component requires that any of these components be added to a layout (or part of
 [[WDecoratedLabel]]) which would be affected as described above **and that container has other

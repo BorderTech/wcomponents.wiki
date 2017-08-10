@@ -70,7 +70,7 @@ See [Selection components](#selection-components) for all selection tools.
 
 Any use of any of the components in this list must be accompanied by an associated label unless
 indicated otherwise. A label is associated with a WComponent through the use of [[WLabel]]
-(preferred) or the component's `toolTip` or `accessibleText` property (where available).
+(preferred) or the component's [[`toolTip`|WComponents toolTip property]] or [[`accessibleText` property|WCompoennts accessibleText property]] (where available).
 
 - [[WCheckBox]]
 - [[WFileWidget]]
@@ -127,13 +127,13 @@ content of a [[WSection]].
 The following WComponents are able to accept other components as content but which may not contain
 any of the form bound controls listed on this page.
 
-- the [[title component|WDecoratedLabel]] of a WSubMenu;
-- the [[title component|WDecoratedLabel]] of a WMenuItem;
-- the [[title component|WDecoratedLabel]] of a WTab;
+- the [[title component|WDecoratedLabel]] of a [[WSubMenu]];
+- the [[title component|WDecoratedLabel]] of a [[WMenuItem]];
+- the [[title component|WDecoratedLabel]] of a [[WTab]];
 - [[WLabel]] (with a specific exception described in that document).
 
 In addition the [[title component|WDecoratedLabel]] of a [[WCollapsible]] and the
-[[title component|WDecoratedLabel]] of a WFieldSet may contain labelable form controls but not
+[[title component|WDecoratedLabel]] of a [[WFieldSet]] may contain labelable form controls but not
 complex form controls. It is recommended that these labeling elements should not contain any
 interactive control due to issues which may arise from ambiguity of interaction.
 
