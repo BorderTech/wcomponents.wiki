@@ -1,8 +1,4 @@
-CollapsibleGroup is a grouping component for [[WCollapsible]] and [[WTabSet]]. The purpose of a
-CollapsibleGroup is to define those collapsible components which are to be controlled by a
-[[WCollapsibleToggle]]. Note though that a [[WTabSet]] can only be an effective member of a
-CollapsibleGroup if the [[WTabSet]] has `TabSetType.ACCORDION` and its single property is **not**
-`true`.
+CollapsibleGroup is a grouping component for [[WCollapsible]] and [[WTabSet]]. The purpose of a CollapsibleGroup is to define those collapsible components which are to be controlled by a [[WCollapsibleToggle]]. Note though that a [[WTabSet]] can only be an effective member of a CollapsibleGroup if the [[WTabSet]] has [[`TabSetType.ACCORDION`|WTabSet#accordions]] and its [[`single` property|WTabSet#open-tabs]] is **not** `true`.
 
 ## Contents
 
@@ -20,8 +16,7 @@ CollapsibleGroup if the [[WTabSet]] has `TabSetType.ACCORDION` and its single pr
 
 ## Why use CollapsibleGroup
 
-CollapsibleGroup has one use: to allow a [[WCollapsibleToggle]] to control [[WCollapsible]] and / or
-[[WTabSet]] components.
+CollapsibleGroup has one use: to allow a [[WCollapsibleToggle]] to control [[WCollapsible]] and / or [[WTabSet|WTabSet#wcollapsibletoggle]] components.
 
 ## Creating a CollapsibleGroup
 
@@ -33,8 +28,7 @@ CollapsibleGroup group = new CollapsibleGroup();
 
 ## Associating a WCollapsibleToggle
 
-A CollapsibleGroup is only useful if it is associated with a [[WCollapsibleToggle]]. If the UI does
-not use a [[WCollapsibleToggle]] there is no point having a CollapsibleGroup.
+A CollapsibleGroup is only useful if it is associated with a [[WCollapsibleToggle]]. If the UI does not use a [[WCollapsibleToggle]] there is no point having a CollapsibleGroup.
 
 ``` java
 // A WCollapsibleToggle can be associated with a
@@ -50,9 +44,7 @@ toggle.setGroup(group);
 
 ## Adding collapsible components
 
-A [[WCollapsible]] may be associated with a CollapsibleGroup during instantiation or by using a
-setter as demonstrated below. A [[WTabSet]] may only be associated with a CollapsibleGroup using the
-setter.
+A [[WCollapsible]] may be associated with a CollapsibleGroup during instantiation or by using a setter as demonstrated below. A [[WTabSet|WTabSet#wcollapsibletoggle]] may only be associated with a CollapsibleGroup using the setter.
 
 ``` java
 // A WCollapsible may be added to the group using a constructor:

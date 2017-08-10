@@ -1,4 +1,4 @@
-WCollapsibleToggle is a component which outputs a tool used to expand or collapse a [[group|CollapsibleGroup]] of [[WCollapsibles|WCollapsible]] or [[accordions|WTabSet]].
+WCollapsibleToggle is a component which outputs a tool used to expand or collapse a [[group|CollapsibleGroup]] of [[WCollapsibles|WCollapsible]] or [[accordions|WTabSet#accordions]].
 
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
@@ -22,7 +22,7 @@ WCollapsibleToggle is a component which outputs a tool used to expand or collaps
 
 WCollapsibleToggle has a fairly simple use-case:
 
-- a view contains a number of [[WCollapsible]] components or a [[WTabSet]] in the ACCORDION state with the ability to have multiple [[WTab]]s open; and
+- a view contains a number of [[WCollapsible]] components or a [[WTabSet of the ACCORDION type|WTabSet#accordions]] with the ability to have multiple [[WTab]]s open; and
 - it is reasonable or expected that the user should open or close all of the collapsible content components at the same time.
 
 It could be argues that these two conditions indicate a usability problem in the UI as the amount of content implied by these conditions is itself problematic. However, WCollapsibleToggle exists for this reason, so if one finds oneself with that use-case then one may want to use a WCollapsibleToggle.
@@ -60,7 +60,7 @@ A WCollapsibleToggle should _only_ be specified when a group of [[WCollapsible]]
 
 A WCollapsibleToggle may be associated with a [[CollapsibleGroup]]. If this is the case only collapsible components in the controlled [[CollapsibleGroup]] will be toggled by the WCollapsibleToggle.
 
-If a WCollapsibleToggle is not associated with a [[CollapsibleGroup]] then it will toggle all [[WCollapsible]]s in the current view but will not have any effect on any [[WTabSet]] ACCORDION in the view.
+If a WCollapsibleToggle is not associated with a [[CollapsibleGroup]] then it will toggle all [[WCollapsible]]s in the current view but will not have any effect on any [[WTabSet `ACCORDION`|WTabSet#accordions]] in the view.
 
 ``` java
 // A WCollapsibleToggle can be associated with a
