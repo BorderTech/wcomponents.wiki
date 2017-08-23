@@ -11,10 +11,12 @@ WMenu is a component for creating menus, navigators and toolbars.
   - [MenuType BAR](#menutype-bar)
   - [MenuType COLUMN](#menutype-column)
   - [MenuType FLYOUT](#menutype-flyout)
-    - [MenuType TREE](#menutype-tree)
-  - [The selectMode property](#the-selectmode-property)
-  - [The disabled property](#the-disabled-property)
-  - [The hidden property](#the-hidden-property)
+  - [MenuType TREE](#menutype-tree)
+- [Item selection](#item-selection)
+  - [Setting selected items](#setting-selected-items)
+  - [Inspecting selection](#inspecting-selection)
+- [Disabling](#disabling)
+- [Hiding](#hiding)
 - ['Docking' menu bars](#docking-menu-bars)
   - [Forcing the 'docking' style](#forcing-the-docking-style)
 - [Responsive design](#responsive-design)
@@ -130,7 +132,7 @@ A WMenu of `MenuType.FLYOUT` may only have one [[WSubMenu]] open at any given le
 
 ![Open flyout menu](img/WMenu-flyout-open.png)
 
-#### MenuType TREE
+### MenuType TREE
 
 A menu of `MenuType.TREE` displays as a vertical menu. Each [[WSubMenu]] added to the menu is indented relative to its parent. Each [[WMenuItem]] and [[WSubMenu]] opener control occupies the full width available to the menu.
 
@@ -185,13 +187,13 @@ List<MenuItemSelectable> items = menu.getSelectedMenuItems();
 
 Each getter may be used whatever selection mode is set. If a list is acquired from a menu with a single selection mode then the List will consist of at most one item, but it will still be a list. If `getSelectedMenuItem` is used with a menu with multiple selection then only the first selected item is returned.
 
-### Disabling
+## Disabling
 
 A WMenu may be disabled on page load. When disabled the WMenu will not respond to user input or interaction. All [[WMenuItem]] and [[WSubMenu]] components in the menu will also be disabled. Individual [[WSubMenu]] and [[WMenuItem]] components support the disabled state for finer grained control over what menu items need to be disabled for any particular use case.
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
 
-### Hiding
+## Hiding
 
 A WMenu may be hidden on page load. When hidden the WMenu is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WMenu is hidden all of its content is hidden.
 
