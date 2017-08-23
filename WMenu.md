@@ -1,28 +1,37 @@
 WMenu is a component for creating menus, navigators and toolbars.
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
+- [Why use WMenu](#why-use-wmenu)
 - [Creating a WMenu](#creating-a-wmenu)
 - [Usability and accessibility](#usability-and-accessibility)
-	- [Access without a mouse](#access-without-a-mouse)
-	- [Menus or Buttons?](#menus-or-buttons)
+  - [Access without a mouse](#access-without-a-mouse)
+  - [Menus or Buttons?](#menus-or-buttons)
 - [HTML output](#html-output)
-- [UI Properties](#ui-properties)
-	- [MenuType](#menutype)
-	- [The selectMode property](#the-selectmode-property)
-	- [The disabled property](#the-disabled-property)
-	- [The hidden property](#the-hidden-property)
+- [Types](#types)
+  - [MenuType BAR](#menutype-bar)
+  - [MenuType COLUMN](#menutype-column)
+  - [MenuType FLYOUT](#menutype-flyout)
+    - [MenuType TREE](#menutype-tree)
+  - [The selectMode property](#the-selectmode-property)
+  - [The disabled property](#the-disabled-property)
+  - [The hidden property](#the-hidden-property)
 - ['Docking' menu bars](#docking-menu-bars)
-	- [Forcing the 'docking' style](#forcing-the-docking-style)
+  - [Forcing the 'docking' style](#forcing-the-docking-style)
 - [Responsive design](#responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
+## Why use WMenu
+
+A menu provides a different operation paradigm from a list of links. A menu is easy to skip over as it will contain only a single `TAB` stop (see [Access without a mouse](#access-without-a-mouse) for details). Menus may also be more compact than a set of links or buttons.
+
+WMenu provides three visual [types](#types). These are all `menu` (or `menubar` as appropriate) widgets and differ only in their visual presentation.
+
 ## Creating a WMenu
 
-WMenu has two constructors: the default constructor and one which accepts a [WMenu.MenuType](#menutype) to indicate the type of menu required.
+WMenu has two constructors: the default constructor and one which accepts a [WMenu.MenuType](#types) to indicate the type of menu required.
 
 ```java
 // Create a default menu
@@ -73,13 +82,9 @@ WMenu will output a HTML menu Element. This precludes a WMenu from being placed 
 
 WMenus must not be nested.
 
-## UI Properties
+## Types
 
-The following are the properties of WMenu which are available for manipulation within an application and which have a UI or interaction consequence.
-
-### MenuType
-
-This property determines the appearance and interaction model of a WMenu. It is implemented using the  `WMenu.MenuType` enum. Available settings for this property are:
+The appearance and interaction model of a WMenu is determined by its MenuType property. It is implemented using the  `WMenu.MenuType` enum. Available settings for this property are:
 
   - `BAR`;
   - `FLYOUT`;
@@ -93,7 +98,7 @@ A WMenu `MenuType` is set in the constructor and may not be reset.
 WMenu menuBar = new WMenu(WMenu.MenuType.BAR);
 ```
 
-#### MenuType BAR
+### MenuType BAR
 
 Type `BAR` outputs a horizontal menu bar which is intended to emulate a typical desktop application menu bar. A menu of type `BAR` will appear to fill the horizontal space available to it. Each [[WMenuItem]] and/or [[WSubMenu]] added directly to the WMenu will appear as an interactive control and will occupy only the amount of space required to display its labeling element's content. There may be a section of inactive menu bar after the last [[WMenuItem]] or [[WSubMenu]] has been rendered. A WMenu of type `BAR` will be the height of the largest label of any [[WMenuItem]] or [[WSubMenu]] added directly to it.
 
@@ -103,7 +108,7 @@ A WMenu of type `BAR` may only have one [[WSubMenu]] open at any given level. No
 
 ![Open bar menu](img/WMenu-bar-open.png)
 
-#### MenuType COLUMN
+### MenuType COLUMN
 
 WMenu of `MenuType.COLUMN` is rendered as a single column of menu options. The menu will fill the available horizontal space so should generally be placed into a layout component such as a [[WColumn]] or a [[WPanel]] with a [[ColumnLayout|WPanel ColumnLayout]].
 
@@ -113,7 +118,7 @@ If a WMenu of `MenuType.COLUMN` has sub menus then each [[WSubMenu]] will open t
 
 ![Open column menu](img/WMenu-column-open.png)
 
-#### MenuType FLYOUT
+### MenuType FLYOUT
 
 MenuType `FLYOUT` outputs a horizontal menu bar which will fill only enough horizontal space to output the label components of the [[WMenuItem]] and [[WSubMenu]] components added directly to it. Each [[WMenuItem]] and/or [[WSubMenu]] added directly to the WMenu will appear as an interactive control and will occupy only the amount of space required to display its labeling element's content. It is suggested (though not enforced) that a WMenu of `MenuType.FLYOUT` have exactly one child element: most likely a [[WSubMenu]] but possibly a single [[WMenuItem]] (though in this case it may be better to use a [[WButton]])
 
@@ -137,17 +142,56 @@ A WMenu of `MenuType.TREE` may have any number of [[WSubMenu]]s open at any time
 
 It should be noted that WMenu of `MenuType.TREE` is still a menu and is exposed as such. It is **not** a [tree widget](http://www.w3.org/TR/wai-aria/roles#tree). If an application requires a [tree widget](http://www.w3.org/TR/wai-aria/roles#tree) (which is a complex selection tool) then [[WTree]] is the appropriate component.
 
-### The selectMode property
+## Item selection
 
-Menus allow selection of [[WMenuItem]]s. This property, if specified, indicates the menu item selection model for [[WMenuItem]]s which are added directly to the WMenu. [[WMenuItem]]s added to [[WSubMenu]]s take their selection model from the [[WSubMenu]] selectMode property if it is set, otherwise from this property.
+Menus allow selection of [[WMenuItem]]s using the method `setSelectionMode(SelectionMode)`. This property, if specified, indicates the menu item selection model for [[WMenuItem]]s which are added directly to the WMenu. [[WMenuItem]]s added to [[WSubMenu]]s take their selection model from the [[WSubMenu]] selectMode property if it is set, otherwise from this property.
 
-### The disabled property
+``` java
+// with WMenu menu
+// set single select mode.
+menu.setSelectionMode(SelectionMode.SINGLE);
+// set multiple select mode.
+menu.setSelectionMode(SelectionMode.MULTIPLE);
+// remove the selection mode
+menu.setSelectionMode(SelectionMode.NONE);
+```
+
+### Setting selected items
+
+If a WMenu has a `SelectionMode` set then one (if the mode is SINGLE) or more (if the mode is MULTIPLE) descendant WMenuItems may be set as selected. This is normally undertaken by user action, but default selection may be made in the Java API.
+
+``` java
+// Given WMenu menu and WMenuItem item
+// if setting a single item as selected
+menu.setSelectedMenuItem(item);
+// if multiple selection is enabled then
+// a list of WMenuItems may be selected.
+// Given List<WMenuItem> items:
+menu.setSelectedMenuItems(items);
+```
+
+Each setter may be used whatever selection mode is set. If a list is passed to a menu with a single selection mode then only the last item will remain selected.
+
+### Inspecting selection
+
+To get the current selections (if any) in a WMenu use `getSelectedMenuItem` or `getSelectedMenuItems`:
+
+``` java
+// Given WMenu menu.
+MenuItemSelectable item = menu.getSelectedMenuItem();
+
+List<MenuItemSelectable> items = menu.getSelectedMenuItems();
+```
+
+Each getter may be used whatever selection mode is set. If a list is acquired from a menu with a single selection mode then the List will consist of at most one item, but it will still be a list. If `getSelectedMenuItem` is used with a menu with multiple selection then only the first selected item is returned.
+
+### Disabling
 
 A WMenu may be disabled on page load. When disabled the WMenu will not respond to user input or interaction. All [[WMenuItem]] and [[WSubMenu]] components in the menu will also be disabled. Individual [[WSubMenu]] and [[WMenuItem]] components support the disabled state for finer grained control over what menu items need to be disabled for any particular use case.
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
 
-### The hidden property
+### Hiding
 
 A WMenu may be hidden on page load. When hidden the WMenu is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WMenu is hidden all of its content is hidden.
 
@@ -215,14 +259,14 @@ The default WComponents theme has a set of simple responsive design styles which
   - all [[WSubMenu]]s open full-screen with larger text items which are easier to hit;
   - open [[WSubMenu]]s show a close option which contains the text content of the [[WSubMenu]] opener.
 
-In addition the WMenu itself may have additional behaviour if the [MenuType](#menutype) is `BAR` or `FLYOUT` and the WMenu contains more than one child element. This is invoked by setting the [[HTML class attribute|WComponents HTML class property]] value `wc-respond` on the WMenu. This is best done using [[HtmlClassProperties]].
+In addition the WMenu itself may have additional behaviour if the [MenuType](#types) is `BAR` or `FLYOUT` and the WMenu contains more than one child element. This is invoked by setting the [[HTML class attribute|WComponents HTML class property]] value `wc-respond` on the WMenu. This is best done using [[HtmlClassProperties]].
 
 ``` java
 // given WMenu menu
 menu.setHtmlClass(HtmlClassProperties.RESPOND);
 ```
 
-If the [MenuType](#menutype) is `BAR` or `FLYOUT` and the WMenu contains more than one child element then the menu will be collapsed to a single item. This item with a commonly used icon display. This item will then behave as a [[WSubMenu]].
+If the [MenuType](#types) is `BAR` or `FLYOUT` and the WMenu contains more than one child element then the menu will be collapsed to a single item. This item with a commonly used icon display. This item will then behave as a [[WSubMenu]].
 
 See [[Responsive Design]] for more information about responsive design built in to WComponents.
 

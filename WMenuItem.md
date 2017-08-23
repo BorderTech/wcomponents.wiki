@@ -1,29 +1,23 @@
-WMenuItem is a component used to create functional items within a [[WMenu]]. The appearance and interaction model for a menu item is determined by the [[WMenu `MenuType` property|WMenu#the-type-property]].
+WMenuItem is a component used to create functional items within a [[WMenu]]. The appearance and interaction model for a menu item is determined by the [[WMenu `MenuType` property|WMenu#types]].
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [HTML output](#html-output)
 - [Accessibility](#accessibility)
-	- [Access Keys](#access-keys)
-- [UI Properties](#ui-properties)
-	- [The URL property](#the-url-property)
-	- [The targetWindow property](#the-targetwindow-property)
-	- [The submit property](#the-submit-property)
-	- [The selectable property](#the-selectable-property)
-	- [The selected property](#the-selected-property)
-	- [The disabled property](#the-disabled-property)
-	- [The hidden property](#the-hidden-property)
-	- [The cancel property](#the-cancel-property)
-	- [The msg property](#the-msg-property)
+  - [Access Keys](#access-keys)
+- [Commands](#commands)
+  - [Confirmation of actions](#confirmation-of-actions)
+    - [The cancel property](#the-cancel-property)
+    - [The msg property](#the-msg-property)
+- [URLs](#urls)
+- [Selectability](#selectability)
+- [HTML output](#html-output)
+- [Disabling](#disabling)
+- [Hiding](#hiding)
 - [Adding an icon to a WMenuItem](#adding-an-icon-to-a-wmenuitem)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
-
-## HTML output
-
-WMenuItem will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) if the submit property is set "true" or if the url property is set; otherwise a HTML div element.
 
 ## Accessibility
 
@@ -40,43 +34,39 @@ If the WMenuItem's [`url` property](#the-url-property) and [`targetWindow` prope
 
 A WMenuItem may be given an [[access key|Using access keys]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
 
-## UI Properties
+## Commands
 
-The following are the properties of WMenuItem which are available for manipulation within an application and which have a UI or interaction consequence.
+A WMenuItem is most commonly associated with a [[command|Action]] (such as "Save" or "Search". The Action takes place within the Java application, the WMenuItem serves merely to trigger the Action on the server application. When a WMenuItem has an [[Action]] it will submit the current view as a HTTP post unless the WMenuItem is also a trigger for a [[WAjaxControl]].
 
-### The URL property
+``` java
+// with WMenuItem item and Action action:
+item.setAction(action);
 
-This is an optional property which will turn the WMenuItem into a link.
+// Obviously the Action _could_ be instantiated in place
+item.setAction(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
 
-### The targetWindow property
+// And WMenuItem may invoke a validating action.
+// With a diagnostics component messages and a
+// validation target target:
+item.setAction(new ValidatingAction(messages.getValidationErrors(), target) {
+	// only do something if the input is valid:
+  @Override
+  public void executeOnValid(final ActionEvent event) {
+    // do something
+  }
+});
+```
 
-This property is only used if the `URL` property is set and the WMenuItem does not have an Action. If set the link will open in a new window or user agent tab (as determined by the user and/or user agent).
+### Confirmation of actions
 
-### The submit property
+There are two mechanisms which will result in a user being asked to confirm a button click. If the WMenuItem has its [`cancel` property](#the-cancel-property) set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the menu item has its [`msg` property](#the-msg-property) set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property](#the-cancel-property) is also set in which case the action will only need to be confirmed if there are unsaved changes).
 
-This property is set `true` if the WMenuItem has an `Action`. If this property is `true` the menu item will cause a form submission (unless the WMenuItem is also a trigger for a [[WAjaxControl]]). If the `URL` property is set this property is ignored.
-
-### The selectable property
-
-This property has three states: `true`, `false` and not set. If `true` then the menu item will be able to be selected; if false the menu item will not be able to be selected; if not set the menu item will be able to be selected if the nearest ancestor [[WSubMenu]] or [[WMenu]] has a `selectMode` property set to allow selection.
-
-If you have a [[WMenu]] or [[WSubMenu]] which supports selection of menu items then you must specify which (if any) WMenuItems in that sub-menu or menu are **not** selectable; otherwise all WMenuItems in that sub-menu or menu will be selectable.
-
-Conversely, if you have a [[WSubMenu]] or [[WMenu]] which does not support selection you must specify explicitly any WMenuItem which is able to support being selected; otherwise no WMenuItems will be able to be selected.
-
-### The selected property
-
-For the purposes of UI specification this Boolean property indicates whether a menu item is selected by default. This property is ignored if the menu item is deemed to not be selectable. Allowing a WMenuItem to be selected allows menu driven states of an application to be made "sticky".
-
-### The disabled property
-
-A WMenuItem may be disabled on page load. When disabled the WMenuItem will not respond to user input or interaction. A WMenuItem will also be disabled if any ancestor [[WSubMenu]] or the [[WMenu]] is disabled.
-
-### The hidden property
-
-A WMenuItem may be hidden on page load. When hidden the WMenuItem is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]].
-
-### The cancel property
+#### The cancel property
 
 This is a Boolean property. If set `true` then the WMenuItem will act as a cancel button and the user will receive an unsaved changes warning if:
 
@@ -85,11 +75,54 @@ This is a Boolean property. If set `true` then the WMenuItem will act as a cance
 
 See [[WButton `cancel` property|WButton#the-cancel-property]] for more information.
 
-### The msg property
+#### The msg property
 
 This property is set to create a custom confirmation message for the WMenuItem. If set the user will have to confirm that they wish to undertake the action. If the `cancel` property is set `true` then this message will only appear if there are unsaved changes.
 
 See [[WButton `msg` property|WButton#the-msg-property]] for more information.
+
+## URLs
+
+A WMenuItem would usually be associated with a [[command|Action]] (such as "Save" or "Search") but may be used to navigate to another URL. To do this the WMenuItem is not associated with an [[Action]] but has a URL attached. If a WMenuItem has a URL **and** an [[Action]] the [[Action]] will not be invoked: the URL will take precedence.
+
+``` java
+// given WMenuItem linkItem
+// make the item navigate to a given URL
+linkItem.setUrl("http://example.com");
+```
+
+To make the WMenuItem open a URL in a new browser tab or window (where supported) it may have a `targetWindow` set.
+
+
+``` java
+// given WMenuItem linkItem
+// make the item navigate to a given URL
+// in a new window
+linkItem.setUrl("http://example.com");
+linkItem.setTargetWindow("_blank");
+```
+
+## Selectability
+
+A WMenuItem may be selectable based on the `SelectionMode` of its ancestor [[WSubMenu]] or [[WMenu]].
+
+If an application has a [[WSubMenu]] (or [[WMenu]]) which supports selection of menu items then one must specify which (if any) WMenuItems in that [[WSubMenu]] (or [[WMenu]]) are **not** selectable; otherwise all WMenuItems in that [[WSubMenu]] (or [[WMenu]]) will be selectable.
+
+Conversely, if you have a [[WSubMenu]] or [[WMenu]] which does not support selection you must specify explicitly any WMenuItem which is able to support being selected; otherwise no WMenuItems will be able to be selected.
+
+If a WMenuItem does not have an [[Action]] or a [URL](#urls) then it may still be selectable. The impact of this is entirely dependent on the application context. If a tree-like selection tool is required then [[WTree]] _may_ be a more appropriate tool.
+
+## HTML output
+
+WMenuItem will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) if it has an [[Action]] or [URL](#urls); otherwise a HTML div element.
+
+## Disabling
+
+A WMenuItem may be disabled on page load. When disabled the WMenuItem will not respond to user input or interaction. A WMenuItem will also be disabled if any ancestor [[WSubMenu]] or the [[WMenu]] is disabled.
+
+## Hiding
+
+A WMenuItem may be hidden on page load. When hidden the WMenuItem is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]].
 
 ## Adding an icon to a WMenuItem
 

@@ -87,7 +87,7 @@ A WSubMenu may be given an access key to provide rapid keyboard access. This wil
 
 ## Responsive design
 
-The default WComponents theme has a set of simple responsive design styles which can be applied to WSubMenu (except when the ancestor [[WMenu]] is of [[MenuType.TREE|WMenu#menutype]]). The in-built responsive design aspects of WSubMenu are:
+The default WComponents theme has a set of simple responsive design styles which can be applied to WSubMenu (except when the ancestor [[WMenu]] is of [[MenuType.TREE|WMenu#menutype-tree]]). The in-built responsive design aspects of WSubMenu are:
 
   - triggered at small screen width as commonly found on phone-like devices;
   - all WSubMenus open full-screen with larger text items which are easier to hit;

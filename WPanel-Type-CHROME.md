@@ -45,7 +45,7 @@ If a [[WSkipLinks]] component is added to a view and the [[WPanel]] also has its
 
 ### Docking menu bars
 
-Under some circumstances a [[WMenu]] of [[`MenuType.BAR`|WMenu#the-type-property]] may be positioned so that it appears to be [["docked" to the panel|WMenu#docking-menu-bars]].
+Under some circumstances a [[WMenu]] of [[`MenuType.BAR`|WMenu#types]] may be positioned so that it appears to be [["docked" to the panel|WMenu#docking-menu-bars]].
 
 ![WPanel with a docked WMenu](img/WPanel-chrome-docked-menu.png)
 

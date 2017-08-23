@@ -89,7 +89,7 @@ WSection is similar to [[WPanel]] of [[`Type.CHROME`|WPanel#typechrome]] but all
 
 ## Docking menu bars
 
-Under some circumstances a [[WMenu]] of [[`MenuType.BAR`|WMenu#the-type-property]] may be positioned so that it appears to be [["docked" to the WSection|WMenu#docking-menu-bars]]. For more details see [[WMenu - docking menu bars|WMenu#docking-menu-bars]].
+Under some circumstances a [[WMenu]] of [[`MenuType.BAR`|WMenu#types]] may be positioned so that it appears to be [["docked" to the WSection|WMenu#docking-menu-bars]]. For more details see [[WMenu - docking menu bars|WMenu#docking-menu-bars]].
 
 ![WSection with a docked WMenu](img/WMenu-docked.png)
 
