@@ -36,17 +36,18 @@ WTab is **only** used within a [[WTabSet]]. Each WTab represents an independent 
 
 ## Creating a WTab
 
-WTab has several constructors. All require a content WComponent. The "label" of the tab must be provided and may be s String or [[WDecoratedLabel]]. The [TabMode](#tabmode) may be provided (this was required before v 1.4.7, after this version the default if not provided is [[`TabMode.LAZY`|Ajax modes#lazy-mode]]) and an [accesskey](#access-keys) may be provided.
+WTab hmay only be instantiated by adding a tab to an instance of [[WTabSet]] using one of the `addTab` methods. All require a content WComponent. The "label" of the tab must be provided and may be s String or [[WDecoratedLabel]]. The [TabMode](#tabmode) may be provided (this was required before v 1.4.7, after this version the default if not provided is [[`TabMode.LAZY`|Ajax modes#lazy-mode]]) and an [accesskey](#access-keys) may be provided.
 
 ``` java
+// Given WTabSet `tabset`
 // create a WTab using
-// content component tabContent and
+// content component `tabContent` and
 // label text "Settings"
-WTab tab = new WTab(tabContent, "Settings");
+WTab tab = tabset.addTab(tabContent, "Settings");
 
-// before 1.4.7 the TabMode Was also required
-// use CLIENT
-WTab tab = new WTab(tabContent, "Settings",
+// Before 1.4.7 the TabMode Was also required.
+// To use WTabsSet.TabMode.CLIENT:
+WTab tab = tabset.addTab(tabContent, "Settings",
     WTabSet.TabMode.CLIENT);
 ```
 
@@ -59,8 +60,9 @@ The default mode is [[`LAZY`|Ajax modes#lazy-mode]] which provides a reasonable 
 The mode may be set using an appropriate constructor or the setter `setMode(WTabSet.TabMode)`.
 
 ``` java
+// Given WTabSet `tabset`
 // Create a WTab of mode EAGER
-WTab eagerTab = new WTab(someComponent, decoratedLabelTabLabel,
+WTab eagerTab = tabset.addTab(someComponent, decoratedLabelTabLabel,
     WTabset.TabMode.EAGER);
 
 // set the mode of WTab `tab` to DYNAMIC
@@ -142,11 +144,12 @@ tab.setAccessibleText("Some further context to this tab.");
 A [[WLabel]] for a WTextField may be given an [[access key|Using access keys]] to provide rapid keyboard access. A WTab may have an access key set using the appropriate constructor or using a setter.
 
 ``` java
-// Create a tab with
+// Fiven WTabSet `tabset`
+// create a tab with
 // - content `contentComponent`
 // - opener label "Settings" and
 // - accesskey `T`
-WTab tab = new WTab(contentComponent, "Settings", 'T');
+WTab tab = tabset.addTab(contentComponent, "Settings", 'T');
 
 // with WTab anotherTab
 // set the accesskey to 'H'
