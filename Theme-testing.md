@@ -120,3 +120,8 @@ The URL to connect to the BrowserRunner is `http://localhost:8080/target/`.
 **NOTE** that if the intern configuration has included reporters which are not compatible with the BrowserRunner your attempt to run the tests in a browser will fail. This can be overcome, in the short term, by hacking the built `intern.js` file.
 
 After running the tests stop the jetty instance: `mvn jetty:stop` if the process was backgrounded or any of the usual methods for killing a foreground process.
+
+## Further information
+
+- [[Setting up a theme debugging environment|Debugging a theme]]
+- [[Java Testing|Testing]]
