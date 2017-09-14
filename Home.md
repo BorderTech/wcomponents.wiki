@@ -31,6 +31,7 @@ Its goal is to enable developers to build AJAX enabled, WCAG 2.0 compliant web a
 
 - [[Creating a theme]]
 - [[Testing your WComponents theme|Debugging a theme]]
+- [[JavaScript unit testing|Theme testing]]
 - [[Accessibility]]
 - [[Building]] for beginners
 

@@ -53,8 +53,9 @@ Sass overrides described above are generally sufficient to get a WComponents app
 
 ## Further information
 
-* [[Creating a theme]] gives a detailed overview of creating a theme.
-* How to [[build|Building]] the theme and set build options.
-* [[Debugging a theme]] gives information on setting up a front-end JavaScript/CSS debugging environment.
-* [[Theme server config]] gives information on configuring your web server for correct delivery of theme assets.
-* [[Accessibility]] is a fundamental aspect of WComponents themes.
+- [[Creating a theme]] gives a detailed overview of creating a theme.
+- How to [[build|Building]] the theme and set build options.
+- [[Debugging a theme]] gives information on setting up a front-end JavaScript/CSS debugging environment.
+- [[Theme testing]] details how to run JavaScript tests.
+- [[Theme server config]] gives information on configuring your web server for correct delivery of theme assets.
+- [[Accessibility]] is a fundamental aspect of WComponents themes.

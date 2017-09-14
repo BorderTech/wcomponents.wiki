@@ -16,8 +16,8 @@ webserver. Incorrect configuration on the server will result in two major negati
 ## Assumptions for web server config
 The client side framework assumes the following:
 
-* All resources served to the theme will have the correct http "Content-Type" header set.
-* All resources served to the theme will be set to cache forever. The http headers should be set to ensure that the
+- All resources served to the theme will have the correct http "Content-Type" header set.
+- All resources served to the theme will be set to cache forever. The http headers should be set to ensure that the
   browser fetches resources from cache ALWAYS and does not send 304 ("Not Modified") requests.
 
 ### Content Types
@@ -54,6 +54,7 @@ server, bypassing cache.
 
 ## Further information
 
-* [[Creating a theme]]
-* [[Theme creation step by step]] gives a quick overview of creating a simple theme.
-* [[Debugging a theme]] gives information on setting up a front-end JavaScript/CSS debugging environment.
+- [[Creating a theme]]
+- [[Theme testing]]
+- [[Theme creation step by step]]
+- [[Debugging a theme]]

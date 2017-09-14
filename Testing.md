@@ -3,30 +3,31 @@ WComponents endeavors to provide first class support for automated testing. If y
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [Selenium](#selenium)
-	- [Quick Start](#quick-start)
-		- [Extending WComponentSeleniumTestCase](#extending-wcomponentseleniumtestcase)
-		- [Manual implementation](#manual-implementation)
-	- [Configuration](#configuration)
-	- [Utilities](#utilities)
-		- [WebDriverCache](#webdrivercache)
-		- [ParameterizedWebDriverType](#parameterizedwebdrivertype)
-		- [SeleniumWComponentsUtil](#seleniumwcomponentsutil)
-		- [SeleniumWComponentsWebDriver](#seleniumwcomponentswebdriver)
-		- [WComponent Element Wrappers](#wcomponent-element-wrappers)
-	- [In-JVM Utilities](#in-jvm-utilities)
-		- [ByWComponent | ByWComponentPath](#bywcomponent-bywcomponentpath)
-		- [SeleniumLauncher](#seleniumlauncher)
-		- [DynamicLauncher](#dynamiclauncher)
-		- [ServerCache](#servercache)
-	- [JUnit convenience classes](#junit-convenience-classes)
-		- [WComponentSeleniumTestCase](#wcomponentseleniumtestcase)
-		- [MultiBrowserRunner](#multibrowserrunner)
+  - [Quick Start](#quick-start)
+    - [Extending WComponentSeleniumTestCase](#extending-wcomponentseleniumtestcase)
+    - [Manual implementation](#manual-implementation)
+  - [Configuration](#configuration)
+  - [Utilities](#utilities)
+    - [WebDriverCache](#webdrivercache)
+    - [ParameterizedWebDriverType](#parameterizedwebdrivertype)
+    - [SeleniumWComponentsUtil](#seleniumwcomponentsutil)
+    - [SeleniumWComponentsWebDriver](#seleniumwcomponentswebdriver)
+    - [WComponent Element Wrappers](#wcomponent-element-wrappers)
+  - [In-JVM Utilities](#in-jvm-utilities)
+    - [ByWComponent | ByWComponentPath](#bywcomponent-bywcomponentpath)
+    - [SeleniumLauncher](#seleniumlauncher)
+    - [DynamicLauncher](#dynamiclauncher)
+    - [ServerCache](#servercache)
+  - [JUnit convenience classes](#junit-convenience-classes)
+    - [WComponentSeleniumTestCase](#wcomponentseleniumtestcase)
+    - [MultiBrowserRunner](#multibrowserrunner)
 - [Other Tools](#other-tools)
-	- [Page Ready](#page-ready)
-		- [DOM](#dom)
-		- [JavaScript](#javascript)
+  - [Page Ready](#page-ready)
+    - [DOM](#dom)
+    - [JavaScript](#javascript)
 - [Finding Elements](#finding-elements)
-	- [By ID](#by-id)
+  - [By ID](#by-id)
+- [Testing JavaScript](#testing-javascript)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -203,6 +204,10 @@ require(["wc/a8n"], function(a8n) {
 ### By ID
 
 Static IDs are optional in WComponents but they make certain types of automated testing much easier. Ensure that application developers take the time to [[set meaningful IDs|WComponents-ID-property]] for WComponents widgets. This is especially important for form controls (as opposed to layout widgets).
+
+## Testing JavaScript
+
+The JavaScript in wcomponents-theme is tested by [the Intern](https://theintern.io). How to do it is detailed in [[Theme testing]].
 
 ## Further information
 

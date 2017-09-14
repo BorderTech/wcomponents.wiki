@@ -4,25 +4,25 @@ TLDR? [[Theme creation step by step]] gives a quick overview of creating a simpl
 
 - [Introduction](#introduction)
 - [Edit the excludes file (if required)](#edit-the-excludes-file-if-required)
-	- [Example](#example)
-	- [Special exclude conditions for XSLT](#special-exclude-conditions-for-xslt)
+  - [Example](#example)
+  - [Special exclude conditions for XSLT](#special-exclude-conditions-for-xslt)
 - [File naming](#file-naming)
-	- [Example](#example)
+  - [Example](#example)
 - [Inheriting from another Implementation](#inheriting-from-another-implementation)
 - [Making your theme changes](#making-your-theme-changes)
-	- [Changing theme colors](#changing-theme-colors)
-	- [Changing and adding graphics](#changing-and-adding-graphics)
-	- [Changing and adding Sass](#changing-and-adding-sass)
-	- [Changing the HTML output](#changing-the-html-output)
-		- [The XSLT build process](#the-xslt-build-process)
-		- [Overriding a complete XSLT file](#overriding-a-complete-xslt-file)
-		- [Overriding a template within a file](#overriding-a-template-within-a-file)
-		- [Adding new transforms](#adding-new-transforms)
-	- [Changing the JavaScript](#changing-the-javascript)
+  - [Changing theme colors](#changing-theme-colors)
+  - [Changing and adding graphics](#changing-and-adding-graphics)
+  - [Changing and adding Sass](#changing-and-adding-sass)
+  - [Changing the HTML output](#changing-the-html-output)
+    - [The XSLT build process](#the-xslt-build-process)
+    - [Overriding a complete XSLT file](#overriding-a-complete-xslt-file)
+    - [Overriding a template within a file](#overriding-a-template-within-a-file)
+    - [Adding new transforms](#adding-new-transforms)
+  - [Changing the JavaScript](#changing-the-javascript)
 - [Including and excluding components](#including-and-excluding-components)
-	- [Requiring JavaScript](#requiring-javascript)
-	- [Including Sass](#including-sass)
-	- [Excluding Sass](#excluding-sass)
+  - [Requiring JavaScript](#requiring-javascript)
+  - [Including Sass](#including-sass)
+  - [Excluding Sass](#excluding-sass)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -35,9 +35,9 @@ The WComponents themes represent the client layer. The theme for a web applicati
 
 Customizations are achieved by:
 
-* excluding resources from `wcomponents-theme`
-* adding additional resources not present in `wcomponents-theme`
-* overriding resources in `wcomponents-theme`
+- excluding resources from `wcomponents-theme`
+- adding additional resources not present in `wcomponents-theme`
+- overriding resources in `wcomponents-theme`
 
 An implementation is created simply by mirroring the directory structure of the common theme source code, a picture tells a thousand words, see below. NOTE: you may choose to mirror all of the directories but you only _need_ to create those you will use.
 
@@ -89,25 +89,25 @@ Your implementation will probably consist of a number of files which add to or r
 
 The files in your theme implementation must use the appropriate file extension to be included in the build. These extensions are:
 
-* Javascript: .js
-* Sass: .scss
-* XML: .xml
-* XSLT: .xsl
+- Javascript: .js
+- Sass: .scss
+- XML: .xml
+- XSLT: .xsl
 
 **NOTE:** There are a set of special naming rules for Sass that should only load in specific browsers/platforms. See the README.md in the Sass directory for more information. We **strongly recommend** the following naming convention for files which are adding to the common source:
 
-* Take a shortened (1-6 character) representation of the implementation name;
-* Add a period and the appropriate name space (.ui for UI controls for example);
-* add a period and the WComponent component name (without the W) or XML element name (excluding the XML namespace of ui:) (.selectToggle for example); and
-* add the appropriate file extension.
+- Take a shortened (1-6 character) representation of the implementation name;
+- Add a period and the appropriate name space (.ui for UI controls for example);
+- add a period and the WComponent component name (without the W) or XML element name (excluding the XML namespace of ui:) (.selectToggle for example); and
+- add the appropriate file extension.
 
 ### Example
 
 Let us take a look at naming an implementation over-ride file for WSelectToggle. WSelectToggle is a WComponent which produces user interface controls. Its XML output is an element name `ui:selecttoggle`. The common files associated with this component are `wc.ui.selectToggle.*`.
 
 If we have a implementation named "corporate" we may decide to use a file prefix of 'corp'. Then our override files for WSelectToggle's theme _may_ be:
-* corp.ui.selectToggle.css
-* corp.ui.selectToggle.xsl
+- corp.ui.selectToggle.css
+- corp.ui.selectToggle.xsl
 
 ## Inheriting from another Implementation
 
@@ -168,51 +168,17 @@ Each UI control consists of XSLT, JavaScript and Sass. The XSLT and Sass are inc
 
 ### Requiring JavaScript
 
-The XSLT sets up the JavaScript requires for every available component. This is done in the following XSLT files (note: this has changed **significantly** in v 1.4):
-
-<dl>
-<dt>wc.common.registrationScripts.xsl</dt>
-<dd>This file sets up the registration and require processes. It should rarely need to be changed or overridden. The
-	rest of these XSLT files are subsctions of this.</dd>
-
-<dt>wc.common.registrationScripts.coreRegistrationScripts.xsl</dt>
-<dd>This file tests for all components which require some form of registration for functionality. It does this by using
-	a descendant XPath query. If a particular component is never required in a theme this file may be overridden and
-	replaced with one which does not include a search for that file. In general these descendant selectors, whilst slow
-	in XSLT terms, are not a significant burden in real time and so this file is usually left as-is. This file contains
-	one subsection.</dd>
-
-<dt>wc.common.registrationScripts.localRegistrationScripts.xsl</dt>
-<dd>This file provides a null template by default. It is designed to make it easier to add registration for theme
-	specific components as it means one does not have to override the entire
-	wc.common.registrationScripts.coreRegistrationScripts.xsl merely to add new components.</dd>
-
-<dt>wc.common.registrationScripts.requiredLibraries.xsl</dt>
-<dd>This file provides all requirejs 'requires' for all components. It also uses descendant XPath queries and may be
-	overridden. If the theme includes JavaScript in the file wc/common.js then the requires for the same
-	JavaScript in this XSLT should be removed to improve load-time efficiency. It contains several sub-sections.</dd>
-
-<dt>wc.common.registrationScripts.localRequiredLibraries.xsl</dt>
-<dd>This file provides a null template by default. It is designed to allow a theme to add new requires without making
-	substantial changes to its inherited wc.common.registrationScripts.requiredLibraries.xsl. If the theme does not use
-	this file and overrides wc.common.registrationScripts.requiredLibraries.xsl then the call to this template may be
-	omitted and the file itself be added to the excludes.txt. This will reduce the overall size of the XSLT and make a
-	tiny improvement in processing speed.</dd>
-
-<dt>wc.common.registrationScripts.impl_registration.xsl</dt>
-<dd>This file provides a null template by default. It allows for complete registration and require processing at the
-	theme level. It is most commonly used to include the root XSLT named template for each required plugin.</dd>
-</dl>
+The XSLT sets up the JavaScript requires for every component in the output XML. This may be short-cut by adding commnly used UI controls to a theme's `wc/common.js` file.
 
 ### Including Sass
 
-All core Sass for all components is included by default. Sass for particular browsers and platforms is included as required from the script wc/style/loader.js. To add new Sass or override existing files the Sass source files are simply added to the Sass directory in the theme. Using the same file name as the default file will override that entire file, adding a file with a different name will add the Sass.
+All core Sass for all components is included by default. Sass for particular browsers and platforms is included as required from the script `wc/style/loader.js`. To add new Sass or override existing files the Sass source files are simply added to the Sass directory in the theme. Using the same file name as the default file will override that entire file, adding a file with a different name will add the Sass.
 
 There are three ways to include platform and browser specific CSS:
 
-1. create a Sass file with the name \*.pattern_[TEST].scss where TEST is a simple hasjs test supported by dojo/sniff (for example use pattern_ff for Firefox which is tested using `has("ff")`);
+1. create a Sass file with the name `*.pattern_[TEST].scss` where `TEST` is a simple `hasjs` test supported by `dojo/sniff` or added to the theme's `compat/compat.js` tests (for example use `pattern_ff` for Firefox which is tested using `has("ff")`);
 2. create a Sass file `\*.ie[0-9]{1,2}.scss` to include CSS for Internet Explorer based on its version;
-3. create any Sass file convention with a final name segment `.patten_[SOMETHING].scss` and override the XSLT template `wc.ui.root.n.styleLoaderConfig.xsl` to create a custom configuration for wc/loader/style.js. The format of the configuration file is explained at length in the JSDoc for module wc/style/loader.js and the format for including custom Sass is explained in the XSLT file.
+3. create any Sass file convention with a final name segment `.patten_[SOMETHING].scss` and create a custom configuration for `wc/loader/style.js`. The format of the configuration file is explained at length in the JSDoc for module `wc/style/loader`.
 
 ### Excluding Sass
 
@@ -220,11 +186,12 @@ If a particular component is never required its CSS may be excluded by adding it
 
 ## Further information
 
-* [[Theme creation step by step]] gives a quick overview of creating a simple theme;
-* [[Building]] for beginners;
-* [[Debugging a theme]];
-* [[Theme server config]];
-* [[Accessibility]];
-* [[Internationalisation|Theme i18n]];
-* [[Adding custom CSS]];
-* [[Adding custom JavaScript]].
+- [[Theme creation step by step]] gives a quick overview of creating a simple theme;
+- [[Building]] for beginners;
+- [[Debugging a theme]];
+- [[Theme testing]];
+- [[Theme server config]];
+- [[Accessibility]];
+- [[Internationalisation|Theme i18n]];
+- [[Adding custom CSS]];
+- [[Adding custom JavaScript]].
