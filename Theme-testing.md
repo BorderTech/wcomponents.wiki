@@ -26,7 +26,7 @@ The test infrastructure is built in Maven. From the wcomponents-theme directory 
 
 The default set up will build the test infrastructure but not run any tests because we expect them to run in SauceLabs and don't want to share our secrets. Instead the console will provide instructions to enable you to run a local jetty instance and test in whatever browser(s) you have to hand.
 
-The test configuration is done by setting ANT properties in your `user.xml` file - see [Theme build options|Building#theme-build-options] for more details of this configuration file.
+The test configuration is done by setting ANT properties in your `user.xml` file - see [[Theme build options|Building#theme-build-options]] for more details of this configuration file.
 
 The following table shows the ANT properties which may be overridden to change the way the JavaScript tests are built and run.
 
