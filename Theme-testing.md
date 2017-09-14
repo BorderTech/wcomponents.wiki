@@ -111,7 +111,7 @@ The Intern browser runner is useful for quick tests of tests and debugging but m
 The output of `mvn test` always includes instructions for running the browser runner. These may be lost in the depths of the buffer unless the tunnel is `NullTunnel` or `SauceLabsTunnel`. Jetty is included to make running the tests in browser runner easier. After successfully running `mvn test` the next step is to start jetty from Maven and then connect to the tests - the URL is part of the output. An example follows:
 
 ```
-> mvn test
+> mvn test &>~/some-file.txt
 > mvn jetty:start &
 ```
 
