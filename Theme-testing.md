@@ -61,7 +61,7 @@ The following shows a set of properties which will run an installed selenium ser
 <property name="test.environments"
   value="{ browserName: 'firefox' }, { browserName: 'safari', platform: 'MAC' }, { browserName: 'chrome' }"/>
 <property name="intern.reporters"
-  value="reporters: [{id: 'Runner', filename: '~/wc/reports/runner.txt'},{id: 'LcovHtml', directory: '~/wc/reports/'}],"/>
+  value="reporters: [{id: 'Runner', filename: 'target/runner.txt'},{id: 'LcovHtml', directory: 'target/reports/'}],"/>
 ```
 
 ### Using Selenium manually
@@ -79,7 +79,7 @@ The following shows a set of properties which will run an installed selenium ser
 <property name="test.environments"
   value="{ browserName: 'firefox' }"/>
 <property name="intern.reporters"
-  value="reporters: [{id: 'Runner', filename: '~/wc/reports/runner.txt'}],"/>
+  value="reporters: [{id: 'Runner', filename: 'target/runner.txt'}],"/>
 ```
 
 Once the configuration has been added to `user.xml` and `mvn test` has completed the node command is in the output of `mvn test` (towards the end).
