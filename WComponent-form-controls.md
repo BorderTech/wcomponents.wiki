@@ -70,7 +70,7 @@ See [Selection components](#selection-components) for all selection tools.
 
 Any use of any of the components in this list must be accompanied by an associated label unless
 indicated otherwise. A label is associated with a WComponent through the use of [[WLabel]]
-(preferred) or the component's [[`toolTip`|WComponents toolTip property]] or [[`accessibleText` property|WCompoennts accessibleText property]] (where available).
+(preferred) or the component's [[`toolTip`|WComponents toolTip property]] or [[`accessibleText` property|WComponents accessibleText property]] (where available).
 
 - [[WCheckBox]]
 - [[WFileWidget]]
