@@ -72,7 +72,7 @@ This can be useful when debugging as it allows, for example, one to hack the bui
 
 #### Example for NullTunnel
 
-The following shows a set of properties which will run an installed selenium server and test in Firefox, Safari and Google Chrome with test run reporting to a text file and `LcovHtml` reports generated in an existing location.
+The following shows a set of properties which will set up tests to be run manually and test in Firefox with test run reporting to a text file.
 
 ``` xml
 <property name="intern.tunnel" value="NullTunnel" />
