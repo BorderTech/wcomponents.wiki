@@ -9,17 +9,19 @@ interactive, enabled, visible radio buttons.
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
 - [Why use WRadioButton](#why-use-wradiobutton)
 - [Creating a WRadioButton](#creating-a-wradiobutton)
   - [RadioButtonGroup](#radiobuttongroup)
+    - [How many is small?](#how-many-is-small)
+    - [Changing WRadioButtons in a RadioButtonGroup](#changing-wradiobuttons-in-a-radiobuttongroup)
   - [Default selection](#default-selection)
   - [Mandating a WRadioButton](#mandating-a-wradiobutton)
 - [Accessibility](#accessibility)
   - [Semantic Grouping](#semantic-grouping)
   - [Labeling a WRadioButton](#labeling-a-wradiobutton)
+    - [Required field markers](#required-field-markers)
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
@@ -33,6 +35,8 @@ interactive, enabled, visible radio buttons.
 - [Default focus](#default-focus)
 - [Customising based on HTML class](#customising-based-on-html-class)
 - [Testing](#testing)
+  - [SeleniumWRadioButtonWebElement](#seleniumwradiobuttonwebelement)
+    - [Determining selected state](#determining-selected-state)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -481,8 +485,6 @@ public void testDoClick() {
 
 `boolean SeleniumWRadioButtonWebElement.isSelected()` works on WRadioButton in an interactive or
 [read-only](#read-only) state.
-
-
 
 ## Related components
 
