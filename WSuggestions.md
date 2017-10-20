@@ -4,7 +4,7 @@ WSuggestions is a component which provides suggested but not exclusive input val
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Suggestion modes](#suggestion-modes)
 - [Components which support WSuggestions](#components-which-support-wsuggestions)
 - [When to use WSuggestions](#when-to-use-wsuggestions)

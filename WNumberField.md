@@ -8,7 +8,7 @@ line with modern HTML5 implementations of number fields.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WNumberField](#why-use-wnumberfield)
   - [When not to use](#when-not-to-use)
 - [Creating a WNumberField](#creating-a-wnumberfield)

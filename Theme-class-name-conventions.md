@@ -8,7 +8,7 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [tl;dr](#tldr)
-- [Contents](#contents)
+
 - [Default class names](#default-class-names)
 	- [UI components](#ui-components)
 	- [Classes based on properties](#classes-based-on-properties)

@@ -11,7 +11,7 @@ implemented using [[WTextField]] with [[WSuggestions]].
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WDropdown](#why-use-wdropdown)
 - [Creating WDropdown](#creating-wdropdown)
   - [Input constraints](#input-constraints)

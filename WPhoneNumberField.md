@@ -8,7 +8,7 @@ concerned with differences between WPhoneNumberField and [[WTextField]].
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WPhoneNumberField](#why-use-wphonenumberfield)
 - [Accessibility](#accessibility)
 - [Sample appearance](#sample-appearance)

@@ -6,7 +6,7 @@ The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButto
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Accessibility](#accessibility)
 	- [Access Keys](#access-keys)
 	- [Setting a tool tip](#setting-a-tool-tip)

@@ -3,7 +3,7 @@ WShuffler is a component designed to provide a mechanism for a user to set the o
 ## Contents
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WShuffler](#why-use-wshuffler)
     - [Sample appearance](#sample-appearance)
 - [Accessibility](#accessibility)

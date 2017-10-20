@@ -4,7 +4,7 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Sample appearance](#sample-appearance)
 - [Why use WTable](#why-use-wtable)
 	- [When not to use](#when-not-to-use)

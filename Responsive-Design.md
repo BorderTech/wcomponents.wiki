@@ -2,7 +2,7 @@
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Introduction](#introduction)
 - [Components with in-built responsive design](#components-with-in-built-responsive-design)
 - [Components with opt-in responsive design](#components-with-opt-in-responsive-design)

@@ -8,7 +8,7 @@ The WComponents which may be tested using SeleniumCheckableGroupInputWebElement 
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Getting options](#getting-options)
 - [Getting a specific option](#getting-a-specific-option)
 - [Interacting with options](#interacting-with-options)

@@ -4,7 +4,7 @@ CollapsibleGroup is a grouping component for [[WCollapsible]] and [[WTabSet]]. T
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use CollapsibleGroup](#why-use-collapsiblegroup)
 - [Creating a CollapsibleGroup](#creating-a-collapsiblegroup)
 - [Associating a WCollapsibleToggle](#associating-a-wcollapsibletoggle)

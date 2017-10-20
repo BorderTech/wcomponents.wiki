@@ -9,7 +9,7 @@ The easiest and best way to ensure a button is accessible is to give it visible 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
 - [tl;dr](#tldr)
-- [Contents](#contents)
+
 - [Buttons showing only an image](#buttons-showing-only-an-image)
 	- [Using hidden text](#using-hidden-text)
 	- [Using the button's title attribute](#using-the-buttons-title-attribute)

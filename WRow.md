@@ -6,7 +6,7 @@ WRow is a component for laying out a set of columns. It is merely a container fo
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WRow](#why-use-wrow)
 - [Creating WRow](#creating-wrow)
   - [Adding columns](#adding-columns)

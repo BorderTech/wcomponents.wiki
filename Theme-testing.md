@@ -5,7 +5,7 @@ In the previous tests we had flakey UI testing. We have not yet got around to po
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Setting up the tests](#setting-up-the-tests)
   - [Configuration](#configuration)
 - [SauceLabs](#saucelabs)

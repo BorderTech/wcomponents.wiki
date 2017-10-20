@@ -4,7 +4,7 @@ When an AJAX enabled UI component encounters an AJAX error it will attempt to di
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Message in HTTP error response](#message-in-http-error-response)
 - [Message Configured by Application](#message-configured-by-application)
 - [Fallback Error Message](#fallback-error-message)

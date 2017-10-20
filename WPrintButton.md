@@ -4,7 +4,7 @@ WPrintButton is a component for printing the current screen. It is a client-only
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Creating a WPrintButton](#creating-a-wprintbutton)
 - [Accessibility](#accessibility)
 	- [Access Keys](#access-keys)

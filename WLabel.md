@@ -4,7 +4,7 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WLabel](#why-use-wlabel)
   - [When to use WLabel](#when-to-use-wlabel)
 - [Creating WLabel](#creating-wlabel)

@@ -4,7 +4,7 @@ WLink is a component for creating links to other resources. WInternalLink is a c
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [WLink, WInternalLink and WContentLink](#wlink-winternallink-and-wcontentlink)
 - [Creating a link](#creating-a-link)
   - [Setting URL](#setting-url)

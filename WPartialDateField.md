@@ -6,7 +6,7 @@ WPartialDateField is a component for creating an input which is able to accept t
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WPartialDateField](#why-use-wpartialdatefield)
 - [Accessibility](#accessibility)
 	- [Labeling a WPartialDateField](#labeling-a-wpartialdatefield)

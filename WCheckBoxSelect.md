@@ -4,7 +4,7 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WCheckBoxSelect](#why-use-wcheckboxselect)
   - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
 - [Creating a WCheckBoxSelect](#creating-a-wcheckboxselect)

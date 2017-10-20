@@ -8,7 +8,7 @@ This default behaviour is not necessarily the desired or expected behaviour, the
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [The default submit button](#the-default-submit-button)
 - [Using a default submit button](#using-a-default-submit-button)
 	- [Use with WPanel](#use-with-wpanel)

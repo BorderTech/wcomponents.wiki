@@ -8,7 +8,7 @@ Both WSingleSelect and WMultiSelect allow for [[implicit null selection|WCompone
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Sample appearance](#sample-appearance)
 - [Accessibility](#accessibility)
 	- [Custom combobox control](#custom-combobox-control)

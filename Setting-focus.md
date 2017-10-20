@@ -4,7 +4,7 @@ WComponents provides a mechanism to request focus be set to any WComponent. Some
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Requesting focus](#requesting-focus)
   - [Being Polite](#being-polite)
   - [Autofocus](#autofocus)

@@ -13,7 +13,7 @@ This component is a legacy of a poor design decision and is almost always unfit 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Warning](#warning)
-- [Contents](#contents)
+
 - [Accessibility](#accessibility)
 - [Example](#example)
 - [Problems with WAjaxPollingRegion](#problems-with-wajaxpollingregion)

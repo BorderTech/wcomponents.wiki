@@ -9,7 +9,7 @@ meet even level A compliance, but it does mean Java developers start with a figh
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [What is accessibility?](#what-is-accessibility)
 - [What is WCAG?](#what-is-wcag)
 - [How does this effect you?](#how-does-this-effect-you)

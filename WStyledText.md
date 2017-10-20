@@ -4,7 +4,7 @@ WStyledText is a component used to output text to which one of a small set of st
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WStyledText](#why-use-wstyledtext)
 	- [Use as an icon holder](#use-as-an-icon-holder)
 	- [When not to use](#when-not-to-use)

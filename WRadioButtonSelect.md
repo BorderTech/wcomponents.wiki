@@ -4,7 +4,7 @@ WRadioButtonSelect is a component for creating a set of related radio buttons ba
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [Why use WRadioButtonSelect](#why-use-wradiobuttonselect)
   - [Compared with RadioButtonGroup](#compared-with-radiobuttongroup)
 - [Creating a WRadioButtonSelect](#creating-a-wradiobuttonselect)

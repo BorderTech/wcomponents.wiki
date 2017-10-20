@@ -4,7 +4,7 @@ Counting Characters - It's harder than you think! This page discusses issues whe
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
+
 - [TextArea and MaxLength](#textarea-and-maxlength)
 - [Client Side Issues](#client-side-issues)
 	- [The count according to MS Word](#the-count-according-to-ms-word)
