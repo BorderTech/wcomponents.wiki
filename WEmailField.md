@@ -10,7 +10,6 @@ concerned with differences between WEmailField and [[WTextField]].
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Why use WEmailField](#why-use-wemailfield)
 - [Accessibility](#accessibility)
 - [HTML output](#html-output)

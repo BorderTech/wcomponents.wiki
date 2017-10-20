@@ -4,7 +4,6 @@ WTab is a component for creating a single tab within a [[WTabSet]]. For each WTa
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Using WTab](#using-wtab)
 - [Creating a WTab](#creating-a-wtab)
   - [TabMode](#tabmode)

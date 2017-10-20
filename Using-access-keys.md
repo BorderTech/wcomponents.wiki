@@ -6,7 +6,6 @@ It is unfortunate but true that assigning access keys to controls may, under som
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Background information](#background-information)
 - [What is an access key?](#what-is-an-access-key)
 - [Accessibility and usability](#accessibility-and-usability)

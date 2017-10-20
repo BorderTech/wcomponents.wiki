@@ -6,7 +6,6 @@ convenience we will refer to as "rich-text mode".
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-
 - [Why use WTextArea](#why-use-wtextarea)
   - [Creating a WTextArea](#creating-a-wtextarea)
   - [Using Rich Text](#using-rich-text)

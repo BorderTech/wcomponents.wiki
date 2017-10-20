@@ -3,7 +3,6 @@ The WComponents library is configured using the Apache Configuration API. This a
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-
 - [The default WComponents configuration](#the-default-wcomponents-configuration)
 - [Integrating WComponents configuration with your application's using the Config class](#integrating-wcomponents-configuration-with-your-applications-using-the-config-class)
 	- [Implement the interface used by the Service Loader:](#implement-the-interface-used-by-the-service-loader)

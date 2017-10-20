@@ -4,7 +4,6 @@ WMultiSelectPair is a component for creating a multi select tool which allows fo
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Sample appearance](#sample-appearance)
 - [Why use WMultiSelectPair](#why-use-wmultiselectpair)
 	- [When not to use](#when-not-to-use)

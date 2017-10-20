@@ -4,7 +4,6 @@ WSection is a component used to create discrete major sections in pages. These s
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Appearance](#appearance)
 	- [Heading](#heading)
 - [HTML output](#html-output)

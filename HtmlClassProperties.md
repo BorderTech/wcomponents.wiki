@@ -6,7 +6,6 @@ A common use of these classNames is to attach a theme-based icon to a component 
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Available class values](#available-class-values)
 	- [Icons](#icons)
 - [Using these classNames](#using-these-classnames)

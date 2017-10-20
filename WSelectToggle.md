@@ -4,7 +4,6 @@ WSelectToggle is a component which creates a tool for selecting all or none of a
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Why use WSelectToggle](#why-use-wselecttoggle)
   - [Sample appearance](#sample-appearance)
   - [When not to use](#when-not-to-use)

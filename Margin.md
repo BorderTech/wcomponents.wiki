@@ -5,7 +5,6 @@ Margin is used to set space around a container component. It is usually better t
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Introduction](#introduction)
 - [Why use Margin](#why-use-margin)
 - [Adding margin](#adding-margin)

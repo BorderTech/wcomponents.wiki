@@ -6,7 +6,6 @@ may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Why use WField](#why-use-wfield)
 - [Creating a WField](#creating-a-wfield)
   - [Fields without labels](#fields-without-labels)

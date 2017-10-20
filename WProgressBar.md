@@ -4,7 +4,6 @@ WProgressBar is a component for creating progress bars (or progress bar emulator
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [When to use](#when-to-use)
 - [Creating WProgressBar](#creating-wprogressbar)
 - [Accessibility](#accessibility)

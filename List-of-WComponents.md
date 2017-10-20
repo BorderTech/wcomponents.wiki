@@ -6,7 +6,6 @@ contain code samples. Help is always appreciated.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [UI controls and features](#ui-controls-and-features)
 - [Other UI constructs](#other-ui-constructs)
   - [WPanel layouts](#wpanel-layouts)

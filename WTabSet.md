@@ -3,7 +3,6 @@ WTabSet is a component used to create tabbed or accordion interfaces. Each tab i
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Why use WTabSet](#why-use-wtabset)
   - [Suggested uses](#suggested-uses)
   - [When not to use](#when-not-to-use)

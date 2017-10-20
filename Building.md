@@ -3,7 +3,6 @@ Building is done using Maven and a normal Maven invocation. This document is not
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-
 - [Building Java without running Selenium tests](#building-java-without-running-selenium-tests)
 - [Building Java without building the theme](#building-java-without-building-the-theme)
 - [Building the theme](#building-the-theme)
