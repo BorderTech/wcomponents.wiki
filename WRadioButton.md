@@ -445,8 +445,8 @@ for example, to find a WRadioButton using its label's text.
 public void testFindByLabel() {
   SeleniumWComponentsWebDriver driver = getDriver();
   String labelText = "Pick me!";
-  SeleniumWRadioButtonWebElement checkBox = driver.findWRadioButton(new ByLabel(labelText, false));
-  Assert.assertNotNull("Unable to find radio button by label text", checkBox);
+  SeleniumWRadioButtonWebElement rb = driver.findWRadioButton(new ByLabel(labelText, false));
+  Assert.assertNotNull("Unable to find radio button by label text", rb);
 }
 ```
 
