@@ -450,10 +450,39 @@ public void testFindByLabel() {
 }
 ```
 
+### SeleniumWRadioButtonWebElement
+
 The `SeleniumWRadioButtonWebElement` extension provides:
 
 - methods provided by [[SeleniumWComponentInputWebElement]]; and
 - methods provided by [[SeleniumWComponentWebElement]].
+
+Note that when the WRadioButton is not in a [read-only](#read-only) state some common Selenium actions and tests are passed to the input element within the WRadioButton's root element. An example is, for example, `click` will click the radion button input not the component (which is the wrapper).
+
+
+``` java
+@Test
+public void testDoClick() {
+  SeleniumWComponentsWebDriver driver = getDriver();
+  // get a radio button which is not selected.
+  // In this example it is completely contrived:
+  SeleniumWRadioButtonWebElement rb =
+    driver.findWRadioButton(new ByLabel("I am deselected", false));
+  Assert.isFalse(rb.isSelected());
+  // click the component
+  rb.click();
+  // the result will be as if the radio input was clicked
+  // (again, contrived example - assume not disabled or read-only)
+  Assert.isTrue(rb.isSelected());
+}
+```
+
+#### Determining selected state
+
+`boolean SeleniumWRadioButtonWebElement.isSelected()` works on WRadioButton in an interactive or
+[read-only](#read-only) state.
+
+
 
 ## Related components
 
