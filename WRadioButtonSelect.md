@@ -2,8 +2,7 @@ WRadioButtonSelect is a component for creating a set of related radio buttons ba
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Why use WRadioButtonSelect](#why-use-wradiobuttonselect)
   - [Compared with RadioButtonGroup](#compared-with-radiobuttongroup)
@@ -29,6 +28,8 @@ WRadioButtonSelect is a component for creating a set of related radio buttons ba
 - [Default focus](#default-focus)
 - [Responsive design](#responsive-design)
 - [Testing](#testing)
+  - [SeleniumWRadioButtonSelectWebElement](#seleniumwradiobuttonselectwebelement)
+    - [Accessing individual radio buttons](#accessing-individual-radio-buttons)
   - [Related Selenium components](#related-selenium-components)
 - [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
@@ -286,7 +287,20 @@ public void testFindByLabel() {
 }
 ```
 
-`SeleniumWRadioButtonSelectWebElement` extends [[SeleniumCheckableGroupInputWebElement]]. Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [[`getOption` methods|SeleniumCheckableGroupInputWebElement#getting-a-specific-option]]. See [[SeleniumCheckableGroupInputWebElement]] for information regarding accessing, selecting, clicking and determining the selected state of options.
+### SeleniumWRadioButtonSelectWebElement
+
+`SeleniumWRadioButtonSelectWebElement` extends [[`SeleniumCheckableGroupInputWebElement`]]. Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [[`getOption` methods|SeleniumCheckableGroupInputWebElement#getting-a-specific-option]]. See [[SeleniumCheckableGroupInputWebElement]] for information regarding accessing, selecting, clicking and determining the selected state of options.
+
+#### Accessing individual radio buttons
+
+To access the radio button input for an option within a WRadioButtonSelect one may use `ByLabel` using the label but it may be more efficient to get the radio button using its index using `WebElement getRadioButton(final int idx)`.
+
+``` java
+// With WRadioButtonSelect rbSelect (see above to get)
+// to get the 'nth' option's radio button (int n)
+WebElement realRadioButton = rbSelect.getRadioButton(n);
+}
+```
 
 ### Related Selenium components
 
