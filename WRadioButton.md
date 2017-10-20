@@ -461,7 +461,7 @@ The `SeleniumWRadioButtonWebElement` extension provides:
 - methods provided by [[SeleniumWComponentInputWebElement]]; and
 - methods provided by [[SeleniumWComponentWebElement]].
 
-Note that when the WRadioButton is not in a [read-only](#read-only) state some common Selenium actions and tests are passed to the input element within the WRadioButton's root element. An example is, for example, `click` will click the radion button input not the component (which is the wrapper).
+Note that when the WRadioButton is not in a [read-only](#read-only) state some common Selenium actions and tests are passed to the input element within the WRadioButton's root element. An example is, for example, `click` will click the radio button input not the component (which is the wrapper).
 
 
 ``` java
