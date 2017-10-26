@@ -1,6 +1,6 @@
 The theme uses [Intern](https://theintern.io) for unit testing JavaScript. We have used jstestdriver and Doh in the past so there are some unusual constructs lying around in some of the tests.
 
-In the previous tests we had flakey UI testing. We have not yet got around to porting all those flakey tests to Intern so our actual coverage is a bit rubbish in the UI space. Feel free to fix this.
+In the previous tests we had flakey UI testing. We have not yet got around to porting all those flakey tests to Intern so our actual coverage is a <strike>bit</strike><ins>lot</ins> rubbish in the UI space. Feel free to fix this.
 
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
