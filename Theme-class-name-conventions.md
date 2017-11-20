@@ -5,22 +5,22 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 **NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
 
 ## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [tl;dr](#tldr)
-
 - [Default class names](#default-class-names)
-	- [UI components](#ui-components)
-	- [Classes based on properties](#classes-based-on-properties)
-		- [Example using properties](#example-using-properties)
-	- [Sub-components](#sub-components)
-	- [Margins](#margins)
+  - [UI components](#ui-components)
+  - [Classes based on properties](#classes-based-on-properties)
+    - [Example using properties](#example-using-properties)
+  - [Sub-components](#sub-components)
+  - [Margins](#margins)
 - [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
-	- [Common classes](#common-classes)
-	- [Utility classes](#utility-classes)
-		- [Special use utility classes](#special-use-utility-classes)
-	- [Included libraries](#included-libraries)
-	- [Other classes](#other-classes)
+  - [Common classes](#common-classes)
+  - [Utility classes](#utility-classes)
+    - [Special use utility classes](#special-use-utility-classes)
+  - [Icon colours](#icon-colours)
+  - [Included libraries](#included-libraries)
+  - [Other classes](#other-classes)
 - [Use in CSS](#use-in-css)
 - [Use in JavaScript](#use-in-javascript)
 - [Related topics](#related-topics)
@@ -189,6 +189,8 @@ The following lists utility classes which may be applied to any component which 
 |`wc-align-left`    |Left align the content of the element.                                                                      |
 |`wc-align-right`   |Right align the content of the element.                                                                     |
 |`wc-hscroll`       |Make the component scroll horizontally if it is wider than its container.                                   |
+|`wc-brkall`        |Allow text content of a component to wrap/break at non-word boundaries.                                     |
+|`wc-border`        |Apply a theme-defined standard border to a component.                                                       |
 |`wc-icon`               |Use a theme icon as the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
 |`wc-icon wc-icon-before`|Use a theme icon before the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
 |`wc-icon wc-icon-after` |Use a theme icon after the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
@@ -220,6 +222,15 @@ Some utility classes are provided which may only apply to certain components or 
   - [[FlowLayout|WPanel FlowLayout#wrapping]] has a class which can be used to turn off wrapping of the components in the flow to force them into a single row.
 
 **to be continued**
+
+### Icon colours
+
+The following classes are available to set the colour of an [[icon|HtmlIconUtil]] set on a component. Note that these class names act on the `::before` pseudo-element _only_ and will not also change the colour of text in a component.
+
+- `wc-c-error` will set the icon glyph to the theme's error colour (default to red);
+- `wc-cwarning` will set the icon glyph to the theme warning colour;
+- `wc-cwinfo` will set the icon glyph to the theme information message colour;
+- `wc-csuccess` will set the icon glyph to the theme success message colour;
 
 ### Included libraries
 

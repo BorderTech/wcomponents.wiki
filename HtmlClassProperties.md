@@ -27,6 +27,8 @@ A common use of these classNames is to attach a theme-based icon to a component 
 |Centre align content|ALIGN_CENTER            |`wc-align-center`|
 |Left align content  |ALIGN_LEFT              |`wc-align-left`  |
 |Right align content |ALIGN_RIGHT             |`wc-align-right` |
+|Allow text content to break at non-word boundaries|BREAK_WORDS|`wc-brkall`|
+|Apply a theme-standard border to a component|BORDER|`wc-border`|
 |Horizontal scrolling|HORIZONTAL_SCROLL       |`wc-hscroll`     |
 |Move out of viewport|OFF_SCREEN              |`wc-off`         |
 |Use inbuilt responsive design for a component (where this is opt-in)|RESPOND|`wc-respond`|
