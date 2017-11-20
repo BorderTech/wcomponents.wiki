@@ -71,7 +71,7 @@ The following classes are available to set the colour of an icon set on a compon
 
 - `wc-c-error` will set the icon glyph to the theme's error colour (default to red);
 - `wc-cwarning` will set the icon glyph to the theme warning colour;
-- `wc-cwinfo` will set the icon glyph to the theme information message colour;
+- `wc-cinfo` will set the icon glyph to the theme information message colour;
 - `wc-csuccess` will set the icon glyph to the theme success message colour;
 
 [[Application level|Adding custom CSS]] (or [[sub-theme|Creating a theme]]) CSS will be required to apply other colours or styles.
