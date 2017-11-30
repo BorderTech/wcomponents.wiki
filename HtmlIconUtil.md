@@ -14,7 +14,7 @@ These helpers use className strings derived from [[HtmlClassProperties]].
 
 ## Static Strings
 
-The utility class exposes the icon positioning classNames as strings for use in `setHtmlClass(String)` without having to manually call `toString()` on the [[HtmlClassProperties]] enum value. The available strings are:
+The utility class exposes the icon positioning classNames as strings for use in `setHtmlClass(String)` or `addHtmlClass(String)` without having to manually call `toString()` on the [[HtmlClassProperties]] enum value. The available strings are:
 
 - `CLASS_ICON` returns the String value of [[HtmlClassProperties]]`.ICON`;
 - `CLASS_ICON_BEFORE_CONTENT` returns the String value of [[HtmlClassProperties]]`.ICON_BEFORE`;
@@ -69,7 +69,7 @@ The default colour and size for an icon is determined by the text style of the c
 
 The following classes are available to set the colour of an icon set on a component. Note that these class names act on the `::before` pseudo-element _only_ and will not also change the colour of text in a component.
 
-- `wc-c-error` will set the icon glyph to the theme's error colour (default to red);
+- `wc-cerror` will set the icon glyph to the theme's error colour (default to red);
 - `wc-cwarning` will set the icon glyph to the theme warning colour;
 - `wc-cinfo` will set the icon glyph to the theme information message colour;
 - `wc-csuccess` will set the icon glyph to the theme success message colour;
