@@ -14,7 +14,7 @@ SeleniumWComponentsWebDriver extends `org.openqa.selenium.WebDriver` to provide 
 
 SeleniumWComponentsWebDriver provides a means to access specific extensions of `rg.openqa.selenium.WebElement` which provide testing hooks for specific components. For example `findWCheckBox(By)` provides a means to get a [[WCheckBox]]'s `WebElement` extension. As of v1.3 there are a few of these methods as there are few extensions. These are being extensively revised and v1.4 contains many more.
 
-In addition to the component specific means to find elements there are overrides of `findElement(By)` and `findElements(By)` which return  [[SeleniumWComponentWebElement]](s).
+In addition to the component specific means to find elements there are overrides of `findElement(By)` and `findElements(By)` which return  [[SeleniumWComponentWebElement]].
 
 ## Ready state
 
