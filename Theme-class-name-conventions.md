@@ -36,65 +36,65 @@ This is a map of WComponents to html class attribute values where a particular c
 
 Most UI components have an XML schema which defines the output element for that component. The transformed HTML outer element will then contain a class attribute which will contain the value as indicated in the table below. **NOTE** that this is _recommended_ but may be over-ridden and changed completely in any given theme. For some elements we recommend **not** using the XML element generated class name even if it exists as this may result in inconsistencies in the UI. These are marked in the third column of the following table.
 
-| WComponent                     | Class value          |
-|--------------------------------|----------------------|
-|[[WAbbrText]]                   |n/a use `abbr` element|
-|[[WApplication]]                |n/a use `form` element|
-|[[WAudio]]                      |`wc-audio`            |
-|[[WButton]]                     |`wc-button`           |
-|[[WCheckBox]]                   |`wc-checkbox`         |
-|[[WCheckBoxSelect]]             |`wc-checkboxselect`   |
-|[[WCollapsible]]                |`wc-collapsible`      |
-|[[WCollapsibleToggle]]          |`wc-collapsibletoggle`|
-|[[WColumn]]                     |`wc-column`           |
-|[[WDateField]]                  |`wc-datefield`        |
-|[[WDecoratedLabel]]             |`wc-decoratedlabel`   |
-|[[WDefinitionList]]             |`wc-definitionlist`   |
-|[[WDialog]]                     |`wc-dialog`           |
-|[[WDropdown]]                   |`wc-dropdown`         |
-|[[WEmailField]]                 |`wc-emailfield`       |
-|[[WField]]                      |`wc-field`            |
-|[[WFieldLayout]]                |`wc-fieldlayout`      |
-|[[WFigure]]                     |`wc-figure`           |
-|[[WFileWidget]]                 |`wc-fileupload`       |
-|[[WHeading]]                    |`wc-heading`          |
-|[[WHorizontalRule]]             | n/a use `hr` element |
-|[[WImage]]                      |n/a use `img` element |
-|[[WLabel]]                      |`wc-label`            |
-|[[WLink]]                       |`wc-link`             |
-|[[WMenu]]                       |`wc-menu`             |
-|[[WMenuItem]]                   |`wc-menuitem`         |
-|[[WMessageBox]]                 |`wc-messagebox`       |
-|[[WMultiDropdown]]              |`wc-multidropdown`    |
-|[[WMultiFileWidget]]            |`wc-fileupload`       |
-|[[WMultiSelect| WSingleSelect]] |`wc-listbox`          |
-|[[WMultiSelectPair]]            |`wc-multiselectpair`  |
-|[[WMultiTextField]]             |`wc-multitextfield`   |
-|[[WNumberField]]                |`wc-numberfield`      |
-|[[WPanel]]                      |`wc-panel`            |
-|[[WPartialDateField]]           |`wc-datefield`        |
-|[[WPasswordField]]              |`wc-passwordfield`    |
-|[[WPhoneNumberField]]           |`wc-phonenumberfield` |
-|[[WPrintButton]]                |`wc-printbutton`      |
-|[[WProgressBar]]                |`wc-progressbar`      |
-|[[WRadioButton]]                |`wc-radiobutton`      |
-|[[WRadioButtonSelect]]          |`wc-radiobuttonselect`|
-|[[WRow]]                        |`wc-row`              |
-|[[WSection]]                    |`wc-section`          |
-|[[WSelectToggle]]               |`wc-selecttoggle`     |
-|[[WSeparator]]                  |`wc-separator`        |
-|[[WShuffler]]                   |`wc-shuffler`         |
-|[[WSingleSelect]]               |`wc-listbox`          |
-|[[WSkipLinks]]                  |`wc-skiplinks`        |
-|[[WStyledText]]                 |`wc-text`             |
-|[[WSubMenu]]                    |`wc-submenu`          |
-|[[WTab]]                        |`wc-tab`              |
-|[[WTable]]                      |`wc-table`            |
-|[[WTabSet]]                     |`wc-tabset`           |
-|[[WTextArea]]                   |`wc-textarea`         |
-|[[WTextField]]                  |`wc-textfield`        |
-|[[WValidationErrors]]           |`wc-validationerrors` |
-|[[WVideo]]                      |`wc-video`            |
+| WComponent           | Class value          |
+|----------------------|----------------------|
+|[[WAbbrText]]         |n/a use `abbr` element|
+|[[WApplication]]      |n/a use `form` element|
+|[[WAudio]]            |`wc-audio`            |
+|[[WButton]]           |`wc-button`           |
+|[[WCheckBox]]         |`wc-checkbox`         |
+|[[WCheckBoxSelect]]   |`wc-checkboxselect`   |
+|[[WCollapsible]]      |`wc-collapsible`      |
+|[[WCollapsibleToggle]]|`wc-collapsibletoggle`|
+|[[WColumn]]           |`wc-column`           |
+|[[WDateField]]        |`wc-datefield`        |
+|[[WDecoratedLabel]]   |`wc-decoratedlabel`   |
+|[[WDefinitionList]]   |`wc-definitionlist`   |
+|[[WDialog]]           |`wc-dialog`           |
+|[[WDropdown]]         |`wc-dropdown`         |
+|[[WEmailField]]       |`wc-emailfield`       |
+|[[WField]]            |`wc-field`            |
+|[[WFieldLayout]]      |`wc-fieldlayout`      |
+|[[WFigure]]           |`wc-figure`           |
+|[[WFileWidget]]       |`wc-fileupload`       |
+|[[WHeading]]          |`wc-heading`          |
+|[[WHorizontalRule]]   | n/a use `hr` element |
+|[[WImage]]            |n/a use `img` element |
+|[[WLabel]]            |`wc-label`            |
+|[[WLink]]             |`wc-link`             |
+|[[WMenu]]             |`wc-menu`             |
+|[[WMenuItem]]         |`wc-menuitem`         |
+|[[WMessageBox]]       |`wc-messagebox`       |
+|[[WMultiDropdown]]    |`wc-multidropdown`    |
+|[[WMultiFileWidget]]  |`wc-fileupload`       |
+|[[WMultiSelect]]      |`wc-listbox`          |
+|[[WMultiSelectPair]]  |`wc-multiselectpair`  |
+|[[WMultiTextField]]   |`wc-multitextfield`   |
+|[[WNumberField]]      |`wc-numberfield`      |
+|[[WPanel]]            |`wc-panel`            |
+|[[WPartialDateField]] |`wc-datefield`        |
+|[[WPasswordField]]    |`wc-passwordfield`    |
+|[[WPhoneNumberField]] |`wc-phonenumberfield` |
+|[[WPrintButton]]      |`wc-printbutton`      |
+|[[WProgressBar]]      |`wc-progressbar`      |
+|[[WRadioButton]]      |`wc-radiobutton`      |
+|[[WRadioButtonSelect]]|`wc-radiobuttonselect`|
+|[[WRow]]              |`wc-row`              |
+|[[WSection]]          |`wc-section`          |
+|[[WSelectToggle]]     |`wc-selecttoggle`     |
+|[[WSeparator]]        |`wc-separator`        |
+|[[WShuffler]]         |`wc-shuffler`         |
+|[[WSingleSelect]]     |`wc-listbox`          |
+|[[WSkipLinks]]        |`wc-skiplinks`        |
+|[[WStyledText]]       |`wc-text`             |
+|[[WSubMenu]]          |`wc-submenu`          |
+|[[WTab]]              |`wc-tab`              |
+|[[WTable]]            |`wc-table`            |
+|[[WTabSet]]           |`wc-tabset`           |
+|[[WTextArea]]         |`wc-textarea`         |
+|[[WTextField]]        |`wc-textfield`        |
+|[[WValidationErrors]] |`wc-validationerrors` |
+|[[WVideo]]            |`wc-video`            |
 
 ### Classes based on properties
 
@@ -112,9 +112,9 @@ Note that in the table below the Java property is a private member of the WCompo
 |[[WDefinitionList]]        |`WDefinitionList.Type`        |`@type`         |`wc-definitionlist-type-` |`WDefinitionList.Type.NORMAL`|
 |[[WFieldLayout]]           |`layoutType`                  |`@layout`       |`wc-layout-`              |none                         |
 |[[WLink]]                  |`renderAsButton`              |`@type`         |`wc-link-type-`           |if `false` `@type` not set <a href="#user-content-n3" name="a3"><sup>3</sup></a> |
-|[[WList|WPanel ListLayout]]|`WList.Alignment`             |`@align`        |`wc-align-`               |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
-|[[WList|WPanel ListLayout]]|`WList.Type`                  |`@type`         |`wc-listlayout-type-`     | none                        |
-|[[WList|WPanel ListLayout]]|`WList.Separator`             |`@separator`    |`wc-listlayout-separator-`|`WList.Separator.NONE` @separator not set but has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
+|WList (see [[WPanel ListLayout]])|`WList.Alignment`             |`@align`        |`wc-align-`               |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
+|WList (see [[WPanel ListLayout]])|`WList.Type`                  |`@type`         |`wc-listlayout-type-`     | none                        |
+|WList (see [[WPanel ListLayout]])|`WList.Separator`             |`@separator`    |`wc-listlayout-separator-`|`WList.Separator.NONE` @separator not set but has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
 |[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc-menu-type`            |none                         |
 |[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>|`wc-align-`      |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
 |[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        |`wc-align-`               |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |

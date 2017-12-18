@@ -78,8 +78,6 @@ The table below indicates all interactions which cause a WComponents form to be 
 |All WComponents with `submitOnChange`|&#x2713;|<a href="#note1">1</a>         |
 |[[WButton]] with `cancel`            |&#x2715;|<a href="#note4">4</a>         |
 |[[WButton]]                          |&#x2713;|<a href="#note1">1</a> <a href="#note3">3</a>|
-|[[WCancelButton|WButton]]            |&#x2715;|<a href="#note4">4</a>         |
-|[[WConfirmButton|WButton]]           |&#x2713;|<a href="#note1">1</a>         |
 |[[WMenuItem]] with `cancel`          |&#x2715;|<a href="#note4">4</a>         |
 |[[WMenuItem]] with `submit`          |&#x2713;|                               |
 
