@@ -47,7 +47,7 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 
 WCheckBoxSelect is most useful for choosing 0 to `n` of `n` options where `n` is quite small (a rough rule of thumb would be below 10 but this may be increased if using a [columnar layout](#layouts)).
 
-WCheckBoxSelect is not optimal for scenarios where the number of choices is large. In this case it may be better to use [[WMultiSelect|WSingleSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect|WSingleSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
+WCheckBoxSelect is not optimal for scenarios where the number of choices is large. In this case it may be better to use [[WMultiSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
 
 If the common use case involves selecting more than half of the options then [[WSelectToggle]] is a useful addition.
 
@@ -427,7 +427,7 @@ cbSelect.setHtmlClass("myMagicClass anotherMagicClass");
 ### Alternative multi selection components
 
 - [[WMultiDropdown]]
-- [[WMultiSelect|WSingleSelect]]
+- [[WMultiSelect]]
 - [[WMultiSelectPair]]
 - [[WTree]]
 

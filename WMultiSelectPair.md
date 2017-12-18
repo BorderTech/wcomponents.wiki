@@ -50,7 +50,7 @@ At the time of writing (WComponents 1.2.x) it is _recommended_ that WMultiSelect
 
 It is proposed that WMultiSelectPair be completely rewritten in WComponents v2 to overcome this limitation.
 
-See [alternate multi-select components listed below](#alternate-multi-select-components) for possible alternatives. [[WCheckBoxSelect]] may be a better choice for making selections from a small number of options. If the primary use case is to make one or few (fewer than four) selections from a moderate list or selections which are often contiguous then [[WMultiSelect|WSingleSelect]] is a significantly better option.
+See [alternate multi-select components listed below](#alternate-multi-select-components) for possible alternatives. [[WCheckBoxSelect]] may be a better choice for making selections from a small number of options. If the primary use case is to make one or few (fewer than four) selections from a moderate list or selections which are often contiguous then [[WMultiSelect]] is a significantly better option.
 
 ## Accessibility
 
@@ -147,7 +147,7 @@ If this property is set then an indication of the maximum number of allowed sele
 
   - [[WCheckBoxSelect]]
   - [[WMultiDropdown]]
-  - [[WMultiSelect|WSingleSelect]]
+  - [[WMultiSelect]]
   - [[WTree]]
 
 ## Further information

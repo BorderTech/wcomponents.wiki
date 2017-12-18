@@ -30,7 +30,7 @@ selected.
 - [[WCheckBox]]
 - [[WCheckBoxSelect]]
 - [[WSingleSelect]]
-- [[WMultiSelect|WSingleSelect]]
+- [[WMultiSelect]]
 - [[WMultiSelectPair]]
 
 ### Selection components which never support implicit null selection
@@ -85,7 +85,7 @@ and
 - [[WCheckBoxSelect]]
 - [[WDropdown]]
 - [[WMultiDropdown]]
-- [[WMultiSelect|WSingleSelect]]
+- [[WMultiSelect]]
 - [[WMultiSelectPair]]
 - [[WSingleSelect]]
 - [[WComponent form controls]]

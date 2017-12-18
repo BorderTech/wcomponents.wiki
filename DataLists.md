@@ -59,5 +59,5 @@ The following WComponents may implement a cacheable data list:
 
 - [[WDropdown]]
 - [[WMultiDropdown]]
-- [[WMultiSelect|WSingleSelect]]
+- [[WMultiSelect]]
 - [[WSingleSelect]]

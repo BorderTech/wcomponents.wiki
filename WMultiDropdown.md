@@ -39,7 +39,7 @@ WMultiDropdown exists for backwards compatibility and is not recommended for con
 
 It is recommended that:
 
-  - [[WMultiSelect|WSingleSelect]] is used for multiple selection from a list where the common use case is to select a small number of options or to make selections from a small list;
+  - [[WMultiSelect]] is used for multiple selection from a list where the common use case is to select a small number of options or to make selections from a small list;
   - [[WCheckBoxSelect]] is used for making selections from a small number of options;
   - [[WMultiSelectPair]] is used for making selections from a list where the expected use case is to select options from a large list.
 
@@ -117,7 +117,7 @@ This property marks a WMultiDropdown as being a mandatory field in the UI. Manda
 ### Alternative multi selection components
 
   - [[WCheckBoxSelect]]
-  - [[WMultiSelect|WSingleSelect]]
+  - [[WMultiSelect]]
   - [[WMultiSelectPair]]
   - [[WTree]]
 

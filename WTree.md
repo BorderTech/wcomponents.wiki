@@ -123,7 +123,7 @@ Triggering a [[WAjaxControl]] is not undertaken on expand/collapse as branch exp
 
   - [[WCheckBoxSelect]]
   - [[WMultiDropdown]]
-  - [[WMultiSelect|WSingleSelect]]
+  - [[WMultiSelect]]
   - [[WMultiSelectPair]]
 
 ### Alternative single selection components

@@ -60,7 +60,7 @@ and [H91: Using HTML form controls and links](https://www.w3.org/TR/WCAG20-TECHS
 | Set of related radio buttons                 | [[WRadioButtonSelect]]         |
 | Single select list / dropdown / `select`     | [[WDropdown]]                  |
 | Multi-line single select list / `select`     | [[WSingleSelect]]              |
-| Multi-select list / `select` with `multiple` | [[WMultiSelect|WSingleSelect]] |
+| Multi-select list / `select` with `multiple` | [[WMultiSelect]] |
 | Side-by-side multi selection                 | [[WMultiSelectPair]]           |
 | Selectable tree similar to "finder"          | [[WTree]]                      |
 
@@ -70,13 +70,13 @@ See [Selection components](#selection-components) for all selection tools.
 
 Any use of any of the components in this list must be accompanied by an associated label unless
 indicated otherwise. A label is associated with a WComponent through the use of [[WLabel]]
-(preferred) or the component's [[`toolTip`|WComponents toolTip property]] or [[`accessibleText` property|WComponents accessibleText property]] (where available).
+(preferred) or the component's [[toolTip|WComponents toolTip property]] or [[accessibleText property|WComponents accessibleText property]] (where available).
 
 - [[WCheckBox]]
 - [[WFileWidget]]
 - [[WDropdown]]
 - [[WSingleSelect]]
-- [[WMultiSelect|WSingleSelect]]
+- [[WMultiSelect]]
 - [[WTextField]]
 - [[WEmailField]]
 - [[WPasswordField]]
@@ -163,7 +163,7 @@ options.
 - [[WCheckBox]] (as a group of [[WCheckBox]] components);
 - [[WCheckBoxSelect]];
 - [[WMultiDropdown]] (does not support [[implicit null selection|WComponents null selection]]);
-- [[WMultiSelect|WSingleSelect]];
+- [[WMultiSelect]];
 - [[WMultiSelectPair]]; and
 - [[WTree]] when multi-selectable.
 
