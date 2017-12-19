@@ -251,7 +251,7 @@ In most cases setting an `inputWidth` will make the control in the WField occupy
 
 - radio buttons and check boxes are unaffected by this setting;
 - file upload fields are unaffected by these fields in all W3C standards compliant user agents;
-- [[dropdown lists|WDropdown]] (including [[multi-dropdown|WMultiDropdown]]) and [[list boxes|WSingleSelect]] may be rendered unusable or inaccessible if they are placed in a WField with this property set if the requested width is less than the native width of the element if the browser is Internet Explorer before version 9.
+- [[WDropdown]], [[WMultiDropdown]]) and [[WSingleSelect]] (if it has its `rows` property set to `1`) may be rendered unusable or inaccessible if they are placed in a WField with this property set if the requested width is less than the native width of the element if the browser is Internet Explorer before version 9.
 
 ``` java
 // given WField field

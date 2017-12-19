@@ -4,16 +4,17 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
+- [Contents](#contents)
 - [Why use WCheckBoxSelect](#why-use-wcheckboxselect)
   - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
 - [Creating a WCheckBoxSelect](#creating-a-wcheckboxselect)
 - [Accessibility](#accessibility)
   - [Labeling a WCheckBoxSelect](#labeling-a-wcheckboxselect)
+  - [Setting a tool tip](#setting-a-tool-tip)
+  - [Additional labelling text](#additional-labelling-text)
   - [Keyboard navigation and selection](#keyboard-navigation-and-selection)
   - [Range selection](#range-selection)
   - [Access Keys](#access-keys)
-  - [Setting a tool tip](#setting-a-tool-tip)
-  - [Additional labelling text](#additional-labelling-text)
 - [Appearance](#appearance)
 - [Selection constraints](#selection-constraints)
   - [Mandatory](#mandatory)
@@ -85,7 +86,7 @@ The output of the WCheckBoxSelect limits each option to a simple String which is
 
 ## Accessibility
 
-Each option in a WCheckBoxSelect must be a string which indicates the option being selected to the user. This means the options' values **must** be understandable such as "apple", "banana", "cumquat" rather than representational of application data such as `0`, `1`, `2`.
+Each option in a WCheckBoxSelect must be a string which indicates, to the user, the option being selected. This means the options' values **must** be understandable such as "apple", "banana", "cumquat" rather than representational of application data such as `0`, `1`, `2`.
 
 ### Labeling a WCheckBoxSelect
 
@@ -119,18 +120,6 @@ If the WCheckBoxSelect has a [minimum selection](#minimum-selection) and/or [max
 
 If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
-### Keyboard navigation and selection
-
-The checkboxes in a WCheckBoxSelect may be navigated using the `TAB` key as is usual for a group of checkboxes or by using the arrow keys.
-
-### Range selection
-
-WCheckBoxSelect has a feature where a range of checkboxes may be selected/deselected by selecting/deselecting the checkbox at the beginning of the range then holding the `SHIFT` key whilst selecting/deselecting the checkbox at the end of the range. This feature has been around for a very long time but is not exposed in the UI. I am not entirely sure why this is the case.
-
-### Access Keys
-
-A [[WLabel]] for a WCheckBoxSelect may be given an [[access key|Using access keys]] to provide rapid keyboard access.
-
 ### Setting a tool tip
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label. This is **strongly discouraged** for complex multi-input components like WCheckBoxSelect and should _probably_ be avoided.
@@ -146,6 +135,18 @@ WCheckBoxSelect may have [[accessible text|WComponents accessibleText property]]
 ```java
 cbSelect.setAccessibleText("Some further context to this selection.");
 ```
+
+### Keyboard navigation and selection
+
+The checkboxes in a WCheckBoxSelect may be navigated using the `TAB` key as is usual for a group of checkboxes or by using the arrow keys.
+
+#### Range selection
+
+WCheckBoxSelect has a feature where a range of checkboxes may be selected/deselected by selecting/deselecting the checkbox at the beginning of the range then holding the `SHIFT` key whilst selecting/deselecting the checkbox at the end of the range. This feature has been around for a very long time but is not exposed in the UI. I am not entirely sure why this is the case.
+
+### Access Keys
+
+A [[WLabel]] for a WCheckBoxSelect may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
 ## Appearance
 

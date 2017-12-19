@@ -4,10 +4,10 @@
 
 - [WMultiFileWidget](#wmultifilewidget)
 - [Creating WFileWidget](#creating-wfilewidget)
-- [Input constraints](#input-constraints)
-  - [Mandatory](#mandatory)
-  - [Limit file types](#limit-file-types)
-  - [Limit file size](#limit-file-size)
+  - [Input constraints](#input-constraints)
+    - [Mandatory](#mandatory)
+    - [Limit file types](#limit-file-types)
+    - [Limit file size](#limit-file-size)
 - [Accessibility](#accessibility)
   - [Labeling](#labeling)
   - [Setting a toolTip](#setting-a-tooltip)
@@ -35,9 +35,9 @@ WFileWidget has only a default constructor. This will create an empty, interacti
 WFileWidget upload = new WFileWidget();
 ```
 
-## Input constraints
+### Input constraints
 
-### Mandatory
+#### Mandatory
 
 A WFileWidget may be marked as being a mandatory field in the UI. The input element will be marked `required` and the [[WLabel]] for the component, if present, will be decorated with a visual indicator that the component is mandatory.
 
@@ -47,7 +47,7 @@ A WFileWidget may be marked as being a mandatory field in the UI. The input elem
 upload.setMandatory(true);
 ```
 
-### Limit file types
+#### Limit file types
 
 A list of all MIME types which may be uploaded using the WFileWidget may be set. If nothing is specified then any file type may be uploaded. If an application is required to limited the types of files uploaded then this must be explicitly specified for each WFileWidget.
 
@@ -72,7 +72,7 @@ upload.setFileTypes(new String[]{"application/pdf"});
 upload.setFileTypes(new String[]{"application/pdf", "image/jpeg", "image/png"});
 ```
 
-### Limit file size
+#### Limit file size
 
 It is possible to limit the largest file size (in bytes, as a `long`) allowed by the WFileWidget. This is an optional property with no default. If not specified the largest file size will be determined by the host web server application. It is recommended that this property be specified for each WFileWidget in an application.
 

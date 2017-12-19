@@ -5,48 +5,87 @@ WSingleSelect allows for [[implicit null selection|WComponents null selection]] 
 ## Contents
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-- [Contents](#contents)
-- [Sample appearance](#sample-appearance)
+- [Why use WSingleSelect](#why-use-wsingleselect)
+  - [When not to use](#when-not-to-use)
+- [Creating WSingleSelect](#creating-wsingleselect)
+  - [Cacheable options and performance](#cacheable-options-and-performance)
+  - [Setting selection](#setting-selection)
 - [Accessibility](#accessibility)
-  - [Read-only](#read-only)
+  - [Use without a mouse](#use-without-a-mouse)
+    - [Type-ahead](#type-ahead)
   - [Labeling](#labeling)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
-- [HTML output](#html-output)
-- [UI Properties](#ui-properties)
-  - [The rows property](#the-rows-property)
-  - [The disabled property](#the-disabled-property)
-  - [The hidden property](#the-hidden-property)
-  - [The required property](#the-required-property)
-  - [The readOnly property](#the-readonly-property)
-  - [The toolTip property](#the-tooltip-property)
   - [Default focus](#default-focus)
-  - [The htmlClass property](#the-htmlclass-property)
-- [Cacheable options and performance](#cacheable-options-and-performance)
+- [Selection constraints](#selection-constraints)
+  - [Mandatory selection](#mandatory-selection)
+- [Appearance](#appearance)
+  - [Adjusting the appearance](#adjusting-the-appearance)
+- [HTML output](#html-output)
+- [Read-only](#read-only)
+- [Disabling](#disabling)
+- [Hiding](#hiding)
+- [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
   - [Alternative single selection components](#alternative-single-selection-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
 
-## Sample appearance
+## Why use WSingleSelect
 
-WSingleSelect outputs a HTML select element and the appearance is determined by the user agent. The illustrations in this document were all created using Google Chrome on OS X.
+WSingleSelect allows a user to select zero or one option from a list of (potentially grouped) options. The main difference between WSingleSelect and [[WDropdown]] is that WSingleSelect allows for zero selections until any selection is made. In this it is similar to [[WRadioButtonSelect]].
 
-  - WSingleSelect with no (or one) selection
+WSingleSelect is a common UI artefact and is moderately easy for people to use on a variety of platforms. It may provide an easier selection tool than [[WDropdown]] for some users. WSingleSelect may occupy more vertical space than [[WDropdown]] and some users may find this makes understanding the range of options easier.
 
-  ![Typical select](img/WSingleSelect.png)
+WSingleSelect is the best available option, from usability and accessibility point of view, for selecting one from a large number of options. It provides an easier user experience than [[WDropdown]] for almost all users.
 
-  - WSingleSelect with a selected option
+### When not to use
 
-  ![Typical single select](img/WSingleSelect-selected.png)
+WSingleSelect does not enforce a selection, unlike [[WDropdown]] but once a selection is made it cannot be undone. If a WSingleSelect is mandatory it may be more appropriate to use a [[WDropdown]]. WSingleSelect may occupy more vertical space than [[WDropdown]] and some designers may find this less appealing.
+
+## Creating WSingleSelect
+
+There are four constructors for WSingleSelect. The default constructor will create a WSingleSelect with no options. A WSingleSelect may also be created with default options based on a List, Object Array or table Object.
+
+``` java
+// default constructor - no options
+WSingleSelect field = new WSingleSelect();
+
+// creating a WSingleSelect using a named table
+field = new WSingleSelect(TABLE_NAME);
+```
+
+### Cacheable options and performance
+
+The performance of WSingleSelects (or other list-based selection components such as [[WMultiSelect]] and [[WDropdown]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+
+### Setting selection
+
+WSingleSelect may have one option selected by default. This would normally be determined by the current application state or data read from a database but may be set manually.
+
+The selected option is set by passing the selected option object.
+
+``` java
+// With WSingleSelect `field` which has options from a List `optionList`
+// set the second option as selected. Why? this is just a wiki example!
+// Using get(index) is just for show - normally one would have a
+// sensible way to get a selected option.
+field.setSelected(optionList.get(1));
+```
 
 ## Accessibility
 
-When in an interactive mode WSingleSelect will use the browser's native select element. When not in a [read-only mode](#the-readonly-property) the WSingleSelect **must** be labelled (see [below](#labeling)).
+Each option in a WSingleSelect must be a string which indicates, to the user, the option being selected. This means the options' values **must** be understandable such as "apple", "banana", "cumquat" rather than representational of application data such as `0`, `1`, `2`.
 
-### Read-only
+### Use without a mouse
 
-When [read-only](#the-readonly-property) the WSingleSelect's selected option is output in a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element).
+When in an interactive mode WSingleSelect will use the browser's native select element which should be the optimum tool for this type of selection for all common assistive technologies.
+
+#### Type-ahead
+
+When a WSingleSelect has focus typing will result in an attempt to match the keys pressed to an option. This used front-of-string matching in early version of WComponents but from 1.4 onwards allows for in-string matching of the text value of an option.
 
 ### Labeling
 
@@ -59,23 +98,78 @@ UI; or
 
 When designing a UI containing a WSingleSelect the [[WLabel]] **must** be placed immediately **before or above** the control.
 
+```java
+// If WFieldLayout is not used then the label must precede the control
+WSingleSelect field = new WSingleSelect();
+WLabel selectLabel = new WLabel("Select something", field);
+// ...
+add(selectLabel);
+add(field);
+```
+
 A WSingleSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+### Setting a toolTip
+
+See [[toolTip|WComponents toolTip property]]. A WSingleSelect may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
+
+```java
+// with WSingleSelect `field`
+field.setToolTip("Some further context to this selection.");
+```
+
+### Additional labelling text
+
+WSingleSelect may have [[accessible text|WComponents accessibleText property]] applied as information additional to the visible label text. This should be used with care and restraint as it may result in less accessible applications.
+
+```java
+// with WSingleSelect `field`
+field.setAccessibleText("Some further context to this selection.");
+```
 
 ### Access Keys
 
 A [[WLabel]] for a WSingleSelect may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
-## HTML output
+### Default focus
 
-WSingleSelect both outputs a HTML select element. This is a labelable, interactive form-bound control and may not be placed in any context which forbids this content type.
+A WSingleSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
 
-## UI Properties
+### Submit on change
 
-The following are the properties of WSingleSelect which are available for manipulation within an application and which have a UI or interaction consequence.
+Up to and including WComponents 1.4.x WSingleSelect supported the notion of [[SubmitOnChange]]. This should be avoided as much as possible.
 
-### The rows property
+## Selection constraints
 
-This property specifies the number of rows to show in the select. It is an optional property with no default value. If this property is not set then WSingleSelect will occupy 4 rows. If WSingleSelect has rows set to `1` it will appear exactly like [[WDropdown]].
+### Mandatory selection
+
+A WSingleSelect may be marked as being a mandatory field in the UI. The primary indicator of this is the presence of the required attribute on the HTML select element. The [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory as a secondary indicator.
+
+``` java
+// make WSingleSelect `field` mandatory
+field.setMandatory(true);
+```
+## Appearance
+
+WSingleSelect outputs a HTML `select` element and the appearance is determined by the user agent. The illustrations in this document were all created using Google Chrome on OS X.
+
+- WSingleSelect with no (or one) selection
+
+  ![Typical select](img/WSingleSelect.png)
+
+- WSingleSelect with a selected option
+
+  ![Typical single select](img/WSingleSelect-selected.png)
+
+### Adjusting the appearance
+
+The only appearance option is the number of rows to show in the select (i.e. the height of the component). If this is not set it is determined by the browser and is commonly **4 rows**. Note that this constraint is **not** applied when the component is in a [read-only state](#read-only) and is not implemented by Apple in iOS for reasons known only to them.
+
+``` java
+// with WSingleSelect `field`
+// set 12 visible rows
+field.setRows(12);
+```
 
 - WSingleSelect with size 1 identical to [[WDropdown]]
 
@@ -85,67 +179,66 @@ This property specifies the number of rows to show in the select. It is an optio
 
   ![select with size 10](img/WSingleSelect-size-10.png)
 
-### The disabled property
+The width of a WSingleSelect is determined by the visible width of the characters in its longest option. This width may be constrained by the component's container, for example by a [[WColumn]] width or an `inputWidth` setting on a [[WField]].
+
+Other [customisations are available](#custom-design-and-behaviour) within an individual application.
+
+## HTML output
+
+WSingleSelect both outputs a HTML select element. This is a labelable, interactive form-bound control and may not be placed in any context which forbids this content type.
+
+When [read-only](#read-only) the WSingleSelect's selected option is output in a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). Only the selected option (if any) is output.
+
+## Read-only
+
+The read-only state property changes the output rendering of the component so that it appears as a appears as text output of the value of the control. The control is not able to be interacted with by the user and does not return any value back to the application.
+
+- A WSingleSelect in the read-only state
+
+  ![read only select](img/WSingleSelect-ro.png)
+
+When in a read-only state the component may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the read-only setting.
+
+## Disabling
 
 WSingleSelect may be disabled on page load. When disabled the component will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
 
-The selected state of all options in this case is the same as if they were all deselected. This is important: a disabled WSingleSelect **has no selection**
-.
+The selected state of all options in this case is the same as if they were all deselected. This is important: a disabled WSingleSelect **has no selection**.
+
 - A disabled WSingleSelect with no selections
 
   ![disabled select](img/WSingleSelect-disabled.png)
 
-A WSingleSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [`readOnly` property](#the-readonly-property).
+A WSingleSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [read-only state](#read-only).
 
-### The hidden property
+## Hiding
 
 WSingleSelect may be hidden on page load. When hidden the component is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WSingleSelect is hidden a [[WLabel]] associated with it is also hidden.
 
-### The required property
+## Custom design and behaviour
 
-This property marks a WSingleSelect as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory.
+WSingleSelect's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of WSingleSelect may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
 
-### The readOnly property
-
-The `readOnly` property changes the output rendering of the component so that it appears as a appears as text output of the value of the control. The control is not able to be interacted with by the user and does not return any value back to the application.
-
-- A WSingleSelect in the readOnly state
-
-  ![readOnly select](img/WSingleSelect-ro.png)
-
-When in a `readOnly` state the component may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
-
-### The toolTip property
-
-See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label.
-
-### Default focus
-
-A WSingleSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
-
-### The htmlClass property
-
-This property allows one or more values to be added to the component's select element (or wrapper element if in a read-only state). This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
-
-## Cacheable options and performance
-
-The performance of WSingleSelects (or other list-based selection components such as [[WMultiSelect]] and [[WDropdown]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+```java
+WSingleSelect field = new WSingleSelect();
+// to set class attribute values on the HTML output
+field.setHtmlClass("myMagicClass anotherMagicClass");
+```
 
 ## Related components
 
 - [[WMultiSelect]]
-* [[WComponent form controls]]
+- [[WComponent form controls]]
 
 ### Alternative single selection components
 
-* [[WDropdown]]
-* [[WRadioButton]]
-* [[WRadioButtonSelect]]
-* [[WTree]]
+- [[WDropdown]]
+- [[WRadioButton]]
+- [[WRadioButtonSelect]]
+- [[WTree]]
 
 ## Further information
 
-* [JavaDoc - WMultiSelect](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelect.html);
-* [JavaDoc - WSingleSelect](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSingleSelect.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-select-element);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSingleSelect.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-select-element);
+- [[List of WComponents]].
