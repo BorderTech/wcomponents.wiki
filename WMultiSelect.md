@@ -19,6 +19,7 @@ WMultiSelect allows for [[implicit null selection|WComponents null selection]] (
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
   - [Default focus](#default-focus)
+  - [Submit on change](#submit-on-change)
 - [Selection constraints](#selection-constraints)
   - [Mandatory selection](#mandatory-selection)
   - [Minimum selection](#minimum-selection)
