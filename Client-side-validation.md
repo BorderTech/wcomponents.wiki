@@ -50,7 +50,7 @@ In order to meet WCAG 2.0 guidelines client side validation should occur any tim
 
 ## What is validated
 
-The in-built client validation covers all validation scenarios which are obtainable from inspecting the constraints of [[WComponents form controls]] and [[WFieldSet]]. It may be extended to cover custom validation scenarios within an application using the public members of the JavaScript module `wc/ui/validation/validationManager` which uses a pub-sub model. This is not covered in this document.
+The in-built client validation covers all validation scenarios which are obtainable from inspecting the constraints of [[WComponent form controls]] and [[WFieldSet]]. It may be extended to cover custom validation scenarios within an application using the public members of the JavaScript module `wc/ui/validation/validationManager` which uses a pub-sub model. This is not covered in this document.
 
 The following components or aspects of components have some degree of client side validation:
 
