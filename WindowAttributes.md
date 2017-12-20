@@ -1,3 +1,7 @@
+**Note** WindowAttributes is no longer applied in the client as it causes significant accessibility problems and is incompatible with most modern and all mobile browsers. [[WLink]] may still open a link in a new window/tab but all other attributes are ignored. WindowAttributes will be removed from WComponents 2.
+
+The rest of this document applies only to WComponents versions before 1.4.
+
 WindowAttributes is a sub-component of [[WLink]], [[WInternalLink|WLink]] and [[WContentLink|WLink]]. It is used to provide a set of parameters for opening a new window when invoking a link. This is considered harmful.
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
@@ -28,7 +32,7 @@ WindowAttributes is a sub-component of [[WLink]], [[WInternalLink|WLink]] and [[
 
 ## Using WindowAttributes
 
-WindowAttributes is used with [[WLink]]. The easiest way to create a [[WLink]] with WindowAttribtues is to use [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html) which supports chaining to set the various properties.
+WindowAttributes is used with [[WLink]]. The easiest way to create a [[WLink]] with WindowAttributes is to use [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html) which supports chaining to set the various properties.
 
 ```java
 // Build a WLink with WindowAttributes. THis assumes strings

@@ -1,10 +1,6 @@
-WEmailField is a component for creating a text input field with specific
-constraints for email addresses. When used within a user agent and platform
-which support alternate soft keyboards (such as tablets and smart phones) an
-email address optimised keyboard may be presented to the user.
+WEmailField is a component for creating a text input field with specific constraints for email addresses. When used within a user agent and platform which support alternate soft keyboards (such as tablets and smart phones) an email address optimised keyboard may be presented to the user.
 
-For further information see [[WTextField]]; the remainder of this document is
-concerned with differences between WEmailField and [[WTextField]].
+For further information see [[WTextField]]; the remainder of this document is concerned with differences between WEmailField and [[WTextField]].
 
 ## Contents
 
@@ -24,36 +20,23 @@ concerned with differences between WEmailField and [[WTextField]].
 
 ## Why use WEmailField
 
-WEmailField should always be used when the user input is expected to be an email
-address. WEmailField has inbuilt [validation for email addresses](#input-patterns)
-and, perhaps more importantly, on mobile devices and other systems that provide
-soft input abilities a WEmailField will present the user with an email address
-optimized keyboard.
+WEmailField should always be used when the user input is expected to be an email address. WEmailField has inbuilt [validation for email addresses](#input-patterns) and, perhaps more importantly, on mobile devices and other systems that provide soft input abilities a WEmailField will present the user with an email address optimized keyboard.
 
-When in a [[read-only state|WTextField#read-only]] WEmailField provides an email
-link.
+When in a [[read-only state|WTextField#read-only]] WEmailField provides an email link.
 
 ## Accessibility
 
-See [[accessibility notes of WTextField|WTextField#accessibility]] as they all
-apply to WEmailField.
+See [[accessibility notes of WTextField|WTextField#accessibility]] as they all apply to WEmailField.
 
 ## HTML output
 
-A WEmailField will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element)
-in the email state wrapped in a HTML `span` element. This contains an
-interactive, form bound control and therefore may not be used in any context
-where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
+A WEmailField will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) in the email state wrapped in a HTML `span` element. This contains an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
 
-When in a [[read-only state|WTextField#read-only]] the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element)
-containing the text value of the component as a `mailto:` protocol link.
+When in a [[read-only state|WTextField#read-only]] the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) containing the text value of the component as a `mailto:` protocol link.
 
 ## Sample appearance
 
-WEmailField (when not in a [[read-only state|WTextField#read-only]] state)
-outputs a  [HTML input element in the email state](https://html.spec.whatwg.org/multipage/forms.html#e-mail-state-(type=email)).
-The appearance of this is dependent on the user agent. The illustrations in this
-document were all created using Google Chrome on OS X.
+WEmailField (when not in a [read-only state](#read-only)) outputs a  [HTML input element in the email state](https://html.spec.whatwg.org/multipage/forms.html#e-mail-state-(type=email)). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
 
 - a WEmailField with no input
 
@@ -75,9 +58,7 @@ browser implementations of the [HTML specification for a valid email address](ht
 
 See [[WTextField|WTextField#read-only]].
 
-If the WEmailField has content and is in a read-only state then the output will
-be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element)
-containing the text value of the component as a `mailto:` protocol link.
+If the WEmailField has content and is in a read-only state then the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) containing the text value of the component as a `mailto:` protocol link.
 
 - a WEmailField with content in a read-only state
 

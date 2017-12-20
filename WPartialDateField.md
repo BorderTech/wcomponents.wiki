@@ -126,7 +126,7 @@ A WPartialDateField in an enabled, interactive state may be set as the default f
 
 A WPartialDateField will output a HTML div element which includes a HTML input element in the text state and a button element. It may contain transient list artefact comprising a HTML span element with an appropriate role and (when the calendar is launched) a HTML div element with table, select, input and button element descendants. WPartialDateField must not be placed into any [[component which has a content model of phrase content|WComponent content models#components-which-require-phrasing-content]].
 
-If the component is in a [`read-only` state](#read-only) then the output will be a HTML span element containing the text value of the component.
+If the component is in a [read-only state](#read-only) then the output will be a HTML span element containing the text value of the component.
 
 ## Date formats
 
@@ -172,7 +172,7 @@ WPartialDateField accepts all date formats supported by the non-HTML5 version of
   - ddyy,
   - dd yy
 
-In English all dates are displayed in the unambiguous format dd MON yyyy for full date equivalents and the equivalent for any given part of a partial date.
+In English all dates are displayed in the unambiguous format `dd MON yyyy` for full date equivalents and the equivalent for any given part of a partial date.
 
 ### Suggestions
 
@@ -187,6 +187,19 @@ A list of suggestions is provided once enough text content is entered into the t
 - `1111111` provides `11 Jan 1111` and `01 Nov 1111`; and
 - `11111111` provides `11 Nov 1111`.
 
+## Change action
+
+A WPartialDateField may be used to trigger an [[Action]] which runs if the field's value changes. This will trigger any time the value changes and the server application is informed, not only if the WPartialDateField triggers the call back to the server by being a trigger for a [[WAjaxControl]].
+
+``` java
+// with WPartialDateField `field`
+field.setActionOnChange(new Action() {
+  @Override
+  public void execute(final ActionEvent event) {
+    // do something
+  }
+});
+```
 ## Disabling
 
 A WPartialDateField may be disabled on page load. When disabled the WPartialDateField will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
