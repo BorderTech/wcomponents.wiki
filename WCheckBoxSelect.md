@@ -58,19 +58,12 @@ WCheckBoxSelect is the preferred tool for creating a single coherent set of chec
 
 ### When not to use
 
-There are some common scenarios where 
+There are some common scenarios where WCheckBoxSelect is not appropriate.
 
-These two restrictions mean that sometimes it is necessary to use a group of [[WCheckBox]] components instead of a WCheckBoxSelect. Some situations where you may need to do this are:
-
-- The check boxes are dispersed in the UI. Note, however, that this will cause usability and accessibility issues which need to be carefully managed; or
-- individual check boxes in the group need to be hidden or disabled; or
-- the label for one or more check boxes must contain something other than text content such as an [[image|WImage]] or an [[abbreviation|WAbbrText]].
-
-WCheckBoxSelect cannot be used if the [[labels|WLabel]] for checkboxes are to contain anything other than simple text. So to include an [[image|WImage]] in the label, for example, will require a group of [[WCheckBox]] components.
-
-WCheckBox is also limited to having all options in the same [enabled](#disabling), [read-only](#read-only) and [hidden](#hiding) states. If use cases require some checkboxes to be in states different from others then a group of [[WCheckBox]] components will need to be used.
-
-WCheckBoxSelect should not be used where the number of choices is large. In this case it may be better to use [[WMultiSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
+- WCheckBoxSelect cannot be used if the [[labels|WLabel]] for checkboxes are to contain anything other than simple text. So to include an [[image|WImage]] in the label, for example, will require a group of [[WCheckBox]] components.
+- WCheckBoxSelect is limited to having all checkboxes in the same [enabled](#disabling), [read-only](#read-only) and [hidden](#hiding) states. If use cases require some checkboxes to be in states different from others then a group of [[WCheckBox]] components will need to be used.
+- WCheckBoxSelect should not be used where the number of choices is large. In this case it may be better to use [[WMultiSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
+- WCheckBoxSelect cannot be used if the check boxes are not in a single block in the UI. Note, however, that this will cause usability and accessibility issues which need to be carefully managed. A common scenario where this is the case is a table column of grouped check boxes. In this case a group of [[WCheckBox]] components will need to be used.
 
 ## Creating a WCheckBoxSelect
 
