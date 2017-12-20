@@ -48,8 +48,6 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 
 WCheckBoxSelect is most useful for choosing 0 to `n` of `n` options where `n` is quite small (a rough rule of thumb would be below 10 but this may be increased if using a [columnar layout](#layouts)).
 
-WCheckBoxSelect is not optimal for scenarios where the number of choices is large. In this case it may be better to use [[WMultiSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
-
 If the common use case involves selecting more than half of the options then [[WSelectToggle]] is a useful addition.
 
 ### Compared with a group of WCheckBox components
@@ -58,11 +56,21 @@ Groups of checkboxes may be created using [[WCheckBox]] rather than WCheckBoxSel
 
 WCheckBoxSelect is the preferred tool for creating a single coherent set of checkbox controls. The output of a WCheckBoxSelect will always form a single block in the UI. In addition the options used to create the individual check boxes and their labels are limited to string values.
 
+### When not to use
+
+There are some common scenarios where 
+
 These two restrictions mean that sometimes it is necessary to use a group of [[WCheckBox]] components instead of a WCheckBoxSelect. Some situations where you may need to do this are:
 
 - The check boxes are dispersed in the UI. Note, however, that this will cause usability and accessibility issues which need to be carefully managed; or
 - individual check boxes in the group need to be hidden or disabled; or
 - the label for one or more check boxes must contain something other than text content such as an [[image|WImage]] or an [[abbreviation|WAbbrText]].
+
+WCheckBoxSelect cannot be used if the [[labels|WLabel]] for checkboxes are to contain anything other than simple text. So to include an [[image|WImage]] in the label, for example, will require a group of [[WCheckBox]] components.
+
+WCheckBox is also limited to having all options in the same [enabled](#disabling), [read-only](#read-only) and [hidden](#hiding) states. If use cases require some checkboxes to be in states different from others then a group of [[WCheckBox]] components will need to be used.
+
+WCheckBoxSelect should not be used where the number of choices is large. In this case it may be better to use [[WMultiSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
 
 ## Creating a WCheckBoxSelect
 
@@ -105,8 +113,11 @@ WLabel cbSelectLabel = new WLabel("Select something", cbSelect);
 add(cbSelectLabel);
 add(cbSelect);
 ```
+A WCheckBoxSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
-A label for a WCheckBoxSelect is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WCheckBoxSelect's fieldset. This legend is always rendered out of viewport. If the WCheckBoxSelect is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+A label for a WCheckBoxSelect is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WCheckBoxSelect's fieldset.
+
+If the WCheckBoxSelect is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
 
 This arrangement allows the use of semantically correct and specification compliant grouping using a fieldset as well as design and usability consistency for complex UIs where a compound control such as a WCheckBoxSelect is arranged in a layout which also includes simple form controls and their labels. It is illustrated below.
 
@@ -114,9 +125,9 @@ This arrangement allows the use of semantically correct and specification compli
 
 Where a WCheckBoxSelect has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and rendered out of viewport.
 
-A WCheckBoxSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+#### Exposing constraints
 
-If the WCheckBoxSelect has a [minimum selection](#minimum-selection) and/or [maximum](#maximum-selection) constraint then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+If the WCheckBoxSelect has [selection constraints](#selection-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
 If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 

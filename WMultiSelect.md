@@ -117,6 +117,12 @@ add(field);
 
 A WMultiSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
+#### Exposing constraints
+
+If the WMultiSelect has [selection constraints](#selection-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+
+If the control is [mandatory](#mandatory-selection) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+
 ### Setting a toolTip
 
 See [[toolTip|WComponents toolTip property]]. A WMultiSelect may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.

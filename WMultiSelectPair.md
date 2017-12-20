@@ -71,17 +71,23 @@ All WMultiSelectPair in a UI must be associated with a label. This may be done u
 - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
 - using the [[accessibleText|WComponents accessibleText property]] property of WMultiSelectPair.
 
-The [[WLabel]] should be added to the UI before the WMultiSelectPair. The best way to add a WMultiSelectPair and its [[WLabel]] to a UI is to add it to a [[WFieldLayout]].
+A WMultiSelectPair which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
-A label for a WMultiSelectPair is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiSelectPair's fieldset. If the WMultiSelectPair is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users). Under most circumstances the pseudo-label will be hidden from all users and AT and the legend will be visible. When in a [[WFieldLayout]] with LAYOUT_FLAT, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiSelectPair consistent with [[WLabel]]s for some inputs.
+The [[WLabel]] should be added to the UI **before** the WMultiSelectPair. The best way to add a WMultiSelectPair and its [[WLabel]] to a UI is to add it to a [[WFieldLayout]].
+
+A label for a WMultiSelectPair is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiSelectPair's fieldset.
+
+If the WMultiSelectPair is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+
+Under most circumstances the pseudo-label will be hidden from all users and the legend will be visible. When in a [[WFieldLayout]] with LAYOUT_FLAT, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiSelectPair consistent with [[WLabel]]s for simple inputs.
 
 Where a WMultiSelectPair has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and may be rendered out of viewport.
 
-If the WMultiSelectPair has a [minimum selection](#minimum-selection) and/or [maximum](#maximum-selection) constraint then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+#### Exposing constraints
 
-If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the WMultiSelectPair has [selection constraints](#selection-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-A WMultiSelectPair which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+If the control is [mandatory](#mandatory-selection) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
 ### Labelling the option lists
 

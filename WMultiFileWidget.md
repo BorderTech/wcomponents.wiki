@@ -17,16 +17,18 @@
   - [Number of files allowed](#number-of-files-allowed)
 - [Accessibility](#accessibility)
   - [Labeling](#labeling)
+    - [Exposing constraints](#exposing-constraints)
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
 - [HTML output](#html-output)
-  - [Read only mode](#read-only-mode)
 - [Appearance](#appearance)
   - [Arranging the file list](#arranging-the-file-list)
   - [Displaying thumbnails](#displaying-thumbnails)
     - [Thumbnail size](#thumbnail-size)
     - [Showing text and thumbnails](#showing-text-and-thumbnails)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [Setting a dropzone](#setting-a-dropzone)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
@@ -150,7 +152,7 @@ If the user attempts to upload a file which is in conflict with this setting the
 ``` java
 // Given WMultiFileUpload `upload`
 // set max file size to 5MB (1E6 byters)
-upload.setMaxFileSize(5* 1000 * 1000);
+upload.setMaxFileSize(5 * 1000 * 1000);
 // Note to grumpy old nerds: 1 Kb is 1000 bytes NOT 1024 bytes (etc)
 ```
 
@@ -182,6 +184,22 @@ All WMultiFileWidgets in a UI must be associated with a label or otherwise have 
 
 When designing a UI containing a file upload component and a visible label the [[WLabel]] **must** be placed immediately **before** the file upload component. This is done automatically by [[WFieldLayout]].
 
+A WMultiFileWidget which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+A label for a WMultiFileWidget is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiFileWidget's fieldset.
+
+If the WMultiFileWidget is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+
+Under most circumstances the pseudo-label will be hidden from all users and the legend will be visible. When in a [[WFieldLayout]] with `LAYOUT_FLAT`, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiFileWidget consistent with [[WLabel]]s for simple inputs.
+
+Where a WMultiFileWidget has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and may be rendered out of viewport.
+
+#### Exposing constraints
+
+If the WMultiFileWidget has [input constraints](#input-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+
+If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+
 ### Setting a toolTip
 
 See [[toolTip|WComponents toolTip property]]. A WMultiFileWidget may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
@@ -189,7 +207,7 @@ See [[toolTip|WComponents toolTip property]]. A WMultiFileWidget may use the too
 ``` java
 // given WMultiFileWidget `upload`
 // to set the toolTip
-upload.setToolTip("this is a toolTip");
+upload.setToolTip("Some further context to this file upload");
 ```
 
 ### Additional labelling text
@@ -198,18 +216,20 @@ WMultiFileWidget may have [[accessible text|WComponents accessibleText property]
 
 ```java
 // with WMultiFileWidget `field`
-field.setAccessibleText("Some further context to this file upload.");
+field.setAccessibleText("Some further context to this file upload");
 ```
 
 ### Access Keys
 
 A [[WLabel]] for a WMultiFileWidget may be given an [[access key|Using access keys]] to provide rapid keyboard access. Using the access key to access a WFileWidget will immediately activate the file upload dialog in most modern user agents.
 
+### Default focus
+
+A WMultiFileWidget in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information. When focussed the file input element in the component will receive focus.
+
 ## HTML output
 
 WMultiFileWidget outputs a HTML fieldset element containing form-related interactive content and must not be used in any context which [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
-
-### Read only mode
 
 When in read-only mode the WMultiFileWidget will output a HTML div element containing one or more lists of the uploaded files (if any) as determined by the thumbnails setting. This is non-phrasing content.
 
@@ -306,6 +326,12 @@ upload.setUseThumbnails(true);
 // show the text to the EAST
 upload.setThumbnailPosition(ImagePosition.EAST);
 ```
+
+### Customising based on HTML class
+
+WMultiDropdown may have one or more values to be added to the component's wrapper element. This can be used for fine-grain styling of specific components but should be used with care and is not recommended for any input control.
+
+For more information see [[WComponents HTML class property]].
 
 ## Setting a dropzone
 

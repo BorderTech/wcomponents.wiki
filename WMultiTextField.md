@@ -52,17 +52,24 @@ All WMultiTextField in a UI must be associated with a label. This may be done us
 - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
 - using the [[accessibleText|WComponents accessibleText property]] property of WMultiTextField.
 
+A WMultiTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
 When designing a UI containing a WMultiTextField the [[WLabel]] **must** be placed immediately **above** the control unless the control is in a [[WFieldLayout]] with layout `FLAT` in which case it should be immediately **before** the control.
 
-A label for a WMultiTextField is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiTextField's fieldset. If the WMultiTextField is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users). Under most circumstances the pseudo-label will be hidden from all users and AT and the legend will be visible. When in a [[WFieldLayout]] with LAYOUT_FLAT, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiTextField consistent with [[WLabel]]s for some inputs.
+A label for a WMultiTextField is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiTextField's fieldset.
+
+If the WMultiTextField is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+
+Under most circumstances the pseudo-label will be hidden from all users and AT and the legend will be visible. When in a [[WFieldLayout]] with LAYOUT_FLAT, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiTextField consistent with [[WLabel]]s for simple inputs.
 
 Where a WMultiTextField has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and may be rendered out of viewport.
 
-If the WMultiTextField has a [maximum](#maximum-values) number of values which may be added, or a [minimum](#minimum-length) or [maximum](#maximum-length) length of each value constraint then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+#### Exposing constraints
 
-If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the WMultiTextField has a [input constraints](#input-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-A WMultiTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+If the control is [mandatory](#mandatory-input) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+
 
 ### Setting a toolTip
 

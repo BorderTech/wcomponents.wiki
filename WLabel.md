@@ -4,6 +4,7 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Why use WLabel](#why-use-wlabel)
   - [When to use WLabel](#when-to-use-wlabel)
 - [Creating WLabel](#creating-wlabel)
@@ -22,7 +23,8 @@ WLabel is a component used for adding labels to [[WComponents which output form 
   - [Mandatory field indicators](#mandatory-field-indicators)
   - [Setting a toolTip](#setting-a-tooltip)
 - [HTML output](#html-output)
-  - [Appearance](#appearance)
+- [Appearance](#appearance)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
 - [Long labels](#long-labels)
   - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
@@ -181,12 +183,7 @@ If a WLabel is for a WComponent which outputs a [[labelable element|WComponent f
 - if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
 - in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
 
-WComponents which output [[complex form controls|WComponent form controls]] should be associated with a WLabel but if these form controls are _not_ in a [[WFieldLayout]] then the WLabel's output may simply be sitting around the UI looking silly (the WLabel transforms to a span and for accessibility purposes the WLabel's content is also output in an out-of-viewport legend element). In this case it is probably (though not always) best to:
-
-  - ensure the WLabel is placed immediately before the component being labelled; and/or
-  - set the WLabel's [`hidden` property](#the-hidden-property) to true, though if the WLabel is hidden then the purpose of the labelled component **must** be obvious by context.
-
-Measures have been taken in v1.4.0 so that for controls which are not in a [[WFieldLayout]] of Layout.FLAT then the WLabel is moved to the legend which is displayed in its normal position. Inside a [[WField]] within a [[WFieldLayout]] of Layout.FLAT the legend is moved out of view and the faux label is visible but taken out of the accessibility tree using `aria-hidden`.
+WComponents which output [[complex form controls|WComponent form controls]] should be associated with a WLabel. The WLabel transforms to a span and a legend element. Only one or other of these will be visible on screen at any given time. This will be the legend unless the label:input pair is in a [[WFieldLayout]] with LAYOUT_FLAT.
 
 Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[`layout` property of WFieldLayout|WFieldlayout#the-layout-property]].
 
@@ -227,13 +224,18 @@ WLabel may have a [[toolTip|WComponents toolTip property]]. This information may
 
 The HTML output of WLabel is dependent upon the WComponent being labeled and us shown in the table below. In all cases the element has a content model of phrasing-content and therefore must not contain any [[Components which output non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]].
 
-|WComponent                             | HTML output        | Notes   |
-|---------------------------------------|--------------------|---------|
-|Any WComponent in a read-only state    |[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|This element will have no label-like behaviour.|
-[[WButton]], [[WPrintButton]]          |[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|These components should not normally be associated with a WLabel.|
-|WComponents which output [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]] which are not buttons|[label](https://html.spec.whatwg.org/multipage/forms.html#the-label-element)| |
-|WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]| [legend](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) and [span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|The legend is moved out of the viewport and a span element is created as a label emulator to look and behave like a label. The WLabel id is associated with the span. The span will be marked `aria-hidden="true"` to prevent double reading by ATs.|
-|Other WComponents and WLabels which are not "for" any WComponent|[span](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element)|This element will have no label-like behaviour and these components _should not_ usually be associated with a WLabel.|
+|WComponent                                                           | HTML output   | Notes                                        |
+|---------------------------------------------------------------------|---------------|----------------------------------------------|
+|Any WComponent in a read-only state                                  |span           |This element will have no label-like behaviour|
+|[[WButton]]                                                          |span           |Should not be labelled                        |
+|[[WPrintButton]]                                                     |span           |Should not be labelled                        |
+|WComponents which output **labelable elements** which are not buttons|label          |                                              |
+|WComponents which output **complex form controls**                   |legend and span|                                              |
+|Other WComponents and WLabels which are not "for" any WComponent     |span           |Should not be labelled                        |
+
+**Notes**
+- [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]]
+- [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]
 
 ## Appearance
 
