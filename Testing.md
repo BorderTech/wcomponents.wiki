@@ -119,7 +119,7 @@ The full list of configuration properties are available at [Configuration#seleni
 
 #### SeleniumWComponentsWebDriver
 
-[[`SeleniumWComponentsWebDriver`]] implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
+[[SeleniumWComponentsWebDriver]] implements the Selenium `WebDriver` interface and wraps the actual driver implementation. The class exposes some custom WComponents functions as well as ensuring the WComponent page has actually loaded between actions.
 
 #### WComponent Element Wrappers
 

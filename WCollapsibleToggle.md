@@ -60,7 +60,7 @@ A WCollapsibleToggle should _only_ be specified when a group of [[WCollapsible]]
 
 A WCollapsibleToggle may be associated with a [[CollapsibleGroup]]. If this is the case only collapsible components in the controlled [[CollapsibleGroup]] will be toggled by the WCollapsibleToggle.
 
-If a WCollapsibleToggle is not associated with a [[CollapsibleGroup]] then it will toggle all [[WCollapsible]]s in the current view but will not have any effect on any [[WTabSet `ACCORDION`|WTabSet#accordions]] in the view.
+If a WCollapsibleToggle is not associated with a [[CollapsibleGroup]] then it will toggle all [[WCollapsible]]s in the current view but will not have any effect on any [[WTabSet ACCORDION|WTabSet#accordions]] in the view.
 
 ``` java
 // A WCollapsibleToggle can be associated with a

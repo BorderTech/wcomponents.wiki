@@ -33,8 +33,8 @@ WSubMenu should be used to group a set of menu options which are adequately desc
 
 Some examples of appropriate use of WSubMenu include:
 
-- as the _only_ child of a [[WMenu of` MenuType.FLYOUT`|WMenu#menutype-flyout]] to make a menu which occupies a single icon's worth of space;
-- as _every_ child of a [[WMenu of `MenuType.BAR`|WMenu#menutype-bar]] to make a menu bar as commonly found in desktop applications.
+- as the _only_ child of a [[WMenu of MenuType.FLYOUT|WMenu#menutype-flyout]] to make a menu which occupies a single icon's worth of space;
+- as _every_ child of a [[WMenu of MenuType.BAR|WMenu#menutype-bar]] to make a menu bar as commonly found in desktop applications.
 
 ### When not to use
 
@@ -44,7 +44,7 @@ For most web applications, and especially applications which are likely to be us
 
 ## Sample appearance
 
-A sub menu for a [[WMenu]] of [[`MenuType.BAR`|WMenu#menutype-bar]] or [[`MenuType.FLYOUT`|WMenu#menutype-flyout]] opens downwards if it is added directly to the [[WMenu]] or sideways (to the right unless it hits the right edge of the viewport) if it is added to another WSubMenu. A sub menu for a [[WMenu]] of [[`MenuType.TREE`|WMenu#menutype-tree]] opens downwards and the sub menu content is indented relative to the sub menu opening control. A sub menu for a [[WMenu]] of [[`MenuType.COLUMN`|WMenu#menutype-column]] opens to the right of the previous [[WMenu]] or WSubMenu and is positioned relative to the opener button.
+A sub menu for a [[WMenu]] of [[MenuType.BAR|WMenu#menutype-bar]] or [[MenuType.FLYOUT|WMenu#menutype-flyout]] opens downwards if it is added directly to the [[WMenu]] or sideways (to the right unless it hits the right edge of the viewport) if it is added to another WSubMenu. A sub menu for a [[WMenu]] of [[MenuType.TREE|WMenu#menutype-tree]] opens downwards and the sub menu content is indented relative to the sub menu opening control. A sub menu for a [[WMenu]] of [[MenuType.COLUMN|WMenu#menutype-column]] opens to the right of the previous [[WMenu]] or WSubMenu and is positioned relative to the opener button.
 
 ### MenuType.BAR
 
@@ -83,7 +83,7 @@ A WSubMenu may be given an access key to provide rapid keyboard access. This wil
 
 ## Open sub-menus
 
-A WSubMenu be open, with visible content, on page load if **and only if** the [[WMenu]] is of [[`MenuType.TREE`|WMenu#menutype-tree]].
+A WSubMenu be open, with visible content, on page load if **and only if** the [[WMenu]] is of [[MenuType.TREE|WMenu#menutype-tree]].
 
 ![Open tree menu](img/WMenu-tree-open.png)
 
@@ -115,7 +115,7 @@ WSubMenu contains a [[WDecoratedLabel]] and therefore a [[WImage]] may be added 
 
 To maximise the user's comfort in using a WSubMenu with an image the following are recommended:
 
-- If the [[WMenu]] MenuType is [[`BAR`|WMenu#menutype-bar]] or `FLYOUT`:
+- If the [[WMenu]] MenuType is [[BAR|WMenu#menutype-bar]] or `FLYOUT`:
   - If the WSubMenu is at the top level of the [[WMenu]] then either:
     - all WSubMenu openers and [[WMenuItem]]s should consist of only an iconic [[WImage]] (or theme icon) which should be added to the [[WDecoratedLabel]] `body` segment; or
     - all WSubMenu openers and [[WMenuItem]]s should consist of a text explanation which should be added to the [[WDecoratedLabel]] `body` segment and an optional iconic [[WImage]] (or theme icon) which should be added to the [[WDecoratedLabel]] `head` segment.

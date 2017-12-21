@@ -177,12 +177,12 @@ There are conditions under which [[WLabel]] may leave an empty Layout cell. None
 applies if the [[WLabel]] is the label child of a [[WField]].
 
 - If the WLabel is `for` a [[WCheckBox]], [[WRadioButton]] or [[WSelectToggle]] in the
-  [[`CONTROL` state|WSelectToggle#the-renderas-property]] then the [[WLabel]] will be output
+  [[CONTROL state|WSelectToggle#display-modes]] then the [[WLabel]] will be output
   immediately following the labelled WComponent. If the WLabel was placed anywhere else in the UI
   then there may be an [empty container](#empty-sub-component-containers) left where the [[WLabel]]
   was originally added to the WComponent tree.
 
-- If the WLabel is `for` a [[WSelectToggle]] in the [[`TEXT` state|WSelectToggle#the-renderas-property]]
+- If the WLabel is `for` a [[WSelectToggle]] in the [[TEXT state|WSelectToggle#display-modes]]
   then it will be output as part of the WSelectToggle and, if it was part of a WPanel Layout, will
   **always** leave an [empty container](#empty-sub-component-containers) where the [[WLabel]] was
   originally added to the WComponent tree if it was placed in any such container.
@@ -220,7 +220,7 @@ this condition would be:
 
 - a [[WButton]] with an empty string content in which case the button suffers from being empty or
 - a [[WButton]] with a [[WImage]] as content but no way to calculate a text alternative (by having
-  neither text content nor its [[`toolTip` property|WComponents toolTip property]] set) in which
+  neither text content nor its [[toolTip property|WComponents toolTip property]] set) in which
   case the img element does not translate to [palpable content](https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2)
   as it has no text alternative; or
 - a [[WPanel]] Of Type.CHROME with a title property set to an empty string in which case the heading

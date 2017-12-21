@@ -1,4 +1,4 @@
-CollapsibleGroup is a grouping component for [[WCollapsible]] and [[WTabSet]]. The purpose of a CollapsibleGroup is to define those collapsible components which are to be controlled by a [[WCollapsibleToggle]]. Note though that a [[WTabSet]] can only be an effective member of a CollapsibleGroup if the [[WTabSet]] has [[`TabSetType.ACCORDION`|WTabSet#accordions]] and its [[`single` property|WTabSet#open-tabs]] is **not** `true`.
+CollapsibleGroup is a grouping component for [[WCollapsible]] and [[WTabSet]]. The purpose of a CollapsibleGroup is to define those collapsible components which are to be controlled by a [[WCollapsibleToggle]]. Note though that a [[WTabSet]] can only be an effective member of a CollapsibleGroup if the [[WTabSet]] has [[TabSetType.ACCORDION|WTabSet#accordions]] and its [[single property|WTabSet#open-tabs]] is **not** `true`.
 
 ## Contents
 

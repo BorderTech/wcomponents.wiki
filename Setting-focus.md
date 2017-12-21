@@ -4,14 +4,22 @@ WComponents provides a mechanism to request focus be set to any WComponent. Some
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Accessibility](#accessibility)
 - [Requesting focus](#requesting-focus)
   - [Being Polite](#being-polite)
   - [Autofocus](#autofocus)
   - [What cannot be focussed](#what-cannot-be-focussed)
 - [Honouring the request](#honouring-the-request)
   - [Determining focus](#determining-focus)
+- [Related components](#related-components)
 
 <!-- /TOC -->
+
+## Accessibility
+
+Setting default focus when loading a full view within a web application is controversial as it may result in some users not being provided with adequate contextual information. Under many circumstances focus should not be set at all when loading a page. If default focus is to be set (or requested) when loading a full page (rather than a partial via ajax) then it is the co-responsibility of the designer and developer to ensure they are not causing accessibility problems for any potential user.
+
+Setting default focus on full page load may not be supported to prevent this sort of accessibility issue.
 
 ## Requesting focus
 
@@ -81,33 +89,37 @@ If the element to be focussed is focusable, such as a [[button|WButton]] or [[li
 1. If the element has focusable content then focus will be set to the first focusable descendant. This is the case for all [[complex Input controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] (not in a read-only state) and _may_ be the case for generic containers if the container has focusable content.
 
   ``` java
-  WPanel buttonPanel = new WPanel();
-  // ...
-  // add button(s) to the buttonPanel
-  // with WButtons maybeDisabledButton and possiblyHiddenButton...
-  buttonPanel.add(maybeDisabledButton);
-  buttonPanel.add(possiblyHiddenButton);
-  //...
+WPanel buttonPanel = new WPanel();
+// ...
+// add button(s) to the buttonPanel
+// with WButtons maybeDisabledButton and possiblyHiddenButton...
+buttonPanel.add(maybeDisabledButton);
+buttonPanel.add(possiblyHiddenButton);
+//...
 
-  //...
-  // All the application needs is for the first available button to have default
-  // focus so request focus for the WPanel
-  buttonPanel.setFocussed();
+//...
+// All the application needs is for the first available button to have default
+// focus so request focus for the WPanel
+buttonPanel.setFocussed();
   ```
 
 2. If the element does not have focusable content **and** the element occupies no space in the UI then the nearest focusable ancestor of the element will receive focus. This is useful if, for example, focus is requested for a [[WMenuItem]] which may be in a closed [[WSubMenu]].
 
   ``` java
-  WMenu tree = new WMenu(WMenu.MenuType.BAR);
-  // ...
-  WSubMenu aBranch = new WSubMenu("Stuff");
-  tree.add(branch);
-  // ... and a WMenuItem inside the branch
-  branch.add(leaf);
+WMenu tree = new WMenu(WMenu.MenuType.BAR);
+// ...
+WSubMenu aBranch = new WSubMenu("Stuff");
+tree.add(branch);
+// ... and a WMenuItem inside the branch
+branch.add(leaf);
 
-  // ... elsewhere
-  // we have interacted with leaf so it makes some sense to refocus it
-  leaf.setFocussed();
+// ... elsewhere
+// we have interacted with leaf so it makes some sense to refocus it
+leaf.setFocussed();
   ```
 
   In this case leaf is inside a WMenu of MenuType.BAR so its branches are never open on page load. The focus request will find the nearest focusable ancestor (which would be the branch in this case) and focus it.
+
+## Related components
+
+- [[WSkipLinks]] provides a way to create quick navigation to parts of the WComponents UI which may make it easier to navigate without default focus.

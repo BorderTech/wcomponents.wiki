@@ -294,7 +294,7 @@ public void testFindByLabel() {
 
 ### SeleniumWRadioButtonSelectWebElement
 
-`SeleniumWRadioButtonSelectWebElement` extends [[`SeleniumCheckableGroupInputWebElement`]]. Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [[`getOption` methods|SeleniumCheckableGroupInputWebElement#getting-a-specific-option]]. See [[SeleniumCheckableGroupInputWebElement]] for information regarding accessing, selecting, clicking and determining the selected state of options.
+`SeleniumWRadioButtonSelectWebElement` extends [[SeleniumCheckableGroupInputWebElement]]. Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [[getOption methods|SeleniumCheckableGroupInputWebElement#getting-a-specific-option]]. See [[SeleniumCheckableGroupInputWebElement]] for information regarding accessing, selecting, clicking and determining the selected state of options.
 
 #### Accessing individual radio buttons
 

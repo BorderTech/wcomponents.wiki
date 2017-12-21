@@ -377,7 +377,7 @@ public void testFindByLabel() {
 }
 ```
 
-`SeleniumWCheckBoxSelectWebElement` extends [[SeleniumCheckableGroupInputWebElement]] and provides helpers to `deselect` and `toggle` options. Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [[`getOption` methods|SeleniumCheckableGroupInputWebElement#getting-a-specific-option]].
+`SeleniumWCheckBoxSelectWebElement` extends [[SeleniumCheckableGroupInputWebElement]] and provides helpers to `deselect` and `toggle` options. Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [[getOption methods|SeleniumCheckableGroupInputWebElement#getting-a-specific-option]].
 
 ### Interacting with options
 
@@ -400,7 +400,7 @@ element.deselect(option);
 
 #### Toggling the selection of an option
 
-An individual option may have its selected state toggled in a Selenium test. For WCheckBoxSelect this is the equivalent of "clicking" the option. In many real scenarios it may be better to use [[`clickNoWait`|SeleniumCheckableGroupInputWebElement#Clicking an option]] than `toggle`
+An individual option may have its selected state toggled in a Selenium test. For WCheckBoxSelect this is the equivalent of "clicking" the option. In many real scenarios it may be better to use [[clickNoWait()|SeleniumCheckableGroupInputWebElement#Clicking an option]] than `toggle`
 
 ``` java
 // given SeleniumWCheckBoxSelectWebElement element

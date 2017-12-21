@@ -58,7 +58,7 @@ The following components have this opt-in which applies when the viewport width 
 
   There is no attempt to place the content of the column headers into a pseudo-element of the cell to make the row headers appear in-situ. This can be done quite easily in CSS for a given use-case where the content is known in advance but is outside of the remit of simple default responsive design at the framework level.
 
-- [[WMenu]] [[MenuType.`BAR` and MenuType.`FLYOUT`|WMenu#types]]:
+- [[WMenu]] [[MenuType.BAR and MenuType.FLYOUT|WMenu#types]]:
 
   when the [[WMenu]] has more than one [[WSubMenu]] and/or [[WMenuItem]] child (**not** descendant) the menu will be re-structured to be a single launch point with a (configurable) icon which, by default is a "hamburger" icon as per [[HtmlClassProperties]].`MENU`.
 

@@ -61,7 +61,23 @@ A WButton may be given an [[access key|Using access keys]] to provide rapid keyb
 
 ### Setting a tool tip
 
-See [[toolTip|WComponents toolTip property]].
+A button which has visible text or an image should almost never have a toolTip set. When it is set it must not simply repeat the visible (or image alternate) text. A tooltip may be appropriate when the button needs further clarification or if it contains only an icon. See [[toolTip|WComponents toolTip property]].
+
+``` java
+// with WButton `button`
+button.setToolTip("Further context for this button");
+
+// if a button contains only an icon, set a toolTip
+WButton helpButton = new WButton();
+helpButton.setHtmlClass(HtmlIconUtil.HELP_ICON);
+helpButton.setToolTip("help");
+
+// NEVER do this:
+WButton saveButton = new WButton("Save");
+saveButton.setToolTip("Save");
+// even if an image is added
+saveButton.setImage(SAVE_BUTTON_IMAGE);
+```
 
 ### Invoking pop-up Windows
 

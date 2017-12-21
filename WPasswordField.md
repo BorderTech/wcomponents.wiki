@@ -27,7 +27,7 @@ See [[accessibility notes of WTextField|WTextField#accessibility]] as they all a
 
 ### Password constraints
 
-If there are specific constraints on a password (for example a requirement for particular combinations of character types) then this constraint should _only_ be included in the [[WLabel]] (usually in a [[`hint`|WLabel#hints]]) for the WPasswordField in situations where the password is being set or reset. They **should not** be included as a matter of course when a WPasswordField is being used as part of a log-in scenario.
+If there are specific constraints on a password (for example a requirement for particular combinations of character types) then this constraint should _only_ be included in the [[WLabel]] (usually in a [[hint|WLabel#hints]]) for the WPasswordField in situations where the password is being set or reset. They **should not** be included as a matter of course when a WPasswordField is being used as part of a log-in scenario.
 
 If password contraints are implemented using an [[input pattern|WTextField#input-pattern]] a human-readable version of the constraint must be included in the [[toolTip|WComponents toolTip property]].
 

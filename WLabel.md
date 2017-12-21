@@ -47,7 +47,7 @@ If an interface contains any [[WComponent which outputs one or more form control
 
 ## Creating WLabel
 
-WLabel may be instantiated directly by calling a constructor or implicitly through [[`WFieldLayout.addField(String, WComponent)`|WFieldLayout]]. The default constructor creates an [empty](#label-content) WLabel which is not associated with any [form control](#input-component). Constructors which accept a WComponent argument will associate the WLabel with that WComponent.
+WLabel may be instantiated directly by calling a constructor or implicitly through [[WFieldLayout.addField(String, WComponent)|WFieldLayout]]. The default constructor creates an [empty](#label-content) WLabel which is not associated with any [form control](#input-component). Constructors which accept a WComponent argument will associate the WLabel with that WComponent.
 
 ```java
 // create a WLabel with text content
@@ -106,7 +106,7 @@ dobLabel.setHint("Date must be no later than today");
 
 ## Label content
 
-The content of a WLabel must be palpable and accessible to all users. It is **strongly** recommended that the content of a WLabel is a string. A WLabel _may_ contain non-text content so long as that content has a text equivalent which adequately labels the corresponding form control. For example a label for a credit card selection [[WRadioButton]] _may_ contain an [[image|WImage]] corresponding to the branding of the credit card but that [[image|WImage]] must have [[`alt` text|WImage#text-equivalent]] which indicates the type of credit card option being represented.
+The content of a WLabel must be palpable and accessible to all users. It is **strongly** recommended that the content of a WLabel is a string. A WLabel _may_ contain non-text content so long as that content has a text equivalent which adequately labels the corresponding form control. For example a label for a credit card selection [[WRadioButton]] _may_ contain an [[image|WImage]] corresponding to the branding of the credit card but that [[image|WImage]] must have [[alt text|WImage#text-equivalent]] which indicates the type of credit card option being represented.
 
 ### Unescaped text
 
@@ -185,7 +185,7 @@ If a WLabel is for a WComponent which outputs a [[labelable element|WComponent f
 
 WComponents which output [[complex form controls|WComponent form controls]] should be associated with a WLabel. The WLabel transforms to a span and a legend element. Only one or other of these will be visible on screen at any given time. This will be the legend unless the label:input pair is in a [[WFieldLayout]] with LAYOUT_FLAT.
 
-Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[`layout` property of WFieldLayout|WFieldlayout#the-layout-property]].
+Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[layout property of WFieldLayout|WFieldlayout#layouts]].
 
 If a label has particularly long content (rewrite it) then it may be more difficult to place. Some techniques for addressing this are described [below](#long-label).
 
@@ -280,9 +280,9 @@ Despite best efforts at copy writing sometimes a form control will have a long l
 
 This is probably the best way to deal with a long label as it allows the label to flow across the available space and therefore occupy fewer vertical lines. This must be weighed against the reduced readability of excessive line length though, so you must be aware of the total line length when the label is presented.
 
-To position a label above a control the label:control pair are added to a [[WFieldLayout]] with its [[`layout` property|WFieldLayout#the-layout-property]] set to `STACKED`.
+To position a label above a control the label:control pair are added to a [[WFieldLayout]] with its [[layout property|WFieldLayout#layouts]] set to `STACKED`.
 
-The default arrangement for a [[`STACKED` WFieldLayout|WFieldLayout#the-layout-property]] is to place the controls inline with the left edge of the labels. This may cause issues with UI consistency if the rest of the form controls are in a [[`FLAT` WFieldLayout|WFieldLayout#the-layout-property]]. To address this a [[`STACKED` WFieldLayout|WFieldLayout#the-layout-property]] may have its [[`labelWidth` property|WFieldLayout#label-control-split]] set to the same value as surrounding [[`FLAT` WFieldLayout(s)|WFieldLayout#the-layout-property]] and this will result in the controls being indented to the same degree. **NOTE:** setting the [[`labelWidth` property|WFieldLayout#label-control-split]] does not affect the width available to the label in a [[`STACKED` layout|WFieldLayout#the-layout-property]].
+The default arrangement for a [[STACKED WFieldLayout|WFieldLayout#layouts]] is to place the controls inline with the left edge of the labels. This may cause issues with UI consistency if the rest of the form controls are in a [[FLAT WFieldLayout|WFieldLayout#layouts]]. To address this a [[STACKED WFieldLayout|WFieldLayout#layouts]] may have its [[labelWidth property|WFieldLayout#label-control-split]] set to the same value as surrounding [[FLAT WFieldLayout(s)|WFieldLayout#layouts]] and this will result in the controls being indented to the same degree. **NOTE:** setting the [[labelWidth property|WFieldLayout#label-control-split]] does not affect the width available to the label in a [[STACKED layout|WFieldLayout#layouts]].
 
 ### Placing a long label beside a control
 

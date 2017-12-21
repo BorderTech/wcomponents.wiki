@@ -138,8 +138,8 @@ These are properties that are common to many components.
 - [[HTML classes|WComponents HTML class property]];
 - [[toolTip|WComponents toolTip property]];
 - [[accessibleText|WComponents accessibleText property]];
-- [[the `defaultSubmitButton` property|Implicit form submission]];
-- [[the `accessKey` property|Using access keys]].
+- [[the defaultSubmitButton property|Implicit form submission]];
+- [[the accessKey property|Using access keys]].
 
 ## Non-UI components
 

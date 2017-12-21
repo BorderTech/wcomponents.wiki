@@ -23,7 +23,7 @@ WShuffler is a component designed to provide a mechanism for a user to set the o
 
 WShuffler should be used when a fixed set of options may have a user-determined order. This may be, for example, to set the order of appearance of columns in a [[WTable]].
 
-If the use case allows for the options to be deselected as well as re-ordered then [[WMultiSelectPair]] should be used with its [[`shuffle` property|WMultiSelectPair#the-shuffle-property]] set.
+If the use case allows for the options to be deselected as well as re-ordered then [[WMultiSelectPair]] should be used with its [[shuffle property|WMultiSelectPair#order-of-selection]] set.
 
 ### Sample appearance
 

@@ -241,7 +241,7 @@ WFieldWarningIndicator = field.getWarningIndicator();
 
 ## Controlling input width
 
-The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's `labelWidth` property|WFieldLayout#label-control-split]]. Note that in the default theme **only `inputWidth` `100` is explicitly supported**. Any use of `inputWidth` will have the same effect as using `100`. To extend this see [theme development](#theme-development) below.
+The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's labelWidth property|WFieldLayout#label-control-split]]. Note that in the default theme **only `inputWidth` `100` is explicitly supported**. Any use of `inputWidth` will have the same effect as using `100`. To extend this see [theme development](#theme-development) below.
 
 If this property is used at all then it is almost always set to `100` to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` `100` and neither [[WTextField]] has a predetermined size.
 

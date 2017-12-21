@@ -11,7 +11,7 @@
 
 <!-- /TOC -->
 
-Throughout this document a [[WPanel]] with the [[`Type` property|WPanel#the-type-property]] of `ACTION` is referred to as a `ACTION` panel.
+Throughout this document a [[WPanel]] with the [[Type property|WPanel#the-type-property]] of `ACTION` is referred to as a `ACTION` panel.
 
 ## The purpose of Type.ACTION
 
@@ -39,11 +39,11 @@ The panel heading should provide an appropriate and meaningful title for the con
 
 ![WPanel of Type ACTION with no title](img/WPanel-action-notitle.png)
 
-If a [[WSkipLinks]] component is added to a view and the [[WPanel]] also has its [[`accessKey` property|WPanel#the-accesskey-property]] set then the [[title|WPanel#the-title-property]] is used to create a skip-link.
+If a [[WSkipLinks]] component is added to a view and the [[WPanel]] also has its [[accessKey property|WPanel#the-accesskey-property]] set then the [[title|WPanel#the-title-property]] is used to create a skip-link.
 
 ### Docking menu bars
 
-Under some circumstances a [[WMenu]] of [[`MenuType.BAR`|WMenu#types]] may be positioned so that it appears to be [["docked" to the panel|WMenu#docking-menu-bars]].
+Under some circumstances a [[WMenu]] of [[MenuType.BAR|WMenu#types]] may be positioned so that it appears to be [["docked" to the panel|WMenu#docking-menu-bars]].
 
 ![WPanel with a docked WMenu](img/WPanel-action-docked-menu.png)
 

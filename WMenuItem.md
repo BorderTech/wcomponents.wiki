@@ -1,4 +1,4 @@
-WMenuItem is a component used to create functional items within a [[WMenu]]. The appearance and interaction model for a menu item is determined by the [[WMenu `MenuType` property|WMenu#types]].
+WMenuItem is a component used to create functional items within a [[WMenu]]. The appearance and interaction model for a menu item is determined by the [[WMenu MenuType property|WMenu#types]].
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
@@ -73,13 +73,13 @@ This is a Boolean property. If set `true` then the WMenuItem will act as a cance
 - the user has made changes in the current screen; or
 - the server has set an unsaved changes flag.
 
-See [[WButton `cancel` property|WButton#the-cancel-property]] for more information.
+See [[WButton cancel property|WButton#the-cancel-property]] for more information.
 
 #### The msg property
 
 This property is set to create a custom confirmation message for the WMenuItem. If set the user will have to confirm that they wish to undertake the action. If the `cancel` property is set `true` then this message will only appear if there are unsaved changes.
 
-See [[WButton `msg` property|WButton#the-msg-property]] for more information.
+See [[WButton msg property|WButton#the-msg-property]] for more information.
 
 ## URLs
 

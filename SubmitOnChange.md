@@ -14,8 +14,7 @@ To alleviate this issue all components which will result in submitOnChange will 
 
 **Note** the accessibility issue described above.
 
-To apply `submitOnChange` to a supported component simple use the setter
-`setSubmitOnChange(boolean)`:
+To apply `submitOnChange` to a supported component simple use the setter `setSubmitOnChange(boolean)`:
 
 ``` java
 // with component `field`

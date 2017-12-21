@@ -20,12 +20,12 @@ There are methods to ensure an application has accessible WCAG 2.0 compliant for
 
 ### Form control components
 
-A [[form control component|WComponent form controls]] _should_ be labelled with a [[WLabel]]. If the [[WLabel]] is not to appear in the UI then it can be moved out of view using its [[`hidden` property|WLabel#the-hidden-property]] using `setHidden(true)`.
+A [[form control component|WComponent form controls]] _should_ be labelled with a [[WLabel]]. If the [[WLabel]] is not to appear in the UI then it can be moved out of view using its [[hidden property|WLabel#the-hidden-property]] using `setHidden(true)`.
 
 There are alternatives for [[WComponent form controls]] when the UI should not show a visible label and using [[WLabel]] is inefficient or impossible:
 
-- set the component's [[`toolTip` property|WComponents toolTip property]]; or
-- set the component's [[`accessibleText` property|WComponents accessibleText property]].
+- set the component's [[toolTip property|WComponents toolTip property]]; or
+- set the component's [[accessibleText property|WComponents accessibleText property]].
 
 If either of these options are used then the relevant property should, of course, be set to a reasonable value. Both of these are controversial and it is almost always better to use a [[WLabel]], even if that [[WLabel]] is then moved out of the view.
 
@@ -33,7 +33,10 @@ If either of these options are used then the relevant property should, of course
 
 If a [[WFieldSet]] should appear without its legend then the [[WFieldSet frame property|WFieldSet#the-frame-property]] should be used using either `setFrameType(WFieldSet.FrameType.NO_TEXT)` or `setFrameType(WFieldSet.FrameType.NONE)`.
 
-It is rather difficult to justify a fieldset without a visible legend but it _could_ be appropriate if the [[WFieldSet]] is added to a [[WFieldLayout]] as the component part of [[`addField`|WFieldLayout#adding-fields]] **and** the [[WFieldLayout]] has [[`Layout.FLAT`|WFieldLayout#the-layout-property]] **and** there is a [[WLabel]] or String label (not `null`) as part of the [[WField]].
+It is rather difficult to justify a fieldset without a visible legend but it _could_ be appropriate if:
+- the [[WFieldSet]] is added to a [[WFieldLayout]] as the component part of [[addField|WFieldLayout#adding-fields]] **and**
+- the [[WFieldLayout]] has [[Layout.FLAT|WFieldLayout#the-layout-property]] **and**
+- there is a [[WLabel]] or String label (not `null`) as part of the [[WField]].
 
 ## Unlabelled controls
 
@@ -46,8 +49,8 @@ This warning label is a valid HTML label element if the Unlabelled component out
 This warning will be generated if:
 
 - the label/legend is absent _or_ if it is present but has no palpable text content _and_ does not contain an image with a non-empty `alt` attribute; **and**
-- the component's [[`toolTip` property|WComponents toolTip property]] (where available) is absent or set to an empty string; **and**
-- the component's [[`accessibleText` property|WComponents accessibleText property]] (where available) is absent or set to an empty string.
+- the component's [[toolTip property|WComponents toolTip property]] (where available) is absent or set to an empty string; **and**
+- the component's [[accessibleText property|WComponents accessibleText property]] (where available) is absent or set to an empty string.
 
 The label/legend containing the warning will be forced to be on-screen even of the settings of the [[WLabel]] or labelled component are such that the label/legend _should_ be out of the viewport.
 

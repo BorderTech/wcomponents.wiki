@@ -15,7 +15,7 @@ supported by assistive technologies. If the `accessibleText` property is used th
 control must be apparent to users without access to this attribute.
 
 In some circumstances it _may_ be more appropriate to use the
-[[`toolTip` property|WComponents toolTip property]] (see [H65](https://www.w3.org/TR/WCAG20-TECHS/H65.html))
+[[toolTip property|WComponents toolTip property]] (see [H65](https://www.w3.org/TR/WCAG20-TECHS/H65.html))
 and it is **almost always** better to label a form control with a [[WLabel]].
 
 As a general rule of thumb the `accessibleText` property _should not_ contain information vital to

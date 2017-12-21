@@ -8,15 +8,13 @@ The easiest and best way to ensure a button is accessible is to give it visible 
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
 
-- [tl;dr](#tldr)
-
 - [Buttons showing only an image](#buttons-showing-only-an-image)
-	- [Using hidden text](#using-hidden-text)
-	- [Using the button's title attribute](#using-the-buttons-title-attribute)
-	- [Using "Accessible Text"](#using-accessible-text)
-	- [Using WImage description](#using-wimage-description)
+  - [Using hidden text](#using-hidden-text)
+  - [Using the button's title attribute](#using-the-buttons-title-attribute)
+  - [Using "Accessible Text"](#using-accessible-text)
+  - [Using WImage description](#using-wimage-description)
 - [Buttons using a theme icon](#buttons-using-a-theme-icon)
-	- [Note on using Font Awesome classes](#note-on-using-font-awesome-classes)
+  - [Note on using Font Awesome classes](#note-on-using-font-awesome-classes)
 - [Opening a WPopup](#opening-a-wpopup)
 - [Further information](#further-information)
 
@@ -28,7 +26,7 @@ The easiest and best way to ensure a button is accessible is to give it visible 
 
 When this is done the WButton **must** still contain some "alternate" text: the text equivalent of the image which describes the purpose of the button.
 
-The following methods describe a way to make an accessible button which contains only an image such as: ![button containing an image](img/WButton_image_only.png).
+The following methods describe a way to make an accessible button which contains only an image such as: ![button containing an image](img/WButton_image_only.png). In general only one of these should ever be employed. It would not be appropriate to set both `accessibleText` and `toolTip` (for example) and certainly not to the same text.
 
 ### Using hidden text
 
@@ -38,6 +36,8 @@ The easiest **and best** way to ensure the [[WButton]] contains an accesssible t
 WButton button = new WButton("Mark as OK");
 button.setImage("/image/tick.png");
 ```
+
+In this case the rendered button will have appropriate and accessible text equivalence for the image which is available to the largest group of users (other than by making the text visible).
 
 ### Using the button's title attribute
 
@@ -49,12 +49,29 @@ button.setImage("/image/tick.png");
 button.setToolTip("Mark as OK");
 ```
 
+**NOTE** that a [[WButton]] with text content (even if it is not visible) should not usually have a toolTip and the toolTip should **never** repeat the text content, either directly or in essence.
+
+``` java
+// NEVER do this:
+WButton button = new WButton("Mark OK");
+button.setImage("/image/tick.png");
+button.setToolTip("Mark as OK");
+```
+
 ### Using "Accessible Text"
 
-Using [[`setAccessibleText`|WComponents accessibleText property]] the transformed button element will have an aria-label attribute. This is technically WCAG compliant but is not universally supported; see [[WComponents accessibleText property]]. This _may_ be better than using `setToolTip` for some use cases and support for aria-label is improving. It does not provide a "tooltip" to mouse users so some context may be lost by using this method.
+Using [[setAccessibleText(String)|WComponents accessibleText property]] the transformed button element will have an aria-label attribute. This is technically WCAG compliant but is not universally supported; see [[WComponents accessibleText property]]. This _may_ be better than using `setToolTip` for some use cases and support for aria-label is improving. It does not provide a "tooltip" to mouse users so some context may be lost by using this method.
 
 ```java
 WButton button = new WButton();
+button.setImage("/image/tick.png");
+button.setAccessibleText("Mark as OK");
+```
+**NOTE** that as with [toolTip above](#using-the-buttons-title-attribute) a [[WButton]] with text content (even if it is not visible) should not usually have its `accessibleText` property set and the `aria-label` should **never** repeat the text content, either directly or in essence.
+
+``` java
+// NEVER do this:
+WButton button = new WButton("Mark OK");
 button.setImage("/image/tick.png");
 button.setAccessibleText("Mark as OK");
 ```
@@ -66,6 +83,8 @@ The image on a [[WButton]] may be set using a [[WImage]] rather than a string re
 ```java
 WButton button = new WButton();
 WImage buttonImage = new WImage("/image/tick.png", "Mark as OK");
+// note that the following would not be acceptable for the intended use
+// WImage buttonImage = new WImage("/image/tick.png", "tick mark");
 button.setImage(buttonImage.getImage());
 ```
 
@@ -125,6 +144,8 @@ button.setAction(new Action() {
 });
 button.setPopupTrigger(true);
 ```
+
+A button which is an immediate trigger to open a [[WDialog]] (rather than a [[WPopup]] - we find they are often confused) will have the `aria-haspopup='true'` attribute set and does not need to use `setPopupTrigger(true)`.
 
 ## Further information
 

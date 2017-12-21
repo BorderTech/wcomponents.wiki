@@ -35,7 +35,7 @@ WTab is **only** used within a [[WTabSet]]. Each WTab represents an independent 
 
 ## Creating a WTab
 
-WTab hmay only be instantiated by adding a tab to an instance of [[WTabSet]] using one of the `addTab` methods. All require a content WComponent. The "label" of the tab must be provided and may be s String or [[WDecoratedLabel]]. The [TabMode](#tabmode) may be provided (this was required before v 1.4.7, after this version the default if not provided is [[`TabMode.LAZY`|Ajax modes#lazy-mode]]) and an [accesskey](#access-keys) may be provided.
+WTab hmay only be instantiated by adding a tab to an instance of [[WTabSet]] using one of the `addTab` methods. All require a content WComponent. The "label" of the tab must be provided and may be s String or [[WDecoratedLabel]]. The [TabMode](#tabmode) may be provided (this was required before v 1.4.7, after this version the default if not provided is [[TabMode.LAZY|Ajax modes#lazy-mode]]) and an [accesskey](#access-keys) may be provided.
 
 ``` java
 // Given WTabSet `tabset`
@@ -54,7 +54,7 @@ WTab tab = tabset.addTab(tabContent, "Settings",
 
 WTab uses the `WTabSet.TabMode` property to determine how the WTab's content is loaded. The mode enum is a member of [[WTabSet]] but the mode is determined per WTab **not** per [[WTabSet]]. This is important in ensuring optimal performance and the mode should be explicitly specified for every WTab. All of the modes described in [[Ajax modes]] are available to WTab.
 
-The default mode is [[`LAZY`|Ajax modes#lazy-mode]] which provides a reasonable compromise amongst page load-size, performance and user experience but is by no means optimal for all use-cases.
+The default mode is [[LAZY|Ajax modes#lazy-mode]] which provides a reasonable compromise amongst page load-size, performance and user experience but is by no means optimal for all use-cases.
 
 The mode may be set using an appropriate constructor or the setter `setMode(WTabSet.TabMode)`.
 
@@ -99,7 +99,7 @@ The content may be set using the setter `setContent(WComponent)`. A WTab may ony
 
 Each [[tab opener|WDecoratedLabel]] has a [WAI-ARIA role of `tab`](http://www.w3.org/TR/wai-aria/roles#tab) and all of these for a given [[WTabSet]] are output into a container with the [WAI-ARIA role of `tablist`](http://www.w3.org/TR/wai-aria/roles#tablist)). The tab content is output into a container with a [WAI-ARIA role of `tabpanel`](http://www.w3.org/TR/wai-aria/roles#tabpanel).
 
-The `tablist` for a [[WTabSet]] of [[`TabSetType.ACCORDION`|WTabSet#types-of-tabset]] has the WAI-ARIA attribute `aria-multiselectable`. This attribute has value `true` if multiple tabs in the tabset may be open at the same time or `false` if only a single accordion tab may be open at a time (see [[WTabSet - open tabs|WTabSet#open-tabs]]).
+The `tablist` for a [[WTabSet]] of [[TabSetType.ACCORDION|WTabSet#types-of-tabset]] has the WAI-ARIA attribute `aria-multiselectable`. This attribute has value `true` if multiple tabs in the tabset may be open at the same time or `false` if only a single accordion tab may be open at a time (see [[WTabSet - open tabs|WTabSet#open-tabs]]).
 
 All styling and controller actions are then determined by these WAI-ARIA roles and properties and set and reflect WAI-ARIA states appropriate to the role. An open tab, for example, is predicated solely on its state as reflected in appropriate WAI-ARIA states. An open tab in an `ACCORDION` has the state `aria-expanded="true"` and an open tab in a tab set has the state `aria-selected="true"`.
 
@@ -117,7 +117,7 @@ CTRL + UP, CTRL + PAGE_UP and CTRL + PAGE_DOWN are _currently_ implemented as de
 
 The "label" of a WTab is the content of the [[tab opener|WDecoratedLabel]]. The content of the [[tab opener|WDecoratedLabel]] must be appropriate to label the tab, explaining its purpose succinctly and providing sufficient context to the user to allow them to understand the likely use of the tab when the tab content is not available to them.
 
-This label content is commonly text but may be a graphic or icon so long as the content has appropriate [text-equivalent accessible markup]http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html). Text-equivalence may be provided using an [[image `alt` attribute|WImage#text-equivalent]] (if the opener content is an [[image|WImage]]), but as the interactive control is the opener itself it is better applied to the WTab using the `toolTip` or `accessibleText` properties.
+This label content is commonly text but may be a graphic or icon so long as the content has appropriate [text-equivalent accessible markup]http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html). Text-equivalence may be provided using an [[image alt attribute|WImage#text-equivalent]] (if the opener content is an [[image|WImage]]), but as the interactive control is the opener itself it is better applied to the WTab using the `toolTip` or `accessibleText` properties.
 
 ### Setting a toolTip
 
