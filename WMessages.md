@@ -90,10 +90,10 @@ The [[WMessageBox]] wrappers are themselves in a [[WPanel]].
 
 ## Related Components
 
-  - [[WMessageBox]]
-  - [[WValidationErrors]]
+- [[WMessageBox]]
+- [[WValidationErrors]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html);
+- [[List of WComponents]].

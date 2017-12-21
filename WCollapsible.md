@@ -175,7 +175,7 @@ WCollapsibles may be grouped so that they can be controlled by a [[WCollapsibleT
 
 A WCollapsible may be grouped by:
 
-  - adding the CollapsibleGroup during construction;
+- adding the CollapsibleGroup during construction;
   ``` java
 // given a WComponent collapsibleContent,
 // a WDecoratedLabel or String label
@@ -184,7 +184,7 @@ A WCollapsible may be grouped by:
 WCollapsible collapsible = new WCollapsible(collapsibleContent,
     label, mode, group);
   ```
-  - Setting the CollapsibleGroup on the WCollapsible;
+- Setting the CollapsibleGroup on the WCollapsible;
   ``` java
 // given a WComponent collapsibleContent,
 // a WDecoratedLabel or String label
@@ -193,7 +193,7 @@ WCollapsible collapsible = new WCollapsible(collapsibleContent, label);
 collapsible.setGroup(group);
   ```
   or
-  - Adding the WCollapsible to a CollapsibleGroup.
+- Adding the WCollapsible to a CollapsibleGroup.
   ``` java
 // given a WComponent collapsibleContent,
 // a WDecoratedLabel or String label

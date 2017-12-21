@@ -22,19 +22,19 @@ It is unfortunate but true that assigning access keys to controls may, under som
 
 In discussing the `accessKey` property and access keys we assume some knowledge of WComponents and HTML. In this discussion the following should get you by:
 
-  - One specifies an access key or keyboard short-cut, it is applied as `accessKey` in Java and is used as `accesskey` in HTML (simple eh?):
-    - `accessKey` (with an upper case K) is a property of a WComponent (most commonly [[WLabel]] or [[WButton]]);
-    - `accesskey` (no upper case K) is an attribute of a HTML element;
-  - In this document "access key" is used to refer to the concept of access keys (where it make no sense to differentiate the HTML attribute and the WComponent property), or to the key used by an end user to invoke the HTML `accesskey` attribute's behaviour, or as a reference to the HTML `accesskey` attribute where there may be ambiguity with the `accessKey` property due to typography and proximity;
-  - a component or WComponent is part of the WComponent tool set in Java;
-  - a control is the HTML element (or group of elements) which is the output of a component and is that with which the end user interacts;
-  - an access key targets a control independent of where it is applied;
-  - a [[WLabel]] is a specific WComponent which is used to apply a description to another WComponent, usually by labelling a single instance of [[WComponents which output form controls|WComponent form controls]];
-  - a [[WLabel]] will target (be `for`) another WComponent and that WComponent will be associated with a [[WLabel]];
-  - an element is a single HTML entity;
-  - a label is a [HTML label element](https://html.spec.whatwg.org/multipage/forms.html#the-label-element) which is `for` a specific single HTML form input control and a single input control is labelled by a label;
-  - a legend is a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) which essentially labels a group of associated HTML form controls bound within a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element);
-  - a labelling element is a generic term used to refer to any HTML construct which provides a label equivalent to another HTML construct and may refer to generic labelling or to a scenario where the use of label or legend is unknowable because it depends on the WComponent which was originally labelled.
+- One specifies an access key or keyboard short-cut, it is applied as `accessKey` in Java and is used as `accesskey` in HTML (simple eh?):
+  - `accessKey` (with an upper case K) is a property of a WComponent (most commonly [[WLabel]] or [[WButton]]);
+  - `accesskey` (no upper case K) is an attribute of a HTML element;
+- In this document "access key" is used to refer to the concept of access keys (where it make no sense to differentiate the HTML attribute and the WComponent property), or to the key used by an end user to invoke the HTML `accesskey` attribute's behaviour, or as a reference to the HTML `accesskey` attribute where there may be ambiguity with the `accessKey` property due to typography and proximity;
+- a component or WComponent is part of the WComponent tool set in Java;
+- a control is the HTML element (or group of elements) which is the output of a component and is that with which the end user interacts;
+- an access key targets a control independent of where it is applied;
+- a [[WLabel]] is a specific WComponent which is used to apply a description to another WComponent, usually by labelling a single instance of [[WComponents which output form controls|WComponent form controls]];
+- a [[WLabel]] will target (be `for`) another WComponent and that WComponent will be associated with a [[WLabel]];
+- an element is a single HTML entity;
+- a label is a [HTML label element](https://html.spec.whatwg.org/multipage/forms.html#the-label-element) which is `for` a specific single HTML form input control and a single input control is labelled by a label;
+- a legend is a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) which essentially labels a group of associated HTML form controls bound within a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element);
+- a labelling element is a generic term used to refer to any HTML construct which provides a label equivalent to another HTML construct and may refer to generic labelling or to a scenario where the use of label or legend is unknowable because it depends on the WComponent which was originally labelled.
 
 ## What is an access key?
 
@@ -70,48 +70,48 @@ When the [[WLabel]] is for a WComponent which outputs a complex form control the
 
 The following WComponents have an accessKey property which applies directly to the component without the intercession of a [[WLabel]]:
 
-  - [[WButton]]
-  - [[WCancelButton|WButton]]
-  - [[WConfirmButton|WButton]]
-  - [[WContentLink|WLink]]
-  - [[WFieldSet]]
-  - [[WInternalLink|WLink]]
-  - [[WLink]]
-  - [[WMenuItem]]
-  - [[WPrintButton]]
-  - [[WSubMenu]]
-  - [[WTab]]
+- [[WButton]]
+- [[WCancelButton|WButton]]
+- [[WConfirmButton|WButton]]
+- [[WContentLink|WLink]]
+- [[WFieldSet]]
+- [[WInternalLink|WLink]]
+- [[WLink]]
+- [[WMenuItem]]
+- [[WPrintButton]]
+- [[WSubMenu]]
+- [[WTab]]
 
 **Note:** [[WSubMenu]] and [[WMenuItem]] expose the accessKey as a user-agent wide `accesskey` attribute only if the component is at the top level of a [[WMenu]]. In all other cases the accessKey is ignored.
 
 Setting an access key on a [[WLabel]] or one of the above listed components will result in:
 
-  - the label or target control will have its `accesskey` attribute set;
-  - the user will be able to focus the target control using a user-agent defined modifier with the key indicated by the access key;
-  - if the labelling content contains a case-insensitive match of the letter of the `accessKey` that letter will be underlined after the `ALT` or `META` key is first pressed;
-  - a pop-up tool-tip style indicator of the access key will appear when the `ALT` or `META` key is pressed.
-  - double pressing the modifier key will always invoke the browser's inbuilt modifier key behaviour which often results in focus moving to the application menu.
+- the label or target control will have its `accesskey` attribute set;
+- the user will be able to focus the target control using a user-agent defined modifier with the key indicated by the access key;
+- if the labelling content contains a case-insensitive match of the letter of the `accessKey` that letter will be underlined after the `ALT` or `META` key is first pressed;
+- a pop-up tool-tip style indicator of the access key will appear when the `ALT` or `META` key is pressed.
+- double pressing the modifier key will always invoke the browser's inbuilt modifier key behaviour which often results in focus moving to the application menu.
 
 ## When `accessKey` goes bad
 
 There are concerns with the use of access keys and similar keyboard driven mnemonics for setting focus. The [W3C HTML Accessibility Task Force wiki](https://www.w3.org/WAI/PF/HTML/wiki/Accesskey) contains a brief discussion and some links to [historical but potentially useful information](https://www.w3.org/WAI/PF/HTML/wiki/Accesskey#Historical_Research_and_data). A more in-depth article is the [WebAIM accesskey page](http://webaim.org/techniques/keyboard/accesskey). Some common issues include:
 
-  - access keys may interfere with expected behaviour of a user agent or assistive technologies (AT) and if so the AT may prevent use of the access key or the access key may cause the AT to fail preventing use of the application;
-  - the browser may over-ride or ignore certain access keys (see browser variations); and
-  - the modifier key(s) required to trigger access keys differ between user agents and platforms but the activation key is fixed as META for OS X and ALT for all others which may cause usability problems; and
-  - many touch devices do not expose access keys unless used with an AT layer.
+- access keys may interfere with expected behaviour of a user agent or assistive technologies (AT) and if so the AT may prevent use of the access key or the access key may cause the AT to fail preventing use of the application;
+- the browser may over-ride or ignore certain access keys (see browser variations); and
+- the modifier key(s) required to trigger access keys differ between user agents and platforms but the activation key is fixed as META for OS X and ALT for all others which may cause usability problems; and
+- many touch devices do not expose access keys unless used with an AT layer.
 
 The `accessKey` property is ignored if:
 
-  - the component (or target component if the `accessKey` property is set on [[WLabel]]) is in a read-only state; or
-  - the accessKey property is set on [[WLabel]] and the [[WLabel]]'s target component's HTML output cannot have an access key applied to it.
+- the component (or target component if the `accessKey` property is set on [[WLabel]]) is in a read-only state; or
+- the accessKey property is set on [[WLabel]] and the [[WLabel]]'s target component's HTML output cannot have an access key applied to it.
 
   **Note:** In the HTML5 specification `accesskey` is a global attribute which may, therefore, be applied to any HTML element; currently [[WLabel]]s which are for components which do not output form controls or which are for components in the read-only state will not implement the `accessKey` property.
 
 ## Further information
 
-  - [WAI-ARIA practices](https://www.w3.org/TR/wai-aria-practices/#AuthDefKeys) for access keys and other mnemonics;
-  - [W3C HTML Accessibility Task Force wiki](https://www.w3.org/WAI/PF/HTML/wiki/Accesskey) entry on accesskey;
-  - [HTML specification of the accesskey attribute](https://html.spec.whatwg.org/multipage/interaction.html#the-accesskey-attribute);
-  - [WebAIM accesskey](http://webaim.org/techniques/keyboard/accesskey)
-  - [[WLabel]]
+- [WAI-ARIA practices](https://www.w3.org/TR/wai-aria-practices/#AuthDefKeys) for access keys and other mnemonics;
+- [W3C HTML Accessibility Task Force wiki](https://www.w3.org/WAI/PF/HTML/wiki/Accesskey) entry on accesskey;
+- [HTML specification of the accesskey attribute](https://html.spec.whatwg.org/multipage/interaction.html#the-accesskey-attribute);
+- [WebAIM accesskey](http://webaim.org/techniques/keyboard/accesskey)
+- [[WLabel]]

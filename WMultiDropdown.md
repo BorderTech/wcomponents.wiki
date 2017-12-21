@@ -42,9 +42,9 @@ WMultiDropdown exists for backwards compatibility and is not recommended for con
 
 It is recommended that:
 
-  - [[WMultiSelect]] is used for multiple selection from a list where the common use case is to select a small number of options or to make selections from a small list;
-  - [[WCheckBoxSelect]] is used for making selections from a small number of options;
-  - [[WMultiSelectPair]] is used for making selections from a list where the expected use case is to select options from a large list.
+- [[WMultiSelect]] is used for multiple selection from a list where the common use case is to select a small number of options or to make selections from a small list;
+- [[WCheckBoxSelect]] is used for making selections from a small number of options;
+- [[WMultiSelectPair]] is used for making selections from a list where the expected use case is to select options from a large list.
 
 ## Creating a WMultiDropdown
 

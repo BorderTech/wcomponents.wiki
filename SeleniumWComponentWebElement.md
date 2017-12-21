@@ -6,9 +6,9 @@ The most fundamental functionality provided by `SeleniumWComponentWebElement` is
 
 From v1.4 onwards `SeleniumWComponentWebElement` also provides:
 
-  - `boolean isHidden()` which returns true if the component is hidden using WComponents Java API and is **not** completely symmetrical with `WebElement.isDisplayed()`;
-  - `String getActiveId()` which returns the ID of the wrapped HTML input element of a [[simple Input WComponent|WComponent form controls#wcomponents-which-output-labelable-elements]].
-  - `WebElement getElement()` provides access to the backing `WebElement` without going through the `WebDriver` instance.
+- `boolean isHidden()` which returns true if the component is hidden using WComponents Java API and is **not** completely symmetrical with `WebElement.isDisplayed()`;
+- `String getActiveId()` which returns the ID of the wrapped HTML input element of a [[simple Input WComponent|WComponent form controls#wcomponents-which-output-labelable-elements]].
+- `WebElement getElement()` provides access to the backing `WebElement` without going through the `WebDriver` instance.
 
 ## Related components
 

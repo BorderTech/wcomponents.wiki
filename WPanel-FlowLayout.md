@@ -66,19 +66,19 @@ This property determines how the components added to the FlowLayout will be pres
 
 Available settings for this property are:
 
-  - VERTICAL in which all components occupy the full width of the available space and are, therefore, arranged vertically;
+- `VERTICAL` in which all components occupy the full width of the available space and are, therefore, arranged vertically;
 
   ![FlowLayout with align VERTICAL](img/FlowLayout-vertical.png)
 
-  - LEFT in which components are placed side by side and left aligned relative to the parent container;
+- `LEFT` in which components are placed side by side and left aligned relative to the parent container;
 
   ![FlowLayout with align LEFT](img/FlowLayout-left.png)
 
-  - RIGHT in which components are placed side by side and right aligned relative to the parent container;
+- `RIGHT` in which components are placed side by side and right aligned relative to the parent container;
 
   ![FlowLayout with align RIGHT](img/FlowLayout-right.png)
 
-  - CENTER in which components are placed side by side and center aligned relative to the parent container.
+- `CENTER` in which components are placed side by side and center aligned relative to the parent container.
 
   ![FlowLayout with align CENTER](img/FlowLayout-center.png)
 
@@ -88,19 +88,19 @@ This property specifies the space between components within the FlowLayout. When
 
 #### FlowLayouts with gap
 
-  - align LEFT
+- align `LEFT`
 
   ![FlowLayout with align LEFT and gap](img/FlowLayout-left-hgap.png)
 
-  - align RIGHT
+- align `RIGHT`
 
   ![FlowLayout with align RIGHT and gap](img/FlowLayout-right-hgap.png)
 
-  - align CENTER
+- align `CENTER`
 
   ![FlowLayout with align CENTER and gap](img/FlowLayout-center-hgap.png)
 
-  - align VERTICAL
+- align `VERTICAL`
 
   ![FlowLayout with align VERTICAL and gap](img/FlowLayout-vgap.png)
 
@@ -110,19 +110,19 @@ This property specifies the vertical alignment of cells relative to the parent c
 
 Available settings for this property are:
 
-  - `TOP` which aligns all components to the top of the parent container. This is the default alignment if a valign property is not specified.
+- `TOP` which aligns all components to the top of the parent container. This is the default alignment if a valign property is not specified.
 
   ![FlowLayout with valign TOP](img/FlowLayout-valign-top.png)
 
-  - `MIDDLE` which aligns the middle of the bounding box of each component in the FlowLayout to the middle of the bounding box of the parent container. This setting is very useful if each cell consists of a single line component but those components are of varying heights, for example a flow of a label, a dingle line text input and a button.
+- `MIDDLE` which aligns the middle of the bounding box of each component in the FlowLayout to the middle of the bounding box of the parent container. This setting is very useful if each cell consists of a single line component but those components are of varying heights, for example a flow of a label, a dingle line text input and a button.
 
   ![FlowLayout with valign MIDDLE](img/FlowLayout-valign-middle.png)
 
-  - `BASELINE` which aligns the text box baseline of the bottom-most text box of each component in the FlowLayout to the text box baseline of the parent container. This setting is the most suitable for most component flows where the components each occupy a single vertical line. Flows of interspersed text, images, icons, progress bars etc may be best suited to this setting.
+- `BASELINE` which aligns the text box baseline of the bottom-most text box of each component in the FlowLayout to the text box baseline of the parent container. This setting is the most suitable for most component flows where the components each occupy a single vertical line. Flows of interspersed text, images, icons, progress bars etc may be best suited to this setting.
 
   ![FlowLayout with valign BASELINE](img/FlowLayout-valign-baseline.png)
 
-  - `BOTTOM` which aligns the bottom of the bounding box of each component in the FlowLayout to the bottom of the bounding box of the parent container. It is unlikely that you will really need this setting but flows of images, especially charts and graphs, would benefit from this vertical alignment.
+- `BOTTOM` which aligns the bottom of the bounding box of each component in the FlowLayout to the bottom of the bounding box of the parent container. It is unlikely that you will really need this setting but flows of images, especially charts and graphs, would benefit from this vertical alignment.
 
   ![FlowLayout with valign BOTTOM](img/FlowLayout-valign-bottom.png)
 
@@ -180,20 +180,20 @@ The cells in a horizontal FlowLayout will wrap when they come to the edge of the
 
 ### Hints for specifying FlowLayout
 
-  - Explicitly specify all layouts to prevent application developers from choosing an inappropriate layout.
-  - Use FlowLayout sparingly by ensuring your fundamental structural layout components are correct.
-  - Remember that two dimension form layouts are less accessible and less usable than vertical form layouts and try to avoid placing multiple controls into a single row.
-  - If your components are all inline or inline-block elements a FlowLayout may be unnecessary given judicious use of [[WText]] white space separation.
+- Explicitly specify all layouts to prevent application developers from choosing an inappropriate layout.
+- Use FlowLayout sparingly by ensuring your fundamental structural layout components are correct.
+- Remember that two dimension form layouts are less accessible and less usable than vertical form layouts and try to avoid placing multiple controls into a single row.
+- If your components are all inline or inline-block elements a FlowLayout may be unnecessary given judicious use of [[WText]] white space separation.
 
 ## Related Components
 
-  - [[WPanel]]
-  - [[BorderLayout|WPanel BorderLayout]]
-  - [[ColumnLayout|WPanel ColumnLayout]]
-  - [[GridLayout|WPanel GridLayout]]
-  - [[ListLayout|WPanel ListLayout]]
+- [[WPanel]]
+- [[BorderLayout|WPanel BorderLayout]]
+- [[ColumnLayout|WPanel ColumnLayout]]
+- [[GridLayout|WPanel GridLayout]]
+- [[ListLayout|WPanel ListLayout]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/FlowLayout.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/FlowLayout.html);
+- [[List of WComponents]].

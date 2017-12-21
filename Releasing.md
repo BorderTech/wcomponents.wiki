@@ -106,7 +106,7 @@ The [building](#building) step will have committed the updated `pom.xml` files i
 
 ## Release Notes
 
-Once you have successfully completed the release you should head over to https://github.com/BorderTech/wcomponents/tags and publish release notes on the `TAG` created by the `Building` step. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes). 
+Once you have successfully completed the release you should head over to https://github.com/BorderTech/wcomponents/tags and publish release notes on the `TAG` created by the `Building` step. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes).
 
 ## Dealing with failure
 
@@ -132,11 +132,11 @@ This should get you back to where you started. You probably want to re-sync ever
 
 The following have caused failures in the past:
 
-  - not setting up GPG correctly;
-  - not setting up the release profile correctly (see above);
-  - forgetting to use the release profile;
-  - running out of permgen space;
-  - network failure (including proxy problems).
+- not setting up GPG correctly;
+- not setting up the release profile correctly (see above);
+- forgetting to use the release profile;
+- running out of permgen space;
+- network failure (including proxy problems).
 
 ## TODO
 

@@ -54,11 +54,11 @@ The following are the properties of WSection which are available for manipulatio
 
 The `mode` property is used to set the AJAX content loading mode for the WSection. For information about performance optimisation using `modes` see [[Ajax modes]]. The modes which are available to WSection are:
 
-  -   `Mode.LAZY`
+- `Mode.LAZY`
 
   In `LAZY` mode the content of the WSection is requested from the server when the WSection is made visible in the client. If the WSection is visible on page load the content will form part of the original page and no AJAX request will be made.
 
-  - `Mode.EAGER`
+- `Mode.EAGER`
 
   In `EAGER` mode the content of the WSection is requested as soon as the page loads and is added to the WSection as soon as it is available. This will occur whether or not the WSection is visible in the client UI.
 

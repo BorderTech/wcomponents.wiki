@@ -33,8 +33,8 @@ WSubMenu should be used to group a set of menu options which are adequately desc
 
 Some examples of appropriate use of WSubMenu include:
 
-  - as the _only_ child of a [[WMenu of` MenuType.FLYOUT`|WMenu#menutype-flyout]] to make a menu which occupies a single icon's worth of space;
-  - as _every_ child of a [[WMenu of `MenuType.BAR`|WMenu#menutype-bar]] to make a menu bar as commonly found in desktop applications.
+- as the _only_ child of a [[WMenu of` MenuType.FLYOUT`|WMenu#menutype-flyout]] to make a menu which occupies a single icon's worth of space;
+- as _every_ child of a [[WMenu of `MenuType.BAR`|WMenu#menutype-bar]] to make a menu bar as commonly found in desktop applications.
 
 ### When not to use
 
@@ -70,10 +70,10 @@ WSubMenu may be accessed and opened from the keyboard. It implements the key nav
 
 WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to provide the content of the sub-menu opening control. This opening control is a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) and its labeling component must comply with:
 
-  - the content must include palpable content
-  - the content must include content which is available to assistive technologies, for example if the WSubMenu's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the sub menu;
-  - the content must contain only phrasing content which precludes all [[WComponents which output non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]];
-  - the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]].
+- the content must include palpable content
+- the content must include content which is available to assistive technologies, for example if the WSubMenu's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the sub menu;
+- the content must contain only phrasing content which precludes all [[WComponents which output non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]];
+- the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]].
 
 It is strongly recommended that the content consist of plain text (with optional icon) _or_ an icon if the [[WDecoratedLabel]] has as adequate toolTip.
 

@@ -51,7 +51,6 @@ WComponents which output content which is not [phrasing content (see below)](#fl
   - the title component of a [[WTab]];
 
   unless the [[WDecoratedLabel]] is the title component of a [[WSection]], the description of a [[WFigure]] or a [[column header|WTableColumn]] in a [[WTable]];
-
 - [[WLabel]].
 
 ### Components which must not include interactive controls

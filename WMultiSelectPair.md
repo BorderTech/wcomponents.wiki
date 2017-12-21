@@ -41,8 +41,8 @@ WMultiSelectPair is a good tool for selecting multiple non-contiguous options fr
 
 WMultiSelectPair does have problems:
 
-  - it occupies a **lot** of horizontal space, especially when the options are long as the width of each list will potentially be the length of the longest option plus scroll bars;
-  - it is _almost_ unusable on iOS (see [below](#when-not-to-use) for more details).
+- it occupies a **lot** of horizontal space, especially when the options are long as the width of each list will potentially be the length of the longest option plus scroll bars;
+- it is _almost_ unusable on iOS (see [below](#when-not-to-use) for more details).
 
 ### When not to use
 

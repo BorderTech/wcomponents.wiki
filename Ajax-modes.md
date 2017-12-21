@@ -84,9 +84,9 @@ In this mode the content is fetched by the client via AJAX immediately after the
 
 - [[WCollapsible]];
 - [[WTable]] supports subsets of modes for various interactions:
-    - `DYNAMIC` for sort
-    - `DYNAMIC`, `LAZY` or `CLIENT` for row expansion;
-    - `DYNAMIC` or `CLIENT` for pagination;
+  - `DYNAMIC` for sort
+  - `DYNAMIC`, `LAZY` or `CLIENT` for row expansion;
+  - `DYNAMIC` or `CLIENT` for pagination;
 - [[WTab]];
 - [[WPanel]], [[WFigure]] and [[WSection]] support `LAZY` and `EAGER`, though `LAZY` is only useful if the component is initially hidden then shown using a [[WSubordinateControl]];
 - [[WTree]] supports `DYNAMIC`, `LAZY` and `CLIENT` for expansion.

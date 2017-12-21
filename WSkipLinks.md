@@ -22,9 +22,9 @@ Any [[WPanel]] can be the target of a skip link. It is recommended, however, tha
 
 ## Related Components
 
-  - [[WPanel]]
+- [[WPanel]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSkipLinks.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSkipLinks.html);
+- [[List of WComponents]].

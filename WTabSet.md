@@ -35,21 +35,21 @@ The one true answer to this is "don't". However, if an application has a need fo
 
 WTabSet can create two separate but related UI components as determined by the type property:
 
-  - A tab set
+- A tab set
 
   ![An example tabset](img/WTabSet-top.png)
 
-  - An accordion
+- An accordion
   ![An example accordion](img/WTabSet-accordion.png)
 
 The main differences between these are:
 
-  - A tab set has a group of openers (the tabs) and a single panel in which the content of the 'open' tab is displayed; whereas an accordion has the openers and content interleaved.
-  - A tab set must have exactly one tab 'open' whereas an accordion may have 0...`n` of `n` tabs open.
-  - As a corollary to the above in a tab set opening a closed tab will always close the currently open tab and a tab may only be closed by opening another tab in the same tab set; whereas in an accordion opening and closing tabs is independent of all other tabs in the accordion (unless the [single property](#open-tabs) is `true`) and an open tab may be closed directly.
-  - The interaction models for the two components differ in important areas and if you intend to design a UI which uses a WTabSet then you should be familiar with the WAI-ARIA authoring practices for each:
-    - [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
-    - [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
+- A tab set has a group of openers (the tabs) and a single panel in which the content of the 'open' tab is displayed; whereas an accordion has the openers and content interleaved.
+- A tab set must have exactly one tab 'open' whereas an accordion may have 0...`n` of `n` tabs open.
+- As a corollary to the above in a tab set opening a closed tab will always close the currently open tab and a tab may only be closed by opening another tab in the same tab set; whereas in an accordion opening and closing tabs is independent of all other tabs in the accordion (unless the [single property](#open-tabs) is `true`) and an open tab may be closed directly.
+- The interaction models for the two components differ in important areas and if you intend to design a UI which uses a WTabSet then you should be familiar with the WAI-ARIA authoring practices for each:
+  - [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
+  - [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
 
 ### Suggested uses
 
@@ -108,10 +108,10 @@ A user interface should not use [[tabs|WTab]] to split up a set of dependent pro
 
 WTabSet can be used to create:
 
-  - a regular tabset with the tabs across the top of the content;
-  - a regular tabset with tabs to the left of the content;
-  - a regular tabset with tabs to the right of the content (though this is **not recommended**); or
-  - an accordion where the tabs and content are interleaved.
+- a regular tabset with the tabs across the top of the content;
+- a regular tabset with tabs to the left of the content;
+- a regular tabset with tabs to the right of the content (though this is **not recommended**); or
+- an accordion where the tabs and content are interleaved.
 
 The type of tabset created is set using a TabSetType property. This property has four options:
 
@@ -290,8 +290,8 @@ tabset.setGroup(group);
 
 The arrangement of [[tabs|WTab]] in a WTabSet may result in sub-optimal rendering on small screens if the [TabSetType](#the-type-property) is not `ACCORDION`. To overcome this the following responsive design aspects are built in to WComponents but may be overridden using [application level CSS|Adding custom CSS]].
 
-  - When the viewport width is 1000px or below [TabSetType](#the-type-property) `LEFT` and `RIGHT` are rendered with the tabs on top of the content as per [type](#the-type-property) `TOP`.
-  - When the viewport width is 773px or below then **all** [TabSetTypes](#the-type-property) are rendered as accordions. WTabSets which are not of [TabSetType](#the-type-property) `ACCORDION` are all treated as [single-opening accordions](#open-tabs) and are restored to their former [TabSetType](#the-type-property) if the viewport width subsequently returns to greater than 773px.
+- When the viewport width is 1000px or below [TabSetType](#the-type-property) `LEFT` and `RIGHT` are rendered with the tabs on top of the content as per [type](#the-type-property) `TOP`.
+- When the viewport width is 773px or below then **all** [TabSetTypes](#the-type-property) are rendered as accordions. WTabSets which are not of [TabSetType](#the-type-property) `ACCORDION` are all treated as [single-opening accordions](#open-tabs) and are restored to their former [TabSetType](#the-type-property) if the viewport width subsequently returns to greater than 773px.
 
 More information, including information regarding customising responsive design, can be found in [[Responsive design]].
 

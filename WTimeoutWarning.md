@@ -20,7 +20,7 @@ It is entirely possible that a user interaction may occur after the display of t
 
 ## Further Information
 
-  - [WCAG 2.0 Guideline 2.2](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#time-limits)
-  - [WCAG scripting technique SCR1](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR1)
-  - [WCAG scripting technique SCR16](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR16)
-  - [[List of WComponents]]
+- [WCAG 2.0 Guideline 2.2](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#time-limits)
+- [WCAG scripting technique SCR1](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR1)
+- [WCAG scripting technique SCR16](http://www.w3.org/TR/2013/NOTE-WCAG20-TECHS-20130905/SCR16)
+- [[List of WComponents]]

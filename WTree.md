@@ -125,8 +125,8 @@ The appearance of a WTree depends on its Type - either VERTICAL or HORIZONTAL.
 
 This property determines whether the tree is a vertical tree view (default) or a horizontal tree. This property has a significant effect on how the component renders and how it is used. The available values for this property are:
 
-  - Type.VERTICAL will create a vertical tree; and
-  - Type.HORIZONTAL will create a horizontal tree.
+- `Type.VERTICAL` will create a vertical tree; and
+- `Type.HORIZONTAL` will create a horizontal tree.
 
 ## Selection modes
 
@@ -134,8 +134,8 @@ WTree may be a single select component or a multi-select component. The selectio
 
 A WTree **must** have a selection mode. The default is SINGLE which allows only one item to be selected at a time. In this state a tree is a complex analog of a [[group of radio buttons|WRadioButtonSelect]]. The options for this property are:
 
-  - SelectMode.SINGLE; and
-  - SelectMode.MULTIPLE.
+- `SelectMode.SINGLE`; and
+- `SelectMode.MULTIPLE`.
 
 When in multiple selection mode the WTree is a complex and hard-to-use analog of a [[group of related check boxes|WCheckBoxSelect]].
 
@@ -167,16 +167,16 @@ A WTree may be hidden on page load. When hidden the WTree is not available to an
 
 The expansion mode determines how the content of branches is loaded. For more information about Modes, performance implications, and determining the correct mode to specify see [[Ajax modes]].  The following modes are available:
 
-  - ExpandMode.CLIENT;
-  - ExpandMode.LAZY;
-  - ExpandMode.DYNAMIC.
+- `ExpandMode.CLIENT`;
+- `ExpandMode.LAZY`;
+- `ExpandMode.DYNAMIC`.
 
 ## Sending state to the application
 
 WTree will, if not disabled, send the following state items to the application during a POST (through AJAX or a https form POST):
 
-  - the row identifier of each selected item;
-  - the row identifier of each expanded item.
+- the row identifier of each selected item;
+- the row identifier of each expanded item.
 
 If the [expansion mode](#expansion-mode) is either `LAZY` or `DYNAMIC` then each request for new items will _only_ report the row identifier of the item currently being expanded.
 
@@ -190,27 +190,27 @@ Triggering a [[WAjaxControl]] is not undertaken on expand/collapse as branch exp
 
 ## Related Components
 
-  - [[WComponent form controls]]
-  - [[WMenu Type.TREE|WMenu]]
+- [[WComponent form controls]]
+- [[WMenu Type.TREE|WMenu]]
 
 ### Alternative multi selection components
 
-  - [[WCheckBoxSelect]]
-  - [[WMultiDropdown]]
-  - [[WMultiSelect]]
-  - [[WMultiSelectPair]]
+- [[WCheckBoxSelect]]
+- [[WMultiDropdown]]
+- [[WMultiSelect]]
+- [[WMultiSelectPair]]
 
 ### Alternative single selection components
 
-  - [[WDropdown]]
-  - [[WRadioButton]]
-  - [[WRadioButtonSelect]]
-  - [[WSingleSelect]]
+- [[WDropdown]]
+- [[WRadioButton]]
+- [[WRadioButtonSelect]]
+- [[WSingleSelect]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTree.html);
-  - [WAI-ARIA tree role](http://www.w3.org/TR/wai-aria/roles#tree);
-  - [WAI-ARIA treeitem role](http://www.w3.org/TR/wai-aria/roles#treeitem);
-  - [WAI-ARIA authoring practices for a tree](http://www.w3.org/TR/wai-aria-practices/#TreeView);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTree.html);
+- [WAI-ARIA tree role](http://www.w3.org/TR/wai-aria/roles#tree);
+- [WAI-ARIA treeitem role](http://www.w3.org/TR/wai-aria/roles#treeitem);
+- [WAI-ARIA authoring practices for a tree](http://www.w3.org/TR/wai-aria-practices/#TreeView);
+- [[List of WComponents]].

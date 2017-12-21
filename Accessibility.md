@@ -60,23 +60,23 @@ techniques for level AA.
 
 This means (but is not limited to):
 
-  - all rendered HTML *must* be in accordance with the specification (by default we use HTML5 and the _only_ specification
+- all rendered HTML *must* be in accordance with the specification (by default we use HTML5 and the _only_ specification
 is that of the [WHATWG](https://html.spec.whatwg.org/));
-  - all components must be operable without a mouse/pointing device and keyboard mappings should comply with WAI-ARIA
+- all components must be operable without a mouse/pointing device and keyboard mappings should comply with WAI-ARIA
 authoring practices where available;
-  - all informative content must be able to be correctly interpreted by a screen reader and braille display;
-  - all animations must be able to be stopped by the user if they repeat more than three times; and
-  - all timed events must provide a mechanism by which the user may extend the time allowed for completion in accordance
+- all informative content must be able to be correctly interpreted by a screen reader and braille display;
+- all animations must be able to be stopped by the user if they repeat more than three times; and
+- all timed events must provide a mechanism by which the user may extend the time allowed for completion in accordance
 with the limitations explicit in the WCAG 2.0 guidelines.
 
 ## Related concepts
 
-  - [[Using access keys]]
-  - [[Unlabelled Inputs]]
-  - [[Ajax modes]]
+- [[Using access keys]]
+- [[Unlabelled Inputs]]
+- [[Ajax modes]]
 
 ## Further information
 
-  - [WCAG 2.0](http://www.w3.org/TR/WCAG20/)
-  - [WAI-ARIA](https://www.w3.org/TR/wai-aria/)
-  - [Open Ajax Alliance discussion of accessibility](http://www.openajax.org/member/wiki/Accessibility)
+- [WCAG 2.0](http://www.w3.org/TR/WCAG20/)
+- [WAI-ARIA](https://www.w3.org/TR/wai-aria/)
+- [Open Ajax Alliance discussion of accessibility](http://www.openajax.org/member/wiki/Accessibility)

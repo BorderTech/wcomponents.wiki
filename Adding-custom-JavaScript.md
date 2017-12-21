@@ -6,8 +6,8 @@ It is possible to add application-specific JavaScript to a WComponents applicati
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Adding a cacheable JavaScript file](#adding-a-cacheable-javascript-file)
-	- [Using `WApplication`](#using-wapplication)
-	- [Using `Headers`](#using-headers)
+  - [Using `WApplication`](#using-wapplication)
+  - [Using `Headers`](#using-headers)
 - [Adding inline JavaScript](#adding-inline-javascript)
   - [Using WText](#using-wtext)
   - [Using WTemplate](#using-wtemplate)
@@ -85,9 +85,9 @@ protected void preparePaintComponent(final Request request) {
     // Finally use addUniqueHeadLine To attach the script
     UIContext uic = UIContextHolder.getCurrent();
     uic.getHeaders().addUniqueHeadLine(
-        "<script type='text/javascript' " 
-        + "src='" 
-        + WebUtilities.encode(js.getUrl()) 
+        "<script type='text/javascript' "
+        + "src='"
+        + WebUtilities.encode(js.getUrl())
         + "'></script>");
 }
 ```

@@ -18,9 +18,9 @@ WSuggestions provides _non-exclusive_ suggestions. Therefore it should be used w
 
 There are some use cases where WSuggestions _may_ be appropriate even if the options are prescriptive. Some examples of these type of scenarios could include those listed below.
 
-  - The options from which the user may choose changes frequently but which have a common format. In this case the type-ahead search nature of WSuggestions will help users access the latest options more quickly and easily than might be available from [[WDropdown]].
-  - The options list is extremely long, such as the list of airports in the world. In this case [[WDropdown]] would be cumbersome.
-  - The options list includes many options which have the same initial characters but differ at the end. In this scenario selecting from a [WDropdown] would be difficult with type-ahead as the select element's type-ahead does not include in-string matching. WSuggestions has in-string matching and client side filtering which can be used to quickly whittle down a long list.
+- The options from which the user may choose changes frequently but which have a common format. In this case the type-ahead search nature of WSuggestions will help users access the latest options more quickly and easily than might be available from [[WDropdown]].
+- The options list is extremely long, such as the list of airports in the world. In this case [[WDropdown]] would be cumbersome.
+- The options list includes many options which have the same initial characters but differ at the end. In this scenario selecting from a [WDropdown] would be difficult with type-ahead as the select element's type-ahead does not include in-string matching. WSuggestions has in-string matching and client side filtering which can be used to quickly whittle down a long list.
 
 It should be noted. however, that in any scenario where the user is expected to select an option from a fixed list this _is not enforced_ in WSuggestions. Therefore the application will have to include validation to ensure the user input is appropriate and provide timely and appropriate feedback to the user if they have not made a suitable selection.
 
@@ -28,23 +28,26 @@ It should be noted. however, that in any scenario where the user is expected to 
 
 The following input controls may be associated with a WSuggestions component:
 
-  - [[WTextField]];
-  - [[WEmailField]]; and
-  - [[WPhoneNumberField]].
+- [[WTextField]];
+- [[WEmailField]]; and
+- [[WPhoneNumberField]].
 
 ## Suggestion modes
 
 The suggestions may consist of:
 
-  - a fixed list of values provided at load time;
-  - a cachable data list which can be reused and provides significant performance benefits for commonly used lists; or
-  - a dynamic list which is seeded by the user's entry into the associated field and which automatically updates as the user types.
+- a fixed list of values provided at load time;
+- a cachable data list which can be reused and provides significant performance benefits for commonly used lists; or
+- a dynamic list which is seeded by the user's entry into the associated field and which automatically updates as the user types.
 
 ## Related Components
 
-  - [[WDropdown]]
+- [[WDropdown]]
+- [[WTextField]]
+- [[WEmailField]]
+- [[WPhoneNumberField]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSuggestions.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSuggestions.html);
+- [[List of WComponents]].

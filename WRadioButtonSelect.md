@@ -50,9 +50,9 @@ WRadioButtonSelect is the preferred tool for creating a single coherent set of r
 
 These two restrictions mean that sometimes it is necessary to use a group of [[WRadioButton]] components instead of a WRadioButtonSelect. Some situations where you may need to do this are:
 
-  - the radio buttons are dispersed in the UI **note**, however, that this will cause usability and accessibility issues which need to be carefully managed;
-  - individual radio buttons in the group need to be hidden or disabled;
-  - the label for one or more radio buttons must contain other than text content, such as an image or an abbreviation.
+- the radio buttons are dispersed in the UI **note**, however, that this will cause usability and accessibility issues which need to be carefully managed;
+- individual radio buttons in the group need to be hidden or disabled;
+- the label for one or more radio buttons must contain other than text content, such as an image or an abbreviation.
 
 ## Creating a WRadioButtonSelect
 
@@ -82,9 +82,9 @@ Each option in a WRadioButtonSelect must be a string which indicates the option 
 
 The WRadioButtonSelect, if not read-only, must itself be labelled. This represents the "question" to which the options represent possible "answers". This may be done using:
 
-  -  [[WLabel]] or by using the WRadioButtonSelect in a [[WField]] (preferred) this is required if the label must be visible in the UI; or
-  -  using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-  -  using the [[accessibleText|WComponents accessibleText property]] property.
+-  [[WLabel]] or by using the WRadioButtonSelect in a [[WField]] (preferred) this is required if the label must be visible in the UI; or
+-  using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+-  using the [[accessibleText|WComponents accessibleText property]] property.
 
 If the WRadioButtonSelect has a visible label and _is not_ in a [[WField]] then the [[WLabel]] should be added to the UI **immediately before or above** the WRadioButtonSelect.
 
@@ -152,15 +152,15 @@ Variations on the appearance are illustrated in the section [managing appearance
 
 The radio buttons (and their label) may be laid out in several ways using a `WRadioButtonSelect.Layout` property. There are three options:
 
-  - `WRadioButtonSelect.Layout.FLAT` in which the options are laid out horizontally
+- `WRadioButtonSelect.Layout.FLAT` in which the options are laid out horizontally
 
   ![A flat WRadioButtonSelect](img/WRadioButtonSelect-flat.png)
 
-  - `WRadioButtonSelect.Layout.STACKED` in which the options are laid out vertically
+- `WRadioButtonSelect.Layout.STACKED` in which the options are laid out vertically
 
   ![A stacked WRadioButtonSelect](img/WRadioButtonSelect.png)
 
-  - `WRadioButtonSelect.Layout.COLUMN` in which the options are laid out in one or more columns according to the layoutColumnCount property.
+- `WRadioButtonSelect.Layout.COLUMN` in which the options are laid out in one or more columns according to the layoutColumnCount property.
 
   ![A columnar WRadioButtonSelect](img/WRadioButtonSelect-columns.png)
 
@@ -315,17 +315,17 @@ WebElement realRadioButton = rbSelect.getRadioButton(n);
 
 ## Related components
 
-  - [[WRadioButton]]
-  - [[WCheckBoxSelect]]
-  - [[WComponent form controls]]
+- [[WRadioButton]]
+- [[WCheckBoxSelect]]
+- [[WComponent form controls]]
 
 ### Alternative single select components
 
-  - [[WDropdown]]
-  - [[WSingleSelect]]
-  - [[WTree]]
+- [[WDropdown]]
+- [[WSingleSelect]]
+- [[WTree]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButtonSelect.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButtonSelect.html);
+- [[List of WComponents]].

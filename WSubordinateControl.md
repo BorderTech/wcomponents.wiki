@@ -17,10 +17,7 @@ WSubordinateControl was a means to provide some simple client-level state contro
 
 ## Using WSubordinateControl
 
-The WSubordinateControl provides a way to improve the _perceived_ application performance by shifting some **basic**
-conditional operations to the client. The WSubordinateControl enables screen logic to be
-abstracted in such a way that the logic can be executed by both the client-side theme and the server-side WComponent
-framework.
+The WSubordinateControl provides a way to improve the _perceived_ application performance by shifting some **basic** conditional operations to the client. The WSubordinateControl enables screen logic to be abstracted in such a way that the logic can be executed by both the client-side theme and the server-side WComponent framework.
 
 A word of **warning**: Use of this control is likely to cause maintenance issues. It is recommended that you use it only for simple situations as overly complex rules become difficult to maintain.
 
@@ -39,8 +36,7 @@ else
    perform some other action (if set)
 ```
 
-Conditions are specified using equality tests on input field values and the "And" and "Or" logical operators. Consider
-the condition expressed in pseudo-code:
+Conditions are specified using equality tests on input field values and the "And" and "Or" logical operators. Consider the condition expressed in pseudo-code:
 
 ```
 if myCheckbox is checked
@@ -51,9 +47,7 @@ AND (
 )
 ```
 
-Conditions in the subordinate API are built starting from the innermost expression, which in this case are the equality
-tests in the "Or" condition. The equality checks are built first and placed in an "Or" condition. The "Or" condition is
-then itself placed in an "And" condition with the remaining equality check:
+Conditions in the subordinate API are built starting from the innermost expression, which in this case are the equality tests in the "Or" condition. The equality checks are built first and placed in an "Or" condition. The "Or" condition is then itself placed in an "And" condition with the remaining equality check:
 
 ``` java
 Equal dropCheck = new Equal(myDropdown, "abc");
@@ -66,14 +60,11 @@ And and = new And(boxCheck, or);
 
 The actions can be performed on a single component or a group of components and include:
 
-  - hiding or showing components;
-  - enabling or disabling components; and
-  - marking components mandatory or optional.
+- hiding or showing components;
+- enabling or disabling components; and
+- marking components mandatory or optional.
 
-The WSubordinateControl itself does not have a visual representation but it must still be added to a visible section of
-the WComponents somewhere within the application. To use the WSubordinateControl supply it with the Function objects
-that implement the screen logic. The snippet below toggles the visibility of a text field depending on whether a
-check-box is checked.
+The WSubordinateControl itself does not have a visual representation but it must still be added to a visible section of the WComponents somewhere within the application. To use the WSubordinateControl supply it with the Function objects that implement the screen logic. The snippet below toggles the visibility of a text field depending on whether a check-box is checked.
 
 ``` java
 WCheckBox extraInfoRequired = new WCheckBox();
@@ -93,8 +84,7 @@ add(control);
 
 ### Alternative syntax
 
-The `SubordinateBuilder` class provides an easier to read syntax for constructing WSubordinateControls. The previous
-example can also be implemented as:
+The `SubordinateBuilder` class provides an easier to read syntax for constructing WSubordinateControls. The previous example can also be implemented as:
 
 ``` java
 WCheckBox extraInfoRequired = new WCheckBox();
@@ -111,9 +101,7 @@ WSubordinateControl control = builder.build();
 add(control);
 ```
 
-Consider a more complex example where the user interface contains two "yes"/"no" radio button groups and two text
-inputs. A rule which makes the text inputs mandatory if either "yes" option has been selected can be implemented as
-follows:
+Consider a more complex example where the user interface contains two "yes"/"no" radio button groups and two text inputs. A rule which makes the text inputs mandatory if either "yes" option has been selected can be implemented as follows:
 
 ``` java
 SubordinateBuilder builder = new SubordinateBuilder();
@@ -130,16 +118,16 @@ add(builder.build());
 
 The following actions are available:
 
-  - show;
-  - hide;
-  - enable;
-  - disable;
-  - make mandatory;
-  - make optional;
-  - show 1 ... n of a group of n controls (and hide the others);
-  - hide 1 ... n of a group of n controls (and show the others);
-  - enable 1 ... n of a group of n controls (and disable the others); and
-  - disable 1 ... n of a group of n controls (and enable the others).
+- show;
+- hide;
+- enable;
+- disable;
+- make mandatory;
+- make optional;
+- show 1 ... n of a group of n controls (and hide the others);
+- hide 1 ... n of a group of n controls (and show the others);
+- enable 1 ... n of a group of n controls (and disable the others); and
+- disable 1 ... n of a group of n controls (and enable the others).
 
 ## Trigger components
 
@@ -159,7 +147,7 @@ When a WSubordinateControl action is to disable or enable a target and the targe
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubordinateControl.html);
-  - [`SubordinateTrigger` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTrigger.html);
-  - [`SubordinateTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTarget.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubordinateControl.html);
+- [`SubordinateTrigger` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTrigger.html);
+- [`SubordinateTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTarget.html);
+- [[List of WComponents]].

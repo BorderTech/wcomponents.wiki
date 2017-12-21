@@ -411,12 +411,12 @@ public void testFindByLabel() {
 
 For more information on members provided by `SeleniumWTextAreaWebElement` see:
 
-  - [[SeleniumWComponentInputWebElement]]; and
-  - [[SeleniumWComponentWebElement]].
+- [[SeleniumWComponentInputWebElement]]; and
+- [[SeleniumWComponentWebElement]].
 
 From v1.4 onwards `SeleniumWTextAreaWebElement` also provides:
 
-  - `int getMaxLength()`
+- `int getMaxLength()`
 
   ``` java
 @Test
@@ -430,7 +430,7 @@ public void testMaxLength() {
     expected, field.getMaxLength());
 }
   ```
-  - `void clearContent()` to remove all content from the WTextArea which may be useful for testing `sendKeys`, `setContent` etc.
+- `void clearContent()` to remove all content from the WTextArea which may be useful for testing `sendKeys`, `setContent` etc.
 
   ``` java
 // assume a WTextArea with existing (unknown) text content:
@@ -454,11 +454,11 @@ In v1.3 and before the override of `boolean isReadOnly()` in `SeleniumWTextAreaW
 
 ## Related components
 
-  - [[WComponent form controls]]
-  - [[WTextField]]
-  - [[HtmlSanitizerUtil]]
+- [[WComponent form controls]]
+- [[WTextField]]
+- [[HtmlSanitizerUtil]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
+- [[List of WComponents]].

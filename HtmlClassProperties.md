@@ -47,9 +47,9 @@ These three classes must be used in conjunction with a means to attach the actua
 
 HtmlClassProperties provides short-cuts to include the following icons in any of:
 
-  - as component content (or before any other content but without a space between the icon and other content);
-  - before the content with a small space between the icon and the content; or
-  - after the content with a small space between the content and the icon.
+- as component content (or before any other content but without a space between the icon and other content);
+- before the content with a small space between the icon and the content; or
+- after the content with a small space between the content and the icon.
 
 |Icon type  |enum value  |"after" value     |"before" value     |Example|
 |-----------|------------|------------------|-------------------|-------|
@@ -128,13 +128,14 @@ It should probably not be used on [[simple form control|WComponent form controls
 The icons will not work with any component which outputs a [[simple form control|WComponent form controls]] (such as [[WTextField]]) or [[WProgressBar]]. They may also interfere with inbuilt iconography under some, fortunately unusual, circumstances.
 
 It is recommended that icons be applied to:
-  - [[WButton]]
-  - [[WLink]]
-  - [[WLabel]]
-  - [[WDecoratedLabel]]
-  - [[WStyledText]]
-  - [[WMenuItem]]
-  - [[WTab]]
+
+- [[WButton]]
+- [[WLink]]
+- [[WLabel]]
+- [[WDecoratedLabel]]
+- [[WStyledText]]
+- [[WMenuItem]]
+- [[WTab]]
 
 Icons may have unexpected results if applied to [[compound form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]], [[WSubMenu]], [[WTabSet]] [[WPanel]] or [[WMenu]]. Icons _may_ interfere with, or more likely be overridden by, inbuilt iconography if applied to the [[WDecoratedLabel]] associated with a [[WSubMenu]] or [[WCollapsible]].
 
@@ -142,19 +143,19 @@ Icons may have unexpected results if applied to [[compound form controls|WCompon
 
 Each Icon supplied by this utility class has a default glyph from the [Font Awesome](http://fontawesome.io) set. The actual className set for a particular icon may be updated by setting a WComponents property as listed below. The property value must be a className which is recognized by the application's theme. It is, therefore, easiest to replace them with an icon from the [Font Awesome](http://fontawesome.io) set.
 
-  - Add icon: `com.github.bordertech.wcomponents.HtmlClass.icon.add`
-  - Cancel icon: `com.github.bordertech.wcomponents.HtmlClass.icon.cancel`
-  - Delete icon: `com.github.bordertech.wcomponents.HtmlClass.icon.delete`
-  - Edit icon: `com.github.bordertech.wcomponents.HtmlClass.icon.edit`
-  - Error icon: `com.github.bordertech.wcomponents.HtmlClass.icon.error`
-  - Help icon: `com.github.bordertech.wcomponents.HtmlClass.icon.help`
-  - Info icon: `com.github.bordertech.wcomponents.HtmlClass.icon.info`
-  - Menu icon: `com.github.bordertech.wcomponents.HtmlClass.icon.menu`
-  - Print icon: `com.github.bordertech.wcomponents.HtmlClass.icon.print`
-  - Save icon: `com.github.bordertech.wcomponents.HtmlClass.icon.save`
-  - Search icon: `com.github.bordertech.wcomponents.HtmlClass.icon.search`
-  - Success icon: `com.github.bordertech.wcomponents.HtmlClass.icon.success`
-  - Warning icon: `com.github.bordertech.wcomponents.HtmlClass.icon.warn`
+- Add icon: `com.github.bordertech.wcomponents.HtmlClass.icon.add`
+- Cancel icon: `com.github.bordertech.wcomponents.HtmlClass.icon.cancel`
+- Delete icon: `com.github.bordertech.wcomponents.HtmlClass.icon.delete`
+- Edit icon: `com.github.bordertech.wcomponents.HtmlClass.icon.edit`
+- Error icon: `com.github.bordertech.wcomponents.HtmlClass.icon.error`
+- Help icon: `com.github.bordertech.wcomponents.HtmlClass.icon.help`
+- Info icon: `com.github.bordertech.wcomponents.HtmlClass.icon.info`
+- Menu icon: `com.github.bordertech.wcomponents.HtmlClass.icon.menu`
+- Print icon: `com.github.bordertech.wcomponents.HtmlClass.icon.print`
+- Save icon: `com.github.bordertech.wcomponents.HtmlClass.icon.save`
+- Search icon: `com.github.bordertech.wcomponents.HtmlClass.icon.search`
+- Success icon: `com.github.bordertech.wcomponents.HtmlClass.icon.success`
+- Warning icon: `com.github.bordertech.wcomponents.HtmlClass.icon.warn`
 
 For example, if the application uses a cog wheel instead of bars for a menu icon but still uses Font Awesome then the change could be made for all uses of HtmlClassProperties.ICON_MENU\[\_BEFORE\|\_AFTER\] by setting the following:
 
@@ -164,12 +165,12 @@ com.github.bordertech.wcomponents.HtmlClass.icon.menu=fa-cog
 
 ## Related topics
 
-  - [[WComponents HTML class property]]
-  - [[HtmlIconUtil]]
-  - [[Theme class name conventions]]
-  - [[Adding custom CSS]]
+- [[WComponents HTML class property]]
+- [[HtmlIconUtil]]
+- [[Theme class name conventions]]
+- [[Adding custom CSS]]
 
 ## Further information
 
-  - [Font Awesome](http://fontawesome.io)
-  - [[List of WComponents]]
+- [Font Awesome](http://fontawesome.io)
+- [[List of WComponents]]

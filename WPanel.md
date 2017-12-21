@@ -34,8 +34,8 @@ WPanel is a layout and container component. It has options which determine the H
 
 WPanel is a generic layout component therefore has few accessibility concerns.
 
-   1. If a [[WSkipLinks]] component is also in a view then any WPanel which has its [`accessKey` property](#accesskey-property) set must also have its [`title` property](#the-title-property)] set to an appropriate value.
-   2. If a WPanel is of [Type.ACTION](#typeaction) or [Type.CHROME](#typechrome) then it **must** have an appropriate value set for its [`title` property](#the-title-property)].
+ 1. If a [[WSkipLinks]] component is also in a view then any WPanel which has its [`accessKey` property](#accesskey-property) set must also have its [`title` property](#the-title-property)] set to an appropriate value.
+ 2. If a WPanel is of [Type.ACTION](#typeaction) or [Type.CHROME](#typechrome) then it **must** have an appropriate value set for its [`title` property](#the-title-property)].
 
 ## HTML output
 
@@ -43,10 +43,10 @@ All WPanels output a single block element. This element may then contain other e
 
 ### Determining the top level HTML element
 
-  - If the [WPanel `Type` is `HEADER`](#typeheader) then the top level element will be a [header element](https://html.spec.whatwg.org/multipage/semantics.html#the-header-element); else
-  - if the [WPanel `Type` is `FOOTER`](#typefooter) then the top level element will be a [footer element](https://html.spec.whatwg.org/multipage/semantics.html#the-footer-element); else
-  - if the WPanel `Type` is [`CHROME`](#typechrome) or [`ACTION`](#typeaction) then the top level element will be a [section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element); else
-  - the top level element will be a [div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element).
+- If the [WPanel `Type` is `HEADER`](#typeheader) then the top level element will be a [header element](https://html.spec.whatwg.org/multipage/semantics.html#the-header-element); else
+- if the [WPanel `Type` is `FOOTER`](#typefooter) then the top level element will be a [footer element](https://html.spec.whatwg.org/multipage/semantics.html#the-footer-element); else
+- if the WPanel `Type` is [`CHROME`](#typechrome) or [`ACTION`](#typeaction) then the top level element will be a [section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element); else
+- the top level element will be a [div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element).
 
 WPanel **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
@@ -56,11 +56,11 @@ WPanel has a number of options for content layout. These options make WPanel a f
 
 The available layout are:
 
-  - [[ColumnLayout|WPanel ColumnLayout]] which splits the content into a predetermined set of columns. The content added to the panel is then allocated one component to each column. When the number of components added to the panel exceeds the number of columns a new row is created containing the same number of columns. Each column may be set to a specific size and alignment.
-  - [[FlowLayout|WPanel FlowLayout]] which allows for horizontal and vertical flows of components with optional gaps between each added component.
-  - [[BorderLayout|WPanel BorderLayout]] which allocates content to specific regions of the panel.
-  - [[GridLayout|WPanel GridLayout]] which makes an `n × m` grid of components where each cell in the grid has the same width and each cell in any rows of the grid will be equal in height to all other cells in that row. The width of the cells is determined by the number of columns in the grid.
-  - [[ListLayout|WPanel ListLayout]] which makes a list element (OL or UL) and makes each added component into a list item. The lists are able to be styled to appear vertical or horizontal and the item separators are able to be adjusted.
+- [[ColumnLayout|WPanel ColumnLayout]] which splits the content into a predetermined set of columns. The content added to the panel is then allocated one component to each column. When the number of components added to the panel exceeds the number of columns a new row is created containing the same number of columns. Each column may be set to a specific size and alignment.
+- [[FlowLayout|WPanel FlowLayout]] which allows for horizontal and vertical flows of components with optional gaps between each added component.
+- [[BorderLayout|WPanel BorderLayout]] which allocates content to specific regions of the panel.
+- [[GridLayout|WPanel GridLayout]] which makes an `n × m` grid of components where each cell in the grid has the same width and each cell in any rows of the grid will be equal in height to all other cells in that row. The width of the cells is determined by the number of columns in the grid.
+- [[ListLayout|WPanel ListLayout]] which makes a list element (OL or UL) and makes each added component into a list item. The lists are able to be styled to appear vertical or horizontal and the item separators are able to be adjusted.
 
 The WPanel may also contain simple content in which case all components added to the panel are arranged according to their theme determined or native HTML layout.
 
@@ -150,8 +150,8 @@ A WPanel may be hidden on page load. This property is determined by a [[WSubordi
 
 This property sets a text title for a WPanel and is **only** used if:
 
-  - the [`WPanel.Type`](#the-type-property) is `CHROME` or `ACTION`; or
-  - the current view contains a [[WSkipLinks]] component.
+- the [`WPanel.Type`](#the-type-property) is `CHROME` or `ACTION`; or
+- the current view contains a [[WSkipLinks]] component.
 
 The title property serves two purposes:
 
@@ -180,11 +180,11 @@ A WPanel may be given a numeric access key (1-9). This is not the equivalent of 
 
 The `mode` property is used to set the AJAX content loading mode for the WPanel. For information about performance optimisation using `modes` see [[Ajax modes]]. The modes which are available to WPanel are:
 
-  -   `Mode.LAZY`
+-   `Mode.LAZY`
 
   In `LAZY` mode the content of the WPanel is requested from the server when the panel is made visible in the client. If the panel is visible on page load the content will form part of the original page and no AJAX request will be made.
 
-  - `Mode.EAGER`
+- `Mode.EAGER`
 
   In `EAGER` mode the content of the WPanel is requested as soon as the page loads and is added to the panel as soon as it is available. This will occur whether or not the panel is visible in the client UI.
 
@@ -198,22 +198,22 @@ WPanel may be used to create a [[naming context|WNamingContext#using-naming-cont
 
 ## Alternatives to WPanel
 
-  - [[WCollapsible]]
-  - [[WContainer]]
-  - [[WFieldLayout]]
-  - [[WRow]] with [[WColumn]]s
-  - [[WSection]]
-  - [[WTabSet]]
+- [[WCollapsible]]
+- [[WContainer]]
+- [[WFieldLayout]]
+- [[WRow]] with [[WColumn]]s
+- [[WSection]]
+- [[WTabSet]]
 
 ## Related components
 
-  - [[BorderLayout|WPanel BorderLayout]]
-  - [[ColumnLayout|WPanel ColumnLayout]]
-  - [[FlowLayout|WPanel FlowLayout]]
-  - [[GridLayout|WPanel GridLayout]]
-  - [[ListLayout|WPanel ListLayout]]
+- [[BorderLayout|WPanel BorderLayout]]
+- [[ColumnLayout|WPanel ColumnLayout]]
+- [[FlowLayout|WPanel FlowLayout]]
+- [[GridLayout|WPanel GridLayout]]
+- [[ListLayout|WPanel ListLayout]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPanel.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPanel.html);
+- [[List of WComponents]].

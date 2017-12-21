@@ -48,10 +48,10 @@ WToggleButton toggleSelected = new WToggleButton("More information", true);
 
 All WToggleButtons in a UI must be associated with a text description or label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-  - a text description on the WToggleButton;
-  - [[WLabel]] or by using the WToggleButton in a [[WField]] (preferred) this is required if the label must be visible in the UI; or
-  - the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-  - the [[accessibleText|WComponents accessibleText property]] property of WToggleButton.
+- a text description on the WToggleButton;
+- [[WLabel]] or by using the WToggleButton in a [[WField]] (preferred) this is required if the label must be visible in the UI; or
+- the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+- the [[accessibleText|WComponents accessibleText property]] property of WToggleButton.
 
 When designing a UI containing a WToggleButton the [[WLabel]] **must** be placed immediately **before** the toggle button:
 
@@ -173,12 +173,12 @@ toggle.setHtmlClass("myMagicClass anotherMagicClass");
 
 ## Related components
 
-  - [[WCheckBox]]
-  - [[WButton]]
-  - [[WComponent form controls]]
+- [[WCheckBox]]
+- [[WButton]]
+- [[WComponent form controls]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WToggleButton.html);
-  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WToggleButton.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
+- [[List of WComponents]].

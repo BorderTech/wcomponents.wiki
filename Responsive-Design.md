@@ -23,11 +23,11 @@ Some components which produce complex artefacts or multi-column input sets have 
 
 The following components have in built responsive design which is invoked when the viewport falls below 774px (as of WComponents v1.2) unless stated otherwise.
 
-  - [[WCheckBoxSelect]] and [[WRadioButtonSelect]] with COLUMN layout the checkboxes will be laid out in a single column.
-  - [[WTabSet]] of all types except accordion the [[WTabSet]] will take on an accordion appearance and functionality when the viewport width is 1000px or below.
-  - [[WSubMenu]] when the containing [[WMenu]] Type is not TREE the pop-up submenu will be fill screen.
-  - [[WPartialDateField]] and the polyfill for WDateField the calendar control is displayed full-screen.
-  - [[WDialog]] displays full screen and is neither movable nor resizeable.
+- [[WCheckBoxSelect]] and [[WRadioButtonSelect]] with COLUMN layout the checkboxes will be laid out in a single column.
+- [[WTabSet]] of all types except accordion the [[WTabSet]] will take on an accordion appearance and functionality when the viewport width is 1000px or below.
+- [[WSubMenu]] when the containing [[WMenu]] Type is not TREE the pop-up submenu will be fill screen.
+- [[WPartialDateField]] and the polyfill for WDateField the calendar control is displayed full-screen.
+- [[WDialog]] displays full screen and is neither movable nor resizeable.
 
 ## Components with opt-in responsive design
 
@@ -40,25 +40,25 @@ row.setHtmlClass(HtmlClassProperties.RESPOND);
 
 The following components have this opt-in which applies when the viewport width falls below 774px (as of WComponents v1.2).
 
-  - [[WPanel ColumnLayout]]:
+- [[WPanel ColumnLayout]]:
 
   when the [[WPanel]] to which the layout is applied has the `RESPOND` class value set then each column will occupy the full width of the viewport and a small margin will exist between each "column" in a "row".
 
-  - [[WPanel GridLayout]]:
+- [[WPanel GridLayout]]:
 
   when the [[WPanel]] has the `RESPOND` class value and there are 12 or fewer columns in the grid then the grid will rearrange itself below 1000px to show fewer columns in the grid (depending on the original number this will be between 1 and 5 columns) and again at below 774px to show no more than 3 columns in the grid. In each case the cells will be rearranged into more rows, no cell will fail to render.
 
-  - [[WRow]]:
+- [[WRow]]:
 
   each [[WColumn]] will occupy the full width of the viewport and a small margin will exist between each "column" in a "row".
 
-  - [[WTable]]:
+- [[WTable]]:
 
   each row of the table will be a block and each column in the row will occupy the full width of the viewport. It is _highly recommended_ that the [[WTable]] have row striping enabled.
 
   There is no attempt to place the content of the column headers into a pseudo-element of the cell to make the row headers appear in-situ. This can be done quite easily in CSS for a given use-case where the content is known in advance but is outside of the remit of simple default responsive design at the framework level.
 
-  - [[WMenu]] [[MenuType.`BAR` and MenuType.`FLYOUT`|WMenu#types]]:
+- [[WMenu]] [[MenuType.`BAR` and MenuType.`FLYOUT`|WMenu#types]]:
 
   when the [[WMenu]] has more than one [[WSubMenu]] and/or [[WMenuItem]] child (**not** descendant) the menu will be re-structured to be a single launch point with a (configurable) icon which, by default is a "hamburger" icon as per [[HtmlClassProperties]].`MENU`.
 

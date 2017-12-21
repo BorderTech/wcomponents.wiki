@@ -300,11 +300,11 @@ define(["wc/ui/controller"],
 
 ## Related topics
 
-  - [[Adding custom CSS]]
-  - [[WComponents HTML class property]]
-  - [[HtmlClassProperties]]
-  - [[HtmlIconUtil]]
-  - [Theme intra component spacing]]
+- [[Adding custom CSS]]
+- [[WComponents HTML class property]]
+- [[HtmlClassProperties]]
+- [[HtmlIconUtil]]
+- [Theme intra component spacing]]
 
 ## Notes
 

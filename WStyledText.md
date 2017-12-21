@@ -31,11 +31,11 @@ For most purposes WStyledText is not necessary and could easily be replaced with
 
 Use WStyled text to add paragraphs, pre-formatted text content or **small** amounts of:
 
-  - strongly emphasised text;
-  - emphasised text;
-  - inserted text;
-  - (soft) deleted text;
-  - content which can be used to indicate some sort of tri-level priority.
+- strongly emphasised text;
+- emphasised text;
+- inserted text;
+- (soft) deleted text;
+- content which can be used to indicate some sort of tri-level priority.
 
 ### Use as an icon holder
 
@@ -65,13 +65,13 @@ Emphasised text is created using [`Type`](#the-type-property) `EMPHASISED` and i
 
 The [`Type`](#the-type-property) `MANDATORY_INDICATOR` has a **very specific** use. It **should** only be used to:
 
-  - provide a key on a view which contains mandatory inputs to indicate to users that a [[label|WLabel]] marked by a [[mandatory indicator|WLabel#mandatory-field-indicators]] indicates that the control associated with that label is `required`; or
-  - as part of a [[WTable]] column (or row) header if (and only if)
-    - the column (or row for row header) consists of input controls where **every** input control is mandatory **and**
-	- each individual control has been made mandatory in its own right **and**
-	- the control does not have a visible [[label with its own mandatory indicator|WLabel#mandatory-field-indicators]].
+- provide a key on a view which contains mandatory inputs to indicate to users that a [[label|WLabel]] marked by a [[mandatory indicator|WLabel#mandatory-field-indicators]] indicates that the control associated with that label is `required`; or
+- as part of a [[WTable]] column (or row) header if (and only if)
+  - the column (or row for row header) consists of input controls where **every** input control is mandatory **and**
+  - each individual control has been made mandatory in its own right **and**
+  - the control does not have a visible [[label with its own mandatory indicator|WLabel#mandatory-field-indicators]].
 
-	In this case the WStyledText takes the place of the **secondary indication** of the mandatory state of the controls in the column which would normally be taken by a [[WLabel|WLabel#mandatory-field-indicators]].
+  In this case the WStyledText takes the place of the **secondary indication** of the mandatory state of the controls in the column which would normally be taken by a [[WLabel|WLabel#mandatory-field-indicators]].
 
 ### Priority indicators
 
@@ -102,24 +102,24 @@ WStyledText text = new WStyledText("Content", WStyledText.Type.INSERT);
 
 The HTML element output by WStyledText is determined by a combination of the [`Type`](#the-type-property) and [`WhitespaceMode`](#the-whitespacemode) properties. To determine the output element:
 
-  - if the [`WhitespaceMode`](#the-whitespacemode) is `PARAGRAPHS` then the output will be a [HTML p Element](https://html.spec.whatwg.org/multipage/semantics.html#the-p-element) for each text node of the input;
-  - if the [`WhitespaceMode`](#the-whitespacemode) is `PRESERVE` then the output will be a [HTML pre element](https://html.spec.whatwg.org/multipage/semantics.html#the-pre-element);
-  - otherwise the wrapper element is determined by the  [`Type` property](#the-type-property).
+- if the [`WhitespaceMode`](#the-whitespacemode) is `PARAGRAPHS` then the output will be a [HTML p Element](https://html.spec.whatwg.org/multipage/semantics.html#the-p-element) for each text node of the input;
+- if the [`WhitespaceMode`](#the-whitespacemode) is `PRESERVE` then the output will be a [HTML pre element](https://html.spec.whatwg.org/multipage/semantics.html#the-pre-element);
+- otherwise the wrapper element is determined by the  [`Type` property](#the-type-property).
 
 In the cases where the [WhitespaceMode](#the-whitespacemode) is set and the  [`Type` property](#the-type-property) is set (and is not `Type.PLAIN`) then the wrapper will contain one or more inner element(s) determined by the Type:
 
-  - if the [`WhitespaceMode`](#the-whitespacemode) is `PARAGRAPHS` one inner element per paragraph;
-  - if the [`WhitespaceMode`](#the-whitespacemode) is `PRESERVE` one inner element wrapping all of the text content;
+- if the [`WhitespaceMode`](#the-whitespacemode) is `PARAGRAPHS` one inner element per paragraph;
+- if the [`WhitespaceMode`](#the-whitespacemode) is `PRESERVE` one inner element wrapping all of the text content;
 
 The elements based on the [`Type` property](#the-type-property) are:
 
-  - if [`WhitespaceMode`](#the-whitespacemode) is set and the [`Type` property](#the-type-property) is `PLAIN` or not specified the content is output as plain text (and is a text node);
-  - if the [`Type` property](#the-type-property) is `HIGH_PRIORITY` the output will be a [HTML strong element](https://html.spec.whatwg.org/multipage/semantics.html#the-strong-element);
-  - if the [`Type` property](#the-type-property) is `MEDIUM_PRIORITY` the output will be a [HTML em element](https://html.spec.whatwg.org/multipage/semantics.html#the-em-element);
-  - if the [`Type` property](#the-type-property) is `EMPHASISED` the output will be a [HTML strong element](https://html.spec.whatwg.org/multipage/semantics.html#the-strong-element);
-  - if the [`Type` property](#the-type-property) is `INSERT` the output will be a [HTML ins element](https://html.spec.whatwg.org/multipage/semantics.html#the-ins-element);
-  - if the [`Type` property](#the-type-property) is `DELETE` the output will be a [HTML del element](https://html.spec.whatwg.org/multipage/semantics.html#the-del-element);
-  - in all other cases the output will be a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element).
+- if [`WhitespaceMode`](#the-whitespacemode) is set and the [`Type` property](#the-type-property) is `PLAIN` or not specified the content is output as plain text (and is a text node);
+- if the [`Type` property](#the-type-property) is `HIGH_PRIORITY` the output will be a [HTML strong element](https://html.spec.whatwg.org/multipage/semantics.html#the-strong-element);
+- if the [`Type` property](#the-type-property) is `MEDIUM_PRIORITY` the output will be a [HTML em element](https://html.spec.whatwg.org/multipage/semantics.html#the-em-element);
+- if the [`Type` property](#the-type-property) is `EMPHASISED` the output will be a [HTML strong element](https://html.spec.whatwg.org/multipage/semantics.html#the-strong-element);
+- if the [`Type` property](#the-type-property) is `INSERT` the output will be a [HTML ins element](https://html.spec.whatwg.org/multipage/semantics.html#the-ins-element);
+- if the [`Type` property](#the-type-property) is `DELETE` the output will be a [HTML del element](https://html.spec.whatwg.org/multipage/semantics.html#the-del-element);
+- in all other cases the output will be a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element).
 
 ### Determining the content category
 
@@ -133,32 +133,32 @@ The following are the properties of WStyledText which are available for manipula
 
 The `Type` property effects the output element as [described above](#html-output) but also determines the decorative style and semantics (if any) of the text. Available settings for the `Type` property are:
 
-  - `PLAIN` - no style is applied and this is the default (used in conjunction with the [`WhitespaceMode`](#the-whitespacemode) but does not need to be specified);
+- `PLAIN` - no style is applied and this is the default (used in conjunction with the [`WhitespaceMode`](#the-whitespacemode) but does not need to be specified);
 
-    ![WStyledText Type PLAIN](img/WStyledText-plain.png)
-  - `HIGH_PRIORITY` - for indicating high priority content;
+  ![WStyledText Type PLAIN](img/WStyledText-plain.png)
+- `HIGH_PRIORITY` - for indicating high priority content;
 
-    ![WStyledText Type HIGH_PRIORITY](img/WStyledText-highpriority.png)
-  - `MEDIUM_PRIORITY` - for indicating medium priority content;
+  ![WStyledText Type HIGH_PRIORITY](img/WStyledText-highpriority.png)
+- `MEDIUM_PRIORITY` - for indicating medium priority content;
 
-    ![WStyledText Type MEDIUM_PRIORITY](img/WStyledText-mediumpriority.png)
-  - `LOW_PRIORITY` - for indicating low priority content;
+  ![WStyledText Type MEDIUM_PRIORITY](img/WStyledText-mediumpriority.png)
+- `LOW_PRIORITY` - for indicating low priority content;
 
-    ![WStyledText Type LOW_PRIORITY](img/WStyledText-lowpriority.png)
-  - `EMPHASISED` - for providing emphasized text;
+  ![WStyledText Type LOW_PRIORITY](img/WStyledText-lowpriority.png)
+- `EMPHASISED` - for providing emphasized text;
 
-    ![WStyledText Type EMPHASISED](img/WStyledText-emphasised.png)
-  - `INSERT` - for marking inserted text;
+  ![WStyledText Type EMPHASISED](img/WStyledText-emphasised.png)
+- `INSERT` - for marking inserted text;
 
-    ![WStyledText Type INSERT](img/WStyledText-insert.png)
-  - `DELETE` - for marking deleted (or soft-deleted) text;
+  ![WStyledText Type INSERT](img/WStyledText-insert.png)
+- `DELETE` - for marking deleted (or soft-deleted) text;
 
-    ![WStyledText Type DELETE](img/WStyledText-delete.png)
-  - `MANDATORY_INDICATOR` - for use as [described above](#mandatory-indicator);
+  ![WStyledText Type DELETE](img/WStyledText-delete.png)
+- `MANDATORY_INDICATOR` - for use as [described above](#mandatory-indicator);
 
-    ![WStyledText Type MANDATORY_INDICATOR](img/WStyledText-mandatoryindicator.png)
-  - `ACTIVE_INDICATOR` - deprecated and not defined;
-  - `MATCH_INDICATOR` - deprecated and not defined.
+  ![WStyledText Type MANDATORY_INDICATOR](img/WStyledText-mandatoryindicator.png)
+- `ACTIVE_INDICATOR` - deprecated and not defined;
+- `MATCH_INDICATOR` - deprecated and not defined.
 
 ``` java
 // with WStyledText text
@@ -170,12 +170,12 @@ text.setType(WStyledText.Type.INSERT);
 
 The WhitespaceMode is used to set whitespace features in WStyledText. The supported values are:
 
-  - `PRESERVE` - all whitespace is preserved and the text is monospaced;
+- `PRESERVE` - all whitespace is preserved and the text is monospaced;
 
-    ![WStyledText WhitespaceMode.PRESERVE](img/WStyledText-preserve.png)
-  - `PARAGRAPHS` - The content of the WStyledText is broken up into one or more paragraphs which are then styled according to the [`Type` property](#the-type-property). Paragraphs are created at each new line character in the text.
+  ![WStyledText WhitespaceMode.PRESERVE](img/WStyledText-preserve.png)
+- `PARAGRAPHS` - The content of the WStyledText is broken up into one or more paragraphs which are then styled according to the [`Type` property](#the-type-property). Paragraphs are created at each new line character in the text.
 
-    ![WStyledText WhitespaceMode.PARAGRAPHS](img/WStyledText-paragraphs.png)
+  ![WStyledText WhitespaceMode.PARAGRAPHS](img/WStyledText-paragraphs.png)
 
 ``` java
 // with WStyledText text
@@ -189,15 +189,15 @@ Using WhitespaceMode with any [`Type`](#the-type-property)  other than `Type.PLA
 
 ## Related Components
 
-  - [[WAbbrText]]
-  - [[WText]]
+- [[WAbbrText]]
+- [[WText]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WStyledText.html);
-  - [WCAG 2.0 level A guidelines - color](https://www.w3.org/TR/WCAG20/#visual-audio-contrast);
-  - [G14: Ensuring that information conveyed by color differences is also available in text](https://www.w3.org/TR/WCAG20-TECHS/G14.html);
-  - [G138: Using semantic markup whenever color cues are used](https://www.w3.org/TR/WCAG20-TECHS/G138.html);
-  - [US Department of Health & Human Services web guidelines](http://webstandards.hhs.gov/guidelines/);
-  - [US Department of Health & Human Services guidelines on text appearance](http://webstandards.hhs.gov/chapters/11/introduction);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WStyledText.html);
+- [WCAG 2.0 level A guidelines - color](https://www.w3.org/TR/WCAG20/#visual-audio-contrast);
+- [G14: Ensuring that information conveyed by color differences is also available in text](https://www.w3.org/TR/WCAG20-TECHS/G14.html);
+- [G138: Using semantic markup whenever color cues are used](https://www.w3.org/TR/WCAG20-TECHS/G138.html);
+- [US Department of Health & Human Services web guidelines](http://webstandards.hhs.gov/guidelines/);
+- [US Department of Health & Human Services guidelines on text appearance](http://webstandards.hhs.gov/chapters/11/introduction);
+- [[List of WComponents]].

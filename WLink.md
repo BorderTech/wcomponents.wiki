@@ -106,9 +106,9 @@ WLink link = new WLink("http://www.example.com", "Example.com");
 
 At a bare minimum a WLink must have at least one of:
 
-  - a displayed text label (preferred);
-  - a [[toolTip|WComponents toolTip property]] which adequately describes the purpose of the link; or
-  - setting the [[accessibleText|WComponents accessibleText property]] property to a value which adequately describes the purpose of the link.
+- a displayed text label (preferred);
+- a [[toolTip|WComponents toolTip property]] which adequately describes the purpose of the link; or
+- setting the [[accessibleText|WComponents accessibleText property]] property to a value which adequately describes the purpose of the link.
 
 When a Wlink has [[WindowAttributes]] with properties in addition to [[windowName|WindowAttributes#windowName]] the [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) produced to open the pop-up will be marked with the attribute `aria-haspopup="true"`. This is the minimum we can do to help AT users be pre-informed that a button will open a pop-up but it is **not in itself sufficient**. It is best practice to ensure that all users are aware a link (or button) will open a new window (or browser tab) before they invoke it. This is best done in the link text as it is then available to all users.
 
@@ -149,14 +149,14 @@ No links will open in a new window/tab on Windows Mobile 8. If your application 
 
 ## HTML output
 
-  - `WInternalLink` will always output a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element).
-  - `WContentLink` will always output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element).
-  - `WLink` will output a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) or [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) determined by:
+- `WInternalLink` will always output a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element).
+- `WContentLink` will always output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element).
+- `WLink` will output a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) or [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) determined by:
 
-    - if [renderAsButton](#renderasbutton) is `true` then the element will be a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element); else:
-    - if the linked resource opens in the same window then the element will be a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element); else
-    - if the linked resource opens in a pop up window and no properties of the pop up are specified in the link's [[WindowAttributes]] sub-component then the element will be a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element); otherwise
-    - the element will be a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element).
+  - if [renderAsButton](#renderasbutton) is `true` then the element will be a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element); else:
+  - if the linked resource opens in the same window then the element will be a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element); else
+  - if the linked resource opens in a pop up window and no properties of the pop up are specified in the link's [[WindowAttributes]] sub-component then the element will be a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element); otherwise
+  - the element will be a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element).
 
 ## Appearance
 
@@ -186,11 +186,11 @@ The appropriate tool for undertaking a client side action is a HTML button eleme
 
 Wlink may contain an image either alone or along with the link text. Any [[image|WImage]] may be used and it is output as a [HTML img Element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element). If this property is set and [imagePosition](#the-imageposition-property) is not set the image will be the only content of the WLink and the text description of the link is used as the 'alt' attribute of the image and **must be set**.
 
-  - link with image:
+- link with image:
 
   ![Link with image](img/WLink-image.png)
 
-  - with [renderAsButton](#renderasbutton) `true`:
+- with [renderAsButton](#renderasbutton) `true`:
 
   ![Link with image and button style](img/WLink-button-image.png)
 
@@ -203,10 +203,10 @@ imageLink.setImage(new ImageResource(PATH_TO_IMAGE, IMAGE_DESCRIPTION));
 
 Setting an image postion allows the image to co-exist with text content. It has four available values:
 
-  - `NORTH` - the image will appear centred above the link text;
-  - `EAST` - the image will appear to the right of the link text;
-  - `SOUTH` - the image will appear centred below the link text; and
-  - `WEST` - the image will appear to the left of the link text.
+- `NORTH` - the image will appear centred above the link text;
+- `EAST` - the image will appear to the right of the link text;
+- `SOUTH` - the image will appear centred below the link text; and
+- `WEST` - the image will appear to the left of the link text.
 
 WLink with the `imagePosition` property set has appearance identical to [[WButton|WButton#setting-the-image-position]].
 
@@ -239,15 +239,15 @@ A WLink may be hidden on page load. When hidden the WLink is not available to an
 
 ## Related components
 
-  - [[WindowAttributes]]
-  - [[WButton]];
-  - [[WMenuItem]] may be used to create links within a [[WMenu]].
+- [[WindowAttributes]]
+- [[WButton]];
+- [[WMenuItem]] may be used to create links within a [[WMenu]].
 
 ## Further information
 
-  - [JavaDoc - WLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.html);
-  - [JavaDoc - WInternalLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WInternalLink.html);
-  - [JavaDoc - WContentLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContentLink.html);
-  - [HTML Specification: the a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element);
-  - [HTML Specification: the button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
-  - [[List of WComponents]].
+- [JavaDoc - WLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.html);
+- [JavaDoc - WInternalLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WInternalLink.html);
+- [JavaDoc - WContentLink](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContentLink.html);
+- [HTML Specification: the a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element);
+- [HTML Specification: the button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
+- [[List of WComponents]].

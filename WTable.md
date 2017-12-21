@@ -1,5 +1,7 @@
 WTable is used to create tables. Tables must only be used to layout **tabular data**. It is generally an error to use a table to lay out a navigation system (see [[WMenu]] or [[ListLayout|WPanel ListLayout]]) or form controls (see [[WFieldLayout]]).
 
+**help wanted** This enormous document was written to help UI designers working with WComponents, has subsequently grown in weird ways and needs a complete rewrite.
+
 ## Contents
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
@@ -74,11 +76,11 @@ Do not use WTable for general layout or to lay out a set of label:control pairs.
 
 As a rule of thumb a WTable should be directly added to any of the following only:
 
-  - the [[WApplication]];
-  - a [[WPanel]] or a layout component of [[WPanel]];
-  - a [[WColumn]] or column of a [[ColumnLayout|WPanel ColumnLayout]]
-  - the content of a [[WCollapsible]]; or
-  - another WTable (though this is discouraged).
+- the [[WApplication]];
+- a [[WPanel]] or a layout component of [[WPanel]];
+- a [[WColumn]] or column of a [[ColumnLayout|WPanel ColumnLayout]]
+- the content of a [[WCollapsible]]; or
+- another WTable (though this is discouraged).
 
  WTable **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
@@ -126,14 +128,14 @@ table.setNoDataMessage("Yes, we have no bananas.");
 
 A WTable may provide support for any combination of the following:
 
-  - row selection, either single or multiple;
-    - If multiple row selection then `select all/none` controls similar to [[WSelectToggle]];
-  - row expansion;
-    - may include `expand all/collapse all` controls similar to [[WCollapsibleToggle]];
-    - may show sub rows indented using `type` `HEIRARCHIC` or inline with the parent columns;
-  - pagination;
-  - data sorting against a single column; and
-  - table actions which are linked with row selection and may be confined by selection parameters.
+- row selection, either single or multiple;
+  - If multiple row selection then `select all/none` controls similar to [[WSelectToggle]];
+- row expansion;
+  - may include `expand all/collapse all` controls similar to [[WCollapsibleToggle]];
+  - may show sub rows indented using `type` `HEIRARCHIC` or inline with the parent columns;
+- pagination;
+- data sorting against a single column; and
+- table actions which are linked with row selection and may be confined by selection parameters.
 
 ### Row selection
 
@@ -179,7 +181,7 @@ table.setSelectMode(WTable.SelectMode.MULTIPLE);
 
 If `MULTIPLE` selection is enabled and the current table view (for example if pagination is enabled) contains at least one selectable row then the table may be given a set of controls to allow the user to select or deselect all visible rows. This control is analogous to [[WSelectToggle]] and is able to appear in the same forms:
 
-  - `TEXT` which consists of two controls, one to select all and one to deselect all rows. This control is placed above the column headers and aligned to the left of the table.
+- `TEXT` which consists of two controls, one to select all and one to deselect all rows. This control is placed above the column headers and aligned to the left of the table.
 
   ![Table with multiple row selection and select all as text](img/WTable-selection-multi-text.png)
 
@@ -188,7 +190,7 @@ If `MULTIPLE` selection is enabled and the current table view (for example if pa
   table.setSelectAllMode(WTable.SelectAllType.TEXT);
   ```
 
-  - `CONTROL` which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selected state reflection indicator.
+- `CONTROL` which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selected state reflection indicator.
 
   ![Table with multiple row selection and select all as control](img/WTable-selection-multi-control.png)
 
@@ -206,35 +208,35 @@ If the table has collapsed sub rows or pagination then using select all (for exa
 We do allow a table 'select none' control (or deselection of the control if the property value is `CONTROL`) to deselect "hidden" rows. This is to prevent unexpected behaviour and inconsistency when a table has expandable rows.
 
 When table also has row expansion as well as multiple selection and select all/none controls:
-  - in client mode all sub rows are present so could be "selectable" by a select toggle;
-  - in lazy or dynamic mode only the descendants of opened rows are available.
+- in client mode all sub rows are present so could be "selectable" by a select toggle;
+- in lazy or dynamic mode only the descendants of opened rows are available.
 
 When "select all" is invoked if we allowed hidden rows to be selected:
-  - in client rows the newly visible rows would be selected;
-  - in lazy/dynamic mode the newly visible rows would not be selected.
+- in client rows the newly visible rows would be selected;
+- in lazy/dynamic mode the newly visible rows would not be selected.
 
 This leads to an inconsistent user experience so we do not _usually_ allow interaction with controls which are not visible.
 
 This can, however, lead to further inconsistency under the following conditions:
 
-  1. a row is expanded; then
-  2. "select all" is invoked so the (now visible) sub row(s) will be selected;
-  3. the row is then collapsed; then
-  4. "deselect all" is invoked so the (now hidden) sub row(s) will not be deselected as we do not allow interaction with hidden controls; then
-  5. the view (or any part of the view containing the table) is refreshed.
+1. a row is expanded; then
+2. "select all" is invoked so the (now visible) sub row(s) will be selected;
+3. the row is then collapsed; then
+4. "deselect all" is invoked so the (now hidden) sub row(s) will not be deselected as we do not allow interaction with hidden controls; then
+5. the view (or any part of the view containing the table) is refreshed.
 
 If the expand mode is `LAZY` or `DYNAMIC` the closed row does not have children:
 
-  - the parent row is then expanded again;
-  - the table state does not include "selected" for the child rows as they are not present;
-  - therefore the newly visible rows **will not be selected**.
+- the parent row is then expanded again;
+- the table state does not include "selected" for the child rows as they are not present;
+- therefore the newly visible rows **will not be selected**.
 
 If the expand mode is `CLIENT` all rows are always present:
 
-  - the child rows retain their selected state as they were not deselected by the "deselect all" command since they were hidden (as described above);
-  - the parent row is expanded again;
-  - the table does not send its state to the server and the child rows are not changed;
-  - therefore the newly visible rows **will be selected** which is inconsistent with the above.
+- the child rows retain their selected state as they were not deselected by the "deselect all" command since they were hidden (as described above);
+- the parent row is expanded again;
+- the table does not send its state to the server and the child rows are not changed;
+- therefore the newly visible rows **will be selected** which is inconsistent with the above.
 
 To work around this inconsistency we must allow table row selection to **deselect** hidden rows but not **select** them.
 
@@ -246,8 +248,8 @@ The select all/none control(s) will only act on selectable rows. If the table co
 
 If a WTable has both
 
-  - `MULTIPLE` row selection **and**
-  - [row expansion](#row-expansion)
+- `MULTIPLE` row selection **and**
+- [row expansion](#row-expansion)
 
 then there is an option to output a local `select all/none control` in any row which has selectable nested rows.
 
@@ -284,14 +286,14 @@ To enable row expansion the WTable must implement a [model](http://bordertech.gi
 
 Table row expansion supports the following [[modes|Ajax modes]]:
 
-  - `CLIENT` in which the sub row exists in the original page payload and expansion merely shows it;
+- `CLIENT` in which the sub row exists in the original page payload and expansion merely shows it;
 
   ``` java
   // With Wtable table
   table.setExpandMode(WTable.ExpandMode.CLIENT);
   ```
 
-  - `LAZY` in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as `CLIENT`, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
+- `LAZY` in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as `CLIENT`, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
 
   ``` java
   // With Wtable table
@@ -320,14 +322,14 @@ The expand/collapse all controls will only act on rows which are _perceptible_ t
 
 If the table has more than one level of expandable row and a row which is closed has at least one sub-row which is also expandable then the following could occur when `expand all` is invoked if we allowed the row expansion on hidden rows:
 
-  - if the expand mode is `CLIENT` -
-    - all rows are present in the UI,
-    - expanding hidden rows would expand all descendants of the top level row and **all rows would be expanded**;
-  - if the expand mode is `LAZY` or `DYNAMIC` -
-    - only the sub row(s) of expanded rows are present in the UI,
-    - expanding all would expand all rows available in the UI,
-    - expandable rows which are descendants of previously closed rows were not in the UI at the time the state of the table was reported to the server and therefore could not be marked as expanded,
-    - therefore the **newly added expandable rows are collapsed** which is inconsistent with the above.
+- if the expand mode is `CLIENT` -
+  - all rows are present in the UI,
+  - expanding hidden rows would expand all descendants of the top level row and **all rows would be expanded**;
+- if the expand mode is `LAZY` or `DYNAMIC` -
+  - only the sub row(s) of expanded rows are present in the UI,
+  - expanding all would expand all rows available in the UI,
+  - expandable rows which are descendants of previously closed rows were not in the UI at the time the state of the table was reported to the server and therefore could not be marked as expanded,
+  - therefore the **newly added expandable rows are collapsed** which is inconsistent with the above.
 
 Further issues would arise if the table also had pagination with [`ExpandMode.CLIENT`](#expansion-modes). If hidden rows could be expanded then top-level rows on "pages" other than the current page would be expanded showing their descendant rows whilst they themselves remained hidden.
 
@@ -350,17 +352,17 @@ If the table allows user selectable rows per page then the number of rows per pa
 
 Table pagination supports the following [[modes|Ajax modes]]:
 
-  - `CLIENT` in which the all pages exist in the original page payload and pagination merely changes which page is shown;
+- `CLIENT` in which the all pages exist in the original page payload and pagination merely changes which page is shown;
 
   ``` java
-  // With Wtable table
-  table.setPaginationMode(WTable.PaginationMode.CLIENT);
+// With Wtable table
+table.setPaginationMode(WTable.PaginationMode.CLIENT);
   ```
-  - `DYNAMIC` in which the page is changed using AJAX.
+- `DYNAMIC` in which the page is changed using AJAX.
 
   ``` java
-  // With Wtable table
-  table.setPaginationMode(WTable.PaginationMode.DYNAMIC);
+// With Wtable table
+table.setPaginationMode(WTable.PaginationMode.DYNAMIC);
   ```
 
 #### User selectable rows per page
@@ -385,10 +387,10 @@ At the moment (v1.4 and earlier) selectable rows per page is not compatible with
 
 The pagination controls can be placed above the table, below the table or both. This is controlled by using `WTable.setPaginationLocation(WTable.PaginationLocation)` and defaults to `AUTO`. The options for `WTable.PaginationLocation` are:
 
-  - `AUTO` - the position is determined solely by the theme which defaults to below the table;
-  - `TOP` - the pagination controls are placed above the table;
-  - `BOTTOM` - the pagination controls are placed below the table;
-  - `BOTH` - the pagination controls are output both above the table and below the table. This is only really useful for tables with a relatively large number of rows.
+- `AUTO` - the position is determined solely by the theme which defaults to below the table;
+- `TOP` - the pagination controls are placed above the table;
+- `BOTTOM` - the pagination controls are placed below the table;
+- `BOTH` - the pagination controls are output both above the table and below the table. This is only really useful for tables with a relatively large number of rows.
 
 ``` java
 // given WTable table ...
@@ -418,9 +420,9 @@ It would be reasonable to sort text content alphabetically, numeric content or d
 
 If sortable columns are required the following should be specified:
 
-  - the sort criterion (even if self evident);
-  - if the data is not obviously sortable (such as image data) the data relationship and values on which the data should be sorted; and
-  - which, if any, column should be sorted initially and in which direction.
+- the sort criterion (even if self evident);
+- if the data is not obviously sortable (such as image data) the data relationship and values on which the data should be sorted; and
+- which, if any, column should be sorted initially and in which direction.
 
 #### Specify sort order
 
@@ -446,9 +448,9 @@ Let us take the case of an action to delete rows from a table with multiple row 
 
 Each of these conditions:
 
-  - maximum 0 rows with error "please select a row";
-  - minimum 1 row, maximum 3 rows with warning "are you sure you want to delete these rows";
-  - minimum four rows with error "you may only delete up to three records at a time".
+- maximum 0 rows with error "please select a row";
+- minimum 1 row, maximum 3 rows with warning "are you sure you want to delete these rows";
+- minimum four rows with error "you may only delete up to three records at a time".
 
 This combination of action conditions allows for numerous common use-cases such as record comparison (minimum 2), record editing (minimum and maximum both 1), record movement (minimum 1), and record deletion (usually a maximum of 1 but always a minimum of 1).
 
@@ -477,7 +479,7 @@ table.setCaption("Uptake of mobile broadband per capita by country.");
 
 This property, if defined, sets alternating row or column background effects to produce a striped table which may provide usability improvements, especially in large tables. Available settings for this property are:
 
-  - `ROWS` in which the striping is horizontal. This is the recommended setting for most use cases.
+- `ROWS` in which the striping is horizontal. This is the recommended setting for most use cases.
 
   ![Table with row striping](img/WTable-stripe-rows.png)
 
@@ -486,7 +488,7 @@ This property, if defined, sets alternating row or column background effects to 
   table.setStripingType(WTable.StripingType.ROWS);
   ```
 
-  - `COLUMNS` in which the striping is vertical. This can cause issues if the WTable is also [sortable](#sorting) and the sorted column has a background effect.
+- `COLUMNS` in which the striping is vertical. This can cause issues if the WTable is also [sortable](#sorting) and the sorted column has a background effect.
 
   ![Table with column striping](img/WTable-stripe-cols.png)
 
@@ -501,7 +503,7 @@ This property has no default and there is no default striping paradigm. You must
 
 This property, if set, will place borders between rows and/or columns to provide visible separation of the set table structure. The available settings for this property are:
 
-  - `HORIZONTAL` in which rows are separated by a single pixel combined border.
+- `HORIZONTAL` in which rows are separated by a single pixel combined border.
 
   ![Table with horizontal separators](img/WTable-separator-horizontal.png)
 
@@ -510,7 +512,7 @@ This property, if set, will place borders between rows and/or columns to provide
   table.setSeparatorType(WTable.SeparatorType.HORIZONTAL);
   ```
 
-  - `VERTICAL` in which columns are separated by a single pixel combined border.
+- `VERTICAL` in which columns are separated by a single pixel combined border.
 
   ![Table with vertical separators](img/WTable-separator-vertical.png)
 
@@ -519,7 +521,7 @@ This property, if set, will place borders between rows and/or columns to provide
   table.setSeparatorType(WTable.SeparatorType.VERTICAL);
   ```
 
-  - `BOTH` in which both separators are shown.
+- `BOTH` in which both separators are shown.
 
   ![Table with both separators](img/WTable-separator-both.png)
 
@@ -561,9 +563,9 @@ This specifies the preferred width for the column in percent. If you do not spec
 
 This specifies the horizontal alignment of the content of the column relative to the column. Available settings for this property are:
 
-  - `LEFT` (default);
-  - `CENTER`; and
-  - `RIGHT`.
+- `LEFT` (default);
+- `CENTER`; and
+- `RIGHT`.
 
 The content of a row is always aligned to the top of the row.
 
@@ -597,13 +599,13 @@ WTable offers some simple in-built responsive design which is opt-in on a table-
 
 ## Related Components
 
-  - [[WDefinitionList]] for laying out name:value pairs;
-  - [[WFieldLayout]] for laying out input controls;
-  - [[WPanel]] for generic layout;
-  - [[WSection]] for generic layout of major UI segments.
+- [[WDefinitionList]] for laying out name:value pairs;
+- [[WFieldLayout]] for laying out input controls;
+- [[WPanel]] for generic layout;
+- [[WSection]] for generic layout of major UI segments.
 
 ## Further information
 
-  - [[Applying column filters to WTable|WTable filtering]];
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTable.html);
-  - [[List of WComponents]].
+- [[Applying column filters to WTable|WTable filtering]];
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTable.html);
+- [[List of WComponents]].

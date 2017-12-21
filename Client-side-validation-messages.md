@@ -49,15 +49,15 @@ In the table below the leading `%s` character is replaced by the content of the 
 
 ### Generic messages
 
-  - Mandatory label marker (note: this should NEVER appear in a prod application): "This component requires a label.".
-  - Submit on change warning message (NOTE: this is mandatory and must never be removed though the exact wording may change): "Changing the value or selection of this component will cause all of your changes to be saved immediately.".
-  - Generic mandatory field incomplete message: "`%s` must be completed.".
-  - Prefix for generic mandatory field incomplete message if the field has not been correctly labelled: "This field ".
-  - Error message concatenator: `%1$s` and `%2$s`
-  - Error message when a multi selection component has more than the allowed maximum number of selections: "`%1$s` must have no more than `%2$s` options selected.".
-  - Error message when a multi selection component has fewer than the required minimum number of selections: "`%1$s` must have at least `%2$s` options selected.".
-  - Suffix for unsaved changes warning: " has unsaved changes. Would you like to discard them?".
-  - Prefix for unsaved changes warning if the page does not have a title (note: this is an error state and should not happen in any production application): "This page".
+- Mandatory label marker (note: this should NEVER appear in a prod application): "This component requires a label.".
+- Submit on change warning message (NOTE: this is mandatory and must never be removed though the exact wording may change): "Changing the value or selection of this component will cause all of your changes to be saved immediately.".
+- Generic mandatory field incomplete message: "`%s` must be completed.".
+- Prefix for generic mandatory field incomplete message if the field has not been correctly labelled: "This field ".
+- Error message concatenator: `%1$s` and `%2$s`
+- Error message when a multi selection component has more than the allowed maximum number of selections: "`%1$s` must have no more than `%2$s` options selected.".
+- Error message when a multi selection component has fewer than the required minimum number of selections: "`%1$s` must have at least `%2$s` options selected.".
+- Suffix for unsaved changes warning: " has unsaved changes. Would you like to discard them?".
+- Prefix for unsaved changes warning if the page does not have a title (note: this is an error state and should not happen in any production application): "This page".
 
 ## User agent variations
 
@@ -67,4 +67,4 @@ Where a WComponent implements [[Client side validation]] we attempt to explicitl
 
 ## Further Information
 
-  - [[Client side validation]]
+- [[Client side validation]]

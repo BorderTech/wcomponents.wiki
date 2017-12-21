@@ -66,9 +66,9 @@ What the?!? The text editor says we have **206** characters!
 
 In summary we have copied text from MS Word and pasted into a web browser and a text editor. Each of these reports the following character counts:
 
-  - MS Word: 200
-  - Web Browser: 203
-  - Text Editor: 206
+- MS Word: 200
+- Web Browser: 203
+- Text Editor: 206
 
 To find who is telling the truth we must examine the raw bytes that make up this text using a hex editor, shown below:
 
@@ -76,9 +76,9 @@ To find who is telling the truth we must examine the raw bytes that make up this
 
 We can clearly see twenty rows of ten characters followed by one row of six = 206 characters.
 
-  - ~~MS Word: 200~~ <- LIE
-  - ~~Web Browser: 203~~ <- LIE
-  - Text Editor: 206 <- TRUTH
+- ~~MS Word: 200~~ <- LIE
+- ~~Web Browser: 203~~ <- LIE
+- Text Editor: 206 <- TRUTH
 
 ### What's Going On?
 
@@ -104,4 +104,4 @@ In some cases this can result in confusion when the user enters a value that doe
 
 ## Related information
 
-  - [[WTextArea]]
+- [[WTextArea]]

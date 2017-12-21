@@ -217,8 +217,8 @@ The tab content is output inside a [HTML div element](https://html.spec.whatwg.o
 
 The following are tab interactions which have been proposed but are not yet implemented:
 
-  - Re-ordering tabs in the client;
-  - Adding and removing tabs in the client.
+- Re-ordering tabs in the client;
+- Adding and removing tabs in the client.
 
 Drag-and-drop re-ordering must be keyboard driveable and adding/removing must use the key combinations specified in the [WAI-ARIA authoring practices](http://www.w3.org/TR/wai-aria-practices/#tabpanel).
 

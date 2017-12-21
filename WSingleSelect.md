@@ -91,14 +91,13 @@ When a WSingleSelect has focus typing will result in an attempt to match the key
 
 All WSingleSelects in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-  - [[WLabel]] or by using the component in a [[WField]] (preferred) this is required if the label must be visible in the
-UI; or
-  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-  - using the [[accessibleText|WComponents accessibleText property]] property.
+- [[WLabel]] or by using the component in a [[WField]] (preferred) this is required if the label must be visible in the UI; or
+- using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+- using the [[accessibleText|WComponents accessibleText property]] property.
 
 When designing a UI containing a WSingleSelect the [[WLabel]] **must** be placed immediately **before or above** the control.
 
-```java
+``` java
 // If WFieldLayout is not used then the label must precede the control
 WSingleSelect field = new WSingleSelect();
 WLabel selectLabel = new WLabel("Select something", field);

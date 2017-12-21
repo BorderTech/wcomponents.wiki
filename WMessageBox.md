@@ -93,16 +93,16 @@ The `type` determines the appearance and fallback title of the WMessageBox. The 
 
 Only one `type` of message may be displayed in a WMessageBox but several WMessageBoxes may be displayed in a single view. Available settings are:
 
-  - `SUCCESS`
+- `SUCCESS`
 
   ![WMessageBox containing success messages](img/WMessageBox-success.png)
-  - `INFO`
+- `INFO`
 
   ![WMessageBox containing info level messages](img/WMessageBox-info.png)
-  - `WARN`
+- `WARN`
 
   ![WMessageBox containing warning messages](img/WMessageBox-warning.png)
-  - `ERROR` (and [[WValidationErrors]])
+- `ERROR` (and [[WValidationErrors]])
 
   ![WMessageBox containing error messages](img/WMessageBox-error.png)
 
@@ -110,10 +110,10 @@ Only one `type` of message may be displayed in a WMessageBox but several WMessag
 
 The WMessageBox title can be set for any given instance of WMessageBox in a particular UI context. The default theme does not display the title in the viewport but it is still present in the accessibility tree. If a title is not set a default title is used. These are based on the WMessageBox type:
 
-  - `SUCCESS`: "Success"
-  - `INFO`: "Information"
-  - `WARN`: "Warning"
-  - `ERROR` (and [[WValidationErrors]]): "An error has occurred"
+- `SUCCESS`: "Success"
+- `INFO`: "Information"
+- `WARN`: "Warning"
+- `ERROR` (and [[WValidationErrors]]): "An error has occurred"
 
 The WMessageBox title is presented in a span within the WMessageBox's h1 element. Themes may choose if they wish to expose the title in the viewport.
 
@@ -128,10 +128,10 @@ WMessageBox may be hidden (and shown) by a [[WSubordinateControl]] allowing mess
 
 ## Related Components
 
-  - [[WMessages]]
-  - [[WValidationErrors]]
+- [[WMessages]]
+- [[WValidationErrors]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessageBox.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessageBox.html);
+- [[List of WComponents]].

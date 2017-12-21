@@ -75,10 +75,9 @@ WPartialDateField is a complex widget which contains aspects of a combo-box (to 
 
 All WPartialDateFields in a UI must be associated with a label or otherwise have their usage and intent exposed to all users. This may be done using (in order of preference):
 
-  - [[WLabel]] or by using the WPartialDateField in a [[WField]] (preferred) this is required if the label must be visible in the
-UI; or
-  - using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
-  - using the [[accessibleText|WComponents accessibleText property]] property of WPartialDateField.
+- [[WLabel]] or by using the WPartialDateField in a [[WField]] (preferred) this is required if the label must be visible in the UI; or
+- using the [[toolTip|WComponents toolTip property]] property if the label does not have to be visible in the UI; or
+- using the [[accessibleText|WComponents accessibleText property]] property of WPartialDateField.
 
 When designing a UI containing a WPartialDateField the [[WLabel]] **must** be placed immediately **before or above** the control.
 
@@ -132,45 +131,45 @@ If the component is in a [read-only state](#read-only) then the output will be a
 
 WPartialDateField accepts all date formats supported by the non-HTML5 version of [[WDateField|WDateField#supported-date-formats]]. In English additional entry formats for partial dates are:
 
-  - M y,
-  - MON y,
-  - M yyyy,
-  - MON yyyy,
-  - MONy,
-  - MONyy,
-  - MONyyyy,
-  - MMyy,
-  - MMyyyy,
-  - yyyyMM,
-  - yyyyM,
-  - y,
-  - yyyy,
-  - M,
-  - MM,
-  - MON,
-  - d M,
-  - M d,
-  - dM,
-  - Md,
-  - dMM,
-  - MMd,
-  - ddMM,
-  - MMdd,
-  - ddM,
-  - Mdd,
-  - d MON,
-  - MON d,
-  - dd MON,
-  - MON dd,
-  - dMON,
-  - MONd,
-  - ddMON,
-  - MONdd,
-  - d,
-  - dd yyyy,
-  - ddyyyy,
-  - ddyy,
-  - dd yy
+- M y,
+- MON y,
+- M yyyy,
+- MON yyyy,
+- MONy,
+- MONyy,
+- MONyyyy,
+- MMyy,
+- MMyyyy,
+- yyyyMM,
+- yyyyM,
+- y,
+- yyyy,
+- M,
+- MM,
+- MON,
+- d M,
+- M d,
+- dM,
+- Md,
+- dMM,
+- MMd,
+- ddMM,
+- MMdd,
+- ddM,
+- Mdd,
+- d MON,
+- MON d,
+- dd MON,
+- MON dd,
+- dMON,
+- MONd,
+- ddMON,
+- MONdd,
+- d,
+- dd yyyy,
+- ddyyyy,
+- ddyy,
+- dd yy
 
 In English all dates are displayed in the unambiguous format `dd MON yyyy` for full date equivalents and the equivalent for any given part of a partial date.
 
@@ -222,11 +221,11 @@ This setting is not used if the WPartialDateField is in a [`read-only` state](#r
 
 ## Related components
 
-  - [[WTextField]] is the component most akin to WPartialDateField. **NOTE**: [[WDateField]] is for dates, WPartialDateField is for text which may or may not represent some part of what a human may consider to be a date.
-  - [[WComponent form controls]]
+- [[WTextField]] is the component most akin to WPartialDateField. **NOTE**: [[WDateField]] is for dates, WPartialDateField is for text which may or may not represent some part of what a human may consider to be a date.
+- [[WComponent form controls]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPartialDateField.html);
-  - [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPartialDateField.html);
+- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [[List of WComponents]].

@@ -66,17 +66,17 @@ For keyboard users a WMenu provides a single focus point and focus within the me
 
 A simple one level bar menu could easily be a row of [[WButton]] components. Equally a column menu could be a [[list|WPanel-ListLayout]] of [[WButton]] components. Using a menu provides to following advantages:
 
-  - menus have a single focus point which makes it quicker to by-pass when using a keyboard;
-  - when in a menu navigation can be by arrow keys or by pressing the first letter of an item's text label and does not rely on [[access key|Using access keys]];
-  - [[WMenuItem]] allows selection which provides 'stickiness' so the state of a menu item can be remembered between page loads;
-  - sets of similar functions may be placed into a [[WSubMenu]] reducing the visual clutter of a large set of buttons.
+- menus have a single focus point which makes it quicker to by-pass when using a keyboard;
+- when in a menu navigation can be by arrow keys or by pressing the first letter of an item's text label and does not rely on [[access key|Using access keys]];
+- [[WMenuItem]] allows selection which provides 'stickiness' so the state of a menu item can be remembered between page loads;
+- sets of similar functions may be placed into a [[WSubMenu]] reducing the visual clutter of a large set of buttons.
 
 On the other hand you may prefer to use a row of [[WButton]] components if:
 
-  - your control set is only two or three commands and one of them is a submit/save command;
-  - the commands are to be placed in a non-contiguous block;
-  - your design requires the controls take on a simple link-like appearance;
-  - you _really_ like buttons.
+- your control set is only two or three commands and one of them is a submit/save command;
+- the commands are to be placed in a non-contiguous block;
+- your design requires the controls take on a simple link-like appearance;
+- you _really_ like buttons.
 
 ## HTML output
 
@@ -88,10 +88,10 @@ WMenus must not be nested.
 
 The appearance and interaction model of a WMenu is determined by its MenuType property. It is implemented using the  `WMenu.MenuType` enum. Available settings for this property are:
 
-  - `BAR`;
-  - `FLYOUT`;
-  - `TREE`; and
-  - `COLUMN`.
+- `BAR`;
+- `FLYOUT`;
+- `TREE`; and
+- `COLUMN`.
 
 A WMenu `MenuType` is set in the constructor and may not be reset.
 
@@ -256,9 +256,9 @@ If considering using this facility, it is important to remember that it applies 
 
 The default WComponents theme has a set of simple responsive design styles which can be applied to WMenu (except `MenuType.TREE`). The in-built responsive design aspects of WMenu are:
 
-  - triggered at small screen width as commonly found on phone-like devices;
-  - all [[WSubMenu]]s open full-screen with larger text items which are easier to hit;
-  - open [[WSubMenu]]s show a close option which contains the text content of the [[WSubMenu]] opener.
+- triggered at small screen width as commonly found on phone-like devices;
+- all [[WSubMenu]]s open full-screen with larger text items which are easier to hit;
+- open [[WSubMenu]]s show a close option which contains the text content of the [[WSubMenu]] opener.
 
 In addition the WMenu itself may have additional behaviour if the [MenuType](#types) is `BAR` or `FLYOUT` and the WMenu contains more than one child element. This is invoked by setting the [[HTML class attribute|WComponents HTML class property]] value `wc-respond` on the WMenu. This is best done using [[HtmlClassProperties]].
 
@@ -273,19 +273,19 @@ See [[Responsive Design]] for more information about responsive design built in 
 
 ## Related Components
 
-  - [[WButton]]
-  - [[WMenuItem]]
-  - [[WSubMenu]]
-  - [[WTree]]
+- [[WButton]]
+- [[WMenuItem]]
+- [[WSubMenu]]
+- [[WTree]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMenu.html);
-  - [WAI-ARIA menu role](http://www.w3.org/TR/wai-aria/roles#menu);
-  - [WAI-ARIA menubar role](http://www.w3.org/TR/wai-aria/roles#menubar);
-  - [WAI-ARIA menuitem role](http://www.w3.org/TR/wai-aria/roles#menuitem);
-  - [WAI-ARIA menu menuitemcheckbox](http://www.w3.org/TR/wai-aria/roles#menuitemcheckbox);
-  - [WAI-ARIA menu menuitemradio](http://www.w3.org/TR/wai-aria/roles#menuitemradio);
-  - [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu);
-  - [[Responsive design]];
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMenu.html);
+- [WAI-ARIA menu role](http://www.w3.org/TR/wai-aria/roles#menu);
+- [WAI-ARIA menubar role](http://www.w3.org/TR/wai-aria/roles#menubar);
+- [WAI-ARIA menuitem role](http://www.w3.org/TR/wai-aria/roles#menuitem);
+- [WAI-ARIA menu menuitemcheckbox](http://www.w3.org/TR/wai-aria/roles#menuitemcheckbox);
+- [WAI-ARIA menu menuitemradio](http://www.w3.org/TR/wai-aria/roles#menuitemradio);
+- [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu);
+- [[Responsive design]];
+- [[List of WComponents]].

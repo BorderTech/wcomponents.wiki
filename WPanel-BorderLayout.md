@@ -80,39 +80,39 @@ It would be extremely unusual to specify a BorderLayout which did not contain at
 
 BorderLayout with missing cells:
 
-  - No NORTH
+- No NORTH
 
   ![No NORTH](img/BorderLayout-noNorth.png)
 
-  - No SOUTH
+- No SOUTH
 
   ![No SOUTH](img/BorderLayout-noSouth.png)
 
-  - No WEST
+- No WEST
 
   ![No West](img/BorderLayout-noWest.png)
 
-  - No CENTER
+- No CENTER
 
   ![No CENTER](img/BorderLayout-noCenter.png)
 
-  - No WEST, CENTER or EAST
+- No WEST, CENTER or EAST
 
   ![No WEST, CENTER or EAST](img/BorderLayout-noMiddle.png)
 
-  - Only WEST and EAST
+- Only WEST and EAST
 
   ![Only WEST and EAST](img/BorderLayout-EastWest.png)
 
 ## Related Components
 
-  - [[WPanel]]
-  - [[ColumnLayout|WPanel ColumnLayout]]
-  - [[FlowLayout|WPanel FlowLayout]]
-  - [[GridLayout|WPanel GridLayout]]
-  - [[ListLayout|WPanel ListLayout]]
+- [[WPanel]]
+- [[ColumnLayout|WPanel ColumnLayout]]
+- [[FlowLayout|WPanel FlowLayout]]
+- [[GridLayout|WPanel GridLayout]]
+- [[ListLayout|WPanel ListLayout]]
 
 ## Further information
 
-  - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/BorderLayout.html);
-  - [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/BorderLayout.html);
+- [[List of WComponents]].

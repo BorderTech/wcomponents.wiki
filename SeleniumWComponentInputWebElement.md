@@ -4,15 +4,15 @@ SeleniumWComponentInputWebElement extends [[SeleniumWComponentWebElement]] to pr
 
 SeleniumWComponentInputWebElement overrides some members of [[SeleniumWComponentWebElement]] or `org.openqa.selenium.WebElement` and provides the following extra functionality:
 
-  - `String getValue()`
-  - `boolean isReadOnly()`
+- `String getValue()`
+- `boolean isReadOnly()`
 
 From v1.4 onwards `SeleniumWComponentInputWebElement` also provides:
 
-  - `boolean isMandatory()`;
-  - `WebElement getInputField()` provides direct access to the wrapped HTML input element's `WebElement` (if not in a read-only state);
-  - `boolean isCombo()` which returns `true` if the component is associated with a [[WSuggestions]] (currently [[WSuggestions]] applies only to a [[WTextField]], [[WEmailField]] or [[WPhoneNumberField]]);
-  - `WebElement getSuggestionList()` provides access to the `WebElement` representation of a suggestion list when a component is associated with a [[WSuggestions]].
+- `boolean isMandatory()`;
+- `WebElement getInputField()` provides direct access to the wrapped HTML input element's `WebElement` (if not in a read-only state);
+- `boolean isCombo()` which returns `true` if the component is associated with a [[WSuggestions]] (currently [[WSuggestions]] applies only to a [[WTextField]], [[WEmailField]] or [[WPhoneNumberField]]);
+- `WebElement getSuggestionList()` provides access to the `WebElement` representation of a suggestion list when a component is associated with a [[WSuggestions]].
 
 ## Input WComponents
 
