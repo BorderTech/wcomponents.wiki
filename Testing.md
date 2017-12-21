@@ -203,7 +203,7 @@ require(["wc/a8n"], function(a8n) {
 
 ### By ID
 
-Static IDs are optional in WComponents but they make certain types of automated testing much easier. Ensure that application developers take the time to [[set meaningful IDs|WComponents-ID-property]] for WComponents widgets. This is especially important for form controls (as opposed to layout widgets).
+Static IDs are optional in WComponents but they make certain types of automated testing much easier. Ensure that application developers take the time to [[set meaningful IDs|WComponents ID property]] for WComponents widgets. This is especially important for form controls (as opposed to layout widgets).
 
 ## Testing JavaScript
 

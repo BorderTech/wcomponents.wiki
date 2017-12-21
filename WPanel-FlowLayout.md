@@ -1,26 +1,24 @@
-FlowLayout is a component layout mechanism for [[WPanel]]. It is used to place WComponents into a [[WPanel]] with a particular spatial arrangement. The arrangements are described in [the `align` property below](#the-align-property).
+FlowLayout is a component layout mechanism for [[WPanel]]. It is used to place WComponents into a [[WPanel]] with a particular spatial arrangement. The arrangements are described in [the `align` property below](#alignment).
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Diagram information](#diagram-information)
-- [Concerning FlowLayout spacing](#concerning-flowlayout-spacing)
-	- [Inconsistent spacing due to "empty" cells](#inconsistent-spacing-due-to-empty-cells)
 - [Wrapping](#wrapping)
-- [UI Properties](#ui-properties)
-	- [The align property](#the-align-property)
-	- [The gap property](#the-gap-property)
-		- [FlowLayouts with gap](#flowlayouts-with-gap)
-	- [The valign property](#the-valign-property)
+- [Layout configuration](#layout-configuration)
+  - [Alignment](#alignment)
+  - [Layout spacing](#layout-spacing)
+    - [Inconsistent spacing due to "empty" cells](#inconsistent-spacing-due-to-empty-cells)
+  - [Vertical alignment](#vertical-alignment)
 - [Known issues with FlowLayout](#known-issues-with-flowlayout)
-	- [Horizontal FlowLayout cells are elastic](#horizontal-flowlayout-cells-are-elastic)
-	- [Determining the wrap point of a cell](#determining-the-wrap-point-of-a-cell)
-		- [Overflow and wrap point in a FlowLayout cell](#overflow-and-wrap-point-in-a-flowlayout-cell)
-	- [Wrapping content within a cell](#wrapping-content-within-a-cell)
-	- [Controlling overflow and cell size](#controlling-overflow-and-cell-size)
-	- [Cells wrap at container boundaries](#cells-wrap-at-container-boundaries)
-		- [A (right with gap) horizontal flow with wrapping](#a-right-with-gap-horizontal-flow-with-wrapping)
-		- [A (left with gap) horizontal flow with wrapping](#a-left-with-gap-horizontal-flow-with-wrapping)
-	- [Hints for specifying FlowLayout](#hints-for-specifying-flowlayout)
+  - [Horizontal FlowLayout cells are elastic](#horizontal-flowlayout-cells-are-elastic)
+  - [Determining the wrap point of a cell](#determining-the-wrap-point-of-a-cell)
+    - [Overflow and wrap point in a FlowLayout cell](#overflow-and-wrap-point-in-a-flowlayout-cell)
+  - [Wrapping content within a cell](#wrapping-content-within-a-cell)
+  - [Controlling overflow and cell size](#controlling-overflow-and-cell-size)
+  - [Cells wrap at container boundaries](#cells-wrap-at-container-boundaries)
+    - [A (right with gap) horizontal flow with wrapping](#a-right-with-gap-horizontal-flow-with-wrapping)
+    - [A (left with gap) horizontal flow with wrapping](#a-left-with-gap-horizontal-flow-with-wrapping)
+  - [Hints for specifying FlowLayout](#hints-for-specifying-flowlayout)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -29,18 +27,6 @@ FlowLayout is a component layout mechanism for [[WPanel]]. It is used to place W
 ## Diagram information
 
 In the diagrams illustrating the various settings for FlowLayout the FlowLayout contains a set of WComponents each of which has a border; this is done to provide easy recognition of the flow boundaries. All of the added WComponents are natively block elements which should occupy the full width of the parent container. Finally a full width horizontal rule is included to indicate the bounds of the parent container.
-
-## Concerning FlowLayout spacing
-
-FlowLayout supports two properties which are used to put space between components in the flow. These are outlined in the `gap` property below. To place space around a FLowLayout use the containing [[WPanel]]'s [[Margin]].
-
-The default for any flow is to not apply any space between components. Any required space must be specified in the UI specification.
-
-### Inconsistent spacing due to "empty" cells
-
-If a FlowLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are not output into the HTML and therefore have no impact on inter-component spacing determined by `gap`.
-
-If, however, any [[WComponents without UI artefacts]] are added _directly_ to the FlowLayout each of these will occupy a cell. The cell is then not empty and a wrapper element is added to the HTML output but that wrapper element will be empty. This may cause unusual or erroneous layout issues and is discussed in more detail in [[WComponents without UI artefacts]].
 
 ## Wrapping
 
@@ -56,13 +42,11 @@ Wrapping can be **turned off** (i.e. set to `nowrap`) by setting a HTML class at
 noWrappingFlowPanel.addHtmlClass("wc-flex-nowrap");
 ```
 
-## UI Properties
+## Layout configuration
 
-The following are the properties of FlowLayout which are available for manipulation within an application and which have a UI consequence.
+### Alignment
 
-### The align property
-
-This property determines how the components added to the FlowLayout will be presented in the UI.
+The layout alignment determines how the components added to the FlowLayout will be presented in the UI.
 
 Available settings for this property are:
 
@@ -82,31 +66,9 @@ Available settings for this property are:
 
   ![FlowLayout with align CENTER](img/FlowLayout-center.png)
 
-### The gap property
+### Vertical alignment
 
-This property specifies the space between components within the FlowLayout. When the align is `VERTICAL` the `gap` is applied to the top of each component cell in the list excluding the first. Otherwise the gap is applied to the left of each cell other than the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this. See [[Theme intra component spacing]] for details of how gaps are applied.
-
-#### FlowLayouts with gap
-
-- align `LEFT`
-
-  ![FlowLayout with align LEFT and gap](img/FlowLayout-left-hgap.png)
-
-- align `RIGHT`
-
-  ![FlowLayout with align RIGHT and gap](img/FlowLayout-right-hgap.png)
-
-- align `CENTER`
-
-  ![FlowLayout with align CENTER and gap](img/FlowLayout-center-hgap.png)
-
-- align `VERTICAL`
-
-  ![FlowLayout with align VERTICAL and gap](img/FlowLayout-vgap.png)
-
-### The valign property
-
-This property specifies the vertical alignment of cells relative to the parent container. This property allows for more refined layouts. This applied to all FLowLayouts but is only noticeable if the align property is not `VERTICAL`. The default vertical alignment is `TOP`. If any other vertical alignment is required it must be explicitly included in the UI specification for each FlowLayout specified.
+Horizontal flows may have the relative vertical alignment of its content determined. This property specifies the vertical alignment of cells relative to the parent container. This property allows for more refined layouts. This applied to all FLowLayouts but is only noticeable if the align property is not `VERTICAL`. The default vertical alignment is `TOP`. If any other vertical alignment is required it must be explicitly included in the UI specification for each FlowLayout specified.
 
 Available settings for this property are:
 
@@ -126,11 +88,41 @@ Available settings for this property are:
 
   ![FlowLayout with valign BOTTOM](img/FlowLayout-valign-bottom.png)
 
+### Layout spacing
+
+FlowLayout uses an optional `gap` property to put space between components in the flow. To place space around a FLowLayout use the containing [[WPanel]]'s [[Margin]]. The default for any flow is to not apply any space between components. Any required space must be specified in the UI specification.
+
+When the [alignment](#alignment) is `VERTICAL` the `gap` is applied to the top of each component cell in the list excluding the first. Otherwise the gap is applied to the left of each cell other than the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this. See [[Theme intra component spacing]] for details of how gaps are applied.
+
+The illustrations below show different flow alignments with gaps.
+
+- align `LEFT`
+
+  ![FlowLayout with align LEFT and gap](img/FlowLayout-left-hgap.png)
+
+- align `RIGHT`
+
+  ![FlowLayout with align RIGHT and gap](img/FlowLayout-right-hgap.png)
+
+- align `CENTER`
+
+  ![FlowLayout with align CENTER and gap](img/FlowLayout-center-hgap.png)
+
+- align `VERTICAL`
+
+  ![FlowLayout with align VERTICAL and gap](img/FlowLayout-vgap.png)
+
+#### Inconsistent spacing due to "empty" cells
+
+If a FlowLayout contains a WComponent which is not included in the current render then it will contain an empty cell for that WComponent. These genuinely empty cells are not output into the HTML and therefore have no impact on inter-component spacing determined by `gap`.
+
+If, however, any [[WComponents without UI artefacts]] are added _directly_ to the FlowLayout each of these will occupy a cell. The cell is then not empty and a wrapper element is added to the HTML output but that wrapper element will be empty. This may cause unusual or erroneous layout issues and is discussed in more detail in [[WComponents without UI artefacts]].
+
 ## Known issues with FlowLayout
 
-This section is mainly concerned with limitations in FlowLayout but is also relevant to considerations of column layouts, WFieldLayout and other layouts which include horizontal arrangement of elements.
+This section is mainly concerned with limitations in FlowLayout but is also relevant to considerations of [[column layouts|WPanel ColumnLayout]], [[WFieldLayout]] and other layouts which include horizontal arrangement of elements.
 
-FlowLayout is a layout mechanism for [[WPanel]] and is very familiar to JAVA UI developers. From the point of view of a web UI a FlowLayout can be used to place elements which would otherwise be block elements into a horizontal flow; or, conversely, place elements with inline or inline-block layout into a vertical arrangement.
+FlowLayout is a layout mechanism for [[WPanel]] and is very familiar to Java UI developers. From the point of view of a web UI a FlowLayout can be used to place elements which would otherwise be block elements into a horizontal flow; or, conversely, place elements with inline or inline-block layout into a vertical arrangement.
 
 ### Horizontal FlowLayout cells are elastic
 

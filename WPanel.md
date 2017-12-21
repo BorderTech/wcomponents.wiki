@@ -1,27 +1,35 @@
-WPanel is a layout and container component. It has options which determine the HTML output element, the appearance of the container and its content load behaviour.
+ Type.WPanel is a layout and container component. It has options which determine the HTML output element, the appearance of the container and its content load behaviour.
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Why use WPanel](#why-use-wpanel)
+  - [When not to use](#when-not-to-use)
+- [Creating WPanel](#creating-wpanel)
 - [Accessibility](#accessibility)
+- [Appearance](#appearance)
+  - [Type](#type)
+    - [Type.ACTION](#typeaction)
+    - [Type.BANNER](#typebanner)
+    - [Type.BLOCK](#typeblock)
+    - [Type.BOX](#typebox)
+    - [Type.CHROME](#typechrome)
+    - [Type.FEATURE](#typefeature)
+    - [Type.FOOTER](#typefooter)
+    - [Type.HEADER](#typeheader)
+    - [Type.PLAIN](#typeplain)
+  - [Layouts](#layouts)
+  - [Title](#title)
+  - [Theme appearance settings](#theme-appearance-settings)
+    - [Responsive design configuration](#responsive-design-configuration)
+    - [Colours](#colours)
+  - [Responsive design](#responsive-design)
 - [HTML output](#html-output)
-	- [Determining the top level HTML element](#determining-the-top-level-html-element)
-- [Layouts](#layouts)
+  - [Determining the top level HTML element](#determining-the-top-level-html-element)
 - [UI Properties](#ui-properties)
-	- [The Type property](#the-type-property)
-		- [Type.ACTION](#typeaction)
-		- [Type.BANNER](#typebanner)
-		- [Type.BLOCK](#typeblock)
-		- [Type.BOX](#typebox)
-		- [Type.CHROME](#typechrome)
-		- [Type.FEATURE](#typefeature)
-		- [Type.FOOTER](#typefooter)
-		- [Type.HEADER](#typeheader)
-		- [Type.PLAIN](#typeplain)
-	- [The hidden property](#the-hidden-property)
-	- [The title property](#the-title-property)
-	- [The defaultSubmitButton](#the-defaultsubmitbutton)
-	- [AccessKey property](#accesskey-property)
-	- [Mode property](#mode-property)
+- [Hiding](#hiding)
+  - [The defaultSubmitButton](#the-defaultsubmitbutton)
+  - [AccessKey property](#accesskey-property)
+  - [Mode property](#mode-property)
 - [Margins](#margins)
 - [Naming context](#naming-context)
 - [Alternatives to WPanel](#alternatives-to-wpanel)
@@ -30,47 +38,58 @@ WPanel is a layout and container component. It has options which determine the H
 
 <!-- /TOC -->
 
+## Why use WPanel
+
+WPanel is a generic container component which has a UI artefact (unlike [[WContainer]]). It may be used to hold parts of a UI for the purposes of layout, as an [[ajax target|WAjaxControl]] or as a target for a [[WSubordinateControl]].
+
+There are some common in-built styles attached to certain WPanel [Type](#Type) settings and some [Types](#Type) are reserved for specific use within a UI. [Type.HEADER](#Typeheader) and [Type.FOOTER](#Typefooter) are both extremely specific, though [Type.HEADER](#Typeheader) has been mis-used and mis-styled for historical reasons and there is an argument to swap the implementations of [Type.HEADER](#Typeheader) and Type.BANNER so that [Type.HEADER](#Typeheader) becomes a generic HTML header element and Type.BANNER is reserved for page-level banner headers.
+
+### When not to use
+
+It is not necessary to use a WPanel to wrap general content or as a wrapper for targeting by a [[WAjaxControl]] or [[WSubordinateControl]] as many other components are already target for these. One does not need, necessarily, to use a WPanel as layout or container if one is using [[WFieldLayout]], [[WColumn]] (in [[WRow]]), [[WCollapsible]], [[WFigure]], [[WTable]] or [[WTemplate]] for example. Though it is recognised that WPanel may provide a useful component within these. It is almost never necessary to wrap any of these other layout components in a WPanel for layout or target purposes.
+
+More of an issue is the use of WPanel [Layouts](#layouts). These abstract layouts work for the types of scenarios for which WComponents was originally built but suffer from being too abstract to be efficient. They, for example, show excess HTML element depth and even simple things like creating CSS selectors for in-application styling overrides may be difficult.
+
+One common use of WPanel from past use which is completely superfluous is the use of a WPanel as a generic component wrapper. This results in deeply nested div elements and UIs which are tricky to debug and are rather inefficient. This is exacerbated if each panel has a Layout and each Layout contains exactly one more component - itself wrapped in another WPanel. Yes, we see this rather a lot - I blame Java AWT!
+
+## Creating WPanel
+
+WPanel has two reasonably simple constructors. The default constructor create a WPanel of Type.PLAIN. The other constructor takes a Type argument. The Type is not final so may be changed within the user context, though why this would be necessary is difficult to justify.
+
+``` java
+// a WPanel Type.PLAIN
+WPanel plainPanel = new WPanel();
+// a WPanel Type.BOX
+WPanel boxPanel = new WPanel(Type.BOX);
+```
+
 ## Accessibility
 
 WPanel is a generic layout component therefore has few accessibility concerns.
 
- 1. If a [[WSkipLinks]] component is also in a view then any WPanel which has its [`accessKey` property](#accesskey-property) set must also have its [`title` property](#the-title-property)] set to an appropriate value.
- 2. If a WPanel is of [Type.ACTION](#typeaction) or [Type.CHROME](#typechrome) then it **must** have an appropriate value set for its [`title` property](#the-title-property)].
+1. If a [[WSkipLinks]] component is also in a view then any WPanel which has its [`accessKey` property](#accesskey-property) set must also have its [title](#title)] set to an appropriate value.
+2. If a WPanel is of [Type.ACTION](#typeaction) or [Type.CHROME](#typechrome) then it **must** have an appropriate value set for its [title](#title)].
 
-## HTML output
+## Appearance
 
-All WPanels output a single block element. This element may then contain other elements depending upon the layout of the WPanel and/or the [`type` property](#the-type-property)].
+WPanel creates a block of content. It will always fill its available width. Other than this the appearance is determined by the theme in use, though some appearance hints appear in the JavaDoc for each [Type](#Type) and these hints _should_ be honoured in the theme.
 
-### Determining the top level HTML element
+In the default theme the panel appearance is purposely plain to allow for easy extension with a minimum of CSS overrides. For more information regarding theme development for WPanel see [[WPanel Theme Development]].
 
-- If the [WPanel `Type` is `HEADER`](#typeheader) then the top level element will be a [header element](https://html.spec.whatwg.org/multipage/semantics.html#the-header-element); else
-- if the [WPanel `Type` is `FOOTER`](#typefooter) then the top level element will be a [footer element](https://html.spec.whatwg.org/multipage/semantics.html#the-footer-element); else
-- if the WPanel `Type` is [`CHROME`](#typechrome) or [`ACTION`](#typeaction) then the top level element will be a [section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element); else
-- the top level element will be a [div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element).
+### Type
 
-WPanel **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+The `Type` property determines how the container will appear and it is used to determine the HTML element output into the web page. It is the single most important property for determining the appearance of a section of content contained in a WPanel. The `Type` is set in the WPanel constructor (even in the default constructor) but may be amended.
 
-## Layouts
+``` java
+// create a PLAIN WPanel
+WPanel contentPanel = new WPanel();
 
-WPanel has a number of options for content layout. These options make WPanel a fundamental layout component along with [[WRow]], [[WColumn]] and [[WFieldLayout]].
+// ...
 
-The available layout are:
-
-- [[ColumnLayout|WPanel ColumnLayout]] which splits the content into a predetermined set of columns. The content added to the panel is then allocated one component to each column. When the number of components added to the panel exceeds the number of columns a new row is created containing the same number of columns. Each column may be set to a specific size and alignment.
-- [[FlowLayout|WPanel FlowLayout]] which allows for horizontal and vertical flows of components with optional gaps between each added component.
-- [[BorderLayout|WPanel BorderLayout]] which allocates content to specific regions of the panel.
-- [[GridLayout|WPanel GridLayout]] which makes an `n × m` grid of components where each cell in the grid has the same width and each cell in any rows of the grid will be equal in height to all other cells in that row. The width of the cells is determined by the number of columns in the grid.
-- [[ListLayout|WPanel ListLayout]] which makes a list element (OL or UL) and makes each added component into a list item. The lists are able to be styled to appear vertical or horizontal and the item separators are able to be adjusted.
-
-The WPanel may also contain simple content in which case all components added to the panel are arranged according to their theme determined or native HTML layout.
-
-## UI Properties
-
-The following constitutes a description of WPanel properties which are able to be set within a WComponents application and which have a UI consequence. It does not provide information on properties and settings which are either not available for change within an application or which have no UI consequence for any allowed setting of a particular property. All properties are optional unless specified otherwise.
-
-### The Type property
-
-The Type property determines how the container will appear and it is used to determine the HTML element output into the web page. It is the single most important property for determining the appearance of a section of content contained in a WPanel. The following types are supported:
+// but at some point we need to
+// make the content stand out from the crowd:
+contentPanel.setType(Type.FEATURE);
+```
 
 #### Type.ACTION
 
@@ -82,7 +101,7 @@ For more information see [[WPanel Type ACTION]].
 
 #### Type.BANNER
 
-This `Type` is deprecated in favour of [[WSection]]. This `WPanel.Type` is not currently implemented in the default WComponents theme.
+This `Type` is not currently implemented in the default WComponents theme.
 
 > A titled panel which is similar to [CHROME](#typechrome) but with a fancier border.
 
@@ -95,6 +114,8 @@ This `Type` is deprecated in favour of [Type.PLAIN](#typeplain) and [[Margin]].
 The padding is fixed and is determined by the theme in line with any available design standards. The 'border' in the illustration below is a [[WHorizontalRule]] the same width as the WPanel to demonstrate the padding.
 
 ![WPanel type BLOCK](img/WPanel-block.png)
+
+Since this `Type` has been deprecated it is no longer implemented in the default theme but the Sass source file includes commentary on how a theme may choose to implement it.
 
 #### Type.BOX
 
@@ -128,6 +149,8 @@ The footer panel outputs a [HTML footer element](https://html.spec.whatwg.org/mu
 
 ![WPanel type FOOTER](img/WPanel-footer.png)
 
+The default theme applies no specific style to this `Type` but does have a Sass variable to set footer padding.
+
 #### Type.HEADER
 
 > The header panel is only intended for use at the very top of an application.
@@ -142,43 +165,72 @@ The footer panel outputs a [HTML footer element](https://html.spec.whatwg.org/mu
 
 The panel is a block container with no specified UI impact. In effect this is a plain [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element). This is the default type if no `Type` is specified.
 
-### The hidden property
+### Layouts
 
-A WPanel may be hidden on page load. This property is determined by a [[WSubordinateControl]]. If a WPanel has an [AJAX Mode](#mode-property) of `LAZY` then its content will be fetched _only_ if it is made visible.
+WPanel has a number of options for content layout. These options make WPanel a fundamental layout component along with [[WRow]], [[WColumn]] and [[WFieldLayout]].
 
-### The title property
+The available layout are:
 
-This property sets a text title for a WPanel and is **only** used if:
+- [[ColumnLayout|WPanel ColumnLayout]] which splits the content into a predetermined set of columns. The content added to the panel is then allocated one component to each column. When the number of components added to the panel exceeds the number of columns a new row is created containing the same number of columns. Each column may be set to a specific size and alignment.
+- [[FlowLayout|WPanel FlowLayout]] which allows for horizontal and vertical flows of components with optional gaps between each added component.
+- [[BorderLayout|WPanel BorderLayout]] which allocates content to specific regions of the panel.
+- [[GridLayout|WPanel GridLayout]] which makes an `n × m` grid of components where each cell in the grid has the same width and each cell in any rows of the grid will be equal in height to all other cells in that row. The width of the cells is determined by the number of columns in the grid.
+- [[ListLayout|WPanel ListLayout]] which makes a list element (OL or UL) and makes each added component into a list item. The lists are able to be styled to appear vertical or horizontal and the item separators are able to be adjusted.
 
-- the [`WPanel.Type`](#the-type-property) is `CHROME` or `ACTION`; or
-- the current view contains a [[WSkipLinks]] component.
+The WPanel may also contain simple content in which case all components added to the panel are arranged according to their theme determined or native HTML layout.
 
-The title property serves two purposes:
+### Title
 
- - If the` WPanel.Type` is `CHROME` or `ACTION` then the `title` property is output in the UI as part of the panel decoration. In this case the `title` is **mandatory**.
+The title property sets a text title for a WPanel. Whilst it is available on any WPanel it is only output on those WPanels which are indicated as having a visible title in the JavaDoc comments of the Type.
 
- - If a [[WSkipLinks]] component is in the current view and the WPanel also has its [`accessKey` property](#accesskey-property) set then the WPanel will contain an entry in the [[WSkipLinks]] list and the `title` is exposed as the link text.
-
-If the `WPanel.Type` is `CHROME` or `ACTION` and the WPanel does not have a title (or its title os set to an empty or whitespace-only string) then it will have a placeholder for the title. **You will not want this placeholder**. It is an accessibility failure to have a WPanel of `Type.CHROME` or `Type.ACTION` without a title.
-
-### The defaultSubmitButton
-
-This property is used to set a default submit [[WButton]] for all text type inputs which are in the content of the panel. This default submit [[WButton]] can be overridden by a nested WPanel or by any individual WComponent which also has a `defaultSubmitButton` set. This is discussed in more detail in [[Implicit form submission]].
-
-It is recommended that at the very least a `defaultSubmitButton` be added to the outermost WPanel which contains all form control components in an application. If the application has no default submit [[WButton]] then the first [[WButton]] or submitting [[WMenuItem]] in source order will be triggered if the user presses the `ENTER` key in a text input field. This will rarely be the expected control.
+In effect it is **only** used if the [WPanel.Type](#type) is `CHROME` or `ACTION`, and in these cases the title is **mandatory** as it forms the content of the section header as a h1 element. If the `WPanel.Type` is `CHROME` or `ACTION` and the WPanel does not have a title (or its title os set to an empty or whitespace-only string) then it will have a placeholder for the title. **You will not want this placeholder**. It is an accessibility failure to have a WPanel of `Type.CHROME` or `Type.ACTION` without a title.
 
 ``` java
-// Given WPanel panel and WButton button
+WPanel mainPanel = new WPanel(WPanel.Type.CHROME);
+mainPanel.setTitle("My application content");
+```
+
+### Margins
+
+WPanel is a [[marginable|Margin]] component.
+
+### Responsive design
+
+The in-built responsive design for WPanels is concerned with adjusting in-built spacing such as the padding of Type.BOX and Type.FEATURE for better use of narrow screens. There are some opt-in responsive design features and some which are inbuilt without a need for opt-in by the applications using the theme. Note that these feature will only be available if the theme in use is built with support for the in-built responsive design. For more information see [[Responsive Design]].
+
+## HTML output
+
+All WPanels output a single block element. This element may then contain other elements depending upon the layout of the WPanel and/or the [Type](#type)].
+
+### Determining the top level HTML element
+
+- If the [WPanel `Type` is `HEADER`](#typeheader) then the top level element will be a [header element](https://html.spec.whatwg.org/multipage/semantics.html#the-header-element); else
+- if the [WPanel `Type` is `FOOTER`](#typefooter) then the top level element will be a [footer element](https://html.spec.whatwg.org/multipage/semantics.html#the-footer-element); else
+- if the WPanel `Type` is [`CHROME`](#typechrome) or [`ACTION`](#typeaction) then the top level element will be a [section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element); else
+- the top level element will be a [div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element).
+
+WPanel **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+
+
+## Hiding
+
+A WPanel may be hidden on page load. This property is determined by a [[WSubordinateControl]]. If a WPanel has an [AJAX Mode](#content-mode) of `LAZY` then its content will be fetched _only_ if it is made visible.
+
+
+## Default button
+
+A WPanel may have a default submit button which applies to all _submittin_ input controls (such as text inputs) within that WPanel. This default submit [[WButton]] can be overridden by a nested WPanel or by any individual WComponent which also has a `defaultSubmitButton` set. This is discussed in more detail in [[Implicit form submission]].
+
+It is recommended that a default submit button be added to the outermost WPanel which contains all form control components in an application. If the application has no default submit [[WButton]] then the first [[WButton]] or submitting [[WMenuItem]] in source order will be triggered if the user presses the `ENTER` key in a text input field. This will rarely be the expected control.
+
+``` java
+// Given WPanel `panel` and WButton `button`
 panel.setDefaultSubmitButton(button);
 ```
 
-### AccessKey property
+## Content mode
 
-A WPanel may be given a numeric access key (1-9). This is not the equivalent of a form control `accesskey` but instead is used to create the [[WSkipLinks]] accessibility enhancement. See [[WSkipLinks]] for more information.
-
-### Mode property
-
-The `mode` property is used to set the AJAX content loading mode for the WPanel. For information about performance optimisation using `modes` see [[Ajax modes]]. The modes which are available to WPanel are:
+The mode is used to set the AJAX content loading mode for the WPanel. For information about performance optimisation using modes see [[Ajax modes]]. The modes which are available to WPanel are:
 
 -   `Mode.LAZY`
 
@@ -188,9 +240,11 @@ The `mode` property is used to set the AJAX content loading mode for the WPanel.
 
   In `EAGER` mode the content of the WPanel is requested as soon as the page loads and is added to the panel as soon as it is available. This will occur whether or not the panel is visible in the client UI.
 
-## Margins
-
-WPanel is a [[marginable|Margin]] component.
+``` java
+// with WPanel `sometimesContentPanel`
+// which is hidden by a WSubordinateControl when not needed
+sometimesContentPanel.setMode(WPanel.PanelMode.LAZY);
+```
 
 ## Naming context
 

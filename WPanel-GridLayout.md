@@ -1,26 +1,26 @@
 GridLayout is used to arrange content in a [[WPanel]] into a grid. The number of rows and/or columns in the grid is specified and each WComponent added to the GridLayout occupies one cell in the grid. The width of cells in the grid is determined by the number of columns in the grid and each cell will have the same width.
 
+**NOTE**, though, that GridLayout was originally designed as an emulation of a Java AWT or Swing GridLayout without any attempt to normalise the row height (though this can be done within a consuming application on a case by case basis). It is important that one **does not** confuse [[WPanel]]'s GridLayout with a generic layout grid system like [960gs](http://960.gs/) and its more modern offshoots. If we were able to design this from scratch rather than inheriting an 11 year-old Swing-like API we would not have this layout.
+
+GridLayout is considered a **legacy layout** and should be _avoided_ in modern applications; especially those which need to be responsive to small screens.
+
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Diagram information](#diagram-information)
 - [Calculating the grid](#calculating-the-grid)
-- [Default layout GridLayout](#default-layout-gridlayout)
-	- [Column width](#column-width)
-	- [Concerning GridLayout spacing](#concerning-gridlayout-spacing)
-- [UI Properties](#ui-properties)
-	- [The hgap property](#the-hgap-property)
-	- [The vgap property](#the-vgap-property)
+  - [Column width](#column-width)
+- [Layout configuration](#layout-configuration)
+  - [Concerning GridLayout spacing](#concerning-gridlayout-spacing)
+  - [Horizontal spacing](#horizontal-spacing)
+  - [Vertical spacing](#vertical-spacing)
+  - [Responsive design](#responsive-design)
 - [Empty Cells](#empty-cells)
 - [HTML output](#html-output)
-	- [Example HTML](#example-html)
+  - [Example HTML](#example-html)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
-
-**NOTE**, though, that GridLayout was originally designed as an emulation of a Java AWT or Swing GridLayout without any attempt to normalise the row height (though this can be done within a consuming application on a case by case basis). It is important that one **does not** confuse [[WPanel]]'s GridLayout with a generic layout grid system like [960gs](http://960.gs/) and its more modern offshoots. If we were able to design this from scratch rather than inheriting an 11 year-old Swing-like API we would not have this layout.
-
-GridLayout is considered a **legacy layout** and should be _avoided_ in modern applications; especially those which need to be responsive to small screens.
 
 ## Diagram information
 
@@ -34,53 +34,64 @@ The number of `columns` or the number of `rows` may be individually specified or
 
 The width of grid cells is determined by the number of columns in the grid. If, however, a hgap is specified then the first and last cells in each row in the grid will be half of this hgap wider than the other cells in the grid. This is done to minimise the variation between the width of the cells at the extremities of the grid and those within the grid.
 
-## Default layout GridLayout
-
-GridLayout is a rigid predetermined content layout mechanism, therefore it has few options for styling. Only the space between rows of cells and cells within a row is available for manipulation. The content of all cells in the grid is vertically aligned to the top of the row of cells. Each cell in the grid is left aligned by default.
-
 ### Column width
 
 The grid is divided into rows and columns but each column is the same width (see [[Wpanel ColumnLayout]] if you need columns with different width and alignment).
 
 When there are 12 or fewer columns in the grid the column width is set using a class attribute value on the GridLayout root element (normally a `div`). If there are 6 columns in the grid, for example, the GridLayout's `div` root will have a class attribute which includes `wc-gridlayout-col-6`.
 
-When there are more than 12 columns in the grid the column width is set using inline-styling on each cell. This obviously makes for far more HTML sent to the client and for more difficulty in producing sensible or easily manilpulated rules for responsive grids.
+When there are more than 12 columns in the grid the column width is set using inline-styling on each cell. This obviously makes for far more HTML sent to the client and for more difficulty in producing sensible or easily manipulated rules for responsive grids.
+
+## Layout configuration
+
+GridLayout is a rigid predetermined content layout mechanism, therefore it has few options for styling. Only the space between rows of cells and cells within a row is available for manipulation. The content of all cells in the grid is vertically aligned to the top of the row of cells. Each cell in the grid is left aligned by default.
 
 ### Concerning GridLayout spacing
 
-GridLayout supports two properties which are used to put space between cells and rows of cells. These are outlined in the hgap property for space between cells and the vgap property for space between rows of cells. To put space around a GridLayout use its containing [[WPanel]] [[Margin]].
+GridLayout supports two properties which are used to put space between cells and rows of cells. These are outlined in [horizontal spacing](#horizontal-spacing) for space between cells and [vertical spacing](#vertical spacing) for space between rows of cells. To put space around a GridLayout use its containing [[WPanel]] [[Margin]].
 
 The default for any GridLayout is to not apply any space between cells or rows of cells. Any required space must be specified in the UI specification.
 
-## UI Properties
+### Horizontal spacing
 
-The following are the properties of GridLayout which are available for manipulation within an application and which have a UI consequence.
-
-### The hgap property
-
-This property specifies the horizontal space between cells in a row. Half of the `hgap` is applied as each of left and right of each cell except the first and last. For the first cell in a row half of the `hgap` is applied only to the right. For the last cell in a row half of the `hgap` is applied only to the left. This makes the first and last cells slightly wider (half of the `hgap`) than the other cells. This makes a smaller difference than any alternative which would result in one cell being a whole `hgap` wider than the other cells leading to greater visual disparity.
+The `hgap` property specifies the horizontal space between cells in a row. Half of the `hgap` is applied as each of left and right of each cell except the first and last. For the first cell in a row half of the `hgap` is applied only to the right. For the last cell in a row half of the `hgap` is applied only to the left. This makes the first and last cells slightly wider (half of the `hgap`) than the other cells. This makes a smaller difference than any alternative which would result in one cell being a whole `hgap` wider than the other cells leading to greater visual disparity.
 
 ![hgap space between grid cells](img/GridLayout-hgap.png)
 
-#### Calculating hgap
+#### Calculating horizontal spaces
 
 From WComponents 1.1.4 onwards the `hgap` will be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the GridLayout root `div`. In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels (half the requested `hgap` each) as inline CSS on _every cell_ in the grid.
 
 This change was made as part of addressing [Issue #571](https://github.com/BorderTech/wcomponents/issues/571) since by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
-### The vgap property
+### Vertical spacing
 
-This property specifies the space between rows of cells in a GridLayout. The `vgap` is applied as a margin to the top of each row of cells excluding the first.
+The `vgap` property specifies the space between rows of cells in a GridLayout. The `vgap` is applied as a margin to the top of each row of cells excluding the first.
 
 ![vgap space between rows](img/GridLayout-vgap.png)
 
 ![A GridLayout with both hgap and vgap](img/GridLayout-hgapvgap.png)
 
-#### Calculating vgap
+#### Calculating vertical spaces
 
 From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the GridLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each row in the grid other than the first.
 
 This change was made as part of addressing [Issue #571](https://github.com/BorderTech/wcomponents/issues/571) since by moving the `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+
+### Responsive design
+
+The default theme includes Sass to attempt to make a GridLayout responsive to viewport size. This is a pretty rough guestimate at what may be considered suitable for any given grid. It is recommended that this CSS be excluded from production themes as it is quite extensive when fully built and may not meet any specific need.
+
+To implement the inbuilt responsive grid the HTML class attribute value "wc-respond" must be added to the GridLayout's parent [[WPanel]]. To invoke this use the `addHtmlClass(HtmlClassProperties)` method:
+
+``` java
+// with WPanel `gridPanel` which has a GridLayot
+gridPanel.addHtmlClass(HtmlClassProperties.RESPOND);
+```
+
+To built a theme without the GridLayout responsive design CSS set the Sass variable `$wc-use-respond-gridlayout` to any value other than `1` (the default).
+
+See [[Responsive Design]] for more information.
 
 ## Empty Cells
 

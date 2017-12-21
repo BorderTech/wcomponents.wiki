@@ -1,5 +1,7 @@
 [[WPanel]] of `Type.CHROME`is a special use [[WPanel]] and is being phased out in favour of [[WSection]]. It is **strongly recommended** that this Type of [[WPanel]] is no longer used.
 
+Throughout this document a [[WPanel]] with the [[Type|WPanel#type]] of `CHROME` is referred to as a `CHROME` panel.
+
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [The purpose of Type.CHROME](#the-purpose-of-typechrome)
@@ -10,8 +12,6 @@
 - [Further information](#further-information)
 
 <!-- /TOC -->
-
-Throughout this document a [[WPanel]] with the [[type property|WPanel#the-type-property]] of `CHROME` is referred to as a `CHROME` panel.
 
 ## The purpose of Type.CHROME
 
@@ -27,21 +27,19 @@ The `CHROME` panel is sectioning content. It restarts the document tree and prov
 
 ## Appearance
 
-The `CHROME` [[WPanel]] is a decorated panel which exposes a title. This is the only documentation of the appearance of WPanel Type.CHROME ever provided in the Java API. There is no indication of what this decoration is in the JAVA documentation because it is entirely in the remit of the theme.
+The `CHROME` [[WPanel]] is a decorated panel which exposes a title. This is the only documentation of the appearance of [[WPanel]] `Type.CHROME` ever provided in the Java API. There is no indication of what this decoration is in the JAVA documentation because it is entirely in the remit of the theme. Illustrated below is a default theme implementation from version 1.2.6.
 
 ![WPanel of Type CHROME in the default theme for version 1.2.6](img/WPanel-chrome.png)
 
 ### The panel heading
 
-The heading of a `CHROME` panel is set from the [[WPanel]]'s [[title property|WPanel#the-title-property]] and is a simple String. The heading cannot contain any other components and should not contain HTML. If other components are required in the heading then a [[WSection]] must be used.
+The heading of a `CHROME` panel is set from the [[WPanel]]'s [[title|WPanel#title]] and is a simple String. The heading cannot contain any other components and should not contain HTML. If other components are required in the heading then a [[WSection]] must be used.
 
 ![WPanel of Type CHROME in the default theme for version 1.2.6](img/WPanel-chrome.png)
 
-The panel heading should provide an appropriate and meaningful title for the content of the [[WPanel]] and must be explicitly specified for each `CHROME` panel in a UI. The [[title property|WPanel#the-title-property]] is **mandatory** for a `CHROME` panel. If a `CHROME` panel does not have a panel title it will still have a placeholder for the title. That placeholder is determined by the theme and will **never** be the title you want your panel to have.
+The panel heading should provide an appropriate and meaningful title for the content of the [[WPanel]] and must be explicitly specified for each `CHROME` panel in a UI. The [[title property|WPanel#title]] is **mandatory** for a `CHROME` panel. If a `CHROME` panel does not have a panel title it will still have a placeholder for the title. That placeholder is determined by the theme and will **never** be the title you want your panel to have.
 
 ![WPanel of Type CHROME with no title](img/WPanel-chrome-notitle.png)
-
-If a [[WSkipLinks]] component is added to a view and the [[WPanel]] also has its [[accessKey property|WPanel#the-accesskey-property]] set then the [[title|WPanel#the-title-property]] is used to create a skip-link.
 
 ### Docking menu bars
 
@@ -53,7 +51,7 @@ For more details see [[WMenu - docking menu bars|WMenu#docking-menu-bars]].
 
 ## HeadingLevels in content
 
-If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed into the [[WPanel]] it should have a [[HeadingLevel]] set appropriately. The highest level of heading **must** use `HeadingLevel.H2`. The [[WPanel title|WPanel#the-title-property]] produces a [h1 element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) which provides the context for the [h2](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
+If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed into the [[WPanel]] it should have a [[HeadingLevel]] set appropriately. The highest level of heading **must** use `HeadingLevel.H2`. The [[WPanel title|WPanel#title]] produces a [h1 element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) which provides the context for the [h2](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
 
 ## Further information
 

@@ -1,17 +1,17 @@
 WMessageBox is a component for containing and highlighting feedback messages including [[WValidationErrors]].
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
-  - [Using WMessageBox](#using-wmessagebox)
-    - [Adding and removing messages](#adding-and-removing-messages)
-    - [AJAX](#ajax)
-  - [Placing a message box](#placing-a-message-box)
-  - [HTML output](#html-output)
-  - [UI Properties](#ui-properties)
-    - [Type](#type)
-    - [Title](#title)
-    - [Context sensitive messages](#context-sensitive-messages)
-  - [Related Components](#related-components)
-  - [Further information](#further-information)
+- [Using WMessageBox](#using-wmessagebox)
+  - [Adding and removing messages](#adding-and-removing-messages)
+  - [AJAX](#ajax)
+- [Placing a message box](#placing-a-message-box)
+- [HTML output](#html-output)
+- [UI Properties](#ui-properties)
+  - [Type](#type)
+  - [Title](#title)
+  - [Context sensitive messages](#context-sensitive-messages)
+- [Related Components](#related-components)
+- [Further information](#further-information)
 
 <!-- /TOC -->
 

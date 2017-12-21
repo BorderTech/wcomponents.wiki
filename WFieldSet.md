@@ -16,7 +16,7 @@ WFieldSet is a component for grouping WComponents which output form controls int
 - [Mandating a WFieldSet](#mandating-a-wfieldset)
 - [HTML output](#html-output)
 - [Appearance](#appearance)
-- [Configuring appearance](#configuring-appearance)
+  - [Configuring appearance](#configuring-appearance)
   - [Margins](#margins)
   - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
@@ -155,7 +155,7 @@ WFieldSet outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipa
 
 ![A partial typical WFieldSet](img/WFieldSet.png)
 
-## Configuring appearance
+### Configuring appearance
 
 WFieldSet has a mechanism which allows one to remove the fieldset decoration and/or move the legend out of view (but still available to AT).
 

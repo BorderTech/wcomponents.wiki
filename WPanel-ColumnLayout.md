@@ -6,15 +6,16 @@ If your UI design requires mutable columns then [[WRow]] and [[WColumn]] must be
 
 - [Diagram information](#diagram-information)
 - [Using ColumnLayout](#using-columnlayout)
-	- [Concerning ColumnLayout spacing](#concerning-columnlayout-spacing)
-- [UI Properties](#ui-properties)
-	- [The hgap property](#the-hgap-property)
-	- [The vgap property](#the-vgap-property)
-	- [UI Properties of columns.](#ui-properties-of-columns)
+- [Layout configuration](#layout-configuration)
+  - [Concerning ColumnLayout spacing](#concerning-columnlayout-spacing)
+  - [Horizontal gaps](#horizontal-gaps)
+  - [Vertical gaps](#vertical-gaps)
+  - [Column alignment](#column-alignment)
+  - [Column width](#column-width)
 - [Empty Cells](#empty-cells)
 - [Responsive design](#responsive-design)
-	- [Using in-built responsive design](#using-in-built-responsive-design)
-	- [Custom responsive design](#custom-responsive-design)
+  - [Using in-built responsive design](#using-in-built-responsive-design)
+  - [Custom responsive design](#custom-responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -32,27 +33,23 @@ Columns are an instrinsic structural component for many web UIs and are generall
 
 The content of all columns is vertically aligned to the top of the column.
 
+## Layout configuration
+
 ### Concerning ColumnLayout spacing
 
-ColumnLayout supports two properties which are used to put space between columns and rows. These are outlined in the `hgap` property for space between columns and the `vgap` property for space between rows. To provide spacing around the ColumnLayout its containing [[WPanel]] may have a [[Margin]].
+ColumnLayout supports two properties which are used to put space between columns and rows. These are outlined in the `hgap` property for space between columns and the `vgap` property for space between rows. To provide spacing around the ColumnLayout its containing [[WPanel]] may have a [[Margin]]. The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
 
-The default for any ColumnLayout is to not apply any space between columns. Any required space must be specified in the UI specification.
+### Horizontal gaps
 
-## UI Properties
-
-The following are the properties of ColumnLayout which are available for manipulation within an application and which have a UI consequence.
-
-### The hgap property
-
-This property specifies the space between columns. Half of the `hgap` is applied to the left and right of each column except the first and last. For the first column in a row half of the `hgap` is applied only to the right. For the last column in a row half of the `hgap` is applied only to the left. This makes the first and last columns slightly wider (half of the hgap) than the other columns (if the column widths are all equal). This makes a smaller difference than any alternative which would result in one column being a whole `hgap` wider than the other columns leading to greater visual disparity.
+The `hgap` property specifies the space between columns. Half of the `hgap` is applied to the left and right of each column except the first and last. For the first column in a row half of the `hgap` is applied only to the right. For the last column in a row half of the `hgap` is applied only to the left. This makes the first and last columns slightly wider (half of the hgap) than the other columns (if the column widths are all equal). This makes a smaller difference than any alternative which would result in one column being a whole `hgap` wider than the other columns leading to greater visual disparity.
 
 ![hgap space between columns](img/ColumnLayout-hgap.png)
 
 If `hgap` is not set within the application the columns will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them. See [[Theme intra component spacing]] for details of how gaps are applied.
 
-### The vgap property
+### Vertical gaps
 
-This property specifies the space between rows in a ColumnLayout and has effect only if the number of components added to the ColumnLayout is greater than the specified number of columns. The `vgap` is applied to the top of each row of columns except the first.
+The `vgap` property specifies the space between rows in a ColumnLayout and has effect only if the number of components added to the ColumnLayout is greater than the specified number of columns. The `vgap` is applied to the top of each row of columns except the first.
 
 If `vgap` is not set within the application the rows will abut each other unless [[custom CSS|Adding custom CSS]] is used to separate them. See [[Theme intra component spacing]] for details of how gaps are applied.
 
@@ -60,23 +57,21 @@ If `vgap` is not set within the application the rows will abut each other unless
 
 ![A ColumnLayout with both hgap and vgap](img/ColumnLayout-hgapvgap.png)
 
-### UI Properties of columns.
+### Column alignment
 
-#### The align property.
-
-This property determines how the components added to the ColumnLayout will be presented in the UI.
+Each column may be aligned independently. The alignment determines how the components added to the ColumnLayout will be presented in the UI.
 
 Available settings for this property are:
 
-* LEFT (default) in which components in a column are left aligned relative to the column;
-* RIGHT in which components in a column are right aligned relative to the column;
-* CENTER in which components in a column are center aligned relative to the column.
+* `LEFT` (default) in which components in a column are left aligned relative to the column;
+* `RIGHT` in which components in a column are right aligned relative to the column;
+* `CENTER` in which components in a column are center aligned relative to the column.
 
 ![Column Alignment](img/ColumnLayout-align.png)
 
-#### The width property
+### Column width
 
-This property indicates how wide the column should be. This is indicated as a positive Integer and is translated as a percentage of the available width (the width of the notional content box of the parent container).
+Column width is indicated as a positive Integer and is translated as a percentage of the available width (the width of the notional content box of the parent container).
 
 ![Column Width](img/ColumnLayout-width.png)
 
@@ -90,8 +85,7 @@ The width is translated as a percentage to cope with the many variables which de
 
 Column width for any or all columns may be set to `0` when creating a ColumnLayout. This will then not set a specific width for that column. One would use this in conjunction with a [[htmlClass|WComponents HTML class property]] set on the containing [[WPanel]] and [[custom CSS|Adding custom CSS]] to set the column widths. This is particularly useful for creating responsive UIs.
 
-
-##### Example with undefined widths
+##### Undefined widths
 
 An outer layout for an application may require three columns in a ColumnLayout but we want granular control over when columns collapse.
 
@@ -147,11 +141,11 @@ ColumnLayout is used to create a row with columns. This may result in sub-optima
 
 ### Using in-built responsive design
 
-FOr simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `setHtmlClass(HtmlClassProperties)` method:
+For simple scenarios the inbuilt responsive design opt-in may be used. In this case all columns will become individual rows and will fill the viewport if the view becomes less than a given size (determined to be the exposed pixel width of a large mobile phone). To invoke this use the `addHtmlClass(HtmlClassProperties)` method:
 
 ``` java
 // given WPanel panel
-panel.setHtmlClass(HtmlClassProperties.RESPOND);
+panel.addHtmlClass(HtmlClassProperties.RESPOND);
 ```
 
 ### Custom responsive design

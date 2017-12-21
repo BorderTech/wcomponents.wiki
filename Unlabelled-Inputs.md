@@ -20,7 +20,7 @@ There are methods to ensure an application has accessible WCAG 2.0 compliant for
 
 ### Form control components
 
-A [[form control component|WComponent form controls]] _should_ be labelled with a [[WLabel]]. If the [[WLabel]] is not to appear in the UI then it can be moved out of view using its [[hidden property|WLabel#the-hidden-property]] using `setHidden(true)`.
+A [[form control component|WComponent form controls]] _should_ be labelled with a [[WLabel]]. If the [[WLabel]] is not to appear in the UI then it can be moved out of view using its [[hidden property|WLabel#hiding]] using `setHidden(true)`.
 
 There are alternatives for [[WComponent form controls]] when the UI should not show a visible label and using [[WLabel]] is inefficient or impossible:
 
@@ -31,11 +31,11 @@ If either of these options are used then the relevant property should, of course
 
 ### WFieldSet
 
-If a [[WFieldSet]] should appear without its legend then the [[WFieldSet frame property|WFieldSet#the-frame-property]] should be used using either `setFrameType(WFieldSet.FrameType.NO_TEXT)` or `setFrameType(WFieldSet.FrameType.NONE)`.
+If a [[WFieldSet]] should appear without its legend then the [[WFieldSet appearance|WFieldSet#configuring-appearance]] should be used using either `setFrameType(WFieldSet.FrameType.NO_TEXT)` or `setFrameType(WFieldSet.FrameType.NONE)`.
 
 It is rather difficult to justify a fieldset without a visible legend but it _could_ be appropriate if:
 - the [[WFieldSet]] is added to a [[WFieldLayout]] as the component part of [[addField|WFieldLayout#adding-fields]] **and**
-- the [[WFieldLayout]] has [[Layout.FLAT|WFieldLayout#the-layout-property]] **and**
+- the [[WFieldLayout]] has [[Layout.FLAT|WFieldLayout#layouts]] **and**
 - there is a [[WLabel]] or String label (not `null`) as part of the [[WField]].
 
 ## Unlabelled controls

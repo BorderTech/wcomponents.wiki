@@ -72,7 +72,7 @@ WSection is a [[marginable|Margin]] component.
 
 ## Interaction with WPanel
 
-WSection has a mandatory [[WPanel]] child component which is used to hold and lay out the section's content. For most uses this [[WPanel]] should not have its [[Type property|WPanel#the-type-property]] set. The [[WPanel]] child should **never** have its [[Type property|WPanel#the-type-property]] set to [[Type.CHROME|WPanel#typechrome]] or [[Type.ACTION|WPanel#typeaction]].
+WSection has a mandatory [[WPanel]] child component which is used to hold and lay out the section's content. For most uses this [[WPanel]] should not have its [[Type property|WPanel#type]] set. The [[WPanel]] child should **never** have its [[Type property|WPanel#type]] set to [[Type.CHROME|WPanel#typechrome]] or [[Type.ACTION|WPanel#typeaction]].
 
 ### Naming context
 
@@ -80,7 +80,7 @@ WSection may be used to create a [[naming context|WNamingContext#using-naming-co
 
 ### Skip links
 
-[[WPanel]] and [[WSkipLinks]] interact using [[WPanel]]'s [[accesskey|WPanel#the-accesskey-property]] and [[title|WPanel#the-title-property]] properties to produce a set of quick-access internal links. It is good practice to use a [[WPanel]] which has an exposed title to create skip-links as then there is a correlation between the link text and the destination container. The [[WPanel]] child of WSection may have an `accesskey` and have its `title` set to the displayed text in the WSection's [[WDecoratedLabel]] body segment. This allows a skip-link to target a WSection.
+[[WPanel]] and [[WSkipLinks]] interact using [[WPanel]]'s [[accesskey|WPanel#the-accesskey-property]] and [[title|WPanel#title]] properties to produce a set of quick-access internal links. It is good practice to use a [[WPanel]] which has an exposed title to create skip-links as then there is a correlation between the link text and the destination container. The [[WPanel]] child of WSection may have an `accesskey` and have its `title` set to the displayed text in the WSection's [[WDecoratedLabel]] body segment. This allows a skip-link to target a WSection.
 
 ### WPanel Type.CHROME
 

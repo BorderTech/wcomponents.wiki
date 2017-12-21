@@ -6,12 +6,12 @@ BorderLayout is used to arrange content in a [[WPanel]] into up to five segments
 
 - [Diagram information](#diagram-information)
 - [Using BorderLayout](#using-borderlayout)
-	- [Default layout alignment](#default-layout-alignment)
-- [UI Properties](#ui-properties)
-	- [The hgap property](#the-hgap-property)
-		- [Calculating hgap](#calculating-hgap)
-	- [The vgap property](#the-vgap-property)
-		- [Calculating vgap](#calculating-vgap)
+- [Layout configuration](#layout-configuration)
+  - [Default layout alignment](#default-layout-alignment)
+  - [Horizontal spacing](#horizontal-spacing)
+    - [Calculating hgap](#calculating-hgap)
+  - [Vertical spacing](#vertical-spacing)
+    - [Calculating vgap](#calculating-vgap)
 - [Empty Cells](#empty-cells)
 - [Related Components](#related-components)
 - [Further information](#further-information)
@@ -32,6 +32,8 @@ BorderLayout is a layout which was inherited from JAVA desktop UI frameworks and
 
 ![Example BorderLayout used for a button bar](img/BorderLayout-buttonbar.png)
 
+## Layout configuration
+
 ### Default layout alignment
 
 BorderLayout is a predetermined content layout mechanism, therefore it has few options for styling. The space between the `NORTH` cell and following cell(s), the `SOUTH` cell and preceding cells(s) and between each of the `WEST`, `CENTER` and `EAST` cells are able to be specified.
@@ -40,25 +42,21 @@ The content of all cells in the grid is vertically aligned to the top of the cel
 
 All content is left aligned **except** in the `EAST` cell in which content is right aligned.
 
-## UI Properties
+### Horizontal spacing
 
-The following are the properties of BorderLayout which are available for manipulation within an application and which have a UI consequence.
-
-### The hgap property
-
-This property specifies the horizontal space between `WEST`, `CENTER` and `EAST`. Half of the hgap is applied to the right of `WEST` and the left of `EAST` and to any side of `CENTER` adjacent to an output `WEST` or `EAST`.
+The `hgap` property specifies the horizontal space between `WEST`, `CENTER` and `EAST`. Half of the hgap is applied to the right of `WEST` and the left of `EAST` and to any side of `CENTER` adjacent to an output `WEST` or `EAST`.
 
 ![hgap space between BorderLayout cells](img/BorderLayout-hgap.png)
 
 #### Calculating hgap
 
-The `vgap` is be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the BorderLayout's middle row `div` element.
+The `hgap` is applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the BorderLayout's middle row `div` element.
 
 In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels as inline CSS on _every cell_ in the middle row. This change was made because by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
-### The vgap property
+### Vertical spacing
 
-This property specifies the space between the `NORTH` cell and following cells and the `SOUTH` cell and preceding cells. When NORTH and SOUTH are the only cells in the BorderLayout the hgap collapses so that the space between the cells is hgap rather than 2 × hgap.
+The `vgap` property specifies the space between the `NORTH` cell and following cells and the `SOUTH` cell and preceding cells. When NORTH and SOUTH are the only cells in the BorderLayout the hgap collapses so that the space between the cells is hgap rather than 2×hgap.
 
 ![vgap space between BorderLayout cells](img/BorderLayout-vgap.png)
 

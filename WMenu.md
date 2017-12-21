@@ -199,7 +199,7 @@ A WMenu may be hidden on page load. When hidden the WMenu is not available to an
 
 ## 'Docking' menu bars
 
-If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of [[Type|WPanel#the-type-property]] `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
+If a WMenu of type BAR is the first component added to a [[WSection]] or a [[WPanel]] of [[Type|WPanel#type]] `CHROME` or `ACTION` then the menu will 'dock' to the title bar and will not be indented as per the rest of the panel's content.
 
 - [[WSection]] with docked menu:
 

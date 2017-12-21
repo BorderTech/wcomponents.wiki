@@ -3,19 +3,17 @@ ListLayout is a content layout model for [[WPanel]]. It produces a list where ea
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [WList](#wlist)
-	- [Repeated Component](#repeated-component)
-- [Defining the layout's appearance](#defining-the-layouts-appearance)
-	- [Concerning ListLayout spacing](#concerning-listlayout-spacing)
-- [UI Properties](#ui-properties)
-	- [The type property](#the-type-property)
-	- [The align property](#the-align-property)
-	- [The separator property](#the-separator-property)
-	- [The ordered property](#the-ordered-property)
-		- [Ordered Lists](#ordered-lists)
-	- [The gap property](#the-gap-property)
+  - [Repeated Component](#repeated-component)
+- [Layout configuration](#layout-configuration)
+  - [Type](#type)
+  - [Alignment](#alignment)
+  - [Separator](#separator)
+  - [Ordered lists](#ordered-lists)
+    - [Ordered Lists](#ordered-lists)
+  - [Spacing](#spacing)
 - [Empty Cells and hidden components](#empty-cells-and-hidden-components)
 - [HTML output](#html-output)
-	- [Example HTML](#example-html)
+  - [Example HTML](#example-html)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -29,63 +27,53 @@ WList is a special purpose WComponent for making lists from a repeated component
 
 A WList repeated component may be any WComponent with a UI artefact. It **must never** consist solely of one or any combination of [[WComponents without UI artefacts]].
 
-## Defining the layout's appearance
+## Layout configuration
 
-The properties of a ListLayout which effect the rendering are the `Type` property, the `gap` property, and the `alignment` property.
+The properties of a ListLayout which effect the rendering are the [Type](#type), [gap](#spacing), [separator](#separator) and [alignment](#alignment).
 
-The `ordered` property is used to create an ordered list. This is a semantic rather than stylistic property: an ordered list should be used only (and whenever) the order of items in a list is meaningful and incremental.
+The [ordered](#ordered-lists) property is used to create an ordered list. This is a semantic rather than stylistic property: an ordered list should be used only (and whenever) the order of items in a list is meaningful and incremental.
 
-### Concerning ListLayout spacing
-
-ListLayout supports a `gap` property which is used to put space between components in the list. This is outlined in the `gap` property [below](#the-gap-property). To place space around the ListLayout use its containing [[WPanel]] [[Margin]].
-
-The default space between list items depends upon the list `type` and `alignment` and is determined by the user agent for vertical lists and the theme for `FLAT` lists. Any alteration to the default spaces must be specified in the UI specification.
-
-## UI Properties
-
-The following are the properties of ListLayout which are available for manipulation within an application and which have a UI consequence.
-
-### The type property
+### Type
 
 The `type` property determines the overall display model for a list. Available settings for this property are:
 
-- VERTICAL in which the list is displayed vertically with each item in the list occupying the full width of the parent container
+- `VERTICAL` in which the list is displayed vertically with each item in the list occupying the full width of the parent container
 
   ![ListLayout Type VERTICAL](img/ListLayout-dot.png)
 
-- FLAT in which the list items are arranged horizontally and each item occupies only as much space as it needs. The item will compress down to its largest non-wrappable element
+- `FLAT` in which the list items are arranged horizontally and each item occupies only as much space as it needs. The item will compress down to its largest non-wrappable element
 
   ![ListLayout Type FLAT](img/ListLayout-flat-dot.png)
 
-- STRIPED in which the list is vertical and every second item has a background highlight
+- `STRIPED` in which the list is vertical and every second item has a background highlight
 
   ![ListLayout Type STRIPED](img/ListLayout-striped-bar.png)
 
-### The align property
+### Alignment
 
-This property determines how the alignment of the list will be presented in the UI. Available settings for this property are:
+List alignment determines how the items in the list will be aligned in the UI relative to the containing [[WPanel]]. Available settings for this property are:
 
-- LEFT in which the list is left aligned relative to the parent container;
+- `LEFT` in which the list is left aligned relative to the parent container;
 
   ![ListLayout align LEFT](img/ListLayout.png)
 
   ![FLAT ListLayout align LEFT](img/ListLayout-flat-left.png)
 
-- RIGHT in which the list is right aligned relative to the parent container;
+- `RIGHT` in which the list is right aligned relative to the parent container;
 
   ![ListLayout align RIGHT](img/ListLayout-right.png)
 
   ![FLAT ListLayout align RIGHT](img/ListLayout-flat-right.png)
 
-- CENTER in which the list is center aligned relative to the parent container.
+- `CENTER` in which the list is center aligned relative to the parent container.
 
   ![ListLayout align CENTER](img/ListLayout-center.png)
 
   ![FLAT ListLayout align CENTER](img/ListLayout-flat-center.png)
 
-### The separator property
+### Separator
 
-This property is used to indicate the type of separator (if any) to be used between items in a horizontal list or as markers for each item in a vertical list. The default for this property is to have no separator. If the ordered property is set to make an ordered list then the list markers are fixed in the theme but may be switched off by not setting the separator property.
+The separator property is used to indicate the type of separator (if any) to be used between items in a horizontal list or as markers for each item in a vertical list. The default for this property is to have no separator. If the ordered property is set to make an ordered list then the list markers are fixed in the theme but may be switched off by not setting the separator property.
 
 The default for this setting is to have no marker even for a normal bullet list. Therefore if your design requires item markers for any list this must be explicitly indicated in the UI specification.
 
@@ -107,13 +95,11 @@ The default for this setting is to have no marker even for a normal bullet list.
 
   ![FLAT ListLayout bar separator](img/ListLayout-flat-bar.png)
 
-### The ordered property
+### Ordered lists
 
-This property is used to indicate whether the list is an unordered list (default, not set) or an ordered list. If this property is not set then the list will be constructed in a HTML OL element, otherwise it will be a HTML UL element.
+Lists are, by default, not ordered. To make an ordered list the ordered property is used. If the list is ordered then the separator property will be ignored unless it is NONE and all lists will be numbered as per the user agent default ordering system.
 
-If the list is ordered then the separator property will be ignored unless it is NONE and all lists will be numbered as per the user agent default ordering system.
-
-When the list is ordered and the type is FLAT and the separator is not NONE then the list will be ordered using a generic counter consisting of the incremental count integer followed immediately by a FULL STOP (".") character.
+When the list is ordered and the [Type](#type) is `FLAT` and the [separator](#separator) is not `NONE` then the list will be ordered using a generic counter consisting of the incremental count integer followed immediately by a FULL STOP (".") character.
 
 #### Ordered Lists
 
@@ -129,9 +115,11 @@ When the list is ordered and the type is FLAT and the separator is not NONE then
 
   ![Flat ordered list](img/ListLayout-ordered-flat.png)
 
-### The gap property
+### Spacing
 
-This property specifies the space between components within the ListLayout. When the layout is `FLAT` the `gap` is applied to the left of each component cell in the list excluding the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this.
+ListLayout supports a `gap` property which is used to put space between components in the list. To place space around the ListLayout use its containing [[WPanel]] [[Margin]].
+
+The default space between list items depends upon the list `type` and `alignment` and is determined by the user agent for vertical lists and the theme for `FLAT` lists. Any alteration to the default spaces must be specified in the UI specification. When the layout is `FLAT` the `gap` is applied to the left of each component cell in the list excluding the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this.
 
 ![ListLayout with hgap](img/ListLayout-hgap.png)
 

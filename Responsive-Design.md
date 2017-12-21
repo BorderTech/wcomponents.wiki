@@ -17,13 +17,33 @@ It is **possible** to create a responsive UI using WComponents in ways similar t
 
 Some components have in-built responsiveness. These are often form controls which may have sub-optimal appearance on small screens. There is still **much more** to be done with this.
 
+### Theme support
+
+Build-time properties exist to turn off all or parts of the default responsive design CSS. This allows a reasonably significant reduction in WComponents CSS if the applications using a theme do not require responsiveness (e.g. intranet applications) or if the theme or application builds its own.
+
+The Sass var `$wc-use-respond` is used as a global swtich for _almost all_ responsive design. If it is set to a value other than its default (`1`) then the inbuilt responsive CSS is not built.
+
+The build-time properties are Sass variables found in the source file `src/main/sass/vars/_respond.scss` as tabulated below. For most purposes a "narrow" viewport is one the width of a large phone in landscape orientation or below. Setting the value of any of these to anything other than `1` will result in the default responsive CSS not being output.
+
+
+| Sass var                  |Default|Purpose                                                                   |
+|---------------------------|-------|--------------------------------------------------------------------------|
+|$wc-use-respond            | 1     |Build responsive CSS. If this is off, all others are off.                 |
+|$wc-gap-reduce-when-narrow | 1     |Reduce intra-component spaces on narrow viewports.                        |
+|$wc-use-respond-gridlayout | 1     |Attempt to make WPanel GridLayout respond to smaller and narrow viewports.|
+|$wc-use-respond-fieldlayout| 1     |Allow WFieldLayout LAYOUT_FLAT to become STACKED on narrow viewports.     |
+|$wc-use-respond-table      | 1     |Basic responsive design for WTable.                                       |
+|$wc-use-respond-dialog     | 1     |Make all [[WDialog]]s full screen on narrow viewports.                    |
+
+If responsive CSS is built into the theme there are other properties which then control specific aspects of the CSS.
+
 ## Components with in-built responsive design
 
 Some components which produce complex artefacts or multi-column input sets have basic responsive design built in. This may be overridden using [[application level CSS|Adding custom CSS]] but this is complex and should not usually be necessary.
 
-The following components have in built responsive design which is invoked when the viewport falls below 774px (as of WComponents v1.2) unless stated otherwise.
+The following components have in built responsive design (unless disabled by the [theme](#theme-support)) which is invoked when the viewport falls below 774px (as of WComponents v1.2) unless stated otherwise.
 
-- [[WCheckBoxSelect]] and [[WRadioButtonSelect]] with COLUMN layout the checkboxes will be laid out in a single column.
+- [[WCheckBoxSelect]] and [[WRadioButtonSelect]] with `COLUMN` layout the checkboxes will be laid out in a single column.
 - [[WTabSet]] of all types except accordion the [[WTabSet]] will take on an accordion appearance and functionality when the viewport width is 1000px or below.
 - [[WSubMenu]] when the containing [[WMenu]] Type is not TREE the pop-up submenu will be fill screen.
 - [[WPartialDateField]] and the polyfill for WDateField the calendar control is displayed full-screen.
