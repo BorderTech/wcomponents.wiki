@@ -2,42 +2,43 @@ WCheckBoxSelect is a component for creating a set of related [check boxes](https
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
+<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Contents](#contents)
 - [Why use WCheckBoxSelect](#why-use-wcheckboxselect)
   - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
+  - [When not to use](#when-not-to-use)
 - [Creating a WCheckBoxSelect](#creating-a-wcheckboxselect)
 - [Accessibility](#accessibility)
   - [Labeling a WCheckBoxSelect](#labeling-a-wcheckboxselect)
+    - [Exposing constraints](#exposing-constraints)
   - [Setting a tool tip](#setting-a-tool-tip)
   - [Additional labelling text](#additional-labelling-text)
   - [Keyboard navigation and selection](#keyboard-navigation-and-selection)
-  - [Range selection](#range-selection)
+    - [Range selection](#range-selection)
   - [Access Keys](#access-keys)
-- [Appearance](#appearance)
+  - [Default focus](#default-focus)
 - [Selection constraints](#selection-constraints)
   - [Mandatory](#mandatory)
   - [Minimum selection](#minimum-selection)
   - [Maximum selection](#maximum-selection)
-- [Read-only](#read-only)
-- [Managing appearance](#managing-appearance)
+- [Appearance](#appearance)
   - [Layouts](#layouts)
     - [Columns](#columns)
   - [Frame](#frame)
+  - [Custom design and behaviour](#custom-design-and-behaviour)
+  - [Responsive design](#responsive-design)
 - [HTML output](#html-output)
+- [Read-only](#read-only)
 - [Disabling](#disabling)
   - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
-- [Default focus](#default-focus)
-- [Responsive design](#responsive-design)
 - [Testing](#testing)
   - [Interacting with options](#interacting-with-options)
     - [Deselecting an option](#deselecting-an-option)
     - [Toggling the selection of an option](#toggling-the-selection-of-an-option)
   - [Related Selenium components](#related-selenium-components)
-- [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
   - [Alternative multi selection components](#alternative-multi-selection-components)
 - [Further information](#further-information)
@@ -152,15 +153,15 @@ WCheckBoxSelect has a feature where a range of checkboxes may be selected/desele
 
 A [[WLabel]] for a WCheckBoxSelect may be given an [[access key|Using access keys]] to provide rapid keyboard access.
 
-## Appearance
+### Default focus
 
-WCheckBoxSelect will render a group of checkboxes and their labels. The actual appearance of the checkboxes is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout](#layouts). The group of checkboxes are wrapped in a fieldset element; the [fieldset border](#frame) can be turned on and off.
+A WCheckBoxSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. When the component is set as focussed the first available check box will be focussed. See [[Setting focus]] for more information.
 
-The illustration below shows a typical output on OS X.
-
-![WCheckBoxSelect](img/WCheckBoxSelect.png)
-
-Variations on the appearance are illustrated in the section [managing appearance](#managing-appearance).
+```java
+// given WCheckBoxSelect cbSelect
+// set as default focus point
+cbSelect.setFocussed();
+```
 
 ## Selection constraints
 
@@ -208,33 +209,15 @@ If this property is set then an indication of the maximum number of allowed sele
 cbSelect.setMaxSelect(3);
 ```
 
-## Read-only
+## Appearance
 
-WCheckBoxSelect appears as a text representation of the control when in a read-only state. The control is not able to be interacted with by the user and does not return any value back to the application.
+WCheckBoxSelect will render a group of checkboxes and their labels. The actual appearance of the checkboxes is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout](#layouts). The group of checkboxes are wrapped in a fieldset element; the [fieldset border](#frame) can be turned on and off.
 
-In this state only those options which are selected according to the last submitted state of the control are output to the UI.
+The illustration below shows a typical output on OS X.
 
-- A WCheckBoxSelect in the read only state with many selected options:
+![WCheckBoxSelect](img/WCheckBoxSelect.png)
 
-  ![WCheckBoxSelect in the read only state with many selected options](img/WCheckBoxSelect_readOnly.png)
-
-- A WCheckBoxSelect in the read only state with the same options but only one selected option:
-
-  ![WCheckBoxSelect in the read only state with one selected option](img/WCheckBoxSelect_readOnly_oneSelection.png)
-
-- A WCheckBoxSelect in the read only state with the same options but no selected option:
-
-  ![WCheckBoxSelect in the read only state with no selected options](img/WCheckBoxSelect_readOnly_noSelection.png)
-
-- A WCheckBoxSelect in the read only state with many selected options and column layout:
-
-  ![WCheckBoxSelect in the read only state with many selected options and column layout](img/WCheckBoxSelect_readOnly_columns.png)
-
-A WCheckBoxSelect in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
-
-## Managing appearance
-
-There are several mechanisms to change particular aspects of a WCheckBoxSelect's appearance.
+Variations on the appearance are illustrated in the section [managing appearance](#managing-appearance).
 
 ### Layouts
 
@@ -299,6 +282,20 @@ This is commonly used if the WCheckBoxSelect is added to a [[WFieldLayout]] with
 
   ![Frameless WCheckBoxSelect with a WLabel in a WFieldLayout](img/WCheckBoxSelect_fieldLayout.png)
 
+### Custom design and behaviour
+
+WCheckBoxSelect's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of WCheckBoxSelect may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
+
+```java
+WCheckBoxSelect cbSelect = new WCheckBoxSelect();
+// to set class attribute values on the HTML output
+cbSelect.setHtmlClass("myMagicClass anotherMagicClass");
+```
+
+### Responsive design
+
+Default responsive design for WCheckBoxSelect applies if the [layout](#layouts) is `WCheckBoxSelect.Layout.COLUMN`. When viewed on a narrow viewport the [column count](#columns) is ignored and all checkbox/label pairs are displayed in a single column. See [[Responsive Design]] for more information.
+
 ## HTML output
 
 WCheckBoxSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The check boxes are then placed inside this fieldset. The arrangement of the check boxes within the fieldset is determined by the layout and layoutColumnCount properties.
@@ -311,6 +308,30 @@ If the readOnly property is set `true` then the WCheckBoxSelect will output HTML
 Unlike [[WCheckBox]] no graphic marker is used to indicate the selected state of the read-only options. This is because only the selected option(s) are output and the label for each check box is inextricably linked with the check box.
 
 WCheckBoxSelect outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories: see [[WComponent content models]] and [[WComponent form controls]].
+
+## Read-only
+
+WCheckBoxSelect appears as a text representation of the control when in a read-only state. The control is not able to be interacted with by the user and does not return any value back to the application.
+
+In this state only those options which are selected according to the last submitted state of the control are output to the UI.
+
+- A WCheckBoxSelect in the read only state with many selected options:
+
+  ![WCheckBoxSelect in the read only state with many selected options](img/WCheckBoxSelect_readOnly.png)
+
+- A WCheckBoxSelect in the read only state with the same options but only one selected option:
+
+  ![WCheckBoxSelect in the read only state with one selected option](img/WCheckBoxSelect_readOnly_oneSelection.png)
+
+- A WCheckBoxSelect in the read only state with the same options but no selected option:
+
+  ![WCheckBoxSelect in the read only state with no selected options](img/WCheckBoxSelect_readOnly_noSelection.png)
+
+- A WCheckBoxSelect in the read only state with many selected options and column layout:
+
+  ![WCheckBoxSelect in the read only state with many selected options and column layout](img/WCheckBoxSelect_readOnly_columns.png)
+
+A WCheckBoxSelect in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
 
 ## Disabling
 
@@ -339,20 +360,6 @@ cbSelect.setDefaultSubmitButton(button);
 ```
 
 This setting is not used if the WCheckBoxSelect is in a [read-only state](#read-only) or is a trigger for a [[WAjaxControl]].
-
-## Default focus
-
-A WCheckBoxSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. When the component is set as focussed the first available check box will be focussed. See [[Setting focus]] for more information.
-
-```java
-// given WCheckBoxSelect cbSelect
-// set as default focus point
-cbSelect.setFocussed();
-```
-
-## Responsive design
-
-Default responsive design for WCheckBoxSelect applies if the [layout](#layouts) is `WCheckBoxSelect.Layout.COLUMN`. When viewed on a narrow viewport the [column count](#columns) is ignored and all checkbox/label pairs are displayed in a single column. See [[Responsive Design]] for more information.
 
 ## Testing
 
@@ -411,16 +418,6 @@ element.toggle(option);
 - [[SeleniumCheckableGroupInputWebElement]]
 - [[SeleniumGroupInputWebElement]]
 - [[SeleniumWComponentWebElement]]
-
-## Custom design and behaviour
-
-WCheckBoxSelect's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of WCheckBoxSelect may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
-
-```java
-WCheckBoxSelect cbSelect = new WCheckBoxSelect();
-// to set class attribute values on the HTML output
-cbSelect.setHtmlClass("myMagicClass anotherMagicClass");
-```
 
 ## Related components
 

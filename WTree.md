@@ -63,7 +63,7 @@ When designing a UI containing a WTree and a visible label the [[WLabel]] **must
 
 The following properties of WTree impact how the tree appears and functions in the UI.
 
-## The Type property
+### The Type property
 
 This property determines whether the tree is a vertical tree view (default) or a horizontal tree. This property has a significant effect on how the component renders and how it is used. The available values for this property are:
 

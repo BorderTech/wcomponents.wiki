@@ -4,34 +4,34 @@ WRadioButtonSelect is a component for creating a set of related radio buttons ba
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Why use WRadioButtonSelect](#why-use-wradiobuttonselect)
   - [Compared with RadioButtonGroup](#compared-with-radiobuttongroup)
 - [Creating a WRadioButtonSelect](#creating-a-wradiobuttonselect)
 - [Accessibility](#accessibility)
   - [Labeling a WRadioButtonSelect](#labeling-a-wradiobuttonselect)
   - [Default selection](#default-selection)
-  - [Access Keys](#access-keys)
   - [Setting a tool tip](#setting-a-tool-tip)
   - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
 - [Appearance](#appearance)
-- [Mandatory selection](#mandatory-selection)
-- [Read-only](#read-only)
-- [Managing appearance](#managing-appearance)
   - [Layouts](#layouts)
   - [Columns](#columns)
   - [Frame](#frame)
+  - [Responsive design](#responsive-design)
+  - [Custom design and behaviour](#custom-design-and-behaviour)
+- [Mandatory selection](#mandatory-selection)
+- [Read-only](#read-only)
 - [HTML output](#html-output)
 - [Disabling](#disabling)
   - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
-- [Default focus](#default-focus)
-- [Responsive design](#responsive-design)
 - [Testing](#testing)
   - [SeleniumWRadioButtonSelectWebElement](#seleniumwradiobuttonselectwebelement)
     - [Accessing individual radio buttons](#accessing-individual-radio-buttons)
   - [Related Selenium components](#related-selenium-components)
-- [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
   - [Alternative single select components](#alternative-single-select-components)
 - [Further information](#further-information)
@@ -108,10 +108,6 @@ Where a WRadioButtonSelect has its [[toolTip|WComponents toolTip property]] prop
 
 The interaction model for a set of radio buttons makes it extremely problematic to specify a WRadioButtonSelect with no default selection. Please consult the [[documentation on implicit null selection|WComponents null selection]] for the conditions which a WRadioButtonSelect must comply with before it may be specified to have no default selection.
 
-### Access Keys
-
-A [[WLabel]] for a WRadioButtonSelect may be given an [[access key|Using access keys]] to provide rapid keyboard access.
-
 ### Setting a tool tip
 
 See [[toolTip|WComponents toolTip property]]. This property may be used to create an accessible label equivalent for the component if the application design precludes the presentation of a visible label. This is **strongly discouraged** for complex multi-input components like WRadioButtonSelect and should _probably_ be avoided.
@@ -128,6 +124,20 @@ WRadioButtonSelect may have [[accessible text|WComponents accessibleText propert
 rbSelect.setAccessibleText("Some further context to this selection.");
 ```
 
+### Access Keys
+
+A [[WLabel]] for a WRadioButtonSelect may be given an [[access key|Using access keys]] to provide rapid keyboard access.
+
+### Default focus
+
+A WRadioButtonSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. When the component is set as focussed the first available radio button will be focussed _or_ the selected radio button if a selection is made. See [[Setting focus]] for more information.
+
+```java
+// given WRadioButtonSelect rbSelect
+// set as default focus point
+rbSelect.setFocussed();
+```
+
 ## Appearance
 
 WRadioButtonSelect will render a group of radio buttons and their labels. The actual appearance of the radio buttons is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout](#layouts). The group of checkboxes are wrapped in a fieldset element; the [fieldset border](#frame) can be turned on and off.
@@ -137,30 +147,6 @@ The illustration below shows a typical output on OS X.
 ![WRadioButtonSelect](img/WRadioButtonSelect.png)
 
 Variations on the appearance are illustrated in the section [managing appearance](#managing-appearance).
-
-## Mandatory selection
-
-A WRadioButtonSelect may be set as a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. When a WRadioButtonSelect is marked as mandatory all individual radio buttons are marked as mandatory. All current, conforming user agents will ensure that if any selected radio button in a set is selected then the `required` state is met. Mandatory indicates that exactly one option from the set must be selected.
-
-``` java
-// given WRadioButtonSelect rbSelect ...
-rbSelect.setMandatory(true);
-```
-
-## Read-only
-
-WRadioButtonSelect appears as a text representation of the control when in a read-only state. The control is not able to be interacted with by the user and does not return any value back to the application. Only the selected option, according to the last submitted state of the control, is output in the read-only state.
-
-A WRadioButtonSelect in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
-
-In the following illustration the first WRadioButtonSelect has no selection and the second has a selection. Both are in the read-only state.
-
-![Two read-only WRadioButtonSelects](img/WRadioButtonSelect-readonly.png)
-
-
-## Managing appearance
-
-There are several mechanisms to change particular aspects of a WRadioButtonSelect's appearance.
 
 ### Layouts
 
@@ -219,6 +205,39 @@ rbSelect.setFrameless(true);
 
   ![A frameless WRadioButtonSelect](img/WRadioButtonSelect-frameless.png)
 
+### Responsive design
+
+Default responsive design for WRadioButtonSelect applies if the [layout](#layouts) is `WRadioButtonSelect.Layout.COLUMN`. When viewed on a narrow viewport the [column count](#columns) is ignored and all radio button/label pairs are displayed in a single column. See [[Responsive Design]] for more information.
+
+### Custom design and behaviour
+
+WRadioButtonSelect's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of WRadioButtonSelect may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
+
+```java
+WRadioButtonSelect rbSelect = new WRadioButtonSelect();
+// to set class attribute values on the HTML output
+rbSelect.setHtmlClass("myMagicClass anotherMagicClass");
+```
+
+## Mandatory selection
+
+A WRadioButtonSelect may be set as a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. When a WRadioButtonSelect is marked as mandatory all individual radio buttons are marked as mandatory. All current, conforming user agents will ensure that if any selected radio button in a set is selected then the `required` state is met. Mandatory indicates that exactly one option from the set must be selected.
+
+``` java
+// given WRadioButtonSelect rbSelect ...
+rbSelect.setMandatory(true);
+```
+
+## Read-only
+
+WRadioButtonSelect appears as a text representation of the control when in a read-only state. The control is not able to be interacted with by the user and does not return any value back to the application. Only the selected option, according to the last submitted state of the control, is output in the read-only state.
+
+A WRadioButtonSelect in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
+
+In the following illustration the first WRadioButtonSelect has no selection and the second has a selection. Both are in the read-only state.
+
+![Two read-only WRadioButtonSelects](img/WRadioButtonSelect-readonly.png)
+
 ## HTML output
 
 WRadioButtonSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The arrangement of the radio buttons within the fieldset is determined by [the layout property](#the-layout-property) and (optionally) [the layoutColumnCount property](#the-layoutcolumncount-property).
@@ -257,20 +276,6 @@ rbSelect.setDefaultSubmitButton(button);
 
 This setting is not used if the WRadioButtonSelect is in a [read-only state](#read-only) or is a trigger for a [[WAjaxControl]].
 
-## Default focus
-
-A WRadioButtonSelect in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. When the component is set as focussed the first available radio button will be focussed _or_ the selected radio button if a selection is made. See [[Setting focus]] for more information.
-
-```java
-// given WRadioButtonSelect rbSelect
-// set as default focus point
-rbSelect.setFocussed();
-```
-
-## Responsive design
-
-Default responsive design for WRadioButtonSelect applies if the [layout](#layouts) is `WRadioButtonSelect.Layout.COLUMN`. When viewed on a narrow viewport the [column count](#columns) is ignored and all radio button/label pairs are displayed in a single column. See [[Responsive Design]] for more information.
-
 ## Testing
 
 WRadioButtonSelect may be manipulated in Selenium tests using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWRadioButtonSelectWebElement` extension of `WebElement`.
@@ -307,16 +312,6 @@ WebElement realRadioButton = rbSelect.getRadioButton(n);
 - [[SeleniumCheckableGroupInputWebElement]]
 - [[SeleniumGroupInputWebElement]]
 - [[SeleniumWComponentWebElement]]
-
-## Custom design and behaviour
-
-WRadioButtonSelect's limited palate of appearance options are designed to ensure a high degree of consistency, accessibility and usability. The design and even behaviour of WRadioButtonSelect may be amended on an instance-by instance or application-by-application basis using [[custom CSS|Adding custom CSS]] and/or [[custom JavaScipt|Adding custom JavaScript]]. This display/behaviour is then attached to a class-name added using the htmlClass property. For more information see [[WComponents HTML class property]].
-
-```java
-WRadioButtonSelect rbSelect = new WRadioButtonSelect();
-// to set class attribute values on the HTML output
-rbSelect.setHtmlClass("myMagicClass anotherMagicClass");
-```
 
 ## Related components
 
