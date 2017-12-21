@@ -280,7 +280,6 @@ field.setText("Initial value");
 field.setReadOnly(true);
 ```
 
-
 ## Change action
 
 A WTextField may be used to trigger an [[Action]] which runs if the field's value changes. This will trigger any time the value changes and the server application is informed, not only if the WTextField triggers the call back to the server by being a trigger for a [[WAjaxControl]].
