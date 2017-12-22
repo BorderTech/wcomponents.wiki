@@ -1,5 +1,4 @@
  Type.WPanel is a layout and container component. It has options which determine the HTML output element, the appearance of the container and its content load behaviour.
-
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Why use WPanel](#why-use-wpanel)
@@ -19,18 +18,13 @@
     - [Type.PLAIN](#typeplain)
   - [Layouts](#layouts)
   - [Title](#title)
-  - [Theme appearance settings](#theme-appearance-settings)
-    - [Responsive design configuration](#responsive-design-configuration)
-    - [Colours](#colours)
+  - [Margins](#margins)
   - [Responsive design](#responsive-design)
 - [HTML output](#html-output)
   - [Determining the top level HTML element](#determining-the-top-level-html-element)
-- [UI Properties](#ui-properties)
 - [Hiding](#hiding)
-  - [The defaultSubmitButton](#the-defaultsubmitbutton)
-  - [AccessKey property](#accesskey-property)
-  - [Mode property](#mode-property)
-- [Margins](#margins)
+- [Default button](#default-button)
+- [Content mode](#content-mode)
 - [Naming context](#naming-context)
 - [Alternatives to WPanel](#alternatives-to-wpanel)
 - [Related components](#related-components)
@@ -211,11 +205,9 @@ All WPanels output a single block element. This element may then contain other e
 
 WPanel **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
-
 ## Hiding
 
 A WPanel may be hidden on page load. This property is determined by a [[WSubordinateControl]]. If a WPanel has an [AJAX Mode](#content-mode) of `LAZY` then its content will be fetched _only_ if it is made visible.
-
 
 ## Default button
 

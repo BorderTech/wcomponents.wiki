@@ -4,23 +4,23 @@ WSection is a component used to create discrete major sections in pages. These s
 
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Appearance](#appearance)
-	- [Heading](#heading)
+  - [Heading](#heading)
 - [HTML output](#html-output)
-	- [The Heading](#the-heading)
-- [UI Properties](#ui-properties)
-	- [The mode property](#the-mode-property)
-	- [The hidden property](#the-hidden-property)
+  - [The Heading](#the-heading)
+- [Content mode](#content-mode)
+- [Hiding](#hiding)
 - [Margins](#margins)
 - [Interaction with WPanel](#interaction-with-wpanel)
-	- [Naming context](#naming-context)
-	- [Skip links](#skip-links)
-	- [WPanel Type.CHROME](#wpanel-typechrome)
+  - [Naming context](#naming-context)
+  - [Skip links](#skip-links)
+  - [WPanel Type.CHROME](#wpanel-typechrome)
 - [Docking menu bars](#docking-menu-bars)
 - [HeadingLevels in content](#headinglevels-in-content)
 - [Theme developers notes](#theme-developers-notes)
-	- [Sass](#sass)
-	- [Header structure](#header-structure)
+  - [Sass](#sass)
+  - [Header structure](#header-structure)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -46,11 +46,7 @@ The [[WDecoratedLabel]] outputs a [HTML header element](https://html.spec.whatwg
 
 The body element of the WDecoratedLabel **must** contain at least one of: text content (which is not merely whitespace); or an image with a non-empty `alt` attribute. If this is not done a placeholder title _may_ be inserted.
 
-## UI Properties
-
-The following are the properties of WSection which are available for manipulation within an application and which have a UI or interaction consequence.
-
-### The mode property
+## Content mode
 
 The `mode` property is used to set the AJAX content loading mode for the WSection. For information about performance optimisation using `modes` see [[Ajax modes]]. The modes which are available to WSection are:
 
@@ -62,7 +58,7 @@ The `mode` property is used to set the AJAX content loading mode for the WSectio
 
   In `EAGER` mode the content of the WSection is requested as soon as the page loads and is added to the WSection as soon as it is available. This will occur whether or not the WSection is visible in the client UI.
 
-### The hidden property
+## Hiding
 
 A WSection may be hidden on page load. When hidden the WSection is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WSection is hidden its heading and all of its content is hidden. If a WSection has a [`mode`](#the-mode-property) of `LAZY` then its content will be fetched only if it is made visible.
 

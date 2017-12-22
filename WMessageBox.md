@@ -2,12 +2,13 @@ WMessageBox is a component for containing and highlighting feedback messages inc
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Using WMessageBox](#using-wmessagebox)
+- [Creating a WMessageBox](#creating-a-wmessagebox)
   - [Adding and removing messages](#adding-and-removing-messages)
   - [AJAX](#ajax)
 - [Placing a message box](#placing-a-message-box)
 - [HTML output](#html-output)
-- [UI Properties](#ui-properties)
-  - [Type](#type)
+- [Appearance](#appearance)
+  - [Message level](#message-level)
   - [Title](#title)
   - [Context sensitive messages](#context-sensitive-messages)
 - [Related Components](#related-components)
@@ -17,7 +18,9 @@ WMessageBox is a component for containing and highlighting feedback messages inc
 
 ## Using WMessageBox
 
-The most common use case is to not use WMessageBox directly but to add a [[WMessages]] component to a UI. This is then used to display WMessagebox components if any messages are to be shown to the user.
+The most common use case is to not use WMessageBox directly but to add a [[WMessages]] component to a UI. This is then used to display WMessageBox components if any messages are to be shown to the user.
+
+## Creating a WMessageBox
 
 ``` java
 WMessages messages = new WMessages();
@@ -26,7 +29,7 @@ add(messages);
 //.. then add messages as required.
 ```
 
-A WMessageBox may be created and used directly however. This is particularly handy for messages which are not output as a result of of an Action; for example information or success messages.
+A WMessageBox may be created and used directly however. This is particularly handy for messages which are not output as a result of of an [[Action]]; for example information or success messages.
 
 ``` java
 // a success box
@@ -83,15 +86,13 @@ One would expect a message box containing information pertinent to completing a 
 
 WMessageBox outputs a [HTML section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element) and must not be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
-## UI Properties
+## Appearance
 
-The following are the properties of WMessageBox which are available for manipulation within an application and which have a UI or interaction consequence.
+### Message level
 
-### Type
+The message level is set using the WMessageBox Type and in turn determines the appearance and fallback title of the WMessageBox. The WMessageBox `Type` may be set directly. If the WMessageBox is a display artefact of [[WMessages]] then the `Type` is determined by the type of messages added to the [[WMessages]] component.
 
-The `type` determines the appearance and fallback title of the WMessageBox. The WMessageBox `type` may be set directly. If the WMessageBox is a display artefact of [[WMessages]] then the `type` is determined by the type of messages added to the [[WMessages]] component.
-
-Only one `type` of message may be displayed in a WMessageBox but several WMessageBoxes may be displayed in a single view. Available settings are:
+Only one `Type` of message may be displayed in a WMessageBox but several WMessageBoxes may be displayed in a single view. Available settings are:
 
 - `SUCCESS`
 
