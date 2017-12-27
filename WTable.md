@@ -1,6 +1,6 @@
 WTable is used to create tables. Tables must only be used to layout **tabular data**. It is generally an error to use a table to lay out a navigation system (see [[WMenu]] or [[ListLayout|WPanel ListLayout]]) or form controls (see [[WFieldLayout]]).
 
-**help wanted** This enormous document was written to help UI designers working with WComponents, has subsequently grown in weird ways and needs a complete rewrite.
+**help wanted** This enormous document was written to help UI designers working with WComponents, has subsequently grown in weird ways and needs a rewrite. IT also misses some important aspects of WTable, does not include anything abut the rather comlicated process of creating a WTable and misses many code samples.
 
 ## Contents
 
@@ -11,6 +11,9 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
   - [When not to use](#when-not-to-use)
   - [Where to add a table](#where-to-add-a-table)
 - [Accessibility](#accessibility)
+  - [Describing the table](#describing-the-table)
+  - [Caption](#caption)
+    - [Summary](#summary)
   - [Column and row headers](#column-and-row-headers)
   - [Hiding column headings](#hiding-column-headings)
 - [Empty tables](#empty-tables)
@@ -44,11 +47,11 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
   - [Sortable columns](#sortable-columns)
 - [Table actions](#table-actions)
   - [Actions Example](#actions-example)
-- [Caption](#caption)
 - [HTML output](#html-output)
   - [Column and row headings](#column-and-row-headings)
 - [Hiding](#hiding)
 - [Responsive design](#responsive-design)
+- [Error states](#error-states)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
@@ -75,6 +78,31 @@ As a rule of thumb a WTable should be directly added to any of the following onl
  WTable **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 ## Accessibility
+
+### Describing the table
+
+The primary use case of a table is to tabulate data with column and (optionally) row headers. Any deviation from this should be accompanied by an adequate description of the table. The **only** appropriate meachanism for describing a table is its [caption](#caption). For more information see the [WHATWG specification](https://html.spec.whatwg.org/multipage/tables.html#table-descriptions-techniques)
+
+### Caption
+
+The table caption is a string property which represents the title of the table. It is output as the [HTML caption element](https://html.spec.whatwg.org/multipage/tables.html#the-caption-element). This is currently under review as the caption _should_ be a component container rather than being limited to simple text.
+
+From the specification:
+
+> The caption element represents the title of the table that is its parent
+
+The WTable caption _should_ add context and clarity to the table. It represents the title of the table but can also be used to add information explaining the table. The caption, unlike the (deleted in HTML 5) HTML `summary` attribute the caption is able to be presented to all users and _should_ be used as a matter of course.
+
+![Table caption](img/WTable-caption.png)
+
+``` java
+// given WTable table
+table.setCaption("Uptake of mobile broadband per capita by country.");
+```
+
+#### Summary
+
+The summary attribute of the HTML4 (and earlier) table element is not supported by WTable as it is not part of the [HTML5 specification](https://html.spec.whatwg.org/multipage/tables.html#the-table-element). The summary attribute has _always_ been controversial and is not an accessibility feature. It is opaque to almost all users.
 
 ### Column and row headers
 
@@ -567,23 +595,6 @@ Each of these conditions:
 
 This combination of action conditions allows for numerous common use-cases such as record comparison (minimum 2), record editing (minimum and maximum both 1), record movement (minimum 1), and record deletion (usually a maximum of 1 but always a minimum of 1).
 
-## Caption
-
-The table caption is a string property which represents the title of the table. It is output as the [HTML caption element](https://html.spec.whatwg.org/multipage/tables.html#the-caption-element). This is currently under review as the caption _should_ be a component container rather than being limited to simple text.
-
-From the specification:
-
-> The caption element represents the title of the table that is its parent
-
-The WTable caption _should_ add context and clarity to the table. It represents the title of the table but can also be used to add information explaining the table. The caption, unlike the (deleted in HTML 5) HTML `summary` attribute the caption is able to be presented to all users and _should_ be used as a matter of course.
-
-![Table caption](img/WTable-caption.png)
-
-``` java
-// given WTable table
-table.setCaption("Uptake of mobile broadband per capita by country.");
-```
-
 ## HTML output
 
 WTable outputs a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) containing a [HTML table element](https://html.spec.whatwg.org/multipage/tables.html#the-table-element). The [div](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element)  is used as a wrapper to encapsulate some table controls, to provide cross-user-agent support for horizontal scrolling of wide tables and for placing error messages.
@@ -614,13 +625,14 @@ A WTable is merely a container for other content. It cannot, in itself, be in an
 
 ## Related Components
 
-- [[WDefinitionList]] for laying out name:value pairs;
-- [[WFieldLayout]] for laying out input controls;
-- [[WPanel]] for generic layout;
-- [[WSection]] for generic layout of major UI segments.
+- [[WDefinitionList]] for laying out name:value pairs
+- [[WFieldLayout]] for laying out input controls
+- [[WPanel]] for generic layout
+- [[WSection]] for generic layout of major UI segments
 
 ## Further information
 
-- [[Applying column filters to WTable|WTable filtering]];
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTable.html);
-- [[List of WComponents]].
+- [[Applying column filters to WTable|WTable filtering]]
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTable.html)
+- [table element specification](https://html.spec.whatwg.org/multipage/tables.html#the-table-element)
+- [[List of WComponents]]
