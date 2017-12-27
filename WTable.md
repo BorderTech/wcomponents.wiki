@@ -25,13 +25,12 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
   - [Column Width](#column-width)
   - [Column Alignment](#column-alignment)
   - [Margins](#margins)
+  - [Responsive design](#responsive-design)
 - [Row selection](#row-selection)
   - [Single selection](#single-selection)
   - [Multiple selection](#multiple-selection)
     - [Select all/none controls](#select-allnone-controls)
-    - [Select all/none acts only on rows](#select-allnone-acts-only-on-rows)
     - [Local select all/none controls for "nested" rows](#local-select-allnone-controls-for-nested-rows)
-    - [Reflecting selection state](#reflecting-selection-state)
   - [Unselectable rows](#unselectable-rows)
   - [Selected rows](#selected-rows)
 - [Row expansion](#row-expansion)
@@ -50,7 +49,6 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 - [HTML output](#html-output)
   - [Column and row headings](#column-and-row-headings)
 - [Hiding](#hiding)
-- [Responsive design](#responsive-design)
 - [Error states](#error-states)
 - [Related Components](#related-components)
 - [Further information](#further-information)
@@ -249,6 +247,9 @@ The content of a row is always aligned to the top of the row.
 
 WTable is a [[marginable|Margin]] component.
 
+### Responsive design
+
+WTable offers some simple in-built responsive design which is opt-in on a table-by-table basis. See [[Responsive design]] for more information.
 
 ## Row selection
 
@@ -312,35 +313,11 @@ table.setSelectAllMode(WTable.SelectAllType.TEXT);
 table.setSelectAllMode(WTable.SelectAllType.CONTROL);
   ```
 
-#### Select all/none acts only on rows
+##### Select all/none acts only on rows
 
 The select all/none control(s) will only act on selectable rows. If the table contains [[WCheckBox]] components their state is unaffected by these controls. A [[WSelectToggle]] can adjust the state of [[WCheckBox]] components within a WTable and any multi-selectable table rows within its target container.
 
-#### Local select all/none controls for "nested" rows
-
-If a WTable has both
-
-- `MULTIPLE` row selection **and**
-- [row expansion](#row-expansion)
-
-then there is an option to output a local `select all/none control` in any row which has selectable nested rows.
-
-This is done using the method `.setToggleSubRowSelection(boolean)`. When this functionality is enabled a controller is placed into the same cell as the row's selected state reflector (note: this is a secondary indicator of the row's selected state, the primary indicator is the row's `aria-selected` state). This control allows the user to select/deselect the row and its descendant rows. As with the table level `select all/none controls` select `all` will only work on _perceptible_ rows whereas select `none` will work on all available descendant rows.
-
-``` java
-// given WTable table with a tree model as sub-row selection depends
-// upon the existence of sub-rows...
-
-// the table must have multiple selection to support select all/none.
-table.setSelectMode(WTable.SelectMode.MULTIPLE);
-// the table must have row expansion and nested rows to have sub-row selection
-table.setExpandMode(WTable.ExpandMode.CLIENT); // any mode except NONE will work.
-// then to have a selector in each parent row to control the selection if
-// that rows descendants.
-table.setToggleSubRowSelection(true);
-```
-
-#### Reflecting selection state
+##### Reflecting selection state
 
 Only _perceptible_ rows are able to have their state changed by the select all/none controls.
 
@@ -380,6 +357,30 @@ If the expand mode is `CLIENT` all rows are always present:
 - therefore the newly visible rows **will be selected** which is inconsistent with the above.
 
 To work around this inconsistency we must allow table row selection to **deselect** hidden rows but not **select** them.
+
+#### Local select all/none controls for "nested" rows
+
+If a WTable has both
+
+- `MULTIPLE` row selection **and**
+- [row expansion](#row-expansion)
+
+then there is an option to output a local `select all/none control` in any row which has selectable nested rows.
+
+This is done using the method `.setToggleSubRowSelection(boolean)`. When this functionality is enabled a controller is placed into the same cell as the row's selected state reflector (note: this is a secondary indicator of the row's selected state, the primary indicator is the row's `aria-selected` state). This control allows the user to select/deselect the row and its descendant rows. As with the table level `select all/none controls` select `all` will only work on _perceptible_ rows whereas select `none` will work on all available descendant rows.
+
+``` java
+// given WTable table with a tree model as sub-row selection depends
+// upon the existence of sub-rows...
+
+// the table must have multiple selection to support select all/none.
+table.setSelectMode(WTable.SelectMode.MULTIPLE);
+// the table must have row expansion and nested rows to have sub-row selection
+table.setExpandMode(WTable.ExpandMode.CLIENT); // any mode except NONE will work.
+// then to have a selector in each parent row to control the selection if
+// that rows descendants.
+table.setToggleSubRowSelection(true);
+```
 
 ### Unselectable rows
 
@@ -614,10 +615,6 @@ In addition a row heading **does not** have to be the first child of a `tr` elem
 ## Hiding
 
 A WTable may be hidden on page load. When hidden the WTable is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WTable is hidden all of its content and internal controls are hidden.
-
-## Responsive design
-
-WTable offers some simple in-built responsive design which is opt-in on a table-by-table basis. See [[Responsive design]] for more information.
 
 ## Error states
 
