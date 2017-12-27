@@ -7,63 +7,52 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Contents](#contents)
-- [Sample appearance](#sample-appearance)
 - [Why use WTable](#why-use-wtable)
   - [When not to use](#when-not-to-use)
-- [Where to add a table](#where-to-add-a-table)
-- [Margins](#margins)
-- [Column and row headings](#column-and-row-headings)
+  - [Where to add a table](#where-to-add-a-table)
+- [Accessibility](#accessibility)
+  - [Column and row headers](#column-and-row-headers)
   - [Hiding column headings](#hiding-column-headings)
-- [No data](#no-data)
-- [Optional functional aspects](#optional-functional-aspects)
-  - [Row selection](#row-selection)
-    - [Single selection](#single-selection)
-    - [Multiple selection](#multiple-selection)
+- [Empty tables](#empty-tables)
+- [Appearance](#appearance)
+  - [Row and column striping](#row-and-column-striping)
+  - [Row and column separators](#row-and-column-separators)
+    - [Border styles](#border-styles)
+  - [Sub-row indentation](#sub-row-indentation)
+  - [Column Width](#column-width)
+  - [Column Alignment](#column-alignment)
+  - [Margins](#margins)
+- [Row selection](#row-selection)
+  - [Single selection](#single-selection)
+  - [Multiple selection](#multiple-selection)
     - [Select all/none controls](#select-allnone-controls)
-    - [Reflecting the state of row selection](#reflecting-the-state-of-row-selection)
     - [Select all/none acts only on rows](#select-allnone-acts-only-on-rows)
     - [Local select all/none controls for "nested" rows](#local-select-allnone-controls-for-nested-rows)
-  - [Row expansion](#row-expansion)
-    - [Expansion modes](#expansion-modes)
+    - [Reflecting selection state](#reflecting-selection-state)
+  - [Unselectable rows](#unselectable-rows)
+  - [Selected rows](#selected-rows)
+- [Row expansion](#row-expansion)
+  - [Expansion modes](#expansion-modes)
     - [Expand/Collapse all controls](#expandcollapse-all-controls)
-  - [Pagination](#pagination)
-    - [Pagination modes](#pagination-modes)
-    - [User selectable rows per page](#user-selectable-rows-per-page)
-    - [Positioning pagination controls](#positioning-pagination-controls)
-  - [Sorting](#sorting)
-    - [Specify sort order](#specify-sort-order)
-    - [Modes for sorting](#modes-for-sorting)
-  - [Table actions](#table-actions)
-    - [Example](#example)
-- [UI Properties](#ui-properties)
-  - [Caption](#caption)
-  - [StripingType](#stripingtype)
-  - [SeparatorType](#separatortype)
-    - [Borders](#borders)
-  - [The Type property](#the-type-property)
-  - [The hidden property](#the-hidden-property)
-- [UI Properties of columns](#ui-properties-of-columns)
-  - [Width](#width)
-  - [Alignment](#alignment)
-  - [Sortable](#sortable)
-- [UI Properties of rows](#ui-properties-of-rows)
-  - [The unselectable property](#the-unselectable-property)
-  - [The selected property](#the-selected-property)
+- [Pagination](#pagination)
+  - [Pagination modes](#pagination-modes)
+  - [User selectable rows per page](#user-selectable-rows-per-page)
+  - [Positioning pagination controls](#positioning-pagination-controls)
+- [Sorting](#sorting)
+  - [Specify sort order](#specify-sort-order)
+  - [Modes for sorting](#modes-for-sorting)
+  - [Sortable columns](#sortable-columns)
+- [Table actions](#table-actions)
+  - [Actions Example](#actions-example)
+- [Caption](#caption)
+- [HTML output](#html-output)
+  - [Column and row headings](#column-and-row-headings)
+- [Hiding](#hiding)
 - [Responsive design](#responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
-
-## Sample appearance
-
-The following screenshot is of a simple WTable:
-
-![Screenshot of a simple WTable](img/WTable.png)
-
-The following screenshot is of a WTable with all available options enabled; this is not necessarily a typical WTable:
-
-![Screenshot of a WTable with all options](img/WTable-all.png)
 
 ## Why use WTable
 
@@ -73,7 +62,7 @@ WTable is for arranging the layout of tabular data. Tabular data consists of a m
 
 Do not use WTable for general layout or to lay out a set of label:control pairs. For this latter case use [[WFieldLayout]].
 
-## Where to add a table
+### Where to add a table
 
 As a rule of thumb a WTable should be directly added to any of the following only:
 
@@ -85,29 +74,23 @@ As a rule of thumb a WTable should be directly added to any of the following onl
 
  WTable **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
-## Margins
+## Accessibility
 
-WTable is a [[marginable|Margin]] component.
+### Column and row headers
 
-# HTML output
+Column headers are required for a WTable. The content of the column heading should appropriately label the column. Use of interactive controls in a column heading is discouraged but some [[use-cases|WTable filtering]] make this appropriate. If [sorting](#sorting) is enabled the column heading also acts as the control to sort the table by that column and in this case the column heading should not include any interactive controls.
 
-WTable outputs a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) containing a [HTML table element](https://html.spec.whatwg.org/multipage/tables.html#the-table-element). The [div](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element)  is used as a wrapper to encapsulate some table controls, to provide cross-user-agent support for horizontal scrolling of wide tables and for placing error messages.
+Row headings are optional. If row headers are used then the first data column is deemed to be the row heading. This is set on the table as a whole and is not configurable per row.
 
-A WTable must not be placed in the content of WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
-
-The column headers are placed in [th elements](https://html.spec.whatwg.org/multipage/tables.html#the-th-element) within a [tr element](https://html.spec.whatwg.org/multipage/tables.html#the-tr-element) in a [thead element](https://html.spec.whatwg.org/multipage/tables.html#the-thead-element).  The column header may contain any other WComponents appropriate to a table column header. A column header must not, therefore, contain [[WHeading]]; [[WSkipLinks]]; or [[WPanel]] of types `HEADER`, `FOOTER`, `CHROME` or `ACTION`.
-
-The table content is placed in a [tbody element](https://html.spec.whatwg.org/multipage/tables.html#the-tbody-element) consisting of [tr element(s)](https://html.spec.whatwg.org/multipage/tables.html#the-tr-element) which contain 0-1 [th element](https://html.spec.whatwg.org/multipage/tables.html#the-th-element) and the [td elements](https://html.spec.whatwg.org/multipage/tables.html#the-td-element) for the data. The table data may consist of any other WComponent appropriate to displaying or interacting with **tabular data**.
-
-## Column and row headings
-
-The content of a table column or row heading is inserted into a [HTML `th` element](https://html.spec.whatwg.org/multipage/tables.html#the-th-element) as described above. The HTML `th` element specification was changed from HTML4.01 to HTML5 and now allows flow content but no `header`, `footer`, HEADING content or SECTIONING content elements. This change will result in an false-negative if a WComponents application's transformed output is tested against a validator which uses a HTML4.01 DTD or XHTML1.0 Schema so don't do this!
-
-In addition a row heading **does not** have to be the first child of a `tr` element. The specification and [algorithm for processing rows](https://html.spec.whatwg.org/multipage/tables.html#algorithm-for-processing-rows) are both very clear and straight-forward on this point. They are also a **lot** of fun to read so I recommend you read the whole [table processing model](https://html.spec.whatwg.org/multipage/tables.html#processing-model-2).
+``` java
+// with WTable `table`
+// use row headers
+table.setRowHeaders(true);
+```
 
 ### Hiding column headings
 
-A column heading may be hidden on page load. This is done by using WTable's `setShowColumnHeaders(boolean)`. If set `false` the column headings will be moved out of the viewport but will still be available to assistive technologies. This is **strongly discouraged** since your table should **always** provide **all** users with information as to the data presented. _This property is under review and may be removed in future releases_.
+A column heading may be hidden. This is done by using WTable's `setShowColumnHeaders(boolean)`. If set `false` the column headings will be moved out of the viewport but will still be available to assistive technologies. This is **strongly discouraged** since your table should **always** provide **all** users with information as to the data presented. _This property is under review and may be removed in future releases_.
 
 Column headings **must not be hidden** if the table implements sorting (as the column heading is the sort control).
 
@@ -116,7 +99,7 @@ Column headings **must not be hidden** if the table implements sorting (as the c
 table.setShowColumnHeaders(false);
 ```
 
-## No data
+## Empty tables
 
 If a WTable has a temporary lack of data (for example if a search returns no results or if a [[filter|WTable filtering]] is applied which hides all data) then a `noData` message may be shown. The default is "no data" but this may be overridden using `setNoDataMessage(String)`;
 
@@ -125,20 +108,121 @@ If a WTable has a temporary lack of data (for example if a search returns no res
 table.setNoDataMessage("Yes, we have no bananas.");
 ```
 
-## Optional functional aspects
+## Appearance
 
-A WTable may provide support for any combination of the following:
+The following screenshot is of a simple WTable:
 
-- row selection, either single or multiple;
-  - If multiple row selection then `select all/none` controls similar to [[WSelectToggle]];
-- row expansion;
-  - may include `expand all/collapse all` controls similar to [[WCollapsibleToggle]];
-  - may show sub rows indented using `type` `HEIRARCHIC` or inline with the parent columns;
-- pagination;
-- data sorting against a single column; and
-- table actions which are linked with row selection and may be confined by selection parameters.
+![Screenshot of a simple WTable](img/WTable.png)
 
-### Row selection
+The following screenshot is of a WTable with all available options enabled; this is not necessarily a typical WTable:
+
+![Screenshot of a WTable with all options](img/WTable-all.png)
+
+### Row and column striping
+
+It is possible to set alternating row or column background effects to produce a striped table which may provide usability improvements, especially in large tables. This is done using the `stripingType` property from an option in the `WTable.StripingType` enum. Available settings for this property are:
+
+- `NONE` which provides no striping. This is the default.
+  ``` java
+// With Wtable table
+table.setStripingType(WTable.StripingType.NONE);
+  ```
+
+- `ROWS` in which the striping is horizontal. This is the recommended setting for most use cases.
+
+  ![Table with row striping](img/WTable-stripe-rows.png)
+
+  ``` java
+// With Wtable table
+table.setStripingType(WTable.StripingType.ROWS);
+  ```
+
+- `COLUMNS` in which the striping is vertical. This can cause issues if the WTable is also [sortable](#sorting) and the sorted column has a background effect.
+
+  ![Table with column striping](img/WTable-stripe-cols.png)
+
+  ``` java
+// With Wtable table
+table.setStripingType(WTable.StripingType.COLUMNS);
+  ```
+
+### Row and column separators
+
+Setting row and/or column separators will place borders between rows and/or columns to provide visible separation of the set table structure. This is done using the `separatorType` property from the `WTable.SeparatorType` enum. The available settings for this property are:
+
+- `NONE` which is the default and provides no visible separation.
+
+  ``` java
+// With Wtable table
+table.setSeparatorType(WTable.SeparatorType.NONE);
+  ```
+
+- `HORIZONTAL` in which rows are separated by a single pixel combined border.
+
+  ![Table with horizontal separators](img/WTable-separator-horizontal.png)
+
+  ``` java
+// With Wtable table
+table.setSeparatorType(WTable.SeparatorType.HORIZONTAL);
+  ```
+
+- `VERTICAL` in which columns are separated by a single pixel combined border.
+
+  ![Table with vertical separators](img/WTable-separator-vertical.png)
+
+  ``` java
+// With Wtable table
+table.setSeparatorType(WTable.SeparatorType.VERTICAL);
+  ```
+
+- `BOTH` in which both separators are shown.
+
+  ![Table with both separators](img/WTable-separator-both.png)
+
+  ``` java
+// With Wtable table
+table.setSeparatorType(WTable.SeparatorType.BOTH);
+  ```
+
+#### Border styles
+
+When adding a separator the default for WTable is to have have a single pixel border which is shared between the affected cells such that 0.5 pixels is assigned to each cell on each side of the border. This will prevent some user agents from displaying styled borders such as dotted or dashed due to limitations in those user agent's border calculation mechanism.
+
+### Sub-row indentation
+
+WTable rows may 'contain' other rows using a sub-row paradigm. This produces a [treegrid](https://www.w3.org/TR/wai-aria/states_and_properties#treegrid) structure. Due to a historical error it is possible to create these treegrids without the appearance of a row hierarchy. This is under review but at v1.4 and earlier the `type` property, selected from the `WTable.Type` enum, determines the model for sub row display. By default all table rows are vertically aligned to the column headers. When this property has the value `HIERARCHIC` then each sub row is indented relative to its parent.
+
+![WTable of type HIERARCHIC](img/WTable-expand-hierarchic.png)
+
+``` java
+// With Wtable table
+table.setType(WTable.Type.HIERARCHIC);
+```
+
+### Column Width
+
+It is possible to specify the preferred width for the column in percent. If you do not specify a width for a column it will be determined by the user agent based on the content of the most content-rich cell in the column.
+
+![Example showing column width](img/WTable-width.png)
+
+### Column Alignment
+
+The horizontal alignment of column contents may be specified per column. Available settings:
+
+- `LEFT` (default);
+- `CENTER`; and
+- `RIGHT`.
+
+The content of a row is always aligned to the top of the row.
+
+![A WTable with column alignment set](img/WTable-align.png)
+
+### Margins
+
+WTable is a [[marginable|Margin]] component.
+
+
+## Row selection
 
 Any WTable may be configured so that the user may select 0-1 (single row) or 0...n (multiple row) of n rows using `.setSelectMode(WTable.SelectMode)`. The row itself is the selected item so clicking on any part of a row which is not itself an interactive element will select the row. When row selection is enabled any given row may be marked as `unselectable`.
 
@@ -156,7 +240,7 @@ table.setSelectionChangeAction(new Action() {
 });
 ```
 
-#### Single selection
+### Single selection
 
 When single selection is specified selecting a row will automatically deselect the previously selected row (if any). The rows are analogous to a set of radio buttons and may be navigated using the arrow keys. The row selection indicator is a decoration which appears similar to a radio button and the selected state of the row is indicated in a manner equivalent to the appearance of a selected radio button.
 
@@ -167,7 +251,7 @@ When single selection is specified selecting a row will automatically deselect t
 table.setSelectMode(WTable.SelectMode.SINGLE)
 ```
 
-#### Multiple selection
+### Multiple selection
 
 When multiple selection is specified selecting a row will not automatically deselect the previously selected row(s). The rows are analogous to a set of check boxes. The row selection indicator is a decoration which appears similar to a check box and the selected state of the row is indicated in a manner equivalent to the appearance of a selected check box. Unlike a set of check boxes though selectable rows may be navigated by the keyboard using the arrow keys.
 
@@ -187,8 +271,8 @@ If `MULTIPLE` selection is enabled and the current table view (for example if pa
   ![Table with multiple row selection and select all as text](img/WTable-selection-multi-text.png)
 
   ``` java
-  // with WTable table
-  table.setSelectAllMode(WTable.SelectAllType.TEXT);
+// with WTable table
+table.setSelectAllMode(WTable.SelectAllType.TEXT);
   ```
 
 - `CONTROL` which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selected state reflection indicator.
@@ -196,11 +280,39 @@ If `MULTIPLE` selection is enabled and the current table view (for example if pa
   ![Table with multiple row selection and select all as control](img/WTable-selection-multi-control.png)
 
   ``` java
-  // with WTable table
-  table.setSelectAllMode(WTable.SelectAllType.CONTROL);
+// with WTable table
+table.setSelectAllMode(WTable.SelectAllType.CONTROL);
   ```
 
-#### Reflecting the state of row selection
+#### Select all/none acts only on rows
+
+The select all/none control(s) will only act on selectable rows. If the table contains [[WCheckBox]] components their state is unaffected by these controls. A [[WSelectToggle]] can adjust the state of [[WCheckBox]] components within a WTable and any multi-selectable table rows within its target container.
+
+#### Local select all/none controls for "nested" rows
+
+If a WTable has both
+
+- `MULTIPLE` row selection **and**
+- [row expansion](#row-expansion)
+
+then there is an option to output a local `select all/none control` in any row which has selectable nested rows.
+
+This is done using the method `.setToggleSubRowSelection(boolean)`. When this functionality is enabled a controller is placed into the same cell as the row's selected state reflector (note: this is a secondary indicator of the row's selected state, the primary indicator is the row's `aria-selected` state). This control allows the user to select/deselect the row and its descendant rows. As with the table level `select all/none controls` select `all` will only work on _perceptible_ rows whereas select `none` will work on all available descendant rows.
+
+``` java
+// given WTable table with a tree model as sub-row selection depends
+// upon the existence of sub-rows...
+
+// the table must have multiple selection to support select all/none.
+table.setSelectMode(WTable.SelectMode.MULTIPLE);
+// the table must have row expansion and nested rows to have sub-row selection
+table.setExpandMode(WTable.ExpandMode.CLIENT); // any mode except NONE will work.
+// then to have a selector in each parent row to control the selection if
+// that rows descendants.
+table.setToggleSubRowSelection(true);
+```
+
+#### Reflecting selection state
 
 Only _perceptible_ rows are able to have their state changed by the select all/none controls.
 
@@ -241,35 +353,19 @@ If the expand mode is `CLIENT` all rows are always present:
 
 To work around this inconsistency we must allow table row selection to **deselect** hidden rows but not **select** them.
 
-#### Select all/none acts only on rows
+### Unselectable rows
 
-The select all/none control(s) will only act on selectable rows. If the table contains WCheckBox components their state is unaffected by these controls. A WSelectToggle can adjust the state of WCheckBox components within a WTable and any multi-selectable table rows within its target container.
+Any row within a WTable with row selection may be marked as not being able to be selected. This is done on the individual row using accessors for `selectable` from the `TableModel` interface.
 
-#### Local select all/none controls for "nested" rows
+![A selectable row compared with an unselectable row](img/WTable-selection-unselectable.png)
 
-If a WTable has both
+### Selected rows
 
-- `MULTIPLE` row selection **and**
-- [row expansion](#row-expansion)
+A row may be marked as selected on load. If the WTable has row selection enabled and a row is not [unselectable](#unselectable-rows) then this property will indicate that the row is selected on page load. This is usually determined from the data which is used to populate the table.
 
-then there is an option to output a local `select all/none control` in any row which has selectable nested rows.
+![An unselected row compared with a selected row](img/WTable-selection-selected.png)
 
-This is done using the method `.setToggleSubRowSelection(boolean)`. When this functionality is enabled a controller is placed into the same cell as the row's selected state reflector (note: this is a secondary indicator of the row's selected state, the primary indicator is the row's `aria-selected` state). This control allows the user to select/deselect the row and its descendant rows. As with the table level `select all/none controls` select `all` will only work on _perceptible_ rows whereas select `none` will work on all available descendant rows.
-
-``` java
-// given WTable table with a tree model as sub-row selection depends
-// upon the existence of sub-rows...
-
-// the table must have multiple selection to support select all/none.
-table.setSelectMode(WTable.SelectMode.MULTIPLE);
-// the table must have row expansion and nested rows to have sub-row selection
-table.setExpandMode(WTable.ExpandMode.CLIENT); // any mode except NONE will work.
-// then to have a selector in each parent row to control the selection if
-// that rows descendants.
-table.setToggleSubRowSelection(true);
-```
-
-### Row expansion
+## Row expansion
 
 WTable supports multiple levels of sub row.
 
@@ -283,15 +379,15 @@ A table row with a sub row is expanded or collapsed by interacting with the sub 
 
 To enable row expansion the WTable must implement a [model](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractTableModel.html) which supports nested data. Examples of these may be found in the [wcomponents-examples project](https://github.com/BorderTech/wcomponents). Once this model is employed row expansion is determined by the `WTable.ExpandMode`.
 
-#### Expansion modes
+### Expansion modes
 
 Table row expansion supports the following [[modes|Ajax modes]]:
 
-- `CLIENT` in which the sub row exists in the original page payload and expansion merely shows it;
+- `CLIENT` which is the default and in which the sub row exists in the original page payload and expansion merely shows it;
 
   ``` java
-  // With Wtable table
-  table.setExpandMode(WTable.ExpandMode.CLIENT);
+// With Wtable table
+table.setExpandMode(WTable.ExpandMode.CLIENT);
   ```
 
 - `LAZY` in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as `CLIENT`, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
@@ -303,8 +399,8 @@ Table row expansion supports the following [[modes|Ajax modes]]:
   - `DYNAMIC` in which the sub row content is fetched each time the row is expanded.
 
   ``` java
-  // With Wtable table
-  table.setExpandMode(WTable.ExpandMode.DYNAMIC);
+// With Wtable table
+table.setExpandMode(WTable.ExpandMode.DYNAMIC);
   ```
 
 #### Expand/Collapse all controls
@@ -334,7 +430,7 @@ If the table has more than one level of expandable row and a row which is closed
 
 Further issues would arise if the table also had pagination with [`ExpandMode.CLIENT`](#expansion-modes). If hidden rows could be expanded then top-level rows on "pages" other than the current page would be expanded showing their descendant rows whilst they themselves remained hidden.
 
-### Pagination
+## Pagination
 
 Pagination allows a large table to be split into sections for easier consumption and improved client performance. It is most appropriate for large data sets such as tabular data returned from search results. When specifying table pagination you must specify the appropriate number of rows to return per page. All other aspects of pagination are determined by the results set. The WTable model must support pagination.
 
@@ -349,7 +445,7 @@ table.setRowsPerPage(20);
 
 If the table allows user selectable rows per page then the number of rows per page set in `setRowsPerPage(int)` must be one of the options in the rowsPerPageOptions List.
 
-#### Pagination modes
+### Pagination modes
 
 Table pagination supports the following [[modes|Ajax modes]]:
 
@@ -366,7 +462,7 @@ table.setPaginationMode(WTable.PaginationMode.CLIENT);
 table.setPaginationMode(WTable.PaginationMode.DYNAMIC);
   ```
 
-#### User selectable rows per page
+### User selectable rows per page
 
 If a WTable has pagination enabled then it can be configured to allow the user to opt to show a different number of rows per page than the default number. This is done via a dropdown in the pagination controls. The values the user can select are determined by the individual application and the value "0" equates to "all rows in the available data set" which may or may not be something an application wants to support.
 
@@ -384,7 +480,7 @@ table.setRowsPerPage(15);
 
 At the moment (v1.4 and earlier) selectable rows per page is not compatible with `PaginationMode.CLIENT`. This was a conscious decision based on analysis of use scenarios and may be changed if there is any demand.
 
-#### Positioning pagination controls
+### Positioning pagination controls
 
 The pagination controls can be placed above the table, below the table or both. This is controlled by using `WTable.setPaginationLocation(WTable.PaginationLocation)` and defaults to `AUTO`. The options for `WTable.PaginationLocation` are:
 
@@ -409,7 +505,7 @@ table.setPaginationLocation(WTable.PaginationLocation.BOTTOM);
 table.setPaginationLocation(WTable.PaginationLocation.BOTH);
 ```
 
-### Sorting
+## Sorting
 
 The data in a table may be sorted by any specified data-bound column. In addition the table may be provided with a mechanism for the user to determine on which column, from a set of predetermined sortable columns, the data should be sorted.
 
@@ -425,15 +521,31 @@ If sortable columns are required the following should be specified:
 - if the data is not obviously sortable (such as image data) the data relationship and values on which the data should be sorted; and
 - which, if any, column should be sorted initially and in which direction.
 
-#### Specify sort order
+### Specify sort order
 
 Even if a WTable does not have client enabled column sort a UI specification should still specify the data point on which to sort the data and the direction of sort. If the sorted column is not the first data column and the sort is not A-Z alphabetic, 0+ numeric, or most recent first date order one should specify the sort criteria (if any) in the table caption.
 
-#### Modes for sorting
+### Modes for sorting
 
 Table sorting supports only [[mode|Ajax modes]] `DYNAMIC`.
 
-### Table actions
+### Sortable columns
+
+Each column may be set to be sortable if sorting is enabled. This is done on the table column.
+
+``` java
+// Make WTableColumn `sortableColumn` sortable
+sortableColumn.setSortable(true);
+// make column `notSortableColumn` not sortable
+//(which is a bit superfluous as this is the default state of columns)
+notSortableColumn.setSortable(false);
+```
+
+In the illustration below the first two columns are sortable, the third is not.
+
+![A WTable with sortable columns](img/WTable-sort.png)
+
+## Table actions
 
 A table action is a [[submit button|WButton]] and performs a complete form submission. Unlike a normal [[WButton]], however, a table action may be tied to the state of selected rows in a particular WTable. The action can also include a custom message as either a warning (which allows the user to continue the action after confirmation) or an error (which prevents the action) based on a minimum and/or maximum number of rows selected.
 
@@ -443,7 +555,7 @@ A particular action may include a warning under some conditions and an error und
 
 ![Table with a simple refresh action](img/WTable-action.png)
 
-#### Example
+### Actions Example
 
 Let us take the case of an action to delete rows from a table with multiple row selection. You may want to prevent the action if no rows are selected, since that would be a waste of the lengthy page reload; allow the action after confirmation if exactly one row is selected; and prevent the action with an error message if more than a given number of rows are selected (let us assume we will allow a user to delete three rows at a time, but one would be more likely).
 
@@ -455,11 +567,7 @@ Each of these conditions:
 
 This combination of action conditions allows for numerous common use-cases such as record comparison (minimum 2), record editing (minimum and maximum both 1), record movement (minimum 1), and record deletion (usually a maximum of 1 but always a minimum of 1).
 
-## UI Properties
-
-The following are the properties of WTable which are available for manipulation within an application and which have a UI or interaction consequence.
-
-### Caption
+## Caption
 
 The table caption is a string property which represents the title of the table. It is output as the [HTML caption element](https://html.spec.whatwg.org/multipage/tables.html#the-caption-element). This is currently under review as the caption _should_ be a component container rather than being limited to simple text.
 
@@ -476,127 +584,33 @@ The WTable caption _should_ add context and clarity to the table. It represents 
 table.setCaption("Uptake of mobile broadband per capita by country.");
 ```
 
-### StripingType
+## HTML output
 
-This property, if defined, sets alternating row or column background effects to produce a striped table which may provide usability improvements, especially in large tables. Available settings for this property are:
+WTable outputs a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) containing a [HTML table element](https://html.spec.whatwg.org/multipage/tables.html#the-table-element). The [div](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element)  is used as a wrapper to encapsulate some table controls, to provide cross-user-agent support for horizontal scrolling of wide tables and for placing error messages.
 
-- `ROWS` in which the striping is horizontal. This is the recommended setting for most use cases.
+A WTable must not be placed in the content of WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
-  ![Table with row striping](img/WTable-stripe-rows.png)
+The column headers are placed in [th elements](https://html.spec.whatwg.org/multipage/tables.html#the-th-element) within a [tr element](https://html.spec.whatwg.org/multipage/tables.html#the-tr-element) in a [thead element](https://html.spec.whatwg.org/multipage/tables.html#the-thead-element).  The column header may contain any other WComponents appropriate to a table column header. A column header must not, therefore, contain [[WHeading]]; [[WSkipLinks]]; or [[WPanel]] of types `HEADER`, `FOOTER`, `CHROME` or `ACTION`.
 
-  ``` java
-  // With Wtable table
-  table.setStripingType(WTable.StripingType.ROWS);
-  ```
+The table content is placed in a [tbody element](https://html.spec.whatwg.org/multipage/tables.html#the-tbody-element) consisting of [tr element(s)](https://html.spec.whatwg.org/multipage/tables.html#the-tr-element) which contain 0-1 [th element](https://html.spec.whatwg.org/multipage/tables.html#the-th-element) and the [td elements](https://html.spec.whatwg.org/multipage/tables.html#the-td-element) for the data. The table data may consist of any other WComponent appropriate to displaying or interacting with **tabular data**.
 
-- `COLUMNS` in which the striping is vertical. This can cause issues if the WTable is also [sortable](#sorting) and the sorted column has a background effect.
+### Column and row headings
 
-  ![Table with column striping](img/WTable-stripe-cols.png)
+The content of a table column or row heading is inserted into a [HTML `th` element](https://html.spec.whatwg.org/multipage/tables.html#the-th-element) as described above. The HTML `th` element specification was changed from HTML4.01 to HTML5 and now allows flow content but no `header`, `footer`, HEADING content or SECTIONING content elements. This change will result in an false-negative if a WComponents application's transformed output is tested against a validator which uses a HTML4.01 DTD or XHTML1.0 Schema so don't do this!
 
-  ``` java
-  // With Wtable table
-  table.setStripingType(WTable.StripingType.COLUMNS);
-  ```
+In addition a row heading **does not** have to be the first child of a `tr` element. The specification and [algorithm for processing rows](https://html.spec.whatwg.org/multipage/tables.html#algorithm-for-processing-rows) are both very clear and straight-forward on this point. They are also a **lot** of fun to read so I recommend you read the whole [table processing model](https://html.spec.whatwg.org/multipage/tables.html#processing-model-2).
 
-This property has no default and there is no default striping paradigm. You must explicitly specify striping for any WTable which is to be striped.
-
-### SeparatorType
-
-This property, if set, will place borders between rows and/or columns to provide visible separation of the set table structure. The available settings for this property are:
-
-- `HORIZONTAL` in which rows are separated by a single pixel combined border.
-
-  ![Table with horizontal separators](img/WTable-separator-horizontal.png)
-
-  ``` java
-  // With Wtable table
-  table.setSeparatorType(WTable.SeparatorType.HORIZONTAL);
-  ```
-
-- `VERTICAL` in which columns are separated by a single pixel combined border.
-
-  ![Table with vertical separators](img/WTable-separator-vertical.png)
-
-  ``` java
-  // With Wtable table
-  table.setSeparatorType(WTable.SeparatorType.VERTICAL);
-  ```
-
-- `BOTH` in which both separators are shown.
-
-  ![Table with both separators](img/WTable-separator-both.png)
-
-  ``` java
-  // With Wtable table
-  table.setSeparatorType(WTable.SeparatorType.BOTH);
-  ```
-
-#### Borders
-
-By default tables have a single pixel border which is shared between the affected cells such that 0.5 pixels is assigned to each cell on each side of the border. This will prevent some user agents from displaying styled borders such as dotted or dashed due to limitations in those user agent's border calculation mechanism.
-
-### The Type property
-
-This property determines the model for sub row display. By default all table rows are vertically aligned to the column headers. When this property has the value `HIERARCHIC` then each sub row is indented relative to its parent. This is useful for showing parent-child relationships. It is expected that this property will be removed and all tables with row expansion will have sub-row indentation.
-
-![WTable of type HIERARCHIC](img/WTable-expand-hierarchic.png)
-
-``` java
-// With Wtable table
-table.setType(WTable.Type.HIERARCHIC);
-```
-
-### The hidden property
+## Hiding
 
 A WTable may be hidden on page load. When hidden the WTable is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WTable is hidden all of its content and internal controls are hidden.
-
-## UI Properties of columns
-
-Table columns have properties in addition to those of the parent WTable. The following properties are available for manipulation within an application and which have a UI or interaction consequence.
-
-### Width
-
-This specifies the preferred width for the column in percent. If you do not specify a width for a column it will be determined by the user agent based on the content of the most content-rich cell in the column.
-
-![Example showing column width](img/WTable-width.png)
-
-### Alignment
-
-This specifies the horizontal alignment of the content of the column relative to the column. Available settings for this property are:
-
-- `LEFT` (default);
-- `CENTER`; and
-- `RIGHT`.
-
-The content of a row is always aligned to the top of the row.
-
-![A WTable with column alignment set](img/WTable-align.png)
-
-### Sortable
-
-This boolean property indicates if a column should be allowed to be sorted by the user is the WTable has sorting enabled. If you specify that a table should be sortable by the user then you must explicitly specify all columns which are to allow sorting. In the illustration below the first two columns are sortable, the third is not.
-
-![A WTable with sortable columns](img/WTable-sort.png)
-
-## UI Properties of rows
-
-Table rows have properties in addition to those of the parent WTable. The following properties are available for manipulation within an application and which have a UI or interaction consequence.
-
-### The unselectable property
-
-This property is available when the WTable has row selection enabled. If set true it will mark the row as not being able to be selected.
-
-![A selectable row compared with an unselectable row](img/WTable-selection-unselectable.png)
-
-### The selected property
-
-If the WTable has row selection enabled and a row is not unselectable then this property will indicate that the row is selected on page load. This does not normally need to be specified explicitly.
-
-![An unselected row compared with a selected row](img/WTable-selection-selected.png)
 
 ## Responsive design
 
 WTable offers some simple in-built responsive design which is opt-in on a table-by-table basis. See [[Responsive design]] for more information.
+
+## Error states
+
+A WTable is merely a container for other content. It cannot, in itself, be in an error state. It is sometimes required that a table indicate some kind of error message to users. In this case the table should have a validation scenario and be immediately followed by a WFieldErrorIndicator which may be used to output error messages resulting from this validation. This level of container-based validation is not currently catered for by [[client-side validation|Client side validation]].
 
 ## Related Components
 
