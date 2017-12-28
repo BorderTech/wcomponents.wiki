@@ -64,7 +64,7 @@ field = new WMultiSelect(TABLE_NAME);
 
 ### Cacheable options and performance
 
-The performance of WMultiSelects (or other list-based selection components such as [[WSingleSelect]] and [[WDropdown]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+The performance of WMultiSelects (or other list-based selection components such as [[WSingleSelect]] and [[WDropdown]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataList]].
 
 ### Setting selections
 

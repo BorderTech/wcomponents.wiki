@@ -4,28 +4,30 @@ WMultiDropdown is a component for creating a multi-select tool from a sequence o
 
 - [Why use WMultiDropdown](#why-use-wmultidropdown)
 - [Creating a WMultiDropdown](#creating-a-wmultidropdown)
-  - [Cacheable options and performance](#cacheable-options-and-performance)
-  - [Setting selections](#setting-selections)
+    - [Cacheable options and performance](#cacheable-options-and-performance)
+    - [Setting selections](#setting-selections)
 - [Accessibility](#accessibility)
-  - [Use without a mouse](#use-without-a-mouse)
-  - [Labeling](#labeling)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
-  - [Default focus](#default-focus)
-  - [Submit on change](#submit-on-change)
+    - [Use without a mouse](#use-without-a-mouse)
+        - [Type-ahead](#type-ahead)
+    - [Labeling](#labeling)
+        - [Exposing constraints](#exposing-constraints)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
+    - [Default focus](#default-focus)
+    - [Submit on change](#submit-on-change)
 - [Selection constraints](#selection-constraints)
-  - [Mandatory selection](#mandatory-selection)
-  - [Minimum selection](#minimum-selection)
-  - [Maximum selections](#maximum-selections)
+    - [Mandatory selection](#mandatory-selection)
+    - [Minimum selection](#minimum-selection)
+    - [Maximum selections](#maximum-selections)
 - [HTML output](#html-output)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Read only](#read-only)
 - [Appearance](#appearance)
-  - [Customising based on HTML class](#customising-based-on-html-class)
+    - [Customising based on HTML class](#customising-based-on-html-class)
 - [Related components](#related-components)
-  - [Alternative multi selection components](#alternative-multi-selection-components)
+    - [Alternative multi selection components](#alternative-multi-selection-components)
 - [Further information](#further-information)
 
 <!-- /TOC -->
@@ -60,7 +62,7 @@ field = new WMultiDropdown(TABLE_NAME);
 
 ### Cacheable options and performance
 
-The performance of WMultiDropdown (or other list-based selection components such as [[WMultiSelect]] and [[WMultiSelectPair]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+The performance of WMultiDropdown (or other list-based selection components such as [[WMultiSelect]] and [[WMultiSelectPair]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataList]].
 
 ### Setting selections
 

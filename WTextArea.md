@@ -8,38 +8,38 @@ convenience we will refer to as "rich-text mode".
 
 - [Contents](#contents)
 - [Why use WTextArea](#why-use-wtextarea)
-  - [Creating a WTextArea](#creating-a-wtextarea)
-  - [Using Rich Text](#using-rich-text)
-  - [Setting value](#setting-value)
-    - [Set text value](#set-text-value)
-    - [Set data value](#set-data-value)
+    - [Creating a WTextArea](#creating-a-wtextarea)
+    - [Using Rich Text](#using-rich-text)
+    - [Setting value](#setting-value)
+        - [Set text value](#set-text-value)
+        - [Set data value](#set-data-value)
 - [Accessibility](#accessibility)
-  - [Labeling a WTextArea](#labeling-a-wtextarea)
-    - [Exposing constraints](#exposing-constraints)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
-  - [Default focus](#default-focus)
-  - [User override of width and height](#user-override-of-width-and-height)
+    - [Labeling a WTextArea](#labeling-a-wtextarea)
+        - [Exposing constraints](#exposing-constraints)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
+    - [Default focus](#default-focus)
+    - [User override of width and height](#user-override-of-width-and-height)
 - [Input constraints](#input-constraints)
-  - [Mandatory](#mandatory)
-  - [Maximum length](#maximum-length)
-    - [Minimum length](#minimum-length)
+    - [Mandatory](#mandatory)
+    - [Maximum length](#maximum-length)
+        - [Minimum length](#minimum-length)
 - [Appearance](#appearance)
-  - [Setting height](#setting-height)
-  - [Setting width](#setting-width)
-    - [Width in columns](#width-in-columns)
-  - [Customising based on HTML class](#customising-based-on-html-class)
+    - [Setting height](#setting-height)
+    - [Setting width](#setting-width)
+        - [Width in columns](#width-in-columns)
+    - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [Change action](#change-action)
 - [Rich text mode](#rich-text-mode)
-  - [Setting a tinyMCE configuration](#setting-a-tinymce-configuration)
+    - [Setting a tinyMCE configuration](#setting-a-tinymce-configuration)
 - [Read only](#read-only)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Placeholder](#placeholder)
 - [Testing](#testing)
-  - [Known errors](#known-errors)
+    - [Known errors](#known-errors)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -419,33 +419,34 @@ From v1.4 onwards `SeleniumWTextAreaWebElement` also provides:
 - `int getMaxLength()`
 
   ``` java
-@Test
-public void testMaxLength() {
-  SeleniumWComponentsWebDriver driver = getDriver();
-  String labelText = "Provide details";
-  int expected = "200";
-  SeleniumWTextAreaWebElement field =
-    driver.findWTextArea(new ByLabel(labelText, false));
-  Assert.assertEquals("did not get expected maxLength attribute",
-    expected, field.getMaxLength());
-}
+  @Test
+  public void testMaxLength() {
+    SeleniumWComponentsWebDriver driver = getDriver();
+    String labelText = "Provide details";
+    int expected = "200";
+    SeleniumWTextAreaWebElement field =
+      driver.findWTextArea(new ByLabel(labelText, false));
+    Assert.assertEquals("did not get expected maxLength attribute",
+      expected, field.getMaxLength());
+  }
   ```
+
 - `void clearContent()` to remove all content from the WTextArea which may be useful for testing `sendKeys`, `setContent` etc.
 
   ``` java
-// assume a WTextArea with existing (unknown) text content:
-@Test
-public void clearContent() {
-  SeleniumWComponentsWebDriver driver = getDriver();
-  String labelText = "Pre-set details";
-  SeleniumWTextAreaWebElement field =
-    driver.findWTextArea(new ByLabel(labelText, false));
-  // precondition: the field is known to not be empty
-  Assert.assertNotEquals("Field should not be empty", "", field.getValue());
-  field.clearContent();
-  Assert.assertEquals("Field should be empty", "", field.getValue());
-  // one may then use sendKeys to set new content.
-}
+  // assume a WTextArea with existing (unknown) text content:
+  @Test
+  public void clearContent() {
+    SeleniumWComponentsWebDriver driver = getDriver();
+    String labelText = "Pre-set details";
+    SeleniumWTextAreaWebElement field =
+      driver.findWTextArea(new ByLabel(labelText, false));
+    // precondition: the field is known to not be empty
+    Assert.assertNotEquals("Field should not be empty", "", field.getValue());
+    field.clearContent();
+    Assert.assertEquals("Field should be empty", "", field.getValue());
+    // one may then use sendKeys to set new content.
+  }
   ```
 
 ### Known errors

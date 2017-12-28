@@ -85,37 +85,35 @@ If the element to be focussed is focusable, such as a [[button|WButton]] or [[li
 
 1. If the element has focusable content then focus will be set to the first focusable descendant. This is the case for all [[complex Input controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] (not in a read-only state) and _may_ be the case for generic containers if the container has focusable content.
 
-  ``` java
-WPanel buttonPanel = new WPanel();
-// ...
-// add button(s) to the buttonPanel
-// with WButtons maybeDisabledButton and possiblyHiddenButton...
-buttonPanel.add(maybeDisabledButton);
-buttonPanel.add(possiblyHiddenButton);
-//...
+    ``` java
+    WPanel buttonPanel = new WPanel();
+    // ...
+    // add button(s) to the buttonPanel
+    // with WButtons maybeDisabledButton and possiblyHiddenButton...
+    buttonPanel.add(maybeDisabledButton);
+    buttonPanel.add(possiblyHiddenButton);
+    //...
 
-//...
-// All the application needs is for the first available button to have default
-// focus so request focus for the WPanel
-buttonPanel.setFocussed();
-  ```
+    //...
+    // All the application needs is for the first available button to have default
+    // focus so request focus for the WPanel
+    buttonPanel.setFocussed();
+    ```
 
-2. If the element does not have focusable content **and** the element occupies no space in the UI then the nearest focusable ancestor of the element will receive focus. This is useful if, for example, focus is requested for a [[WMenuItem]] which may be in a closed [[WSubMenu]].
+2. If the element does not have focusable content **and** the element occupies no space in the UI then the nearest focusable ancestor of the element will receive focus. This is useful if, for example, focus is requested for a [[WMenuItem]] which may be in a closed [[WSubMenu]]. In this case leaf is inside a WMenu of MenuType.BAR so its branches are never open on page load. The focus request will find the nearest focusable ancestor (which would be the branch in this case) and focus it.
 
-  ``` java
-WMenu tree = new WMenu(WMenu.MenuType.BAR);
-// ...
-WSubMenu aBranch = new WSubMenu("Stuff");
-tree.add(branch);
-// ... and a WMenuItem inside the branch
-branch.add(leaf);
+    ``` java
+    WMenu tree = new WMenu(WMenu.MenuType.BAR);
+    // ...
+    WSubMenu aBranch = new WSubMenu("Stuff");
+    tree.add(branch);
+    // ... and a WMenuItem inside the branch
+    branch.add(leaf);
 
-// ... elsewhere
-// we have interacted with leaf so it makes some sense to refocus it
-leaf.setFocussed();
-  ```
-
-  In this case leaf is inside a WMenu of MenuType.BAR so its branches are never open on page load. The focus request will find the nearest focusable ancestor (which would be the branch in this case) and focus it.
+    // ... elsewhere
+    // we have interacted with leaf so it makes some sense to refocus it
+    leaf.setFocussed();
+    ```
 
 ## Related components
 

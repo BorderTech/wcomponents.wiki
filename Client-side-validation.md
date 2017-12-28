@@ -1,24 +1,20 @@
 **TODO:** This document contains links to W3C/WAI resources which may be out of date. I would check them but I am currently stuck in a 747 @10000m with no web access!!
 
-Client side input validation is based on [HTML5 validation](#native-html5-input-validation) as implemented in several common web browsers. It has been introduced to meet requirements for passing WCAG 2.0 guideline 3.3 at level AA particularly [SCR18: Providing client-side validation and alert](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR18) and [SCR32: Providing client-side validation and adding error text via the DOM](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR32).
+Client side input validation is based on [HTML5 validation](#native-html5-input-validation) as implemented in several common web browsers. It has been introduced to meet requirements for passing[ WCAG 2.0][WCAG] [guideline 3.3][WCAG3.3] at level AA particularly [SCR18: Providing client-side validation and alert][SCR18] and [SCR32: Providing client-side validation and adding error text via the DOM][SCR32].
 
 WComponents client validation is triggered and prevented by exactly the same mechanisms as native validation. If the custom validation mechanism fails for some reason then native validation will take over. An extensive list of custom validation messages is supplied in the page [[Client side validation messages]].
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Implementing Client side validation](#implementing-client-side-validation)
 - [When validation occurs](#when-validation-occurs)
-  - [Form submissions excluded from client side validation](#form-submissions-excluded-from-client-side-validation)
+    - [Form submissions excluded from client side validation](#form-submissions-excluded-from-client-side-validation)
 - [What is validated](#what-is-validated)
-  - [Controls excluded from client side validation](#controls-excluded-from-client-side-validation)
-  - [Validating parts of a form](#validating-parts-of-a-form)
+    - [Controls excluded from client side validation](#controls-excluded-from-client-side-validation)
+    - [Validating parts of a form](#validating-parts-of-a-form)
 - [Summary of Accessibility Requirements](#summary-of-accessibility-requirements)
 - [Native HTML5 Input validation](#native-html5-input-validation)
-  - [User agent variations](#user-agent-variations)
+    - [User agent variations](#user-agent-variations)
 - [Notes](#notes)
 - [Further Information](#further-information)
-
-<!-- /TOC -->
 
 ## Implementing Client side validation
 
@@ -89,20 +85,19 @@ This feature can be used as a validation loophole by making a control validate o
 
 ## Summary of Accessibility Requirements
 
-Client side validation of input is part of meeting the WCAG 2.0 level AA requirements of [Guideline 3.3 Minimize Errors](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#minimize-error). It specifically addresses [Success Criterion 3.3.1 Error Identification](http://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-identified.html).
+Client side validation of input is part of meeting the WCAG 2.0 level AA requirements of [Guideline 3.3 Minimize Errors][WCAG3.3]. It specifically addresses [Success Criterion 3.3.1 Error Identification][UnderstandingCrit3.3.1].
 
 We approach this requirement by ensuring an application is capable of meeting the 'sufficient criteria':
 
-- [G83](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G83): Providing text descriptions to identify required fields that were not completed through [[WValidationErrors]]
-- [SCR18](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR18): Providing client-side validation and alert (Scripting)
-- [G84](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G84): Providing a text description when the user provides information that is not in the list of allowed values through [[WValidationErrors]]
-- [G85](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G85): Providing a text description when user input falls outside the required format or values through [[WValidationErrors]]
-- [SCR18](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR18): Providing client-side validation and alert (Scripting)
-- [SCR32](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR32): Providing client-side validation and adding error text via the DOM (Scripting)
+- [G83]: Providing text descriptions to identify required fields that were not completed through [[WValidationErrors]]
+- [SCR18]: Providing client-side validation and alert (Scripting)
+- [G84]: Providing a text description when the user provides information that is not in the list of allowed values through [[WValidationErrors]]
+- [G85]: Providing a text description when user input falls outside the required format or values through [[WValidationErrors]]
+- [SCR32]: Providing client-side validation and adding error text via the DOM (Scripting)
 
 ## Native HTML5 Input validation
 
-Some user agents provide in built input validation for fields which are marked as required and for some constraints around other input types. For example a [[WNumberField]] transforms to a [HTML INPUT Element of type number](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) and supports `max` and `min` settings. Some user agents will prevent a form submission if the value entered is not numeric or is outside of the constraints and some may silently change or remove content which is not valid for that field.
+Some user agents provide in built input validation for fields which are marked as required and for some constraints around other input types. For example a [[WNumberField]] transforms to a [HTML INPUT Element of type number][number] and supports `max` and `min` settings. Some user agents will prevent a form submission if the value entered is not numeric or is outside of the constraints and some may silently change or remove content which is not valid for that field.
 
 We do not attempt to prevent this native validation but it is currently insufficiently mature or rich to meet requirements.
 
@@ -127,9 +122,27 @@ Any of these **may** result in silent failure of poorly designed applications.
 ## Further Information
 
 - [[Client side validation messages]]
-- [WCAG 2.0 Guideline 3.3](http://www.w3.org/TR/2008/REC-WCAG20-20081211/#minimize-error)
-- [Understanding guideline 3.3](http://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error.html)
-- [Guideline 3.3 quick reference](http://www.w3.org/WAI/WCAG20/quickref/Overview.php#minimize-error)
-- [Success Criterion 3.3.1](http://www.w3.org/TR/WCAG20/#minimize-error-identified)
-- [Understanding SC 3.3.1](http://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-identified.html)
-- [SCR18: Providing client-side validation and alert](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR18)
+- [WCAG 2.0 Guideline 3.3][WCAG3.3]
+- [Understanding guideline 3.3][Understanding3.3]
+- [Guideline 3.3 quick reference][3.3qr]
+- [Success Criterion 3.3.1][Crit3.3.1]
+- [Understanding SC 3.3.1][UnderstandingCrit3.3.1]
+- [SCR18: Providing client-side validation and alert][SCR18]
+- [[Accessibility]]
+
+[WCAG]: https://www.w3.org/TR/WCAG20/
+[WCAG3.3]: https://www.w3.org/TR/2008/REC-WCAG20-20081211/#minimize-error
+[WAI-ARIA]: https://www.w3.org/TR/wai-aria/
+
+[SCR18]: https://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR18
+[SCR32]: https://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/SCR32
+[G83]: https://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G83
+[G84]: https://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G84
+[G85]: https://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G85
+
+[Understanding3.3]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error.html
+[3.3qr]: https://www.w3.org/WAI/WCAG20/quickref/Overview.php#minimize-error
+[Crit3.3.1]: https://www.w3.org/TR/WCAG20/#minimize-error-identified
+[UnderstandingCrit3.3.1]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-identified.html
+
+[number]: https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)

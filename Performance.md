@@ -279,7 +279,7 @@ WComponents rendering has been designed with efficiency in mind. Reducing bandwi
 Well-designed use of [[AJAX|Ajax modes]] can be used to reduce payload sizes. This depends on usage scenarios.
 
 Client-side data lists can be used to significantly reduce the amount of data sent to the client when there are list
-controls (e.g. drop-downs) which contain a large number of options. For details, see [[DataLists]].
+controls (e.g. drop-downs) which contain a large number of options. For details, see [[DataList]].
 
 ### Breaking down the UI into smaller pieces.
 

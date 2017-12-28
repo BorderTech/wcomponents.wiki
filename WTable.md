@@ -15,6 +15,9 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 - [Empty tables](#empty-tables)
 - [Appearance](#appearance)
     - [Row and column striping](#row-and-column-striping)
+    - [Row and column separators](#row-and-column-separators)
+        - [Border styles](#border-styles)
+    - [Sub-row indentation](#sub-row-indentation)
     - [Column alignment and width](#column-alignment-and-width)
     - [Margins](#margins)
     - [Responsive design](#responsive-design)
@@ -146,8 +149,8 @@ It is possible to set alternating row or column background effects to produce a 
 
 - `NONE` which provides no striping. This is the default.
   ``` java
-// With Wtable table
-table.setStripingType(WTable.StripingType.NONE);
+  // With Wtable table
+  table.setStripingType(WTable.StripingType.NONE);
   ```
 
 - `ROWS` in which the striping is horizontal. This is the recommended setting for most use cases.
@@ -155,8 +158,8 @@ table.setStripingType(WTable.StripingType.NONE);
   ![Table with row striping](img/WTable-stripe-rows.png)
 
   ``` java
-// With Wtable table
-table.setStripingType(WTable.StripingType.ROWS);
+  // With Wtable table
+  table.setStripingType(WTable.StripingType.ROWS);
   ```
 
 - `COLUMNS` in which the striping is vertical. This can cause issues if the WTable is also [sortable](#sorting) and the sorted column has a background effect.
@@ -164,8 +167,8 @@ table.setStripingType(WTable.StripingType.ROWS);
   ![Table with column striping](img/WTable-stripe-cols.png)
 
   ``` java
-// With Wtable table
-table.setStripingType(WTable.StripingType.COLUMNS);
+  // With Wtable table
+  table.setStripingType(WTable.StripingType.COLUMNS);
   ```
 
 ### Row and column separators
@@ -175,8 +178,8 @@ Setting row and/or column separators will place borders between rows and/or colu
 - `NONE` which is the default and provides no visible separation.
 
   ``` java
-// With Wtable table
-table.setSeparatorType(WTable.SeparatorType.NONE);
+  // With Wtable table
+  table.setSeparatorType(WTable.SeparatorType.NONE);
   ```
 
 - `HORIZONTAL` in which rows are separated by a single pixel combined border.
@@ -184,8 +187,8 @@ table.setSeparatorType(WTable.SeparatorType.NONE);
   ![Table with horizontal separators](img/WTable-separator-horizontal.png)
 
   ``` java
-// With Wtable table
-table.setSeparatorType(WTable.SeparatorType.HORIZONTAL);
+  // With Wtable table
+  table.setSeparatorType(WTable.SeparatorType.HORIZONTAL);
   ```
 
 - `VERTICAL` in which columns are separated by a single pixel combined border.
@@ -193,8 +196,8 @@ table.setSeparatorType(WTable.SeparatorType.HORIZONTAL);
   ![Table with vertical separators](img/WTable-separator-vertical.png)
 
   ``` java
-// With Wtable table
-table.setSeparatorType(WTable.SeparatorType.VERTICAL);
+  // With Wtable table
+  table.setSeparatorType(WTable.SeparatorType.VERTICAL);
   ```
 
 - `BOTH` in which both separators are shown.
@@ -202,8 +205,8 @@ table.setSeparatorType(WTable.SeparatorType.VERTICAL);
   ![Table with both separators](img/WTable-separator-both.png)
 
   ``` java
-// With Wtable table
-table.setSeparatorType(WTable.SeparatorType.BOTH);
+  // With Wtable table
+  table.setSeparatorType(WTable.SeparatorType.BOTH);
   ```
 
 #### Border styles
@@ -282,8 +285,8 @@ If `MULTIPLE` selection is enabled and the current table view (for example if pa
   ![Table with multiple row selection and select all as text](img/WTable-selection-multi-text.png)
 
   ``` java
-// with WTable table
-table.setSelectAllMode(WTable.SelectAllType.TEXT);
+  // with WTable table
+  table.setSelectAllMode(WTable.SelectAllType.TEXT);
   ```
 
 - `CONTROL` which consists of a single tri-state check box analog which toggles through the selected states and the state of which indicates whether all, some or none of the rows are selected. This control is placed in the table header along-side the column headers in the column header for the selected state reflection indicator.
@@ -291,8 +294,8 @@ table.setSelectAllMode(WTable.SelectAllType.TEXT);
   ![Table with multiple row selection and select all as control](img/WTable-selection-multi-control.png)
 
   ``` java
-// with WTable table
-table.setSelectAllMode(WTable.SelectAllType.CONTROL);
+  // with WTable table
+  table.setSelectAllMode(WTable.SelectAllType.CONTROL);
   ```
 
 ##### Select all/none acts only on rows
@@ -397,8 +400,8 @@ Table row expansion supports the following [[modes|Ajax modes]]:
 - `CLIENT` which is the default and in which the sub row exists in the original page payload and expansion merely shows it;
 
   ``` java
-// With Wtable table
-table.setExpandMode(WTable.ExpandMode.CLIENT);
+  // With Wtable table
+  table.setExpandMode(WTable.ExpandMode.CLIENT);
   ```
 
 - `LAZY` in which the sub row content is fetched only when the row is expanded, if the row is expanded on page load this is the same as `CLIENT`, this mode will replace the whole table and should only be used if the rows are very unlikely to be expanded;
@@ -407,11 +410,12 @@ table.setExpandMode(WTable.ExpandMode.CLIENT);
   // With Wtable table
   table.setExpandMode(WTable.ExpandMode.LAZY);
   ```
-  - `DYNAMIC` in which the sub row content is fetched each time the row is expanded.
+
+- `DYNAMIC` in which the sub row content is fetched each time the row is expanded.
 
   ``` java
-// With Wtable table
-table.setExpandMode(WTable.ExpandMode.DYNAMIC);
+  // With Wtable table
+  table.setExpandMode(WTable.ExpandMode.DYNAMIC);
   ```
 
 #### Expand/Collapse all controls
@@ -463,14 +467,15 @@ Table pagination supports the following [[modes|Ajax modes]]:
 - `CLIENT` in which the all pages exist in the original page payload and pagination merely changes which page is shown;
 
   ``` java
-// With Wtable table
-table.setPaginationMode(WTable.PaginationMode.CLIENT);
+  // With Wtable table
+  table.setPaginationMode(WTable.PaginationMode.CLIENT);
   ```
+
 - `DYNAMIC` in which the page is changed using AJAX.
 
   ``` java
-// With Wtable table
-table.setPaginationMode(WTable.PaginationMode.DYNAMIC);
+  // With Wtable table
+  table.setPaginationMode(WTable.PaginationMode.DYNAMIC);
   ```
 
 ### User selectable rows per page

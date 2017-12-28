@@ -5,17 +5,18 @@ WCollapsible is a component for adding a section of content which is able to be 
 - [Why use WCollapsible](#why-use-wcollapsible)
 - [Creating a WCollapsible](#creating-a-wcollapsible)
 - [Accessibility](#accessibility)
-  - [Keyboard control](#keyboard-control)
-  - [Labelling element restrictions](#labelling-element-restrictions)
+    - [Keyboard control](#keyboard-control)
+    - [Labelling](#labelling)
+        - [Using a heading as the label element](#using-a-heading-as-the-label-element)
 - [Usability](#usability)
-  - [Open state](#open-state)
-  - [Expansion modes](#expansion-modes)
+    - [Open state](#open-state)
+    - [Expansion modes](#expansion-modes)
 - [Appearance](#appearance)
-  - [Headings](#headings)
+    - [Headings](#headings)
 - [HTML output](#html-output)
 - [Hiding](#hiding)
 - [Grouping](#grouping)
-  - [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
+    - [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
 - [Naming contexts](#naming-contexts)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -177,30 +178,32 @@ A WCollapsible may be grouped by:
 
 - adding the CollapsibleGroup during construction;
   ``` java
-// given a WComponent collapsibleContent,
-// a WDecoratedLabel or String label
-// a CollapsibleMode mode
-// and a CollapsibleGroup group
-WCollapsible collapsible = new WCollapsible(collapsibleContent,
+  // given a WComponent collapsibleContent,
+  // a WDecoratedLabel or String label
+  // a CollapsibleMode mode
+  // and a CollapsibleGroup group
+  WCollapsible collapsible = new WCollapsible(collapsibleContent,
     label, mode, group);
   ```
+  
 - Setting the CollapsibleGroup on the WCollapsible;
   ``` java
-// given a WComponent collapsibleContent,
-// a WDecoratedLabel or String label
-WCollapsible collapsible = new WCollapsible(collapsibleContent, label);
-// assuming a CollapsibleGroup group
-collapsible.setGroup(group);
+  // given a WComponent collapsibleContent,
+  // a WDecoratedLabel or String label
+  WCollapsible collapsible = new WCollapsible(collapsibleContent, label);
+  // assuming a CollapsibleGroup group
+  collapsible.setGroup(group);
   ```
   or
+
 - Adding the WCollapsible to a CollapsibleGroup.
   ``` java
-// given a WComponent collapsibleContent,
-// a WDecoratedLabel or String label
-WCollapsible collapsible = new WCollapsible(collapsibleContent, label);
-//...
-// assuming a CollapsibleGroup group
-group.addCollapsible(collapsible);
+  // given a WComponent collapsibleContent,
+  // a WDecoratedLabel or String label
+  WCollapsible collapsible = new WCollapsible(collapsibleContent, label);
+  //...
+  // assuming a CollapsibleGroup group
+  group.addCollapsible(collapsible);
   ```
 
 ### Grouped behaviour for nested WCollapsibles

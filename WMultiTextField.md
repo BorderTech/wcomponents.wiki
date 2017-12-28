@@ -3,26 +3,27 @@ WMultiTextField is a component for creating a multi-input tool from a sequence o
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Why use WMultiTextField](#why-use-wmultitextfield)
-  - [When not to use](#when-not-to-use)
+    - [When not to use](#when-not-to-use)
 - [Accessibility](#accessibility)
-  - [Keyboard operation](#keyboard-operation)
-  - [Labeling a WMultiTextField](#labeling-a-wmultitextfield)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
-  - [Default focus](#default-focus)
+    - [Keyboard operation](#keyboard-operation)
+    - [Labeling a WMultiTextField](#labeling-a-wmultitextfield)
+        - [Exposing constraints](#exposing-constraints)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
+    - [Default focus](#default-focus)
 - [Input constraints](#input-constraints)
-  - [Mandatory input](#mandatory-input)
-  - [Maximum values](#maximum-values)
-  - [Maximum length](#maximum-length)
-  - [Minimum length](#minimum-length)
-  - [Input pattern](#input-pattern)
+    - [Mandatory](#mandatory)
+    - [Maximum values](#maximum-values)
+    - [Maximum length](#maximum-length)
+    - [Minimum length](#minimum-length)
+    - [Input pattern](#input-pattern)
 - [HTML output](#html-output)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Read-only](#read-only)
 - [Appearance](#appearance)
-  - [Modifying input width](#modifying-input-width)
+    - [Modifying input width](#modifying-input-width)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -40,7 +41,7 @@ The value(s) added to a WMultiTextField are not guaranteed to retain their order
 
 ### Keyboard operation
 
-Each text input and the add/remove buttons in WMultiTextField are currently individual controls accessed using the TAB key. This is an unfortunate state of affairs as it leads to excessive key presses when navigating through the control. This is currently under investigation but it may be difficult to group the controls and allow `ARROW` navigation due to the lack of a standard WAI-ARIA construct for this type of group.
+Each text input and the add/remove buttons in WMultiTextField are currently individual controls accessed using the `TAB` key. This is an unfortunate state of affairs as it leads to excessive key presses when navigating through the control. This is currently under investigation but it may be difficult to group the controls and allow `ARROW` navigation due to the lack of a standard [WAI-ARIA] construct for this type of group.
 
 All operations (add, remove, update) are available from a standard keyboard.
 
@@ -54,22 +55,19 @@ All WMultiTextField in a UI must be associated with a label. This may be done us
 
 A WMultiTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
-When designing a UI containing a WMultiTextField the [[WLabel]] **must** be placed immediately **above** the control unless the control is in a [[WFieldLayout]] with layout `FLAT` in which case it should be immediately **before** the control.
+When designing a UI containing a WMultiTextField the [[WLabel]] **must** be placed immediately **above** the control unless the control is in a [[WFieldLayout]] with layout `LAYOUT_FLAT` in which case it should be immediately **before** the control.
 
-A label for a WMultiTextField is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiTextField's fieldset.
+A label for a WMultiTextField is implemented as a [HTML legend element][legend] immediate child of the WMultiTextField's [fieldset].
 
-If the WMultiTextField is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
-
-Under most circumstances the pseudo-label will be hidden from all users and AT and the legend will be visible. When in a [[WFieldLayout]] with LAYOUT_FLAT, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiTextField consistent with [[WLabel]]s for simple inputs.
+If the WMultiTextField is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element][span]. This [span] is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a [legend] (for access key support) and a [label] (for mouse users). Under most circumstances, using the default theme CSS,  the pseudo-label will be hidden from all users and AT and the legend will be visible. When in a [[WFieldLayout]] with `LAYOUT_FLAT`, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiTextField consistent with [[WLabel]]s for simple inputs.
 
 Where a WMultiTextField has its [[toolTip|WComponents toolTip property]] property set but is not associated with a [[WLabel]] the content of the [[toolTip|WComponents toolTip property]] is placed in the legend and may be rendered out of viewport.
 
 #### Exposing constraints
 
-If the WMultiTextField has a [input constraints](#input-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+If the WMultiTextField has a [input constraints][constraints] then there **must** be an indication of these [constraints] somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-If the control is [mandatory](#mandatory-input) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
-
+If the control is [mandatory] this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
 ### Setting a toolTip
 
@@ -101,7 +99,7 @@ A WMultiTextField in an enabled, interactive state may be set as the default foc
 
 A WMultiTextField may be constrained to be mandatory and/or accept a maximum number of values and each value may be constrained by length (minimum or maximum).
 
-### Mandatory input
+### Mandatory
 
 A WMultiTextField may be marked as being a mandatory field in the UI. The primary indicator of this is the presence of the required attribute on the HTML select element. The [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory as a secondary indicator.
 
@@ -132,7 +130,7 @@ field.setMaxLength(10);
 
 ### Minimum length
 
-The text inputs within a WMultiTextField may be constrained to accept a minimum number of characters which is acceptable if any content is entered at all. This will not make the component [mandatory](#mandatory-input) as this constraint is not checked if no characters are entered.
+The text inputs within a WMultiTextField may be constrained to accept a minimum number of characters which is acceptable if any content is entered at all. This will not make the component [mandatory] as this constraint is not checked if no characters are entered.
 
 ``` java
 // make WMultiTextField `field` accept no fewer than 10 characters per input
@@ -141,14 +139,13 @@ field.setMinLength(10);
 
 ### Input pattern
 
-The inputs within a WMultiTextField may be constrained to accept a specified format. This is expressed as a JavaScript regular expression. If this property is set then there must be an indication what for required format is in a form which is available to and understandable by users; this indication may be included in the [[WLabel]] hint or the component's [[toolTip|WComponents toolTip property]]. Note that when [pattern](https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute)
-is set the [[title|WComponents toolTip property]] has special semantics and is the 'preferred' means for exposing the natural language equivalent of the [pattern](https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute):
+The inputs within a WMultiTextField may be constrained to accept a [specified format][pattern]. This is expressed as a JavaScript regular expression. If this property is set then there must be an indication what for required format is in a form which is available to and understandable by users; this indication may be included in the [[WLabel]] hint or the component's [[toolTip|WComponents toolTip property]]. Note that when a [pattern] is set the [[title|WComponents toolTip property]] has special semantics and is the 'preferred' means for exposing the natural language equivalent of the [pattern]:
 
 > When an input element has a pattern attribute specified, authors should include a title attribute to give a description of the pattern. User agents may use the contents of this attribute, if it is present, when informing the user that the pattern is not matched, or at any other suitable time, such as in a tooltip or read out by assistive technology when the control gains focus.
 
 ## HTML output
 
-WMultiTextField outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The <a href="https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)">text input elements</a> are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [`toolTip` property](#the-tooltip-property)) for a WMultiTextField is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
+WMultiTextField outputs a [HTML fieldset element][fieldset]. The [text input elements][input] are then placed inside this fieldset. WMultiTextField outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [toolTip]) for a WMultiTextField is output as the [fieldset]'s [legend].
 
 
 ## Disabling
@@ -179,7 +176,7 @@ WMultiTextField looks like a normal text input element followed by a button to a
 
 ### Modifying input width
 
-The text inputs within a WMultiTextField may be specified to be a particular width. The actual width is determined by the user agent based on this property. This property has no default and if not specified the user agent will determine the width of the text field. This property is not enforced in [read-only mode](#the-readonly-property). In addition the width of the text fields will not exceed the width of the total component and that is constrained by its container. The width of the component may be further constrained when in a [[WFieldLayout]] using the [[WField]] `inputWidth` property.
+The text inputs within a WMultiTextField may be specified to be a particular width. The actual width is determined by the user agent based on this property. This property has no default and if not specified the user agent will determine the width of the text field. This property is not enforced when in a [read-only state][ro]. In addition the width of the text fields will not exceed the width of the total component and that is constrained by its container. The width of the component may be further constrained when in a [[WFieldLayout]] using the [[WField]] `inputWidth` property.
 
 ![Sample WMultiTextField with size set](img/WMultiTextField-width.png)
 
@@ -192,3 +189,16 @@ The text inputs within a WMultiTextField may be specified to be a particular wid
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiTextField.html);
 - [[List of WComponents]].
+
+[WAI-ARIA]: https://www.w3.org/TR/wai-aria/
+[fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[input]: https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)
+[label]: https://html.spec.whatwg.org/multipage/forms.html#the-label-element
+[legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
+[pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
+
+[mandatory]: #mandatory
+[constraints]: #input-constraints
+[ro]: #read-only
+[toolTip]: #setting-a-tooltip

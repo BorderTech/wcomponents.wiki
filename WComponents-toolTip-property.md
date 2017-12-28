@@ -25,7 +25,7 @@ givenNameField.setToolTip("Reloads the user details section.");
 
 Some components have special semantics for their `toolTip`. 
 
-- WAbbrText uses the toolTip to expose the expansion of the abbreviation  
+- WAbbrText uses the toolTip to expose the expansion of the abbreviation.
 
   ``` java
   WAbbrText udhr = new WAbbrText("UDHR");

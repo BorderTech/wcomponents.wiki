@@ -9,39 +9,35 @@ implemented using [[WTextField]] with [[WSuggestions]].
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Contents](#contents)
 - [Why use WDropdown](#why-use-wdropdown)
-  - [When not to use](#when-not-to-use)
+    - [When not to use](#when-not-to-use)
 - [Creating WDropdown](#creating-wdropdown)
-  - [Input constraints](#input-constraints)
+    - [Cacheable options and performance](#cacheable-options-and-performance)
+- [Selection constraints](#selection-constraints)
     - [Mandatory selection](#mandatory-selection)
     - [Allowing no selection](#allowing-no-selection)
 - [Accessibility](#accessibility)
-  - [Use without a mouse](#use-without-a-mouse)
-    - [Type-ahead](#type-ahead)
-  - [Labeling a WDropdown](#labeling-a-wdropdown)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
-  - [Default focus](#default-focus)
-  - [Submit on change](#submit-on-change)
+    - [Use without a mouse](#use-without-a-mouse)
+        - [Type-ahead](#type-ahead)
+    - [Labeling a WDropdown](#labeling-a-wdropdown)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
+    - [Default focus](#default-focus)
+    - [Submit on change](#submit-on-change)
 - [Read only](#read-only)
-- [Sample screen captures](#sample-screen-captures)
-- [Performance optimisation](#performance-optimisation)
+- [Appearance](#appearance)
 - [COMBO form](#combo-form)
-  - [Combo width](#combo-width)
-- [Disabled](#disabled)
+    - [Combo width](#combo-width)
+- [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Design notes](#design-notes)
-  - [Customising based on HTML class](#customising-based-on-html-class)
-  - [The size of a WDropdown](#the-size-of-a-wdropdown)
+    - [Customising based on HTML class](#customising-based-on-html-class)
+    - [The size of a WDropdown](#the-size-of-a-wdropdown)
 - [Related components](#related-components)
-  - [Alternate single selection components](#alternate-single-selection-components)
+    - [Alternate single selection components](#alternate-single-selection-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WDropdown
 
@@ -63,9 +59,9 @@ WDropdown dd = new WDropdown();
 
 ### Cacheable options and performance
 
-The performance of WDropdown (or other list-based selection components such as [[WMultiSelect]] and [[WSingleSelect]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataLists]].
+The performance of WDropdown (or other list-based selection components such as [[WMultiSelect]] and [[WSingleSelect]]) which share a common list of selectable options can be significantly improved by specifying that the options be supplied using a [[caching data list|DataList]].
 
-If the WDropdown has many options (for example a list of countries) then it is _usually_ worth caching the [[data list|DataLists]] as even a single subsequent load will have improved performance.
+If the WDropdown has many options (for example a list of countries) then it is _usually_ worth caching the [[data list|DataList]] as even a single subsequent load will have improved performance.
 
 ![Screen shot of open WDropdown with many options](img/WDropdown_big_open.png)
 
