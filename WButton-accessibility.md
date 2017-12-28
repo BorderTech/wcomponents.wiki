@@ -67,7 +67,7 @@ WButton button = new WButton();
 button.setImage("/image/tick.png");
 button.setAccessibleText("Mark as OK");
 ```
-**NOTE** that as with [toolTip above](#using-the-buttons-title-attribute) a [[WButton]] with text content (even if it is not visible) should not usually have its `accessibleText` property set and the `aria-label` should **never** repeat the text content, either directly or in essence.
+**NOTE** that as with [toolTip above][title] a [[WButton]] with text content (even if it is not visible) should not usually have its `accessibleText` property set and the `aria-label` should **never** repeat the text content, either directly or in essence.
 
 ``` java
 // NEVER do this:
@@ -90,14 +90,14 @@ button.setImage(buttonImage.getImage());
 
 ## Buttons using a theme icon
 
-[[WButton]] is able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome](http://fontawesome.io/) icon library. This is a little more involved than using an image but has several benefits:
+[[WButton]] is able to use theme icons (instead of an image, though they are not mutually exclusive). By default these are the icons from the [Font Awesome] icon library. This is a little more involved than using an image but has several benefits:
 
 - less traffic over the wire - no need to load an image;
 - icons will _always_ fit in your button - no need to worry about dimensions;
 - icons can reflect the disabled state and actions of [[WSubordinateControl]] to change this state in the client;
 - icons will be consistent with your theme.
 
-To add a [Font Awesome](http://fontawesome.io/) icon to a [[WButton]] one has to set [[HTML class attribute values|WComponents HTML class property]]. A utility enum [[HtmlClassProperties]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconUtil]].
+To add a [Font Awesome] icon to a [[WButton]] one has to set [[HTML class attribute values|WComponents HTML class property]]. A utility enum [[HtmlClassProperties]] has been created which includes several commonly requested icons in forms which may be applied as stand-alone content, before text content or after text content. There are also helper methods for applying custom icons provided in [[HtmlIconUtil]].
 
 If the [[WButton]] is to display _only_ an icon then some more work has to be done to ensure the button is valid in the Java API (i.e. has text content _or_ an image) and accessible. An example is shown below.
 
@@ -125,7 +125,7 @@ The screenshot below shows three buttons each with a (different) icon.
 
 ### Note on using Font Awesome classes
 
-It may seem redundant to have class name `wc-icon` when [Font Awesome](http://fontawesome.io/) has its own mechanism using class name `fa`. Using `fa` on a [[WButton]] (or [[WLink]]) will apply the [Font Awesome](http://fontawesome.io/) font metrics to the whole button. This means that if your button contains visible text as well as the icon the text **will** be visually different from other button text. Using `wc-icon` overcomes this by applying the [Font Awesome](http://fontawesome.io/) styles only to the `before` pseudo-element of the button.
+It may seem redundant to have class name `wc-icon` when [Font Awesome] has its own mechanism using class name `fa`. Using `fa` on a [[WButton]] (or [[WLink]]) will apply the [Font Awesome] font metrics to the whole button. This means that if your button contains visible text as well as the icon the text **will** be visually different from other button text. Using `wc-icon` overcomes this by applying the [Font Awesome] styles only to the `before` pseudo-element of the button.
 
 ## Opening a WPopup
 
@@ -149,10 +149,14 @@ A button which is an immediate trigger to open a [[WDialog]] (rather than a [[WP
 
 ## Further information
 
-- [Web Content Accessibility Guidelines](https://www.w3.org/TR/WCAG20/)
+- [Web Content Accessibility Guidelines][WCAG]
 - [[Accessibility]]
 - [[WButton]]
 - [[HtmlClassProperties]]
 - [[HtmlIconUtil]]
 - [[WComponents accessibleText property]]
 - [[WComponents toolTip property]]
+
+[WCAG]: https://www.w3.org/TR/WCAG20/
+[Font Awesome]: http://fontawesome.io/
+[title]: #using-the-buttons-title-attribute

@@ -6,7 +6,8 @@ These helpers use className strings derived from [[HtmlClassProperties]].
 
 - [Static Strings](#static-strings)
 - [Helper methods](#helper-methods)
-- [Using HtmlIconUtil](#using-htmliconclassutil)
+- [Using HtmlIconUtil](#using-htmliconutil)
+    - [Icon size and colour](#icon-size-and-colour)
 - [Related topics](#related-topics)
 - [Further information](#further-information)
 
@@ -24,7 +25,7 @@ These are provided for convenience but it may be easier to use an icon helper me
 
 ## Helper methods
 
-The utility class provides helpers to convert a String icon class name (such as from [Font Awesome](http://fontawesome.io)) to a className string which can be used to position an icon in a component. These methods make it easier to apply custom icons to components. The following snippet shows how to use these methods to attach a [filter icon from Font Awesome](http://fontawesome.io/icon/filter/) to a [[WButton]].
+The utility class provides helpers to convert a String icon class name (such as from [Font Awesome] to a className string which can be used to position an icon in a component. These methods make it easier to apply custom icons to components. The following snippet shows how to use these methods to attach a [filter icon from Font Awesome][filter] to a [[WButton]].
 
 ``` java
 // ... It is probably a good idea to put references to
@@ -65,7 +66,7 @@ It is not incorrect to apply an icon to a container component such as [[WPanel]]
 
 ### Icon size and colour
 
-The default colour and size for an icon is determined by the text style of the component into which the icon is applied. Additional styling may be possible using in-built [Font Awesome](http://fontawesome.io) styles and `addHtmlClass(String)`. For example to change the size of an icon to be 2 times the normal size one can use the inbuilt class `fa-2x`.
+The default colour and size for an icon is determined by the text style of the component into which the icon is applied. Additional styling may be possible using in-built [Font Awesome] styles and `addHtmlClass(String)`. For example to change the size of an icon to be 2 times the normal size one can use the inbuilt class `fa-2x`.
 
 The following classes are available to set the colour of an icon set on a component. Note that these class names act on the `::before` pseudo-element _only_ and will not also change the colour of text in a component.
 
@@ -85,5 +86,9 @@ The following classes are available to set the colour of an icon set on a compon
 
 ## Further information
 
-- [Font Awesome](http://fontawesome.io)
+- [Font Awesome]
 - [[List of WComponents]]
+
+
+[Font Awesome]: http://fontawesome.io
+[filter]: http://fontawesome.io/icon/filter/

@@ -1,14 +1,12 @@
 WApplication is the fundamental WComponent of each application. All WComponents in an application are added to WApplication or a descendant of WApplication.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 - [Creating WApplication](#creating-wapplication)
 - [UI aspects of WApplication](#ui-aspects-of-wapplication)
-  - [Warning of unsaved changes](#warning-of-unsaved-changes)
-  - [Default focus](#default-focus)
+    - [Warning of unsaved changes](#warning-of-unsaved-changes)
+    - [Default focus](#default-focus)
 - [HTML output](#html-output)
 - [Further information](#further-information)
 
-<!-- /TOC -->
 
 ## Creating WApplication
 
@@ -45,10 +43,12 @@ Default focus is **not** set directly on an instance of WApplication: the focus 
 
 ## HTML output
 
-WApplication outputs a [HTML form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element).
+WApplication outputs a [HTML form element][form].
 
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WApplication.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-form-element);
+- [HTML Specification][form];
 - [[List of WComponents]].
+
+[form]: https://html.spec.whatwg.org/multipage/forms.html#the-form-element

@@ -6,4 +6,4 @@ A placeholder is a HTML attribute applied to some input and textarea elements. I
 
 ## Accessibility
 
-A placeholder is not sufficient to label a form control. 
+A placeholder is not sufficient to label a form control.

@@ -1,6 +1,4 @@
-Some WComponents produce [HTML input elements](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) which allow the encompassing [form](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) to be submitted by pressing the `ENTER` key (referred to as [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission)).
-
-The default behaviour for this is for the [form](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) to be deemed to be submitted by the first [submit button](https://html.spec.whatwg.org/multipage/forms.html#concept-submit-button) in the form (in [tree order](https://dom.spec.whatwg.org/#concept-tree-order)).
+Some WComponents produce [HTML input elements][input] which allow the encompassing [form] to be submitted by pressing the `ENTER` key (referred to as [implicit submission]). The default behaviour for this is for the [form] to be deemed to be submitted by the first [submit button] in the form (in [tree order]).
 
 This default behaviour is not necessarily the desired or expected behaviour, therefore WComponents provides a mechanism to change this in-built behaviour of web browsers by specifying an explicit default button for some components.
 
@@ -25,7 +23,7 @@ If the desired default submit button is a [[WButton]] and is **not** the first e
 
 ## Using a default submit button
 
-All modern browsers with keyboard input support some form of [implicit form submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission). It is also common for a complex application to have many submit controls and for the first in source order to **not** be the best default option. To overcome this an alternate default button may be set on [[WPanel]] and any of the [input components outlined below](#input-components-which-support-defaultsubmitbutton).
+All modern browsers with keyboard input support some form of [implicit form submission][implicit submission]. It is also common for a complex application to have many submit controls and for the first in source order to **not** be the best default option. To overcome this an alternate default button may be set on [[WPanel]] and any of the [input components outlined below][support].
 
 When creating a UI specification the expected default submit button **must** be explicitly specified as it is **impossible** for WComponents to make a judgement on which [[WButton]] _should_ be deemed to be the default button for any use-case.
 
@@ -56,7 +54,7 @@ app.add(applicationContainerPanel);
 
 Whilst it is recommended that the default button be set on a [[WPanel]] the use of a default button on an individual component allows multiple different default buttons as the user progresses though a UI such as within a single [[WFieldLayout]].
 
-Each of the WComponents which extend [AbstractInput](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html) (and are listed [below](#input-components-which-support-defaultsubmitbutton)) can have their own default submit button.
+Each of the WComponents which extend [AbstractInput] (and are listed [below][support]) can have their own default submit button.
 
 A simple use-case for this could be a "search" form segment consisting of a single [[WTextField]] and [[WButton]]. Even if the whole application has a default button the search field will need a different default. The code snippet below _could_ create such a form segment with a [[WTextField]] which has a default [[button|WButton]].
 
@@ -93,7 +91,7 @@ If the user pressed the `ENTER` key with the `searchField` [[WTextField]] focuss
 
 ## Input components which support defaultSubmitButton
 
-At the time of writing (WComponents 1.3.x) `setDefaultSubmitButton` is available on all WComponents which extend [AbstractInput](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html). Not all of these components can actually cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) as they do not output a HTML element which allows it. The following WComponents are those which allow [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission):
+At the time of writing (WComponents 1.3.x) `setDefaultSubmitButton` is available on all WComponents which extend [AbstractInput]. Not all of these components can actually cause [implicit submission] as they do not output a HTML element which allows it. The following WComponents are those which allow [implicit submission]:
 
 - [[WDateField]];
 - [[WEmailField]];
@@ -103,7 +101,7 @@ At the time of writing (WComponents 1.3.x) `setDefaultSubmitButton` is available
 - [[WPasswordField]]; and
 - [[WPhoneNumberField]].
 
-In most common browsers checkboxes and radio-buttons also cause [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) which adds the following as supported components:
+In most common browsers checkboxes and radio-buttons also cause [implicit submission] which adds the following as supported components:
 
 - [[WCheckBox]];
 - [[WCheckBoxSelect]];
@@ -112,11 +110,23 @@ In most common browsers checkboxes and radio-buttons also cause [implicit submis
 
 ## Internet Explorer
 
-Internet Explorer takes an interesting approach to [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) in that if **any** element has focus (or implicit focus) and is a descendant of a [form element](https://html.spec.whatwg.org/multipage/forms.html#the-form-element) then [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) will occur if the user presses the `ENTER` key.
+Internet Explorer takes an interesting approach to [implicit submission] in that if **any** element has focus (or implicit focus) and is a descendant of a [form element][form] then [implicit submission] will occur if the user presses the `ENTER` key.
 
-WComponents attempts to capture this and prevent [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) if the component which has focus (or implicit focus) is not one of those [listed above](#input-components-which-support-defaultsubmitbutton). This is done for two reasons:
+WComponents attempts to capture this and prevent [implicit submission] if the component which has focus (or implicit focus) is not one of those [listed above][support]. This is done for two reasons:
 
 1. this brings the behaviour of IE into line with more commonly used browsers; and
-2. this prevents **unexpected** [implicit submission](https://html.spec.whatwg.org/multipage/forms.html#implicit-submission) when no form component has **explicit** focus.
+2. this prevents **unexpected** [implicit submission] when no form component has **explicit** focus.
 
-In this section "implicit focus" is a state in which a non-focusable element (such as a [div](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) which has does not have `tabindex`set) behaves as if it has focus. This can be achieved by clicking on a non-focusable element. It is a "feature" both amusing and annoying.
+In this section "implicit focus" is a state in which a non-focusable element (such as a [div] which has does not have `tabindex` set to 0 or above) behaves as if it has focus. This can be achieved by clicking on a non-focusable element. It is a "feature" both amusing and annoying.
+
+
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[form]: (https://html.spec.whatwg.org/multipage/forms.html#the-form-element
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+
+[implicit submission]: https://html.spec.whatwg.org/multipage/forms.html#implicit-submission
+[submit button]: https://html.spec.whatwg.org/multipage/forms.html#concept-submit-button
+[tree order]: https://dom.spec.whatwg.org/#concept-tree-order
+
+[AbstractInput]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html
+[support]: #input-components-which-support-defaultsubmitbutton

@@ -1,13 +1,13 @@
-HtmlSanitizerUtil provides basic HTML sanitizer using [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project). It provides two levels of sanitization, one optimized for input sanitization of user entered content through [[WTextArea]] and a more permissive option recommended for output sanitization. Both may be overridden by a particular application.
+HtmlSanitizerUtil provides basic HTML sanitizer using [AntiSamy]. It provides two levels of sanitization, one optimized for input sanitization of user entered content through [[WTextArea]] and a more permissive option recommended for output sanitization. Both may be overridden by a particular application.
 
 <!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Input sanitization](#input-sanitization)
-	- [Implementing input sanitization](#implementing-input-sanitization)
+    - [Implementing input sanitization](#implementing-input-sanitization)
 - [Modifying input sanitization](#modifying-input-sanitization)
 - [Output sanitization](#output-sanitization)
-	- [Modifying output sanitization](#modifying-output-sanitization)
-	- [Applying output sanitization to a custom component](#applying-output-sanitization-to-a-custom-component)
+    - [Modifying output sanitization](#modifying-output-sanitization)
+    - [Applying output sanitization to a custom component](#applying-output-sanitization-to-a-custom-component)
 - [To do](#to-do)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -16,7 +16,7 @@ HtmlSanitizerUtil provides basic HTML sanitizer using [AntiSamy](https://www.owa
 
 ## Input sanitization
 
-HtmlSanitizerUtil is used to sanitize user input from [[WTextArea]] in rich-text mode. This uses the default [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project) Policy and is the same as calling `com.github.bordertech.wcomponents.util.HtmlSanitizerUtil.sanitize(String)` or `com.github.bordertech.wcomponents.util.HtmlSanitizerUtil.sanitize(String, false)`. The default Policy works with the default implementation of [tinyMCE](https://www.tinymce.com/) used by [[WTextArea]] and is quite strict.
+HtmlSanitizerUtil is used to sanitize user input from [[WTextArea]] in rich-text mode. This uses the default [AntiSamy] Policy and is the same as calling `com.github.bordertech.wcomponents.util.HtmlSanitizerUtil.sanitize(String)` or `com.github.bordertech.wcomponents.util.HtmlSanitizerUtil.sanitize(String, false)`. The default Policy works with the default implementation of [tinyMCE] used by [[WTextArea]] and is quite strict.
 
 ### Implementing input sanitization
 
@@ -63,7 +63,7 @@ It is possible to use the permissive Policy as an input Policy by calling `HtmlS
 
 ## Modifying input sanitization
 
-WComponents currently uses a single [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project) Policy for all input sanitization. AntiSamy Policy configuration file's location is set using WComponents property `com.github.bordertech.wcomponents.AntiSamy.config`. The default Policy is quite strict but not so strict as the [AntiSamy tinyMCE policy](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/owaspantisamy/antisamy-tinymce-1.4.4.xml) on which it is based. To use a different input Policy in an application one would add the policy XML file to the applications's resource bundle then set property `com.github.bordertech.wcomponents.AntiSamy.config` to point to that policy.
+WComponents currently uses a single [AntiSamy] Policy for all input sanitization. AntiSamy Policy configuration file's location is set using WComponents property `com.github.bordertech.wcomponents.AntiSamy.config`. The default Policy is quite strict but not so strict as the [AntiSamy tinyMCE policy][tinyMCEpolicy] on which it is based. To use a different input Policy in an application one would add the policy XML file to the applications's resource bundle then set property `com.github.bordertech.wcomponents.AntiSamy.config` to point to that policy.
 
 The input sanitation policy may need to be modified (usually relaxed) if rich-text WTextAreas in the application are configured to allow a wider range of options than the default. The default policy does not, for example, allow setting the `class` attribute on an element and has an extremely small set of allowed values in the `style` attribute.
 
@@ -88,7 +88,7 @@ taRichText.setReadOnly(true);
 
 ### Modifying output sanitization
 
-WComponents uses a single [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project) Policy for all output sanitization. This _may_ be extended in the future if required. The output sanitization policy is an XML file. The default is quite lax. A different Policy for a specific application may be implemented by adding a Policy XML file to the applications resource bundle and setting a property `com.github.bordertech.wcomponents.AntiSamyLax.config`. **Note** that if the Policy cannot be found when the sanitizer is called the sanitizer will fall back to using the more strict Policy (as used for [[WTextArea]] input sanitization).
+WComponents uses a single [AntiSamy] Policy for all output sanitization. This _may_ be extended in the future if required. The output sanitization policy is an XML file. The default is quite lax. A different Policy for a specific application may be implemented by adding a Policy XML file to the applications resource bundle and setting a property `com.github.bordertech.wcomponents.AntiSamyLax.config`. **Note** that if the Policy cannot be found when the sanitizer is called the sanitizer will fall back to using the more strict Policy (as used for [[WTextArea]] input sanitization).
 
 ### Applying output sanitization to a custom component
 
@@ -187,7 +187,7 @@ public void doRender(final WComponent component,
 
 ## To do
 
-- Possibly update to use the [OWASP Java Html sanitizer](https://github.com/OWASP/java-html-sanitizer) rather than [AntiSamy](https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project).
+- Possibly update to use the [OWASP Java Html sanitizer][OWASPsanitizer] rather than [AntiSamy].
 - Allow calls to sanitize with a Policy resource for more granular sanitization?
 
 ## Related components
@@ -200,3 +200,8 @@ public void doRender(final WComponent component,
 ## Further information
 
 - [[List of WComponents]]
+
+[AntiSamy]: https://www.owasp.org/index.php/Category:OWASP_AntiSamy_Project
+[tinyMCE]: https://www.tinymce.com/
+[OWASPsanitizer]: https://github.com/OWASP/java-html-sanitizer
+[tinyMCEpolicy]: https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/owaspantisamy/antisamy-tinymce-1.4.4.xml

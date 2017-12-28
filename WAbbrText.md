@@ -31,20 +31,25 @@ WAbbrText abbr = new WAbbrText("WYSIWYG", "what you see is what you get");
 
 ### Specifying abbreviations
 
-The `toolTip` property provides the expansion of the abbreviation and **must** be explicitly specified for each use of WAbbrText. It is output as the title attribute of the [abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element); therefore the `toolTip` may only contain the expansion of the abbreviation:
+The [[toolTip property|WComponents toolTip property]] provides the expansion of the abbreviation and **must** be explicitly specified for each use of WAbbrText. It is output as the title attribute of the [abbr element][abbr]; therefore the `toolTip` may only contain the expansion of the abbreviation:
 
 > The attribute, if specified, must contain an expansion of the abbreviation, and nothing else.<br>
-> [Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element)
+> [Specification][abbr]
 
 The `toolTip` property is limited to simple strings.
 
+``` java
+WAbbrText udhr = new WAbbrText("UDHR");
+udhr.setToolTip("Universal Declaration of Human Rights");
+```
+
 ### Do not use for dates
 
-It is common to use an [abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element) to expand human-readable dates in an unambiguous format. This may harm the accessibility of your application and, therefore, is considered a poor practice; the use of WAbbrText for this purpose is discouraged. Dates should be implemented using [[WDateField]] which, when read-only, uses a [time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) for this purpose.
+It is common to use an [abbr element][abbr] to expand human-readable dates in an unambiguous format. This may harm the accessibility of your application and, therefore, is considered a poor practice; the use of WAbbrText for this purpose is discouraged. Dates should be implemented using [[WDateField]] which, when read-only, uses a [time] element for this purpose.
 
 ## HTML Output
 
-WAbbrText outputs a [HTML abbr element](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element).
+WAbbrText outputs a [HTML abbr element][abbr].
 
 ## Screen shot of a typical use
 
@@ -67,7 +72,7 @@ label.add(abbr);
 
 ## Lists of abbreviations
 
-WAbbrText may get its data from a lookup table for use as a repeated component in [[WRepeater]], a [[WTableColumn]] or in [[WList|WPanel ListLayout]]; or added to a [[ListLayout|WPanel ListLayout]]. For use in these conditions the methods [`setTextWithCode`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithCode-java.lang.Object-) and [`setTextWithDesc`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithDesc-java.lang.Object-) are provided to allow the WAbbrText to be populated from a code table. The following snippet shows the use of `setTextWithCode` on a list of WAbbrText components added to a [[ListLayout|WPanel ListLayout]].
+WAbbrText may get its data from a lookup table for use as a repeated component in [[WRepeater]], a [[WTableColumn]] or in [[WList|WPanel ListLayout]]; or added to a [[ListLayout|WPanel ListLayout]]. For use in these conditions the methods [setTextWithCode] and [setTextWithDesc] are provided to allow the WAbbrText to be populated from a code table. The following snippet shows the use of [setTextWithCode] on a list of WAbbrText components added to a [[ListLayout|WPanel ListLayout]].
 
 ```java
 // given a table provided through an implementation of
@@ -92,5 +97,11 @@ for (Object entry : lookup.getTable("table_name")) {
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element);
+- [HTML Specification][abbr];
 - [[List of WComponents]].
+
+
+[abbr]: https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element
+[time]: https://html.spec.whatwg.org/multipage/semantics.html#the-time-element
+[setTextWithCode]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithCode-java.lang.Object-
+[setTextWithDesc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithDesc-java.lang.Object-

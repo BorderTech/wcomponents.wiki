@@ -2,8 +2,6 @@ WAjaxControl provides a mechanism to link a UI control to an asynchronous server
 
 A WAjaxControl is associated with a single trigger component but may have one or more target components.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Example](#example)
 - [Trigger components](#trigger-components)
 - [Target components](#target-components)
@@ -11,8 +9,6 @@ A WAjaxControl is associated with a single trigger component but may have one or
 - [Setting focus](#setting-focus)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Example
 
@@ -48,11 +44,11 @@ myButton.setAction(new Action() {
 
 ## Trigger components
 
-WComponents which are able to trigger a WAjaxControl implement the [`AjaxTrigger`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html) interface so the best reference for determining those controls is the [Javadoc for com.github.bordertech.wcomponents.AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html).
+WComponents which are able to trigger a WAjaxControl implement the [AjaxTrigger] interface so the best reference for determining those controls is the [Javadoc][AjaxTrigger].
 
 ## Target components
 
-Any WComponent which implements the [`AjaxTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html) may be a target component of a WAjaxControl.
+Any WComponent which implements the [`AjaxTarget` interface][AjaxTarget] may be a target component of a WAjaxControl.
 
 ## Intrinsic Ajax controllers
 
@@ -77,7 +73,11 @@ See [[WApplication]] for information regarding setting [[default focus|Setting f
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
-- [JavaDoc AjaxTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html);
-- [JavaDoc AjaxTarget](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html)
+- [JavaDoc AjaxTrigger][AjaxTrigger];
+- [JavaDoc AjaxTarget][AjaxTarget]
 - [[Ajax modes]];
 - [[List of WComponents]].
+
+
+[AjaxTrigger]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html
+[AjaxTarget]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html

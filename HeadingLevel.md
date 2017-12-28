@@ -1,4 +1,4 @@
-HeadingLevel is an enum used by a number of components which output HTML heading elements.
+HeadingLevel is an enum used by a number of components which output [HTML heading elements][html].
 
 The HeadingLevel determines the type of heading element output:
 
@@ -16,7 +16,7 @@ The HeadingLevel determines the type of heading element output:
 
 ## Specifying the HeadingLevel
 
-Headings must be sequential within a piece of sectioning content. Try this: [4.3.11 Headings and sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections)
+Headings must be sequential within a piece of sectioning content. Try this: [4.3.11 Headings and sections][4311].
 
 A HeadingLevel applied to a [[WHeading]] is a heading for **all subsequent content** until either the next heading ([[WHeading]] or [[WCollapsible]] with HeadingLevel set) **of the same or greater HeadingLevel** _or_ the next start of sectioning content.
 
@@ -43,5 +43,8 @@ The components which create sections within a WComponents application are:
 ## Further Reading
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/HeadingLevel.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
+- [HTML Specification][html];
 - [[List of WComponents]].
+
+[4311]: https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections
+[html]: https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements

@@ -21,7 +21,7 @@ Margin is used to set space around a container component. It is usually better t
 
 ## Introduction
 
-A number of [layout-related WComponents](#marginable-wcomponents) are able to have a margin applied to them to allow for more flexible layouts without having to resort to multiple nested [[WPanel]]s with [[FlowLayout|WPanel FlowLayout]] or similar.
+A number of [layout-related WComponents][marginable] are able to have a margin applied to them to allow for more flexible layouts without having to resort to multiple nested [[WPanel]]s with [[FlowLayout|WPanel FlowLayout]] or similar.
 
 A margin may be set on any or all of the following sides of a the component:
 
@@ -38,11 +38,11 @@ Margin can be used to put space between sibling components in the same container
 
 It is difficult to justify the existence of Margin in that it is another of those features which exists so that a Java web application does not have to use web technologies, which is a bit of a stretch.
 
-Margin does exist however and it does allow a pure Java mechanism to apply space around [some WComponents](#marginable-wcomponents).
+Margin does exist however and it does allow a pure Java mechanism to apply space around [some WComponents][marginable].
 
 ## Adding margin
 
-Margin has two constructors. One takes a single [[Size]] argument and this margin is set on all sides of the [Marginable component](#marginable-wcomponents); the other takes four [[Size]] arguments which are then applied to a side of the component.
+Margin has two constructors. One takes a single [[Size]] argument and this margin is set on all sides of the [Marginable component][marginable]; the other takes four [[Size]] arguments which are then applied to a side of the component.
 
 ``` java
 Margin symmetricMargin = new Margin(Size.MEDIUM);
@@ -55,7 +55,7 @@ Margin topBottomMargin = new Margin(Size.SMALL, null, Size.LARGE, null);
 Margin weirdMargin = new Margin(Size.SMALL, Size.LARGE, Size.MEDIUM, Size.XL);
 ```
 
-[Marginable components](#marginable-wcomponents) all have accessors for a Margin so:
+[Marginable components][marginable] all have accessors for a Margin so:
 
 ``` java
 marginable.setMargin(margin);
@@ -96,7 +96,7 @@ It may be more appropriate to specify common inter-block margins in a theme or b
 
 ## Marginable WComponents
 
-The full, up-do-date list should be in the [Marginable JavaDoc](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Marginable.html). The following are the most common Marginable WComponents:
+The full, up-do-date list should be in the [Marginable JavaDoc][JavaDoc]. The following are the most common Marginable WComponents:
 
 - [[WCollapsible]]
 - [[WDefinitionList]]
@@ -112,7 +112,7 @@ The full, up-do-date list should be in the [Marginable JavaDoc](http://bordertec
 
 ## Using margin classes in templates
 
-The classes used to set margins around a HTML element, as described [above](#margin-sizes), may be applied to elements used in templates. This allows construction of consistent template layouts which will fit well with WComponents added to them.
+The classes used to set margins around a HTML element, as described [above][sizes], may be applied to elements used in templates. This allows construction of consistent template layouts which will fit well with WComponents added to them.
 
 ``` html
 <div class="wc-margin-all-xl">
@@ -138,5 +138,10 @@ Before v1.4 Margins were set as integers but then manipulated in the client code
 - [[Theme intra component spacing]]
 - [[Adding custom CSS]]
 - [[WComponents HTML class property]]
-- [JavaDoc](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Marginable.html)
+- [JavaDoc]
 - [[List of WComponents]]
+
+
+[marginable]: #marginable-wcomponents
+[JavaDoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Marginable.html
+[sizes]: #margin-sizes
