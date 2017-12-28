@@ -1,20 +1,16 @@
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [WComponents by content type](#wcomponents-by-content-type)
-  - [Any content](#any-content)
-  - [Components which require phrasing content](#components-which-require-phrasing-content)
-  - [Components which must not include interactive controls](#components-which-must-not-include-interactive-controls)
+    - [Any content](#any-content)
+    - [Components which require phrasing content](#components-which-require-phrasing-content)
+    - [Components which must not include interactive controls](#components-which-must-not-include-interactive-controls)
 - [WComponents by category](#wcomponents-by-category)
-  - [Phrasing content](#phrasing-content)
-  - [Flow content which is not phrasing content](#flow-content-which-is-not-phrasing-content)
-  - [Sectioning content](#sectioning-content)
-    - [Sectioning roots](#sectioning-roots)
-  - [form-bound controls](#form-bound-controls)
+    - [Phrasing content](#phrasing-content)
+    - [Flow content which is not phrasing content](#flow-content-which-is-not-phrasing-content)
+    - [Sectioning content](#sectioning-content)
+        - [Sectioning roots](#sectioning-roots)
+    - [form-bound controls](#form-bound-controls)
 - [Interactive components](#interactive-components)
 - [No output](#no-output)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## WComponents by content type
 

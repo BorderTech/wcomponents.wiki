@@ -1,4 +1,5 @@
 ## Theme Internationalisation
+
 The WComponents theme uses [i18next](http://i18next.com/) for internationalisation.
 
 Out of the box only English messages are available however you may add translations for any locale you wish to support.
@@ -14,5 +15,6 @@ The JSON file can be provided on the classpath, by default in:
 The file itself should be named `{lang}.json` for example `fr-CA.json`.
 
 ## Further information
-* [[i18n]] in WComponents
-* [[Creating a theme]]
+
+- [[i18n]] in WComponents
+- [[Creating a theme]]

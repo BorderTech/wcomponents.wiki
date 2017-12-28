@@ -2,58 +2,48 @@ WTable is used to create tables. Tables must only be used to layout **tabular da
 
 **help wanted** This enormous document was written to help UI designers working with WComponents, has subsequently grown in weird ways and needs a rewrite. IT also misses some important aspects of WTable, does not include anything abut the rather comlicated process of creating a WTable and misses many code samples.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Contents](#contents)
 - [Why use WTable](#why-use-wtable)
-  - [When not to use](#when-not-to-use)
-  - [Where to add a table](#where-to-add-a-table)
+    - [When not to use](#when-not-to-use)
+    - [Where to add a table](#where-to-add-a-table)
+- [Creating a WTable](#creating-a-wtable)
 - [Accessibility](#accessibility)
-  - [Describing the table](#describing-the-table)
-  - [Caption](#caption)
-    - [Summary](#summary)
-  - [Column and row headers](#column-and-row-headers)
-  - [Hiding column headings](#hiding-column-headings)
+    - [Describing the table](#describing-the-table)
+    - [Caption](#caption)
+        - [Summary](#summary)
+    - [Column and row headers](#column-and-row-headers)
+    - [Hiding column headings](#hiding-column-headings)
 - [Empty tables](#empty-tables)
 - [Appearance](#appearance)
-  - [Row and column striping](#row-and-column-striping)
-  - [Row and column separators](#row-and-column-separators)
-    - [Border styles](#border-styles)
-  - [Sub-row indentation](#sub-row-indentation)
-  - [Column Width](#column-width)
-  - [Column Alignment](#column-alignment)
-  - [Margins](#margins)
-  - [Responsive design](#responsive-design)
+    - [Row and column striping](#row-and-column-striping)
+    - [Column alignment and width](#column-alignment-and-width)
+    - [Margins](#margins)
+    - [Responsive design](#responsive-design)
 - [Row selection](#row-selection)
-  - [Single selection](#single-selection)
-  - [Multiple selection](#multiple-selection)
-    - [Select all/none controls](#select-allnone-controls)
-    - [Local select all/none controls for "nested" rows](#local-select-allnone-controls-for-nested-rows)
-  - [Unselectable rows](#unselectable-rows)
-  - [Selected rows](#selected-rows)
+    - [Single selection](#single-selection)
+    - [Multiple selection](#multiple-selection)
+        - [Select all/none controls](#select-allnone-controls)
+        - [Local select all/none controls for "nested" rows](#local-select-allnone-controls-for-nested-rows)
+    - [Unselectable rows](#unselectable-rows)
+    - [Selected rows](#selected-rows)
 - [Row expansion](#row-expansion)
-  - [Expansion modes](#expansion-modes)
-    - [Expand/Collapse all controls](#expandcollapse-all-controls)
+    - [Expansion modes](#expansion-modes)
+        - [Expand/Collapse all controls](#expandcollapse-all-controls)
 - [Pagination](#pagination)
-  - [Pagination modes](#pagination-modes)
-  - [User selectable rows per page](#user-selectable-rows-per-page)
-  - [Positioning pagination controls](#positioning-pagination-controls)
+    - [Pagination modes](#pagination-modes)
+    - [User selectable rows per page](#user-selectable-rows-per-page)
+    - [Positioning pagination controls](#positioning-pagination-controls)
 - [Sorting](#sorting)
-  - [Specify sort order](#specify-sort-order)
-  - [Modes for sorting](#modes-for-sorting)
-  - [Sortable columns](#sortable-columns)
+    - [Specify sort order](#specify-sort-order)
+    - [Modes for sorting](#modes-for-sorting)
+    - [Sortable columns](#sortable-columns)
 - [Table actions](#table-actions)
-  - [Actions Example](#actions-example)
+    - [Actions Example](#actions-example)
 - [HTML output](#html-output)
-  - [Column and row headings](#column-and-row-headings)
+    - [Column and row headings](#column-and-row-headings)
 - [Hiding](#hiding)
 - [Error states](#error-states)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WTable
 
@@ -73,7 +63,13 @@ As a rule of thumb a WTable should be directly added to any of the following onl
 - the content of a [[WCollapsible]]; or
 - another WTable (though this is discouraged).
 
- WTable **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+WTable **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+
+## Creating a WTable
+
+**to be written**
+
+Also see [[WTableColumn]] and the table examples in the `wcomponents-examples` module.
 
 ## Accessibility
 
@@ -104,7 +100,7 @@ The summary attribute of the HTML4 (and earlier) table element is not supported 
 
 ### Column and row headers
 
-Column headers are required for a WTable. The content of the column heading should appropriately label the column. Use of interactive controls in a column heading is discouraged but some [[use-cases|WTable filtering]] make this appropriate. If [sorting](#sorting) is enabled the column heading also acts as the control to sort the table by that column and in this case the column heading should not include any interactive controls.
+[[Column headers|WTableColumn#header]] are required for a WTable. The content of the column heading should appropriately label the column. See [[WTableColumn]] for more information.
 
 Row headings are optional. If row headers are used then the first data column is deemed to be the row heading. This is set on the table as a whole and is not configurable per row.
 
@@ -116,7 +112,7 @@ table.setRowHeaders(true);
 
 ### Hiding column headings
 
-A column heading may be hidden. This is done by using WTable's `setShowColumnHeaders(boolean)`. If set `false` the column headings will be moved out of the viewport but will still be available to assistive technologies. This is **strongly discouraged** since your table should **always** provide **all** users with information as to the data presented. _This property is under review and may be removed in future releases_.
+Column headings may be hidden. This is done by using WTable's `setShowColumnHeaders(boolean)`. If set `false` the column headings will be moved out of the viewport but will still be available to assistive technologies. This is **strongly discouraged** since your table should **always** provide **all** users with information as to the data presented. _This property is under review and may be removed in future releases_.
 
 Column headings **must not be hidden** if the table implements sorting (as the column heading is the sort control).
 
@@ -225,23 +221,9 @@ WTable rows may 'contain' other rows using a sub-row paradigm. This produces a [
 table.setType(WTable.Type.HIERARCHIC);
 ```
 
-### Column Width
+### Column alignment and width
 
-It is possible to specify the preferred width for the column in percent. If you do not specify a width for a column it will be determined by the user agent based on the content of the most content-rich cell in the column.
-
-![Example showing column width](img/WTable-width.png)
-
-### Column Alignment
-
-The horizontal alignment of column contents may be specified per column. Available settings:
-
-- `LEFT` (default);
-- `CENTER`; and
-- `RIGHT`.
-
-The content of a row is always aligned to the top of the row.
-
-![A WTable with column alignment set](img/WTable-align.png)
+See [[WTableColumn]].
 
 ### Margins
 
@@ -622,6 +604,7 @@ A WTable is merely a container for other content. It cannot, in itself, be in an
 
 ## Related Components
 
+- [[WTableColumn]]
 - [[WDefinitionList]] for laying out name:value pairs
 - [[WFieldLayout]] for laying out input controls
 - [[WPanel]] for generic layout
