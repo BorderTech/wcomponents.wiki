@@ -2,44 +2,41 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Contents](#contents)
 - [Why use WLabel](#why-use-wlabel)
-  - [When to use WLabel](#when-to-use-wlabel)
+    - [When to use WLabel](#when-to-use-wlabel)
 - [Creating WLabel](#creating-wlabel)
 - [Input component](#input-component)
-  - [Accessing the Input](#accessing-the-input)
-  - [Input constraints](#input-constraints)
+    - [Accessing the Input](#accessing-the-input)
+    - [Input constraints](#input-constraints)
 - [Label content](#label-content)
-  - [Unescaped text](#unescaped-text)
-    - [Sanitizing content](#sanitizing-content)
-  - [Hints](#hints)
-  - [Nesting WComponents](#nesting-wcomponents)
+    - [Unescaped text](#unescaped-text)
+        - [Sanitizing content](#sanitizing-content)
+    - [Hints](#hints)
+    - [Nesting WComponents](#nesting-wcomponents)
 - [Accessibility](#accessibility)
-  - [Writing a label](#writing-a-label)
-  - [Positioning labels](#positioning-labels)
-  - [Access keys](#access-keys)
-  - [Mandatory field indicators](#mandatory-field-indicators)
-  - [Setting a toolTip](#setting-a-tooltip)
+    - [Writing a label](#writing-a-label)
+    - [Positioning labels](#positioning-labels)
+    - [Access keys](#access-keys)
+    - [Mandatory field indicators](#mandatory-field-indicators)
+    - [Setting a toolTip](#setting-a-tooltip)
 - [HTML output](#html-output)
 - [Appearance](#appearance)
-  - [Customising based on HTML class](#customising-based-on-html-class)
+    - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
 - [Long labels](#long-labels)
-  - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
-  - [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
-  - [Using the label hint](#using-the-label-hint)
+    - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
+    - [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
+    - [Using the label hint](#using-the-label-hint)
+- [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WLabel
 
-WLabel allows [[WComponents which output form controls|WComponent form controls]] to be labelled in an appropriate way irrespective of the output of the component. If a WLabel is applied to any other WComponent it will still output an [appropriate HTML element](#html-output).
+WLabel allows [[WComponents which output form controls|WComponent form controls]] to be labelled in an appropriate way irrespective of the output of the component. If a WLabel is applied to any other WComponent it will still output an [appropriate HTML element][html-output].
 
-It is a fundamental requirement that all form controls should be appropriately labelled to meet [WCAG Success Criterion 3.3.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html). It could even be argued that this is the first port of call for accessibility and the simplest to implement. It is staggering how often this is not done. WLabel, especially in conjunction with [[WFieldLayout]], makes it easier to meet basic accessibility requirements.
+It is a fundamental requirement that all form controls should be appropriately labelled to meet [WCAG Success Criterion 3.3.2][WCAG332]. It could even be argued that this is the first port of call for accessibility and the simplest to implement. It is staggering how often this is not done. WLabel, especially in conjunction with [[WFieldLayout]], makes it easier to meet basic accessibility requirements.
 
 ### When to use WLabel
 
@@ -47,7 +44,7 @@ If an interface contains any [[WComponent which outputs one or more form control
 
 ## Creating WLabel
 
-WLabel may be instantiated directly by calling a constructor or implicitly through [[WFieldLayout.addField(String, WComponent)|WFieldLayout]]. The default constructor creates an [empty](#label-content) WLabel which is not associated with any [form control](#input-component). Constructors which accept a WComponent argument will associate the WLabel with that WComponent.
+WLabel may be instantiated directly by calling a constructor or implicitly through [[WFieldLayout.addField(String, WComponent)|WFieldLayout]]. The default constructor creates an [empty][label-content] WLabel which is not associated with any [form control][input-component]. Constructors which accept a WComponent argument will associate the WLabel with that WComponent.
 
 ```java
 // create a WLabel with text content
@@ -77,7 +74,7 @@ WLabel label = field.getLabel();
 
 ## Input component
 
-A WLabel should label an [[input component|WComponent form controls]]. This association may be done [during construction](#creating-wlabel) or afterwards using `setForComponent`.
+A WLabel should label an [[input component|WComponent form controls]]. This association may be done [during construction][creating-wlabel] or afterwards using `setForComponent`.
 
 ``` java
 // Given WComponent `input` and WLabel `label`
@@ -96,7 +93,7 @@ WComponent labelledComponent = label.getLabelFor();
 
 ### Input constraints
 
-If the labelled input has constraints (such as a maximum date on a [[WDateField]]) a readable description of these constraints should be included in the label content. A common place for these constraints is in the label [`hint`](#hints).
+If the labelled input has constraints (such as a maximum date on a [[WDateField]]) a readable description of these constraints should be included in the label content. A common place for these constraints is in the label [hint].
 
 ```java
 // Given a WDateField dobField which must contain a date
@@ -131,7 +128,7 @@ unescapedLabel.setEncodeText(false);
 
 #### Sanitizing content
 
-The content of a WLabel may be sanitized on output if it contains unescaped text. This will limit the output to 'safe' text and markup. This sanitization is not done by default as most WLabels should contain escaped content or at teh very least content which is in the control of the application. If the WLabel contains unescaped text which is drawn from any external source (such as a database) then it should be sanitized.
+The content of a WLabel may be [[sanitized on output|HtmlSanitizerUtil]] if it contains unescaped text. This will limit the output to 'safe' text and markup. This sanitization is not done by default as most WLabels should contain escaped content or at the very least content which is in the control of the application. If the WLabel contains unescaped text which is drawn from any external source (such as a database) then it should be sanitized.
 
 ``` java
 // With WLabel `label`
@@ -140,9 +137,9 @@ label.setSanitizeOnOutput(true);
 
 ### Hints
 
-A `hint` is an optional text property of WLabel which can be used to provide extra content to the label which is output as a part of the label but in a different style. It is used to provide extra contextual information to a label.
+A **hint** is an optional text property of WLabel which can be used to provide extra content to the label which is output as a part of the label but in a different style. It is used to provide extra contextual information to a label.
 
-It is recommended that the WLabel `hint` be used if the labelled component has input constraints. If a [[WDateField]], for example, must contain a date within a specified range then the conditions should be indicated, in a human readable form, in the WLabel `hint`.
+It is recommended that the WLabel hint be used if the labelled component has input constraints. If a [[WDateField]], for example, must contain a date within a specified range then the conditions should be indicated, in a human readable form, in the WLabel hint.
 
 ```java
 // Given a WDateField dobField which must contain a date
@@ -170,33 +167,28 @@ Recommended content for WLabel:
 
 ## Accessibility
 
-WLabel is primarily concerned with accessible labelling of other WComponents but **must** itself be accessible. The [output of a WLabel](#html-output) will vary according to the component being labelled.
+WLabel is primarily concerned with accessible labelling of other WComponents but **must** itself be accessible. The [output of a WLabel][html-output] will vary according to the component being labelled.
 
 ### Writing a label
 
-Labels _should_ be succinct. They **must** provide enough information to indicate the purpose of the labelled control but _should not_ be convoluted. See [long labels below](#long-labels) for more information about long label content and placement.
+Labels _should_ be succinct. They **must** provide enough information to indicate the purpose of the labelled control but _should not_ be convoluted. See [long labels below] for more information about long label content and placement.
 
 ### Positioning labels
 
-If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position ought be as per [G162: Positioning labels to maximize predictability of relationships](https://www.w3.org/TR/WCAG20-TECHS/G162.html). A quick description of the application of this technique is:
+If a WLabel is for a WComponent which outputs a [[labelable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (other than a button component) then its position ought be as per [G162: Positioning labels to maximize predictability of relationships][G162]. A quick description of the application of this technique is:
 
 - if the WLabel is for a [[WCheckBox]] or [[WRadioButton]] then the WLabel must immediately follow the labelled WComponent;
 - in all other cases the WLabel must closely precede the labelled WComponent with no intermediate perceptible content.
 
-WComponents which output [[complex form controls|WComponent form controls]] should be associated with a WLabel. The WLabel transforms to a span and a legend element. Only one or other of these will be visible on screen at any given time. This will be the legend unless the label:input pair is in a [[WFieldLayout]] with LAYOUT_FLAT.
+WComponents which output [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]] should be associated with a WLabel. The WLabel transforms to a [span] and a [legend] element. Only one or other of these will be visible on screen at any given time. This will, in the default theme, be the [legend] unless the label:input pair is in a [[WFieldLayout]] with `LAYOUT_FLAT`.
 
 Using [[WFieldLayout]] and [[WField]] to add label:component pairs to a UI will ensure all of these requirements are met and that the appearance of label:component pairs is consistent across the various categories of elements output from the WComponents. The best way to ensure consistent layout a label relative to its labelled component is to use the [[layout property of WFieldLayout|WFieldlayout#layouts]].
 
-If a label has particularly long content (rewrite it) then it may be more difficult to place. Some techniques for addressing this are described [below](#long-label).
+If a label has particularly long content (rewrite it) then it may be more difficult to place. Some techniques for addressing this are described [below][long-labels].
 
 ### Access keys
 
-WLabel may be given an [[access key|Using access keys]] to the target component of the WLabel (where possible). The [[access key|Using access keys]]  is ignored if:
-
-- the target component is in a read-only state; or
-- the target component cannot have an access key applied to it.
-
-The use of [[access keys|Using access keys]] is controversial and may increase **and** decrease accessibility depending on how they are used. See [[Using access keys]] for more information.
+WLabel may be given an [[access key|Using access keys]] to the target component of the WLabel (where possible). The use of [[access keys|Using access keys]] is controversial and may increase **and** decrease accessibility depending on how they are used. See [[Using access keys]] for more information.
 
 ``` java
 // given WLabel `label`
@@ -218,20 +210,20 @@ If an application requires a key to indicate the intent of the mandatory indicat
 
 WLabel may have a [[toolTip|WComponents toolTip property]]. This information may not be available to keyboard-only users who do not use display assistive technologies and therefore should not contain information vital to the purpose of the label.
 
-**It is strongly recommended that this property is never used on a WLabel.** If extra information is required in a WLabel it may be more appropriate to use a [`hint`](#hints).
+**It is strongly recommended that this property is never used on a WLabel.** If extra information is required in a WLabel it may be more appropriate to use a [hint].
 
 ## HTML output
 
 The HTML output of WLabel is dependent upon the WComponent being labeled and us shown in the table below. In all cases the element has a content model of phrasing-content and therefore must not contain any [[Components which output non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]].
 
-|WComponent                                                           | HTML output   | Notes                                        |
-|---------------------------------------------------------------------|---------------|----------------------------------------------|
-|Any WComponent in a read-only state                                  |span           |This element will have no label-like behaviour|
-|[[WButton]]                                                          |span           |Should not be labelled                        |
-|[[WPrintButton]]                                                     |span           |Should not be labelled                        |
-|WComponents which output **labelable elements** which are not buttons|label          |                                              |
-|WComponents which output **complex form controls**                   |legend and span|                                              |
-|Other WComponents and WLabels which are not "for" any WComponent     |span           |Should not be labelled                        |
+|WComponent                                                           | HTML output       | Notes                                        |
+|---------------------------------------------------------------------|-------------------|----------------------------------------------|
+|Any WComponent in a read-only state                                  |[span]             |This element will have no label-like behaviour|
+|[[WButton]]                                                          |[span]             |Should not be labelled                        |
+|[[WPrintButton]]                                                     |[span]             |Should not be labelled                        |
+|WComponents which output **labelable elements** which are not buttons|[label]            |                                              |
+|WComponents which output **complex form controls**                   |[legend] and [span]|                                              |
+|Other WComponents and WLabels which are not "for" any WComponent     |[span]             |Should not be labelled                        |
 
 **Notes**
 - [[labelable elements|WComponent form controls#wcomponents-which-output-labelable-elements]]
@@ -245,7 +237,7 @@ The images below show samples using the default wcomponents-theme. The actual la
   ![A label next to a text input](img/wlabel_input.png)
 - A sample WLabel 'for' a [[WCheckBoxSelect]]:<br>
   ![A label next to a group of check boxes](img/wlabel_legend.png)<br>
-  In this example the check boxes are in a fieldset and the WLabel generates the fieldset legend which is rendered outside of the viewport. The visible 'label' is has attribute `aria-hidden="true"` so that AT do not read the content twice as the real labelling component is the legend.
+  In this example the check boxes are in a [fieldset] and the WLabel generates the [legend] which is rendered outside of the viewport. The visible 'label' is has attribute `aria-hidden="true"` so that AT do not read the content twice as the real labelling component is the [legend].
 - A sample label 'for' a [[WCheckBox]]:<br>
   ![A label next to a checkbox](img/wlabel_checkbox.png)<br>
   When a WLabel is 'for' a [[WCheckBox]] or [[WRadioButton]] it **must** immediately follow the labelled control. When using `WFieldLayout.addField` to add label/input pairs WComponents will ensure each type of form control has its label in the correct place.
@@ -286,19 +278,30 @@ The default arrangement for a [[STACKED WFieldLayout|WFieldLayout#layouts]] is t
 
 ### Placing a long label beside a control
 
-In some cases the absolute line length of a label above a control may be so long as to outweigh the readability advantages over a multi-line wrapped block. In these cases it may be better to place the label alongside the control (if other label:control pairs are so arranged). In this case it _may_ be better to use the [`hint` property](#hints) to hold some of the label content.
+In some cases the absolute line length of a label above a control may be so long as to outweigh the readability advantages over a multi-line wrapped block. In these cases it may be better to place the label alongside the control (if other label:control pairs are so arranged). In this case it _may_ be better to use the [hint property][hint] to hold some of the label content.
 
 ### Using the label hint
 
-A [`hint`](#hints) can be used to add extended information to a label. This is then displayed as part of the label and usually in a different style (often slightly smaller or lighter in weight) from the core part of the label. This allows the core information needed in the label to stand out which may allow the user to concentrate on that core information.
+A [hint] can be used to add extended information to a label. This is then displayed as part of the label and usually in a different style (often slightly smaller or lighter in weight) from the core part of the label. This allows the core information needed in the label to stand out which may allow the user to concentrate on that core information.
 
-The label [`hint`](#hints):
+The label [hint]:
 
 - **will not** reduce the word length of the label and _may_ even result in the label occupying **more** vertical space;
 - **does not** help address most accessibility issues surrounding long labels;
 - **does** help improve the usability of a long label, to a small extent, by splitting the label into differently styled core part and additional information.
 
-The split between the core label and the [`hint`](#hints) is stylistic **not semantic**, the [`hint`](#hints) is still part of the label and carries no structural information or extended accessibility helpers.
+The split between the core label and the [hint] is stylistic **not semantic**, the [hint] is still part of the label and carries no structural information or extended accessibility helpers.
+
+## Testing
+
+WLabel is accessible to Selenium tests using the `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWLabelWebElement` extension of `org.openqa.selenium.WebElement`. This `WebElement` extension provides the following helpers:
+
+- `WebElement getHint()` will get the HTML element which contains the [hint] (if any).
+- `SeleniumWComponentWebElement getLabelledComponent()` wil get the WComponent the label is `for` though it should be noted that if the purpose of getting the label was only to get to the labelled component then it is better to use `com.github.bordertech.wcomponents.test.selenium.ByLabel` and get the component's WebElement directly, especially as this By extension may be used in conjunction with [[SeleniumWComponentsWebDriver]] to acquire specific extensions of [[SeleniumWComponentWebElement]].
+- `boolean isHidden()` tests for WLabel's special inplementation of the [hidden state][hiding].
+- `boolean isReadOnly()` returns `true` if the WLabel is `for` an Input in a read-only state.
+
+SeleniumWLabelWebElement extends [[SeleniumWComponentWebElement]] so also implements its methods.
 
 ## Related components
 
@@ -310,10 +313,30 @@ The split between the core label and the [`hint`](#hints) is stylistic **not sem
 
 - [[Unlabelled inputs]];
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-label-element);
-- [Labels or Instructions: Understanding SC 3.3.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html)
-- [G131: Providing descriptive labels](https://www.w3.org/TR/WCAG20-TECHS/G131.html)
-- [H44: Using label elements to associate text labels with form controls](https://www.w3.org/TR/WCAG20-TECHS/H44.html)
-- [H65: Using the title attribute to identify form controls when the label element cannot be used](https://www.w3.org/TR/WCAG20-TECHS/H65.html)
-- [G162: Positioning labels to maximize predictability of relationships](https://www.w3.org/TR/WCAG20-TECHS/G162.html)
+- [HTML Specification][label];
+- [Labels or Instructions: Understanding SC 3.3.2][WCAG332]
+- [G131: Providing descriptive labels][G131]
+- [H44: Using label elements to associate text labels with form controls][H44]
+- [H65: Using the title attribute to identify form controls when the label element cannot be used][H65]
+- [G162: Positioning labels to maximize predictability of relationships][G162]
 - [[List of WComponents]].
+
+
+[WCAG332]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html
+[G162]: https://www.w3.org/TR/WCAG20-TECHS/G162.html
+[G131]: https://www.w3.org/TR/WCAG20-TECHS/G131.html
+[H44]: https://www.w3.org/TR/WCAG20-TECHS/H44.html
+[H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html
+
+[label]: https://html.spec.whatwg.org/multipage/forms.html#the-label-element
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element
+[legend]: https://html.spec.whatwg.org/multipage/form-elements.html#the-legend-element
+[fieldset]: https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element
+
+[creating-wlabel]: #creating-wlabel
+[hiding]: #hiding
+[hint]: #hints
+[html-output]: #html-output
+[input-component]: #input-component
+[label-content]: #label-content
+[long-labels]: #long-labels

@@ -11,29 +11,29 @@ documented in those components' pages.
 
 - [Contents](#contents)
 - [Why use WTextField](#why-use-wtextfield)
-  - [When not to use](#when-not-to-use)
+    - [When not to use](#when-not-to-use)
 - [Creating a WTextField](#creating-a-wtextfield)
-  - [Setting value](#setting-value)
-    - [Set text value](#set-text-value)
-    - [Set data value](#set-data-value)
+    - [Setting value](#setting-value)
+        - [Set text value](#set-text-value)
+        - [Set data value](#set-data-value)
 - [Accessibility](#accessibility)
-  - [Labeling a WTextField](#labeling-a-wtextfield)
-    - [Exposing constraints](#exposing-constraints)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
-  - [Submit on change](#submit-on-change)
-  - [Default focus](#default-focus)
+    - [Labeling a WTextField](#labeling-a-wtextfield)
+        - [Exposing constraints](#exposing-constraints)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
+    - [Submit on change](#submit-on-change)
+    - [Default focus](#default-focus)
 - [Input constraints](#input-constraints)
-  - [Mandatory](#mandatory)
-  - [Maximum length](#maximum-length)
-  - [Minimum length](#minimum-length)
-  - [Input pattern](#input-pattern)
+    - [Mandatory](#mandatory)
+    - [Maximum length](#maximum-length)
+    - [Minimum length](#minimum-length)
+    - [Input pattern](#input-pattern)
 - [Appearance](#appearance)
-  - [Size](#size)
-    - [Width as columns](#width-as-columns)
-    - [Using WField input width](#using-wfield-input-width)
-  - [Customising based on HTML class](#customising-based-on-html-class)
+    - [Size](#size)
+        - [Width as columns](#width-as-columns)
+        - [Using WField input width](#using-wfield-input-width)
+    - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [Read only](#read-only)
 - [Change action](#change-action)
@@ -50,14 +50,9 @@ documented in those components' pages.
 
 ## Why use WTextField
 
-WTextField is intended to acquire user input of a single line of text. It is
-possibly the most common input control used in web applications. WTextField can
-be used to acquire constrained input such as numbers or email addresses but the
-special use input controls, such as [[WNumberField]] or [[WEmailField]] are
-_usually_ a better tool for these purposes.
+WTextField is intended to acquire user input of a single line of text. It is possibly the most common input control used in web applications. WTextField can be used to acquire constrained input such as numbers or email addresses but the special use input controls, such as [[WNumberField]] or [[WEmailField]] are _usually_ a better tool for these purposes.
 
-WTextField should be used for number-like input which is not
-[[appropriate for a WNumberField|WNumberField#when-not-to-use]].
+WTextField should be used for number-like input which is not [[appropriate for a WNumberField|WNumberField#when-not-to-use]].
 
 ### When not to use
 
@@ -110,17 +105,15 @@ All WTextField in a UI must be associated with a label or otherwise have their u
 
 When designing a UI containing a WTextField and a visible label the [[WLabel]] **must** be placed immediately **before** the WTextField. This is done automatically by [[WFieldLayout]].
 
-A WTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]]. A [placeholder](#placeholder) **is not** an appropriate replacement or stand-in for a [[label|WLabel]].
+A WTextField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]]. A [placeholder] **is not** an appropriate replacement or stand-in for a [[label|WLabel]].
 
 #### Exposing constraints
 
-If the WTextField has [input constraints](#input-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
-
-If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the WTextField has [input constraints][constraints] then there **must** be an indication of these [constraints] somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint. If the control is [mandatory][mandatory] this indication is automatically generated within the label.
 
 ### Setting a toolTip
 
-See [[toolTip|WComponents toolTip property]]. A WTextField may use the toolTip property if it is not possible to include a label in the UI. This should be a last resort.
+See [[toolTip|WComponents toolTip property]]. A WTextField may use the `toolTip` property if it is not possible to include a [[label|WLabel]] in the UI. This should be a last resort.
 
 - a WTextField with a toolTip
 
@@ -153,7 +146,7 @@ Up to and including WComponents 1.4.x WTextField supported the notion of [[Submi
 
 A WTextField in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
 ## Input constraints
 
@@ -161,7 +154,7 @@ The input allowed in WTextField may be constrained in several ways.
 
 ### Mandatory
 
-A WTextField may be marked as being a mandatory field in the UI. Its accessors are `setMandatory(boolean)` and  `getMandatory()`. The input component of the WTextField has the `required` attribute set and any [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory. If the WTextField does not have a [placeholder](#placeholder) set then it will have a default placeholder (this defaults to the word "required").
+A WTextField may be marked as being a mandatory field in the UI. Its accessors are `setMandatory(boolean)` and  `getMandatory()`. The input component of the WTextField has the `required` attribute set and any [[WLabel]] for the component is decorated with an indicator that the component is mandatory. If the WTextField does not have a [placeholder] set then it will have a default placeholder (this defaults to the word "required").
 
 - a mandatory WTextField with no content
 
@@ -177,7 +170,7 @@ field.setMandatory(true);
 
 A WTextField may be constrained to accept a maximum number of characters which the user may enter into the field. When this value is reached the input will not accept any further characters until at least one character is deleted. This is based on characters, not on bytes, and is character set dependent.
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
 ``` java
 // given WTextField field
@@ -189,7 +182,7 @@ field.setMaxLength(200);
 
 A WTextField may be constrained to accept a minimum number of characters which should be entered into the WTextField if any input is added at all. This is based on characters, not on bytes, and is character set dependent.
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
 ``` java
 // given WTextField field
@@ -197,7 +190,7 @@ This property is ignored if the WTextField is in a [read only state](#read-only)
 field.setMinLength(10);
 ```
 
-Setting a minLength will not automatically make the WTextField mandatory. The `minLength` is validated only if the WTextField has user input. To make a WTextField mandatory use [the mandatory property](#mandating-a-wtextfield). These properties may be used in conjunction to enforce a required minimum content input by the user.
+Setting a minLength will not automatically make the WTextField mandatory. The `minLength` is validated only if the WTextField has user input. To make a WTextField mandatory use [the mandatory property][mandatory]. These properties may be used in conjunction to enforce a required minimum content input by the user.
 
 ``` java
 // given WTextField `field`
@@ -209,15 +202,15 @@ field.setMandatory(true);
 
 ### Input pattern
 
-The `pattern` property is used to indicate the format which the content of the WTextField must meet. This is expressed as a JavaScript regular expression. If this property is set then there must be an indication what for required format is in a form which is available to and understandable by users; this indication may be included in the [[WLabel]] hint or the component's [[toolTip|WComponents toolTip property]]. Note that when [pattern](https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute) is set the [[title|WComponents toolTip property]] has special semantics and is the 'preferred' means for exposing the natural language equivalent of the [pattern](https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute):
+The `pattern` property is used to indicate the format which the content of the WTextField must meet. This is expressed as a JavaScript regular expression. If this property is set then there must be an indication what for required format is in a form which is available to and understandable by users; this indication may be included in the [[WLabel]] hint or the component's [[toolTip|WComponents toolTip property]]. Note that when [pattern] is set the [[title|WComponents toolTip property]] has special semantics and is the 'preferred' means for exposing the natural language equivalent of the [pattern]:
 
 > When an input element has a pattern attribute specified, authors should include a title attribute to give a description of the pattern. User agents may use the contents of this attribute, if it is present, when informing the user that the pattern is not matched, or at any other suitable time, such as in a tooltip or read out by assistive technology when the control gains focus.
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
 ## Appearance
 
-WTextField (when not in a [read only state](#read-only)) outputs a <a href="https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)">HTML input element in the text state</a>. The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
+WTextField (when not in a [read only state][ro]) outputs a [HTML input element in the text state][type]. The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
 
 - a WTextField with no input
 
@@ -245,11 +238,11 @@ field.setColumns(3);
 
   ![A WTextField with columns set to 3](img/WTextField-columns.png)
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
 #### Using WField input width
 
-Setting [columns](#setting-width-as-columns) _may_ result in the input element not being able to be resized to fit its container on small viewports. In such cases it _may_ be more appropriate to use
+Setting [columns] _may_ result in the input element not being able to be resized to fit its container on small viewports. In such cases it _may_ be more appropriate to use
 [[WField's setInputWidth(int)|WField#controlling-input-width]] to control the width of a WTextField.
 
 ### Customising based on HTML class
@@ -260,9 +253,9 @@ For more information see [[WComponents HTML class property]].
 
 ## HTML output
 
-A WTextField will output a <a href='https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)'>HTML input element in the text state</a>. This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
+A WTextField will output a [HTML input element in the text state][type]. This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
 
-The output will be a HTML `span` element containing the text value of the component if in a [read-only state](#read-only).
+The output will be a HTML `span` element containing the text value of the component if in a [read-only state][ro].
 
 ## Read only
 
@@ -300,7 +293,7 @@ A WTextField may be disabled on page load. When disabled the WTextField will not
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
 - a disabled WTextField with no input
 
@@ -328,7 +321,7 @@ One should **note** that the placeholder is
 
 - not visible in all browsers;
 - is not visible if the WTextField contains _any_ input; and
-- **must not** be used as a replacement for a [label](#labeling-a-wtextfield).
+- **must not** be used as a replacement for a [label][labeling].
 
 Illustrated below is a sample of a WTextField with placeholder and no content.
 
@@ -340,9 +333,9 @@ Illustrated below is a sample of a WTextField with placeholder and no content.
 field.setPlaceholder("type here");
 ```
 
-This property is ignored if the WTextField is in a [read only state](#read-only).
+This property is ignored if the WTextField is in a [read only state][ro].
 
-**NOTE** that it is **not** necessary to set the placeholder of a [mandatory](#mandating-a-wtextfield) WTextField. If a placeholder is set on a [mandatory](#mandating-a-wtextfield) WTextField the specified placeholder will be used in preference to the default ("required") placeholder.
+**NOTE** that it is **not** necessary to set the placeholder of a [mandatory] WTextField. If a placeholder is set on a [mandatory] WTextField the specified placeholder will be used in preference to the default ("required") placeholder.
 
 ## Default submit button
 
@@ -353,11 +346,11 @@ A WTextField may be associated with a [[WButton]] in a way that if the user hits
 field.setDefaultSubmitButton(defaultSubmitButton);
 ```
 
-This property is ignored if the WTextField is in a [read only state](#read-only) or is a trigger for a [[WAjaxControl]].
+This property is ignored if the WTextField is in a [read only state][ro] or is a trigger for a [[WAjaxControl]].
 
 ## Suggestions
 
-WTextField, [[WPhoneNumberField]] and [[WEmailField]] (not in a [read only state](#read-only)) may be made to have a combo-box-like nature by associating them with a [[WSuggestions]].
+WTextField, [[WPhoneNumberField]] and [[WEmailField]] (not in a [read only state][ro]) may be made to have a combo-box-like nature by associating them with a [[WSuggestions]].
 
 ``` java
 // given WTextField field and WSuggestions sugg:
@@ -407,5 +400,16 @@ For more information on members provided by `SeleniumWTextFieldWebElement` see:
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextField.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute
+[type]: https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)
+
+[ro]: #read-only
+[columns]: #width-as-columns
+[constraints]: #input-constraints
+[mandatory]: #mandatory
+[placeholder]: #placeholder
+[labeling]: #labeling-a-wtextfield

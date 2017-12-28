@@ -35,7 +35,7 @@ All front end code must result in a component which can be deemed to be accessib
 
 This means (but is not limited to):
 
-- all rendered HTML *must* be in accordance with the specification (by default we use HTML5 and the _only_ specification is that of the [WHATWG][html]);
+- all rendered HTML *must* be in accordance with the [specification][html] (by default we use HTML5 and the _only_ specification is that of the [WHATWG][html]);
 - all components must be operable without a mouse/pointing device and keyboard mappings should comply with [WAI-ARIA authoring practices][auth] where available;
 - all informative content must be able to be correctly interpreted by a screen reader and braille display;
 - all animations must be able to be stopped by the user if they repeat more than three times; and
