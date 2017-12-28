@@ -21,6 +21,29 @@ WButton reloadButton = new WButton("Reload");
 givenNameField.setToolTip("Reloads the user details section.");
 ```
 
+## Special semantics
+
+Some components have special semantics for their `toolTip`. 
+
+- WAbbrText uses the toolTip to expose the expansion of the abbreviation  
+  
+  ``` java
+WAbbrText udhr = new WAbbrText("UDHR");
+udhr.setToolTip("Universal Declaration of Human Rights");
+  ```
+
+- Components which implement an input [pattern] (such as [[WTextField]] and [[WMultiTextField]]) should include a human readable esription of the input pattern in either the WLabel or the components toolTip. 
+ 
+  > When an input element has a pattern attribute specified, authors should include a title attribute to give a description of the pattern. User agents may use the contents of this attribute, if it is present, when informing the user that the pattern is not matched, or at any other suitable time, such as in a tooltip or read out by assistive technology when the control gains focus.
+  
+  ``` java
+WTextField constrainedText = new WTextField();
+// constrain to a pattern
+constrainedText.setPattern("[a-zA-Z]{3}[0-9]");
+// explain the pattern
+constrainedText.setToolTip("enter three letters followed a single numeric digit");
+  ```
+
 ## Related components
 
 - [[WComponents accessibleText property]]
@@ -36,3 +59,4 @@ givenNameField.setToolTip("Reloads the user details section.");
 
 [title]: https://html.spec.whatwg.org/multipage/dom.html#the-title-attribute
 [H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html
+[pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute
