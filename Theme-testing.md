@@ -1,21 +1,20 @@
-The theme uses [Intern](https://theintern.io) for unit testing JavaScript. We have used jstestdriver and Doh in the past so there are some unusual constructs lying around in some of the tests.
+The theme uses [Intern] for unit testing JavaScript. We have used jstestdriver and Doh in the past so there are some unusual constructs lying around in some of the tests.
 
 In the previous tests we had flakey UI testing. We have not yet got around to porting all those flakey tests to Intern so our actual coverage is a <strike>bit</strike><ins>lot</ins> rubbish in the UI space. Feel free to fix this.
 
 ## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
+- [Contents](#contents)
 - [Setting up the tests](#setting-up-the-tests)
-  - [Configuration](#configuration)
+    - [Configuration](#configuration)
 - [SauceLabs](#saucelabs)
 - [Testing with local Selenium](#testing-with-local-selenium)
-  - [Example for SeleniumTunnel](#example-for-seleniumtunnel)
-  - [Using Selenium manually](#using-selenium-manually)
-    - [Example for NullTunnel](#example-for-nulltunnel)
+    - [Example for SeleniumTunnel](#example-for-seleniumtunnel)
+    - [Using Selenium manually](#using-selenium-manually)
+        - [Example for NullTunnel](#example-for-nulltunnel)
 - [Other tunnels](#other-tunnels)
 - [Browser runner](#browser-runner)
-
-<!-- /TOC -->
+- [Further information](#further-information)
 
 ## Setting up the tests
 
@@ -29,19 +28,19 @@ The test configuration is done by setting ANT properties in your `user.xml` file
 
 The following table shows the ANT properties which may be overridden to change the way the JavaScript tests are built and run.
 
-| Property              | Default                                      | Docs |
-|-----------------------|----------------------------------------------|------|
-| intern.capabilities   | recordVideo: false, recordScreenshots: false | [capabilities](https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/capabilities) |
-| intern.tunnel         | SauceLabsTunnel                              | [tunnel](https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/tunnel) |
-| intern.tunnel.options | verbose: true                                | [tunneloptions](https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/tunneloptions) |
-| intern.reporters      | `""`                                         | [reporters](https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/reporters) |
-| test.environments     | { browserName: 'firefox' }, { browserName: 'internet explorer', version: '11.0', platform: 'Windows 10' }, { browserName: 'chrome' } | [environments](https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/environments) |
+|Property             |Default                                                                                                              |Docs           |
+|---------------------|---------------------------------------------------------------------------------------------------------------------|---------------|
+|intern.capabilities  |recordVideo: false, recordScreenshots: false                                                                         |[capabilities] |
+|intern.tunnel        |SauceLabsTunnel                                                                                                      |[tunnel]       |
+|intern.tunnel.options|verbose: true                                                                                                        |[tunneloptions]|
+|intern.reporters     |`""`                                                                                                                 |[reporters]    |
+|test.environments    |{browserName:'firefox'},{browserName:'internet explorer',version:'11.0',platform:'Windows 10'},{browserName:'chrome'}|[environments] |
 
 ## SauceLabs
 
-The default setup uses the `SauceLabsTunnel` but will not run tests. To have tests run on [SauceLabs](http://saucelabs.com) two environment variables must be set. Good CI Systems (such as [CircleCI](https://circleci.com) or [Travis CI](https://travis-ci.org)) allow these to be set so your tests run on [SauceLabs](http://saucelabs.com) using these variables.
+The default setup uses the `SauceLabsTunnel` but will not run tests. To have tests run on [SauceLabs] two environment variables must be set. Good CI Systems (such as [CircleCI] or [Travis CI]) allow these to be set so your tests run on [SauceLabs] using these variables.
 
-The variables which must be set are `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY`. See [Intern docs](https://theintern.github.io/intern/#hosted-selenium) for more information.
+The variables which must be set are `SAUCE_USERNAME` and `SAUCE_ACCESS_KEY`. See [Intern docs][hosted-selenium] for more information.
 
 ## Testing with local Selenium
 
@@ -53,14 +52,14 @@ The property `intern.tunnel` should be set to `SeleniumTunnel` and `test.environ
 
 ### Example for SeleniumTunnel
 
-The following shows a set of properties which will run an installed selenium server and test in Firefox, Safari and Google Chrome with test run reporting to a text file and `LcovHtml` reports generated in an existing location.
+The following shows a set of properties which will run an installed selenium server and test in Firefox with test run coverage reporting to an existing location.
 
 ``` xml
 <property name="intern.tunnel" value="SeleniumTunnel" />
 <property name="test.environments"
-  value="{ browserName: 'firefox' }, { browserName: 'safari', platform: 'MAC' }, { browserName: 'chrome' }"/>
+  value="{ browserName: 'firefox' }"/>
 <property name="intern.reporters"
-  value="reporters: [{id: 'Runner', filename: 'target/runner.txt'},{id: 'LcovHtml', directory: 'target/reports/'}],"/>
+  value="reporters: [{id: 'LcovHtml', directory: 'target/reports/'}],"/>
 ```
 
 ### Using Selenium manually
@@ -81,27 +80,25 @@ The following shows a set of properties which will set up tests to be run manual
   value="reporters: [{id: 'Runner', filename: 'target/runner.txt'}],"/>
 ```
 
-Once the configuration has been added to `user.xml` and `mvn test` has completed the node command is in the output of `mvn test` (towards the end).
+Once the configuration has been added to `user.xml` and `mvn test` has completed the node command is in the output of `mvn test` (towards the end) (note `PATH` obfuscated).
 
 ```
-[echo] ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠
+[echo] ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠
 [echo] Skipping unit tests because you have set a NullTunnel:
 [echo]
 [echo] To manually start the tests try:
-[echo] node SOME_PATH/node_modules/intern/runner.js config=target/test-classes/wcomponents-theme/intern
-[echo] ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠
+[echo] node PATH/runner.js config=target/test-classes/wcomponents-theme/intern
+[echo] ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ ☠ 
 ```
 
-The following is an example assuming the working directory is the `wcomponents-theme` base directory:
+The following is an example bash command assuming the working directory is the `wcomponents-theme` base directory and no global install of node:
 
-```
->
-> node node_modules/intern/runner.js config=target/test-classes/wcomponents-theme/intern
-```
+`node/node node_modules/intern/runner.js config=target/test-classes/wcomponents-theme/intern`
+
 
 ## Other tunnels
 
-The tunnel `NullTunnel` can connect tests to a remote selenium server instance or selenium grid (or other manual connection). For more information about this and other in-built tunnels: see the [Intern documentation](https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/tunnel) for more information.
+The tunnel `NullTunnel` can connect tests to a remote selenium server instance or selenium grid (or other manual connection). For more information about this and other in-built tunnels: see the [Intern documentation][tunnel] for more information.
 
 ## Browser runner
 
@@ -124,3 +121,15 @@ After running the tests stop the jetty instance: `mvn jetty:stop` if the process
 
 - [[Setting up a theme debugging environment|Debugging a theme]]
 - [[Java Testing|Testing]]
+
+
+[SauceLabs]: http://saucelabs.com
+[CircleCI]: https://circleci.com
+[Travis CI]: https://travis-ci.org
+[Intern]: https://theintern.io
+[hosted-selenium]: https://theintern.github.io/intern/#hosted-selenium
+[capabilities]: https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/capabilities
+[tunnel]: https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/tunnel
+[tunneloptions]: https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/tunneloptions
+[reporters]: https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/reporters
+[environments]: https://theintern.io/docs.html#Intern/3/docs/docs%2Fconfiguration.md/environments

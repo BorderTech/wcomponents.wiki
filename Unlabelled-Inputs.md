@@ -1,12 +1,9 @@
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Invisible labels](#invisible-labels)
-	- [Form control components](#form-control-components)
-	- [WFieldSet](#wfieldset)
+    - [Form control components](#form-control-components)
+    - [WFieldSet](#wfieldset)
 - [Unlabelled controls](#unlabelled-controls)
 - [Further information](#further-information)
 
-<!-- /TOC -->
 
 Any component which creates a [[labellable element|WComponent form controls#wcomponents-which-output-labelable-elements]] (except buttons or those in a read-only state) or a fieldset (including [[WFieldSet]] and [[complex form controls|WComponent form controls#wcomponents-which-output-complex-form-controls]]) **must** have an accessible label **of some form**.
 
@@ -24,8 +21,8 @@ A [[form control component|WComponent form controls]] _should_ be labelled with 
 
 There are alternatives for [[WComponent form controls]] when the UI should not show a visible label and using [[WLabel]] is inefficient or impossible:
 
-- set the component's [[toolTip property|WComponents toolTip property]]; or
-- set the component's [[accessibleText property|WComponents accessibleText property]].
+- set the component's [[toolTip property|WComponents toolTip property]] (see [WCAG 2.0 H65][H65]); or
+- set the component's [[accessibleText property|WComponents accessibleText property]] (See [the aria-label attribute][aria-label]).
 
 If either of these options are used then the relevant property should, of course, be set to a reasonable value. Both of these are controversial and it is almost always better to use a [[WLabel]], even if that [[WLabel]] is then moved out of the view.
 
@@ -59,8 +56,11 @@ The label/legend containing the warning will be forced to be on-screen even of t
 ## Further information
 
 - [[Accessibility]];
-- [WCAG H65: Using the title attribute to identify form controls when the label element cannot be used](https://www.w3.org/TR/WCAG20-TECHS/H65.html)
+- [WCAG H65: Using the title attribute to identify form controls when the label element cannot be used][H65]
 - [[WLabel]];
 - [[WComponents toolTip property]];
 - [[WComponents accessibleText property]];
 - [[List of WComponents]].
+
+[H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html
+[aria-label]: https://www.w3.org/TR/wai-aria/#aria-label

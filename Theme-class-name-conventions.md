@@ -5,28 +5,27 @@ This is a very long page outlining _some_ of the HTML class attribute values use
 **NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
 
 ## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [tl;dr](#tldr)
+- [Contents](#contents)
 - [Default class names](#default-class-names)
-  - [UI components](#ui-components)
-  - [Classes based on properties](#classes-based-on-properties)
-    - [Example using properties](#example-using-properties)
-  - [Sub-components](#sub-components)
-  - [Margins](#margins)
+    - [UI components](#ui-components)
+    - [Classes based on properties](#classes-based-on-properties)
+        - [Example using properties](#example-using-properties)
+    - [Sub-components](#sub-components)
+    - [Margins](#margins)
 - [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
-  - [Common classes](#common-classes)
-  - [Utility classes](#utility-classes)
-    - [Special use utility classes](#special-use-utility-classes)
-  - [Icon colours](#icon-colours)
-  - [Included libraries](#included-libraries)
-  - [Other classes](#other-classes)
+    - [Common classes](#common-classes)
+    - [Utility classes](#utility-classes)
+        - [Special use utility classes](#special-use-utility-classes)
+    - [Icon colours](#icon-colours)
+    - [Included libraries](#included-libraries)
+    - [Other classes](#other-classes)
 - [Use in CSS](#use-in-css)
 - [Use in JavaScript](#use-in-javascript)
 - [Related topics](#related-topics)
 - [Notes](#notes)
 
-<!-- /TOC -->
 
 ## Default class names
 
@@ -191,9 +190,9 @@ The following lists utility classes which may be applied to any component which 
 |`wc-hscroll`       |Make the component scroll horizontally if it is wider than its container.                                   |
 |`wc-brkall`        |Allow text content of a component to wrap/break at non-word boundaries.                                     |
 |`wc-border`        |Apply a theme-defined standard border to a component.                                                       |
-|`wc-icon`               |Use a theme icon as the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
-|`wc-icon wc-icon-before`|Use a theme icon before the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
-|`wc-icon wc-icon-after` |Use a theme icon after the component's content. Must be used with an other classname from [Font Awesome](http://fontawesome.io) to describe the icon.|
+|`wc-icon`               |Use a theme icon as the component's content. Must be used with an other classname from [Font Awesome] to describe the icon.|
+|`wc-icon wc-icon-before`|Use a theme icon before the component's content. Must be used with an other classname from [Font Awesome] to describe the icon.|
+|`wc-icon wc-icon-after` |Use a theme icon after the component's content. Must be used with an other classname from [Font Awesome] to describe the icon.|
 |`wc-invite`        |Turn on hover/focus effects for an interactive component. Components will have this class if required but it may be added to [[WButton]] under some controlled circumstances - see [[WButton styles|WButton#wbutton-styles]]|
 |`wc-off`           |Move the element out of viewport. Commonly used for headings for a11y purposes.                             |
 |`wc-respond`       |Turn on **very** basic responsive design for a [[WTable]], [[WRow]] or [[ColumnLayout|WPanel ColumnLayout]].|
@@ -234,7 +233,7 @@ The following classes are available to set the colour of an [[icon|HtmlIconUtil]
 
 ### Included libraries
 
-WComponents version 1.1.0 and later will ship with [Font Awesome](http://fontawesome.io) compatibility. Therefore all classes exposed by [Font Awesome](http://fontawesome.io) may be used. We recommend using [[WStyledText]] with `setHtmlClass("wc-icon fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
+WComponents version 1.1.0 and later will ship with [Font Awesome] compatibility. Therefore all classes exposed by [Font Awesome] may be used. We recommend using [[WStyledText]] with `setHtmlClass("wc-icon fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
 
 We will add any other libraries here as support is added. Of course one can add any other library using [[WApplication]]`.setCssUrl(String url)`. So to use a CDN version of [Unsemantic](http://unsemantic.com) grid system (for example) one could:
 
@@ -315,3 +314,5 @@ define(["wc/ui/controller"],
   - <a href="#user-content-a7">Back to ListLayout properties</a>.
 3. <a name="n3">When</a> [[WLink]] has `renderAsButton == true` the output element is a button and no additional class is used. When [[WLink]] has `renderAsButton == false` but the output element is a button element for other reasons then the class value output includes `wc-linkbutton`. <a href="#user-content-a3">Back to WLink properties</a>.
 4. <a name="n4">The</a> [[WPanel ColumnLayout]] `@align` attribute is attached to the column sub-components. <a href="#user-content-a6">Back to ColumnLayout properties</a>.
+
+[Font Awesome]: http://fontawesome.io

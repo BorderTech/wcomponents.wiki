@@ -6,7 +6,7 @@ This feature will be removed in WComponents 2.
 
 Using `submitOnChange` can cause a significant accessibility failure.
 
-It is a requirement that a user should never be presented with an [unexpected change of context](http://www.w3.org/TR/UNDERSTANDING-WCAG20/consistent-behavior-unpredictable-change.html). A full page submit, especially one accompanied by changed content, would usually be considered a change of context.
+It is a requirement that a user should never be presented with an [unexpected change of context][sc232]. A full page submit, especially one accompanied by changed content, would usually be considered a change of context.
 
 To alleviate this issue all components which will result in submitOnChange will have their label (or legend as appropriate) flagged with a warning message.
 
@@ -25,6 +25,8 @@ Application of an action on change is not tied to the implementation of `submitO
 
 ## Further information
 
-- [Understanding SC 3.2.2](http://www.w3.org/TR/UNDERSTANDING-WCAG20/consistent-behavior-unpredictable-change.html)
+- [Understanding SC 3.2.2][sc232]
 - [[Accessibility]]
 - [[WAjaxControl]] is a more appropriate mechanism for undertaking actions invoked from input components.
+
+[sc232]: http://www.w3.org/TR/UNDERSTANDING-WCAG20/consistent-behavior-unpredictable-change.html
