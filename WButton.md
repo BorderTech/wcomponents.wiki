@@ -1,47 +1,52 @@
 WButton is a component for making buttons. Buttons are useful but **must** be [[accessible|WButton accessibility]].
 
-The helper classes [WCancelButton](#the-cancel-property) and [WConfirmationButton](#the-msg-property) exist as backwards-compatibility to very old versions of WComponents.
+The helper classes [WCancelButton][cancel] and [WConfirmationButton][msg] exist as backwards-compatibility to very old versions of WComponents.
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
+- [Contents](#contents)
+- [Why use WButton](#why-use-wbutton)
+    - [Other options](#other-options)
 - [Accessibility](#accessibility)
-	- [Access Keys](#access-keys)
-	- [Setting a tool tip](#setting-a-tool-tip)
-	- [Invoking pop-up Windows](#invoking-pop-up-windows)
+    - [Access Keys](#access-keys)
+    - [Setting a tool tip](#setting-a-tool-tip)
+    - [Invoking pop-up Windows](#invoking-pop-up-windows)
 - [WButton interactions](#wbutton-interactions)
 - [Creating a WButton](#creating-a-wbutton)
 - [Adding a button action](#adding-a-button-action)
-	- [Input validation](#input-validation)
-	- [Specifying validation](#specifying-validation)
-	- [Invoking UI commands](#invoking-ui-commands)
-		- [Setting the clientCommandOnly flag](#setting-the-clientcommandonly-flag)
-		- [Attaching a UI command](#attaching-a-ui-command)
+    - [Input validation](#input-validation)
+    - [Specifying validation](#specifying-validation)
+    - [Invoking JavaScript commands](#invoking-javascript-commands)
+        - [Attaching a UI command](#attaching-a-ui-command)
 - [Rendering modes](#rendering-modes)
-	- [Screen shots](#screen-shots)
+    - [Screen shots](#screen-shots)
 - [Confirmation of actions](#confirmation-of-actions)
-	- [The cancel property](#the-cancel-property)
-		- [Setting an unsavedChanges flag](#setting-an-unsavedchanges-flag)
-	- [The msg property](#the-msg-property)
+    - [Cancel buttons](#cancel-buttons)
+        - [Setting an unsavedChanges flag](#setting-an-unsavedchanges-flag)
+    - [Confirmation](#confirmation)
 - [Images in buttons](#images-in-buttons)
-	- [Adding an image](#adding-an-image)
-	- [Setting the image position](#setting-the-image-position)
+    - [Adding an image](#adding-an-image)
+    - [Setting the image position](#setting-the-image-position)
 - [HTML output](#html-output)
-- [UI-related Properties](#ui-related-properties)
-	- [The disabled property](#the-disabled-property)
-	- [The hidden property](#the-hidden-property)
-	- [The htmlClass property](#the-htmlclass-property)
+- [Disabling](#disabling)
+- [Hiding](#hiding)
 - [Styling](#styling)
-	- [Inbuilt optional style classes](#inbuilt-optional-style-classes)
+    - [Customising](#customising)
+    - [Inbuilt optional style classes](#inbuilt-optional-style-classes)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
+## Why use WButton
+
+WButton is used to invoke Actions. Commonly these are Actions defined in the Java application and a WButton is used to trigger a http POST or Ajax request which willersult in the action being undertaken. A subset of this is the actions associated with a WTable, which can only be invoked by a WButton. WButton may also be used to invoke JavaScript actions.
+
+### Other options
+
+Most of the common use-cases for WButton may be equally undertaken using [[WMenuItem]]. If a number of different actions are to be placed together in a UI then there is some advantage in using a [[WMenu]] rather than a set od WButtons as [[WMenu]] has quicker kwyboard access.
 
 ## Accessibility
 
-WButton will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final button because an [image](#images-in-buttons) is displayed as the only content of the button.
+WButton will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final button because an [image][imageinbtn] is displayed as the only content of the button.
 
 ``` java
 WButton saveButton = new WButton("Save");
@@ -81,7 +86,7 @@ saveButton.setImage(SAVE_BUTTON_IMAGE);
 
 ### Invoking pop-up Windows
 
-If a WButton has an action which results in a [[WPopup]] being added to the view then the button **must** be flagged as having a pop-up. This property is set using `setPopupTrigger`. For details about the use of this property see [[WButton accessibility]].
+If a WButton has an [[Action]] which results in a [[WPopup]] being added to the view then the button **must** be flagged as having a pop-up. This property is set using `setPopupTrigger`. For details about the use of this property see [[WButton accessibility]].
 
 Note that this does not apply to [[WPrintButton]] which cannot invoke a [[WPopup]].
 
@@ -91,11 +96,11 @@ Under normal (and therefore default) conditions a WButton is used to invoke a fo
 
 1. If the WButton is a trigger for a [[WAjaxControl]] then the ajax request will be triggered and the button **will not** invoke a form submission.
 2. If the WButton is a [[WDialog]] trigger component it will launch the dialog but **not** POST the form.
-3. If the [`clientCommandOnly` property](#invoking-ui-commands) is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
-4. If the WButton has its [`cancel`](#the-cancel-property) property set it will require confirmation before posting the form if either:
+3. If the [`clientCommandOnly` property][jsactions]is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
+4. If the WButton has its [cancel] property set it will require confirmation before posting the form if either:
   - the user has made changes; or
-  - there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [`unsavedChanges`](#setting-an-unsavedchanges-flag) property.
-5. If the WButton has a [`msg` property](#the-msg-property) set it will require confirmation before submitting the form.
+  - there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [unsavedChanges] property.
+5. If the WButton has a [`msg` property][msg] set it will require confirmation before submitting the form.
 
 ## Creating a WButton
 
@@ -112,11 +117,11 @@ WButton button = new WButton("Submit");
 WButton button = new WButton("Submit", 'S');
 ```
 
-Unless the button has an [[Action]] set or is in one of the conditions outlined in [WButton interactions](#wbutton-interactions) a simple WButton will submit the current form view but do nothing.
+Unless the button has an [[Action]] set or is in one of the conditions outlined in [WButton interactions][interactions] a simple WButton will submit the current form view but do nothing.
 
 ## Adding a button action
 
-Mostly we want our buttons to do something useful. This is _usually_ done by setting the button [[Action]]. Under some circumstances, though, the button is used to undertake a custom JavaScript action in the client only. In this case the [clientCommandOnly property](#invoking-ui-commands) is set `true` and the button has no [[Action]].
+Mostly we want our buttons to do something useful. This is _usually_ done by setting the button [[Action]]. Under some circumstances, though, the button is used to undertake a custom JavaScript action in the client only. In this case the [clientCommandOnly property][jsactions] is set `true` and the button has no [[Action]].
 
 For most common use-cases the button Action will be performed after POSTing the view back to the application server. If the button remains in the view which is shown after the action takes place it will usually gain focus. This may be adjusted if the view shows [[WValidationErrors]] or if another component is set as the component to focus.
 
@@ -174,22 +179,20 @@ The form segment to validate is passed to the UI as the `validates` property. Th
 
 To reduce inconsistency and potential for error and to maximise accessibility one should **always** specify what part of a screen is subject to input validation. In many cases this will be the entire form.
 
-### Invoking UI commands
+### Invoking JavaScript commands
 
 A custom UI command may be attached to a WButton using [[custom JavaScript|Adding custom JavaScript]]. Such a command would commonly be attached as a click event handler on the document body element with a test for a particular button description using a [[static id|WComponents ID property]] or custom [[HTML class attribute value(s)|WComponents HTML class property]].
 
 Adding such a command to a UI will allow any button matching the selector for the event handler to invoke the command. WButton, under normal circumstances, will cause a submit action when it is invoked. There are two ways to prevent this:
 
-* mark the button as invoking a client side command only by using the [clientCommandOnly property](#invoking-ui-commands); or
-* ensure the invoked action prevents propagation or the default action of a button.
+- mark the button as invoking a client side command only by using the [clientCommandOnly property][jsactions]; or
+- ensure the invoked action prevents propagation or the default action of a button.
 
 If the button is to run a client command **and** make an Ajax call then one should not prevent propagation in the JavaScript click handler as this will also prevent the Ajax call being made.
 
 Note that this does not apply to [[WPrintButton]] which cannot invoke a UI command other than the browsers configured `print` dialog.
 
-#### Setting the clientCommandOnly flag
-
-This boolean property is used to tell the client code that the button should not fire a form submit action when it is invoked. It **does not** create a client command: that has to be attached to the UI as [[custom JavaScript|Adding custom JavaScript]].
+A WButton can be set to invoke only a JavaScript action and not undertake a submission by setting the `clientCommandOnly` property. This boolean property is used to tell the client code that the button should not fire a form submit action when it is invoked. It **does not** create a client command: that has to be attached to the UI as [[custom JavaScript|Adding custom JavaScript]].
 
 ``` java
 WButton clientOnlyButton = new WButton(labelText);
@@ -263,11 +266,11 @@ It is recommended that this option not be used **except** when the button is to 
 
 ## Confirmation of actions
 
-There are two mechanisms which will result in a user being asked to confirm a button click. If the WButton has its [`cancel` property](#the-cancel-property) set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the button has its [`msg` property](#the-msg-property) set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property](#the-cancel-property) is also set in which case the action will only need to be confirmed if there are unsaved changes).
+There are two mechanisms which will result in a user being asked to confirm a button click. If the WButton has its [`cancel` property][cancel] set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the button has its [`msg` property][msg] set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property][cancel] is also set in which case the action will only need to be confirmed if there are unsaved changes).
 
 Note that this does not apply to [[WPrintButton]] which does not implement any form of user confirmation.
 
-### The cancel property
+### Cancel buttons
 
 This is a Boolean property. If set true then the WButton will act as a cancel button and the user will receive an unsaved changes warning if:
 
@@ -279,7 +282,7 @@ WButton cancelButton = new WButton("Cancel");
 cancelButton.setCancel(true);
 ```
 
-The default unsaved changes warning is set by [[Java property|InternalMessages]]. Custom messages may be presented by using the [`msg` property](#the-msg-property).
+The default unsaved changes warning is set by [[Java property|InternalMessages]]. Custom messages may be presented by using the [`msg` property][msg].
 
 ``` java
 WButton cancelButton = new WButton("Cancel");
@@ -287,7 +290,7 @@ cancelButton.setCancel(true);
 cancelButton.setMessage("Are you sure you want to do that?");
 ```
 
-The helper class WCancelButton sets this property by default. The default message may be overridden using `setMessage(String)` as described [below](#the-msg-property).
+The helper class WCancelButton sets this property by default. The default message may be overridden using `setMessage(String)` as described [below][msg].
 
 ``` java
 WCancelButton cancelButton = new WCancelButton("Cancel");
@@ -304,11 +307,11 @@ cancelButton.setUnsavedChanges(true);
 
 In legacy systems which rely on full HTTP posts it may be easier or more appropriate to flag a [[WApplication]] as having unsaved changes but using this flag on a WButton allows it to be set when the process involves AJAX updates.
 
-Note that a user will receive an unsaved changes warning if a [cancel](#the-cancel-property) button is invoked if they have changed the state of data input controls in the current view even if the `unsavedChanges` property is not set on any WButton or the [[WApplication]]; equally if any one WButton has this property set to `true` then the unsaved changes warning will be given on invocation of any [cancel](#the-cancel-property) button.
+Note that a user will receive an unsaved changes warning if a [cancel] button is invoked if they have changed the state of data input controls in the current view even if the `unsavedChanges` property is not set on any WButton or the [[WApplication]]; equally if any one WButton has this property set to `true` then the unsaved changes warning will be given on invocation of any [cancel] button.
 
-### The msg property
+### Confirmation
 
-This property is set to create a custom confirmation message for the WButton. If set the user will have to confirm that they wish to undertake the action. If the [`cancel` property](#the-cancel-property) is set true then this message will only appear if there are unsaved changes.
+This property is set to create a custom confirmation message for the WButton. If set the user will have to confirm that they wish to undertake the action. If the [`cancel` property][cancel] is set true then this message will only appear if there are unsaved changes.
 
 ``` java
 WButton confirmDeleteButton = new WButton("Delete");
@@ -327,23 +330,23 @@ A button may contain an image and text or an image alone. The image is added as 
 
 ### Adding an image
 
-Thie method `setImage` is used to set an image as the content of the button. Any image may be used and it is output as a [HTML image element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element). If this property is specified without an [imagePosition property](#setting-the-image-position) then the image will be the only content of the button. In this case the string value of the WButton is used as the 'alt' attribute of the image and **must be specified**.  For details of how to create one of these see [[WButton accessibility]].
+Thie method `setImage` is used to set an image as the content of the button. Any image may be used and it is output as a [HTML image element][image-el]. If this property is specified without an [imagePosition property][imagePosition] then the image will be the only content of the button. In this case the string value of the WButton is used as the 'alt' attribute of the image and **must be specified**.  For details of how to create one of these see [[WButton accessibility]].
 
 ``` java
 WButton imgButton = new WButton("Save");
 imgButton.setImage("/path/to/save_icon.png");
 ```
 
-For most cases it is recommended that the inbuilt iconography (by default using [Font Awesome](http://fontawesome.io)) be used instead of static images. See [[HtmlClassProperties]] and [[HtmlIconUtil]] for more information.
+For most cases it is recommended that the inbuilt iconography (by default using [Font Awesome]) be used instead of static images. See [[HtmlClassProperties]] and [[HtmlIconUtil]] for more information.
 
 ### Setting the image position
 
 To display the text label of a button along with an image the imagePosition property must be set. This property has four available values:
 
-* `NORTH` - the image will appear centred above the button text;
-* `EAST` - the image will appear to the right of the button text;
-* `SOUTH` - the image will appear centred below the button text; and
-* `WEST` - the image will appear to the left of the button text.
+- `NORTH` - the image will appear centred above the button text;
+- `EAST` - the image will appear to the right of the button text;
+- `SOUTH` - the image will appear centred below the button text; and
+- `WEST` - the image will appear to the left of the button text.
 
 ``` java
 WButton imgButton = new WButton("Save");
@@ -356,19 +359,15 @@ imgButton.setImagePosition(ImagePosition.WEST);
 
 ## HTML output
 
-WButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) of [type](https://html.spec.whatwg.org/multipage/forms.html#attr-button-type) submit or (if the [clientCommandOnly property](#invoking-ui-commands) is true) button.
+WButton will output a [HTML button element][button-el] of [type][type-attr] `submit` or (if the [clientCommandOnly property][jsactions] is `true`) of [type][type-attr] `button`.
 
-## UI-related Properties
-
-The following are the properties of WButton which are available for manipulation within an application and which have a UI consequence. The following descriptions are, therefore, mostly for the consumption of those who need to specify a UI design.
-
-### The disabled property
+## Disabling
 
 A WButton may be disabled on page load. When disabled the WButton will not respond to user input or interaction.
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. In this case it is _not_ necessary to explicitly set the disabled state as this will be managed by [[WSubordinateControl]].
 
-### The hidden property
+## Hiding
 
 A WButton may be hidden on page load. When hidden the WButton is not available to any compliant user agent. It is present in the source and is not obscured in any way, nor is it disabled. This property is determined by a [[WSubordinateControl]].
 
@@ -388,9 +387,15 @@ button.setPopupTrigger(true);
 [[WPopup]] is itself **extremely** controversial as it poses grave accessibility and usability problems and is under review.
 
 
-### The htmlClass property
+## Styling
 
-This property allows one or more values to be added to the components button element. This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
+The default appearance of WButton in WComponents allows buttons to inherit font styles. This will have a significant impact on browser default buttons which is most noticeable on iOS. A WComponents theme may prevent inheritance of font styles in all buttons, including WButton, by setting a Sass variable. In addition a theme may change or override styles for all buttons in Sass _or_ change or override just the styles for WButton. The following information, therefore, is applicable to the default theme but may vary from theme to theme.
+
+WComponents provides some classes which may be applied to WButton to change the default appearance. The most common of these is to make the button appear similar to a link ([a element][a-el]). This style should be applied by using the [renderAsLink property][renderAsLink].
+
+### Customising
+
+WButton may have one or more customised values added to its HTML `class` attribute ising the `htmlClass` property. This can be used for fine-grain styling of specific components but should be used with care. For more information see [[WComponents HTML class property]].
 
 ``` java
 WButton imgButton = new WButton("Help");
@@ -398,36 +403,45 @@ WButton imgButton = new WButton("Help");
 cbSelect.setHtmlClass("wc-icon-after fa-question-circle");
 ```
 
-## Styling
-
-The default appearance of WButton in WComponents allows buttons to inherit font styles. This will have a significant impact on browser default buttons which is most noticeable on iOS. A WComponents theme may prevent inheritance of font styles in all buttons, including WButton, by setting a Sass variable. In addition a theme may change or override styles for all buttons in Sass _or_ change or override just the styles for WButton. The following information, therefore, is applicable to the default theme but may vary from theme to theme.
-
-WComponents provides some classes which may be applied to WButton to change the default appearance. The most common of these is to make the button appear similar to a link (`a` element). This style should be applied by using the [renderAsLink property](#the-renderaslink-property).
-
 ### Inbuilt optional style classes
 
-There are a set of [[HTML class attribute values|WComponents HTML class property]] which may be applied to a WButton to change its style. These are enabled by setting the Sass variable `$wc-button-include-helper-classes: 1;` which is enabled by default. These classes are:
+There are a set of [[HTML class attribute values|WComponents HTML class property]] which may be applied to a WButton to change its style. These are enabled by setting the Sass variable `$wc-button-include-helper-classes` which is enabled by default. These classes are:
 
-* `wc-nobutton` removes **all** common button artefact styling from the button and changes the font styles and metrics (if required) so that the text looks like normal text. This style should rarely or never be used by itself as it causes the infamous "mystery meat" anti-pattern. It may be useful in combination with other styles though or as a start point to re-style an instance of WButton based on a [[custom class value|WComponents HTML class property]].
-* `wc-textbutton` sets the buttons font styles to inherit. This has no effect in the default theme as text styles are inherited in all buttons. The presence of this class is enabled by the Sass variable which turns off font inheritance in buttons.
-* `wc-simplebutton` sets a button to have a very basic appearance: a simple 1px solid border in the theme line colour and a background inherited from the platform's most basic button appearance. This is pretty ugly.
-* `wc-transparentbutton` a simple border, inherited fonts if required and a transparent background. Decent on a plain or white background, pretty iffy otherwise. This style is used within some components for their inbuilt icon-only buttons such as the pagination buttons in [[WTable]] or the selection manipulation buttons in [[WMultiSelectPair]].
-* `wc-bgbutton` a button which is probably the most plain but still button-like button available. The border and font inheritance is as per `wc-transparentbutton` but the background and foreground colours are set to the global background and foreground colours which are, by default, white and black. If this style is used it is recommended it be used in conjunction with `wc-invite`.
+- `wc-nobutton` removes **all** common button artefact styling from the button and changes the font styles and metrics (if required) so that the text looks like normal text. This style should rarely or never be used by itself as it causes the infamous "mystery meat" anti-pattern. It may be useful in combination with other styles though or as a start point to re-style an instance of WButton based on a [[custom class value|WComponents HTML class property]].
+- `wc-textbutton` sets the buttons font styles to inherit. This has no effect in the default theme as text styles are inherited in all buttons. The presence of this class is enabled by the Sass variable which turns off font inheritance in buttons.
+- `wc-simplebutton` sets a button to have a very basic appearance: a simple 1px solid border in the theme line colour and a background inherited from the platform's most basic button appearance. This is pretty ugly.
+- `wc-transparentbutton` a simple border, inherited fonts if required and a transparent background. Decent on a plain or white background, pretty iffy otherwise. This style is used within some components for their inbuilt icon-only buttons such as the pagination buttons in [[WTable]] or the selection manipulation buttons in [[WMultiSelectPair]].
+- `wc-bgbutton` a button which is probably the most plain but still button-like button available. The border and font inheritance is as per `wc-transparentbutton` but the background and foreground colours are set to the global background and foreground colours which are, by default, white and black. If this style is used it is recommended it be used in conjunction with `wc-invite`.
 
 In addition to those button specific classes the following may be applied to WButton:
 
-* `wc-invite` adds hover/focus effects. If this class is set on a WButton then it is **strongly recommended** that a style be set on the button which at a minimum sets a border. This is because changing the background of a button will affect the border on many platforms causing a significant change in the appearance and size of a button. Some themes may set these styles on all buttons by setting a Sass variable.
-* `wc-icon`, `wc-icon-before` and `wc-icon-after` and icon classes as listed in [[HtmlClassProperties]].
+- `wc-invite` adds hover/focus effects. If this class is set on a WButton then it is **strongly recommended** that a style be set on the button which at a minimum sets a border. This is because changing the background of a button will affect the border on many platforms causing a significant change in the appearance and size of a button. Some themes may set these styles on all buttons by setting a Sass variable.
+- `wc-icon`, `wc-icon-before` and `wc-icon-after` and icon classes as listed in [[HtmlClassProperties]].
 
 ## Related components
 
-* [[WMenuItem]]
-* [[WLink]]
-* [[WPrintButton]]
-* [[WComponent form controls]]
+- [[WMenuItem]]
+- [[WLink]]
+- [[WPrintButton]]
+- [[WComponent form controls]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WButton.html);
-* [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
-* [[List of WComponents]].
+- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WButton.html);
+- [HTML Specification][button-el];
+- [[List of WComponents]].
+
+[imageinbtn]: #images-in-buttons
+[interactions]: #wbutton-interactions
+[jsactions]: #invoking-javascript-commands
+[cancel]: #cancel-buttons
+[msg]: #confirmation
+[unsavedChanges]: #setting-an-unsavedchanges-flag
+[imagePosition]: #setting-the-image-position
+[renderAsLink]: #the-renderaslink-property
+
+[Font Awesome]: http://fontawesome.io
+[image-el]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element
+[button-el]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[a-el]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
+[type-attr]: https://html.spec.whatwg.org/multipage/forms.html#attr-button-type

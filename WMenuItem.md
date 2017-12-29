@@ -3,11 +3,11 @@ WMenuItem is a component used to create functional items within a [[WMenu]]. The
 <!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Accessibility](#accessibility)
-  - [Access Keys](#access-keys)
+    - [Access Keys](#access-keys)
 - [Commands](#commands)
-  - [Confirmation of actions](#confirmation-of-actions)
-    - [The cancel property](#the-cancel-property)
-    - [The msg property](#the-msg-property)
+    - [Confirmation of actions](#confirmation-of-actions)
+        - [The cancel property](#the-cancel-property)
+        - [The msg property](#the-msg-property)
 - [URLs](#urls)
 - [Selectability](#selectability)
 - [HTML output](#html-output)
@@ -64,7 +64,7 @@ item.setAction(new ValidatingAction(messages.getValidationErrors(), target) {
 
 ### Confirmation of actions
 
-There are two mechanisms which will result in a user being asked to confirm a button click. If the WMenuItem has its [`cancel` property](#the-cancel-property) set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the menu item has its [`msg` property](#the-msg-property) set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property](#the-cancel-property) is also set in which case the action will only need to be confirmed if there are unsaved changes).
+There are two mechanisms which will result in a user being asked to confirm a button click. If the WMenuItem has its [`cancel` property](#the-cancel-property) set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the menu item has its [`msg` property](#confirmation) set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property](#the-cancel-property) is also set in which case the action will only need to be confirmed if there are unsaved changes).
 
 #### The cancel property
 
@@ -73,13 +73,13 @@ This is a Boolean property. If set `true` then the WMenuItem will act as a cance
 - the user has made changes in the current screen; or
 - the server has set an unsaved changes flag.
 
-See [[WButton cancel property|WButton#the-cancel-property]] for more information.
+See [[WButton cancel property|WButton#cancel-buttons]] for more information.
 
 #### The msg property
 
 This property is set to create a custom confirmation message for the WMenuItem. If set the user will have to confirm that they wish to undertake the action. If the `cancel` property is set `true` then this message will only appear if there are unsaved changes.
 
-See [[WButton msg property|WButton#the-msg-property]] for more information.
+See [[WButton msg property|WButton#confirmation]] for more information.
 
 ## URLs
 
