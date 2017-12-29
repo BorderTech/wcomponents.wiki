@@ -1,29 +1,25 @@
 **WFileWidget** is a component for creating file upload fields. Under most circumstances [[WMultiFileWidget]] should be used instead. WFileWidget is limited to a single, synchronous file upload though a HTTP post.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [WMultiFileWidget](#wmultifilewidget)
+- [When to use](#when-to-use)
 - [Creating WFileWidget](#creating-wfilewidget)
-  - [Input constraints](#input-constraints)
-    - [Mandatory](#mandatory)
-    - [Limit file types](#limit-file-types)
-    - [Limit file size](#limit-file-size)
+    - [Input constraints](#input-constraints)
+        - [Mandatory](#mandatory)
+        - [Limit file types](#limit-file-types)
+        - [Limit file size](#limit-file-size)
 - [Accessibility](#accessibility)
-  - [Labeling](#labeling)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
+    - [Labeling](#labeling)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
 - [HTML output](#html-output)
-  - [Read only mode](#read-only-mode)
+    - [Read only mode](#read-only-mode)
 - [Appearance](#appearance)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
-## WMultiFileWidget
+## When to use
 
 Under most circumstances [[WMultiFileWidget]] should be preferred to WFileWidget, even if the upload is to be [[limited|WMultiFileWidget#number-of-files-allowed]] to a single file.
 

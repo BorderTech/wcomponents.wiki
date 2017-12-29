@@ -1,44 +1,31 @@
-WField is the container for each individual label:control pair in a
-[[WFieldLayout]]. It is a simple container for labels and form controls. WField
-may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
-
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+WField is the container for each individual label:control pair in a [[WFieldLayout]]. It is a simple container for labels and form controls. WField may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
 
 - [Why use WField](#why-use-wfield)
 - [Creating a WField](#creating-a-wfield)
-  - [Fields without labels](#fields-without-labels)
-  - [Fields with non-Input components](#fields-with-non-input-components)
+    - [Fields without labels](#fields-without-labels)
+    - [Fields with non-Input components](#fields-with-non-input-components)
 - [Sample appearance](#sample-appearance)
 - [Accessing the control and label](#accessing-the-control-and-label)
-  - [The control](#the-control)
-  - [The label](#the-label)
-  - [Label text](#label-text)
+    - [The control](#the-control)
+    - [The label](#the-label)
+    - [Label text](#label-text)
 - [Input validation](#input-validation)
-  - [Warning messages](#warning-messages)
+    - [Warning messages](#warning-messages)
 - [Controlling input width](#controlling-input-width)
 - [Hiding](#hiding)
 - [Theme development](#theme-development)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WField
 
-WField is merely a part of [[WFieldLayout]]. [[WFieldLayout]] is the primary and
-recommended tool for adding label:control pairs to a WComponents
-[[application|WApplication]].
+WField is merely a part of [[WFieldLayout]]. [[WFieldLayout]] is the primary and recommended tool for adding label:control pairs to a WComponents [[application|WApplication]].
 
 See [[Why use WFieldLayout|WFieldLayout#why-use-wfieldlayout]] for more information.
 
 ## Creating a WField
 
-WField does not have a public constructor and may be instantiated only from
-[[WFieldLayout]] using one of the `addField` methods. WFields are always created
-in the same way: [[WFieldLayout]] will determine the correct order of label and
-input.
+WField does not have a public constructor and may be instantiated only from [[WFieldLayout]] using one of the `addField` methods. WFields are always created in the same way: [[WFieldLayout]] will determine the correct order of label and input.
 
 ``` java
 // Given WFieldLayout `layout`
@@ -77,7 +64,8 @@ secondAddressLabel.setHidden(true);
 layout.addField(secondAddressLabel, secondAddressInput);
 
 // OR
-layout.addField("Address line two", secondAddressInput).getLabel().setHidden(true);
+layout.addField("Address line two",
+  secondAddressInput).getLabel().setHidden(true);
 ```
 
 ### Fields with non-Input components
@@ -129,7 +117,7 @@ if (someComponent != null) {
 
 The control (or other WComponent) added to the WField is accessed using `getField()`. **Note** WField's `getField()` method **does not** return a WField!
 
-The returned control is a WComponent and may need to be cast to the expected type (or interface) to be useful. If, for example, it is expected that the WComponent added to a WField implements [Input](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Input.html) then the methods of [Input](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Input.html) may only be used after casting.
+The returned control is a WComponent and may need to be cast to the expected type (or interface) to be useful. If, for example, it is expected that the WComponent added to a WField implements [Input][input-javadoc] then the methods of [Input][input-javadoc] may only be used after casting.
 
 ``` java
 // given WField field:
@@ -221,7 +209,7 @@ fieldLayout.addField("Date of purchase", purchaseDateField)
 
 ## Input validation
 
-A [[FieldValidator]] may be added to a WField to undertake a custom validation rule if the added WComponent is an instance of [Input](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Input.html). This is the same as adding the validator directly to the input component and, under most circumstances, it is recommended that any custom validation be added directly to an [Input component](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Input.html) rather than by proxybia the WField. If a custom validation scenario is attached to a WField then it cannot be performed as part of [[Client side validation]] unless it directly replaces a built-in validation scenario such as a test for maximum allowed input.
+A [[FieldValidator]] may be added to a WField to undertake a custom validation rule if the added WComponent is an instance of [Input][input-javadoc]. This is the same as adding the validator directly to the input component and, under most circumstances, it is recommended that any custom validation be added directly to an [Input component][input-javadoc] rather than by proxybia the WField. If a custom validation scenario is attached to a WField then it cannot be performed as part of [[Client side validation]] unless it directly replaces a built-in validation scenario such as a test for maximum allowed input.
 
 ``` java
 // Given WField field and FieldValidator validator
@@ -241,7 +229,7 @@ WFieldWarningIndicator = field.getWarningIndicator();
 
 ## Controlling input width
 
-The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's labelWidth property|WFieldLayout#label-control-split]]. Note that in the default theme **only `inputWidth` `100` is explicitly supported**. Any use of `inputWidth` will have the same effect as using `100`. To extend this see [theme development](#theme-development) below.
+The `inputWidth` property may be used to adjust the apparent width of the WComponent in the WField. It accepts integer values (0-100) and translates these as a percentage of the width of the parent container's content box. The available space will be determined by the parent [[WFieldLayout's labelWidth property|WFieldLayout#label-control-split]]. Note that in the default theme **only `inputWidth` `100` is explicitly supported**. Any use of `inputWidth` will have the same effect as using `100`. To extend this see [theme development] below.
 
 If this property is used at all then it is almost always set to `100` to make the control fill the available space; the following illustration shows two [[WTextField]] components each in a WField, the first WField has `inputWidth` `100` and neither [[WTextField]] has a predetermined size.
 
@@ -278,5 +266,9 @@ Support for `inputWidth` may be extended. Each WField which has inputWidth set h
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WField.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+[theme development]: #theme-development
+[input-javadoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Input.html
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WField.html

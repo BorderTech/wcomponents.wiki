@@ -1,47 +1,44 @@
 WDialog is a component for creating a dialog box. This is a floating element which forms part of the underlying form and can be used to display content in isolation from the form. A dialog is not able to be moved out of the current viewport, unlike a popup window.
 
-A dialog may be [modal](#modal-dialogs) which prevents the user interacting with the underlying form whilst it is open, or non-modal which does not prevent the user interacting with the underlying form.
+A dialog may be [modal] which prevents the user interacting with the underlying form whilst it is open, or non-modal which does not prevent the user interacting with the underlying form.
 
 **One probably ought avoid dialogs** (or, slightly less pompously: just don't OK!).
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [When to use WDialog](#when-to-use-wdialog)
-  - [When not to use](#when–not-to-use)
+    - [When not to use](#when-not-to-use)
 - [Creating a WDialog](#creating-a-wdialog)
-  - [Attaching a trigger](#attaching-a-trigger)
-  - [Dialog content](#dialog-content)
+    - [Attaching a trigger](#attaching-a-trigger)
+    - [Dialog content](#dialog-content)
 - [Appearance](#appearance)
-	- [Dialog position](#dialog-position)
+    - [Dialog position](#dialog-position)
 - [Accessibility](#accessibility)
-	- [Dialog interactions](#dialog-interactions)
-		- [Resizing a dialog](#resizing-a-dialog)
-		- [Moving a dialog](#moving-a-dialog)
-		- [Closing a dialog](#closing-a-dialog)
-		- [Interacting with dialog content](#interacting-with-dialog-content)
-		- [Dialog focus](#dialog-focus)
-	- [Dialog title](#dialog-title)
+    - [Dialog interactions](#dialog-interactions)
+        - [Resizing a dialog](#resizing-a-dialog)
+        - [Moving a dialog](#moving-a-dialog)
+        - [Closing a dialog](#closing-a-dialog)
+        - [Interacting with dialog content](#interacting-with-dialog-content)
+        - [Dialog focus](#dialog-focus)
+    - [Dialog title](#dialog-title)
 - [Modal dialogs](#modal-dialogs)
 - [Dimensions](#dimensions)
-	- [Width](#width)
-	- [Height](#height)
-	- [Scrolling](#scrolling)
+    - [Width](#width)
+    - [Height](#height)
+    - [Scrolling](#scrolling)
 - [Opening a dialog](#opening-a-dialog)
 - [HTML output](#html-output)
 - [Styling WDialog](#styling-wdialog)
-  - [Sass configuration](#sass-configuration)
-    - [Colours](#colours)
-    - [Title font](#title-font)
-    - [Minimum width and height](#Minimum-width-And-height)
-  - [JavaScript configuration](#javascript-configuration)
-    - [Fullscreen changeover point](#fullscreen-changeover-point)
-    - [Vertical offset](#vertical-offset)
-  - [Responsive design](#responsive-design)
+    - [Sass configuration](#sass-configuration)
+        - [Colours](#colours)
+        - [Title font](#title-font)
+        - [Minimum width and height](#minimum-width-and-height)
+    - [JavaScript configuration](#javascript-configuration)
+        - [Fullscreen changeover point](#fullscreen-changeover-point)
+        - [Vertical offset](#vertical-offset)
+    - [Responsive design](#responsive-design)
 - [Testing](#testing)
 - [Known issues](#known-issues)
 - [Further information](#further-information)
 
-<!-- /TOC -->
 
 ## When to use WDialog
 
@@ -53,11 +50,11 @@ It is important to carefully consider the interactions which are being modelled 
 
 Alternatives to dialogs include simple menus or inline expansion within the current content area. Both approaches present information or options while maintaining the current context and are less disruptive.
 
-When considering the use of WDialog one should be familiar with al of the [accessibility](#accessibility) and [usability](#dialog-interactions) concerns this component raises. It is strongly recommended that the [dialog interactions section](#dialog-interactions) is consulted and understood before designing a UI using a WDialog.
+When considering the use of WDialog one should be familiar with al of the [accessibility] and [usability][interactions] concerns this component raises. It is strongly recommended that the [dialog interactions section][interactions] is consulted and understood before designing a UI using a WDialog.
 
 ### When not to use
 
-Dialogs can cause some [accessibility](#accessibility) and usability issues for some users and should be used with extreme caution. It should rarely or **never** be the first tool in a designer's armoury.
+Dialogs can cause some [accessibility] and usability issues for some users and should be used with extreme caution. It should rarely or **never** be the first tool in a designer's armoury.
 
 Dialogs should not be used for:
 
@@ -102,32 +99,32 @@ A WDialog may contain almost any other WComponents with the following exceptions
 
 ## Appearance
 
-WDialog appears as a view-bound but floating, [moveable](#moving-a-dialog), [resizeable](#resizing-a-dialog) content container with a header, [title](#dialog-title) and (usually) footer. The screenshots below show simple examples of a modal and a non-modal dialog. It is expected that a [[theme implementation|Creating a theme]] would enhance the header, title and footer appearance but make little or no change to the rest of the dialog. See [below](#styling-wdialog) for further details.
+WDialog appears as a view-bound but floating, [moveable], [resizeable] content container with a header, [title] and (usually) footer. The screenshots below show simple examples of a modal and a non-modal dialog. It is expected that a [[theme implementation|Creating a theme]] would enhance the header, title and footer appearance but make little or no change to the rest of the dialog. See [below][styling] for further details.
 
 - ![A modal dialog](img/WDialog.png)
 - ![A non-modal dialog](img/WDialog-non-modal.png)
 
 ### Dialog position
 
-A WDialog will open centered in the viewport but ([usually](#vertical-offset)) slightly offset towards the top. The user may [reposition the dialog](#moving-a-dialog) by dragging the title bar or using keyboard shortcuts when the dialog header (or any focusable element in the header) has focus. The dialog may not be repositioned totally outside of the viewport. On narrow viewports the dialog will always be presented full-screen and is not moveable or resizeable.
+A WDialog will open centered in the viewport but (usually) slightly [offset towards the top][vertical]. The user may [reposition the dialog][moveable] by dragging the title bar or using keyboard shortcuts when the dialog header (or any focusable element in the header) has focus. The dialog may not be repositioned totally outside of the viewport. On narrow viewports the dialog will always be presented full-screen and is not moveable or resizeable.
 
 ## Accessibility
 
 Dialogs may cause accessibility problems and should be used with caution. WDialog attempts to minimise these issues but **cannot ensure your dialogs are usable and accessible**. The following notes summarise some of the accessibility features of WDialog and its limitations.
 
-It should be noted that there is a specific accessibility requirement that a user **must** be able to [close a dialog **without taking any action**](#closing-a-dialog). It is not sufficient to include a [[WButton]] in the dialog to initiate a cancel operation (though one may be included). WDialog will always provide a close button and a keyboard mapping to the `ESCAPE` key which will cause the dialog to close without taking any further action. This includes not making any further calls to the application server. This is explicit in the W3C guidelines and is **non-negotiable**.
+It should be noted that there is a specific accessibility requirement that a user **must** be able to [close a dialog **without taking any action**][closing]. It is not sufficient to include a [[WButton]] in the dialog to initiate a cancel operation (though one may be included). WDialog will always provide a close button and a keyboard mapping to the `ESCAPE` key which will cause the dialog to close without taking any further action. This includes not making any further calls to the application server. This is explicit in the W3C guidelines and is **non-negotiable**.
 
 ### Dialog interactions
 
-The [WAI-ARIA guide for dialog widgets](http://www.w3.org/TR/wai-aria-practices/#dialog_modal) stipulates some recommended key mappings. These are applied to WDialog where possible and are all able to be implemented if the dialog content has a default [[WButton]].
+The [WAI-ARIA guide for dialog widgets][aria-modal] stipulates some recommended key mappings. These are applied to WDialog where possible and are all able to be implemented if the dialog content has a default [[WButton]].
 
-A [`modal`](#modal-dialogs) dialog will attempt to prevent a user interacting with the underlying page. It is not, however, able to prevent a user interacting with the browser chrome. This may cause some usability issues when a modal dialog is open. For example the underlying page will scroll independently of the dialog content. The dialog's position is fixed (wherever the user puts it) and the content of the underlying form may scroll beneath the dialog's screen underlay. This is expected behaviour and is not a flaw in WDialog.
+A [modal] dialog will attempt to prevent a user interacting with the underlying page. It is not, however, able to prevent a user interacting with the browser chrome. This may cause some usability issues when a modal dialog is open. For example the underlying page will scroll independently of the dialog content. The dialog's position is fixed (wherever the user puts it) and the content of the underlying form may scroll beneath the dialog's screen underlay. This is expected behaviour and is not a flaw in WDialog.
 
 #### Resizing a dialog
 
 When a WDialog is presented in a narrow viewport it will be displayed full screen and may not be resized.
 
-On larger viewports they may be set to a [specific size](#dimensions) or scaled to their content; in either case the user may choose to resize any WDialog. The rest of this section applies only to larger viewports.
+On larger viewports they may be set to a [specific size][dimensions] or scaled to their content; in either case the user may choose to resize any WDialog. The rest of this section applies only to larger viewports.
 
 A dialog may be resized using the `ARROW` keys when the resize handle in the dialog footer has focus. The `LEFT` arrow will reduce the width of the dialog, the `RIGHT` arrow will increase the width of the dialog, the `UP` arrow will reduce the height of the dialog and the `DOWN` arrow will increase the size of the dialog. A dialog should not resize to be larger than the viewport. If a dialog is resized then the viewport reduced to a size smaller than the dialog then the dialog should resize to fill the new viewport dimensions.
 
@@ -141,7 +138,7 @@ On larger viewports the user may choose to move any WDialog which is not maximis
 
 #### Closing a dialog
 
-When a dialog has focus the `ESCAPE` key will close the dialog without taking further action as stipulated in the WAI-ARIA recommendations for the dialog widgets ([modal](http://www.w3.org/TR/wai-aria-practices/#dialog_modal) and [non-modal](http://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal)):
+When a dialog has focus the `ESCAPE` key will close the dialog without taking further action as stipulated in the WAI-ARIA recommendations for the dialog widgets ([modal][aria-modal] and [non-modal][aria-non-modal]):
 
 > There should be a method to close the dialog without taking any action.
 
@@ -163,9 +160,9 @@ If a dialog has editable content then a [[WButton]] _should_ be included in the 
 
 #### Dialog focus
 
-When a dialog opens it **must** grab focus and place focus in the first focusable component within the dialog **not** within the dialog's content. When a dialog closes it **must** return focus to the component which had focus before the dialog opened. This is usually the [trigger](#attaching-a-trigger) used to open the dialog.
+When a dialog opens it **must** grab focus and place focus in the first focusable component within the dialog **not** within the dialog's content. When a dialog closes it **must** return focus to the component which had focus before the dialog opened. This is usually the [trigger] used to open the dialog.
 
-A dialog will grab and maintain focus. `TAB` and `SHIFT + TAB` will move between focusable items inside the dialog but not allow focus to shift outside of the dialog. If the dialog is **not** [modal](#modal-dialogs) the user may switch focus from the dialog to the underlying application using [`F6`](http://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal).
+A dialog will grab and maintain focus. `TAB` and `SHIFT + TAB` will move between focusable items inside the dialog but not allow focus to shift outside of the dialog. If the dialog is **not** [modal] the user may switch focus from the dialog to the underlying application using [F6][aria-non-modal].
 
 ##### Setting focus with Ajax
 
@@ -261,7 +258,7 @@ When a dialog's content is longer than the `height` (or user-set height) then th
 
 There are two methods of opening a dialog.
 
-1. If the dialog has a [trigger component](#attaching-a-trigger) then this component will open the dialog when activated. It is **strongly** recommended that a WDialog be opened in this way as it is by far the most efficient mechanism for opening a dialog. Opening a dialog from a trigger in this way is the _only_ way to open a dialog which is guaranteed to meet accessibility requirements.
+1. If the dialog has a [trigger] component then this component will open the dialog when activated. It is **strongly** recommended that a WDialog be opened in this way as it is by far the most efficient mechanism for opening a dialog. Opening a dialog from a trigger in this way is the _only_ way to open a dialog which is guaranteed to meet accessibility requirements.
 
 2. The dialog may be set to launch on page load using the `display()` method. This is **strongly discouraged** as it reduces application performance, degrades the user experience and may cause accessibility problems. In future releases of WComponents a dialog which is set to automatically open on page load _may_ be flagged as being in an invalid state.
 
@@ -270,25 +267,25 @@ There are two methods of opening a dialog.
 dialog.display();
 ```
 
-If a WDialog is opened using the Java API's `display()` method it is the responsibility of the application to ensure that re-visiting a view with a previously opened WDialog does not re-open that dialog. Note that it is an absolute requirement of a dialog that the user **must** be able to [dismiss the dialog without taking any action](http://www.w3.org/TR/wai-aria-practices/#dialog_modal) so a [[WApplication]] cannot guarantee the open state of a WDialog which has been opened manually using the `display()` method.
+If a WDialog is opened using the Java API's `display()` method it is the responsibility of the application to ensure that re-visiting a view with a previously opened WDialog does not re-open that dialog. Note that it is an absolute requirement of a dialog that the user **must** be able to [dismiss the dialog without taking any action][aria-modal] so a [[WApplication]] cannot guarantee the open state of a WDialog which has been opened manually using the `display()` method.
 
-If the WDialog does not have a [trigger component](#attaching-a-trigger) then it _may_ automatically open on page load, however if the dialog is dismissed then it will not be able to be reopened. A dialog with a [trigger component](#attaching-a-trigger) may be set to open on page load using the `display()` method, obviously these dialogs will be able to be reopened if dismissed as they have a trigger.
+If the WDialog does not have a [trigger] component then it _may_ automatically open on page load, however if the dialog is dismissed then it will not be able to be reopened. A dialog with a [trigger] component may be set to open on page load using the `display()` method, obviously these dialogs will be able to be reopened if dismissed as they have a trigger.
 
 The dialog's content is fetched using an AJAX request each time the dialog opens.
 
 ## HTML output
 
-A WDialog outputs a HTML dialog element which holds the dialog content.
+A WDialog outputs a HTML [dialog element][dialog-el] which holds the dialog content.
 
 Any WComponent except [[WApplication]] or WDialog may be added to the content of a WDialog.
 
-The [dialog element](https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element) of a WDialog is appended to the form element after all other content. Therefore whilst any component may be added to the content of a WDialog and a WDialog may be placed anywhere in the component tree. The deprecated WDialog with a [[launch button|WButton]] may not be placed in any WComponent which cannot contain [[interactive content|WComponent content models#interactive-components]].
+The [dialog element][dialog-el] of a WDialog is appended to the form element after all other content. Therefore whilst any component may be added to the content of a WDialog and a WDialog may be placed anywhere in the component tree. The deprecated WDialog with a [[launch button|WButton]] may not be placed in any WComponent which cannot contain [[interactive content|WComponent content models#interactive-components]].
 
 ## Styling WDialog
 
-WDialog may be styled using [[application specific CSS|Adding custom CSS]] based on the [dialog element](https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element) or class name(s). It is **strongly** recommended that you avoid this and **do not attempt to style the size of a dialog**.
+WDialog may be styled using [[application specific CSS|Adding custom CSS]] based on the [dialog element][dialog-el] or class name(s). It is **strongly** recommended that you avoid this and **do not attempt to style the size of a dialog**.
 
-A dialog will open in the middle of the viewport but may be offset towards the top. The preferred size of the dialog may be set, this is the size of the dialog when it is first opened. **All** WDialogs are resizeable (except in narrow viewports). Resizing can be undertaken by dragging the resize handle in the lower right corner of the dialog or by using [keyboard shortcuts](#resizing-a-dialog) whilst the resize handle has focus.
+A dialog will open in the middle of the viewport but may be offset towards the top. The preferred size of the dialog may be set, this is the size of the dialog when it is first opened. **All** WDialogs are resizeable (except in narrow viewports). Resizing can be undertaken by dragging the resize handle in the lower right corner of the dialog or by using [keyboard shortcuts][resizeable] whilst the resize handle has focus.
 
 ### Sass configuration
 
@@ -411,11 +408,29 @@ The best way to get a WDialog from a test view is by using [[SeleniumWComponents
 
 - WDialog may open on page load without any indication to the user. This may cause significant accessibility and/or usability problems and should be avoided. This facility may be removed without notice.
 - Some aspects of WDialog are sub-optimal in Internet Explorer, including version 11, but _should_ still be usable and accessible and meet a reasonable standard of UI conformance in IE11.
-- WDialog will not render correctly in versions of Internet Explorer older than IE11. Some attempts to ensure rendering down to IE 8 may be found in [early versions of WComponents](https://github.com/BorderTech/wcomponents/tree/charlie/wcomponents-theme/src/main/sass) but these may need significant modification to work with the current WDialog.
-- The responsive aspects of WDialog rely on both CSS and JavaScript therefore changing the point at which the dialogs become full-screen needs to be done in a Sass override and [JavaScript configuration](#fullscreen-changeover-point) and may not be removed by disabling in-built responsive design. This latter point is due to the significant accessibility and usability problems caused by using dialogs on small screen devices - really, if one expects an application to be used on a phone (and one _ought_ expect this) then it is probably best to avoid using WDialog at all.
+- WDialog will not render correctly in versions of Internet Explorer older than IE11. Some attempts to ensure rendering down to IE 8 may be found in early versions of WComponents but these may need significant modification to work with the current WDialog.
+- The responsive aspects of WDialog rely on both CSS and JavaScript therefore changing the point at which the dialogs become full-screen needs to be done in a Sass override and [JavaScript configuration][jsconfig] and may not be removed by disabling in-built responsive design. This latter point is due to the significant accessibility and usability problems caused by using dialogs on small screen devices - really, if one expects an application to be used on a phone (and one _ought_ expect this) then it is probably best to avoid using WDialog at all.
 
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDialog.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-dialog-element);
+- [HTML Specification][dialog-el];
 - [[List of WComponents]].
+
+
+[a11y]: #accessibility
+[closing]: #closing-a-dialog
+[dimensions]: #dimensions
+[interactions]: #dialog-interactions
+[modal]: #modal-dialogs
+[moveable]: #moving-a-dialog
+[resizeable]: #resizing-a-dialog
+[styling]: #styling-wdialog
+[title]: #dialog-title
+[vertical]: #vertical-offset
+[trigger]: #attaching-a-trigger
+[jsconfig]: #fullscreen-changeover-point
+
+[aria-modal]: http://www.w3.org/TR/wai-aria-practices/#dialog_modal
+[aria-non-modal]: http://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal
+[dialog-el]: https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element

@@ -20,7 +20,7 @@ For further information see [[WTextField]]; the remainder of this document is co
 
 ## Why use WEmailField
 
-WEmailField should always be used when the user input is expected to be an email address. WEmailField has inbuilt [validation for email addresses](#input-patterns) and, perhaps more importantly, on mobile devices and other systems that provide soft input abilities a WEmailField will present the user with an email address optimized keyboard.
+WEmailField should always be used when the user input is expected to be an email address. WEmailField has inbuilt [validation for email addresses][pattern] and, perhaps more importantly, on mobile devices and other systems that provide soft input abilities a WEmailField will present the user with an email address optimized keyboard.
 
 When in a [[read-only state|WTextField#read-only]] WEmailField provides an email link.
 
@@ -30,13 +30,13 @@ See [[accessibility notes of WTextField|WTextField#accessibility]] as they all a
 
 ## HTML output
 
-A WEmailField will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) in the email state wrapped in a HTML `span` element. This contains an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
+A WEmailField will output a HTML [input] element in the email state wrapped in a HTML [span] element. This contains an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
 
-When in a [[read-only state|WTextField#read-only]] the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) containing the text value of the component as a `mailto:` protocol link.
+When in a [[read-only state|WTextField#read-only]] the output will be a [HTML a element][a] containing the text value of the component as a `mailto:` protocol link.
 
 ## Sample appearance
 
-WEmailField (when not in a [read-only state](#read-only)) outputs a  [HTML input element in the email state](https://html.spec.whatwg.org/multipage/forms.html#e-mail-state-(type=email)). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
+WEmailField (when not in a [read-only state][read-only]) outputs a  [HTML input element in the email state][type-attr]. The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
 
 - a WEmailField with no input
 
@@ -49,16 +49,13 @@ WEmailField (when not in a [read-only state](#read-only)) outputs a  [HTML input
 
 ## Input pattern
 
-The [[pattern property|WTextField#input-pattern]] is not applied in WEmailField.
-All WEmailFields implement a default pattern to determine if the entered content
-is _likely_ to be an email address. This pattern is loosely based on common
-browser implementations of the [HTML specification for a valid email address](https://html.spec.whatwg.org/multipage/forms.html#valid-e-mail-address).
+The [[pattern property|WTextField#input-pattern]] is not applied in WEmailField. All WEmailFields implement a default pattern to determine if the entered content is _likely_ to be an email address. This pattern is loosely based on common browser implementations of the [HTML specification for a valid email address][email].
 
 ## Read-only
 
 See [[WTextField|WTextField#read-only]].
 
-If the WEmailField has content and is in a read-only state then the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) containing the text value of the component as a `mailto:` protocol link.
+If the WEmailField has content and is in a read-only state then the output will be a [HTML a element][a] containing the text value of the component as a `mailto:` protocol link.
 
 - a WEmailField with content in a read-only state
 
@@ -94,6 +91,16 @@ For more information on members provided by `SeleniumWEmailFieldWebElement` see:
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WEmailField.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [JavaDoc];
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+[pattern]: #input-patterns
+[read-only]: #read-only
+
+[a]: https://html.spec.whatwg.org/multipage/semantics.html#the-a-element
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
+[type-attr]: https://html.spec.whatwg.org/multipage/forms.html#e-mail-state-(type=email)
+[email]: https://html.spec.whatwg.org/multipage/forms.html#valid-e-mail-address
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WEmailField.html
