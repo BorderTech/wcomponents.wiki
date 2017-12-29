@@ -1,53 +1,46 @@
-WCheckBoxSelect is a component for creating a set of related [check boxes](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) based on a list of options. The checkboxes then form a single multiple selection (0...n of n) component with support for [[implicit null selection|WComponents null selection]].
+WCheckBoxSelect is a component for creating a set of related [check boxes][input] based on a list of options. The checkboxes then form a single multiple selection (0...n of n) component with support for [[implicit null selection|WComponents null selection]].
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Contents](#contents)
 - [Why use WCheckBoxSelect](#why-use-wcheckboxselect)
-  - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
-  - [When not to use](#when-not-to-use)
+    - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
+    - [When not to use](#when-not-to-use)
 - [Creating a WCheckBoxSelect](#creating-a-wcheckboxselect)
 - [Accessibility](#accessibility)
-  - [Labeling a WCheckBoxSelect](#labeling-a-wcheckboxselect)
-    - [Exposing constraints](#exposing-constraints)
-  - [Setting a tool tip](#setting-a-tool-tip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Keyboard navigation and selection](#keyboard-navigation-and-selection)
-    - [Range selection](#range-selection)
-  - [Access Keys](#access-keys)
-  - [Default focus](#default-focus)
+    - [Labeling a WCheckBoxSelect](#labeling-a-wcheckboxselect)
+        - [Exposing constraints](#exposing-constraints)
+    - [Setting a tool tip](#setting-a-tool-tip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Keyboard navigation and selection](#keyboard-navigation-and-selection)
+        - [Range selection](#range-selection)
+    - [Access Keys](#access-keys)
+    - [Default focus](#default-focus)
 - [Selection constraints](#selection-constraints)
-  - [Mandatory](#mandatory)
-  - [Minimum selection](#minimum-selection)
-  - [Maximum selection](#maximum-selection)
+    - [Mandatory](#mandatory)
+    - [Minimum selection](#minimum-selection)
+    - [Maximum selection](#maximum-selection)
 - [Appearance](#appearance)
-  - [Layouts](#layouts)
-    - [Columns](#columns)
-  - [Frame](#frame)
-  - [Custom design and behaviour](#custom-design-and-behaviour)
-  - [Responsive design](#responsive-design)
+    - [Layouts](#layouts)
+        - [Columns](#columns)
+    - [Frame](#frame)
+    - [Custom design and behaviour](#custom-design-and-behaviour)
+    - [Responsive design](#responsive-design)
 - [HTML output](#html-output)
 - [Read-only](#read-only)
 - [Disabling](#disabling)
-  - [UI designer note](#ui-designer-note)
+    - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
 - [Testing](#testing)
-  - [Interacting with options](#interacting-with-options)
-    - [Deselecting an option](#deselecting-an-option)
-    - [Toggling the selection of an option](#toggling-the-selection-of-an-option)
-  - [Related Selenium components](#related-selenium-components)
+    - [Interacting with options](#interacting-with-options)
+        - [Deselecting an option](#deselecting-an-option)
+        - [Toggling the selection of an option](#toggling-the-selection-of-an-option)
+    - [Related Selenium components](#related-selenium-components)
 - [Related components](#related-components)
-  - [Alternative multi selection components](#alternative-multi-selection-components)
+    - [Alternative multi selection components](#alternative-multi-selection-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WCheckBoxSelect
 
-WCheckBoxSelect is most useful for choosing 0 to `n` of `n` options where `n` is quite small (a rough rule of thumb would be below 10 but this may be increased if using a [columnar layout](#layouts)).
+WCheckBoxSelect is most useful for choosing 0 to `n` of `n` options where `n` is quite small (a rough rule of thumb would be below 10 but this may be increased if using a [columnar layout][layouts]).
 
 If the common use case involves selecting more than half of the options then [[WSelectToggle]] is a useful addition.
 
@@ -62,7 +55,7 @@ WCheckBoxSelect is the preferred tool for creating a single coherent set of chec
 There are some common scenarios where WCheckBoxSelect is not appropriate.
 
 - WCheckBoxSelect cannot be used if the [[labels|WLabel]] for checkboxes are to contain anything other than simple text. So to include an [[image|WImage]] in the label, for example, will require a group of [[WCheckBox]] components.
-- WCheckBoxSelect is limited to having all checkboxes in the same [enabled](#disabling), [read-only](#read-only) and [hidden](#hiding) states. If use cases require some checkboxes to be in states different from others then a group of [[WCheckBox]] components will need to be used.
+- WCheckBoxSelect is limited to having all checkboxes in the same [enabled][disabled], [read-only] and [hidden] states. If use cases require some checkboxes to be in states different from others then a group of [[WCheckBox]] components will need to be used.
 - WCheckBoxSelect should not be used where the number of choices is large. In this case it may be better to use [[WMultiSelect]] or [[WMultiSelectPair]]. WCheckBoxSelect does not allow the options to be sub-divided into groups. If this is required then [[WMultiSelect]], [[WMultiSelectPair]] or [[WTree]] should be used.
 - WCheckBoxSelect cannot be used if the check boxes are not in a single block in the UI. Note, however, that this will cause usability and accessibility issues which need to be carefully managed. A common scenario where this is the case is a table column of grouped check boxes. In this case a group of [[WCheckBox]] components will need to be used.
 
@@ -84,7 +77,7 @@ cbSelect = new WCheckBoxSelect(optionArray);
 cbSelect = new WCheckBoxSelect(table);
 ```
 
-The output of the WCheckBoxSelect limits each option to a simple String which is XML escaped. The options are used to report what values were selected by the user and to produce the label for each individual checkbox. The options may not contain markup. If your UI has a requirement for labels which contain HTML markup (for example to add an image) then a group of [[WCheckBox]] components should be used wrapped in a [[WFieldSet]] (see [compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components) below).
+The output of the WCheckBoxSelect limits each option to a simple String which is XML escaped. The options are used to report what values were selected by the user and to produce the label for each individual checkbox. The options may not contain markup. If your UI has a requirement for labels which contain HTML markup (for example to add an image) then a group of [[WCheckBox]] components should be used wrapped in a [[WFieldSet]] (see [compared with a group of WCheckBox components][compare] below).
 
 ## Accessibility
 
@@ -109,11 +102,11 @@ add(cbSelect);
 ```
 A WCheckBoxSelect which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
-A label for a WCheckBoxSelect is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WCheckBoxSelect's fieldset.
+A label for a WCheckBoxSelect is implemented as a HTML [legend] element immediate child of the WCheckBoxSelect's [fieldset].
 
-If the WCheckBoxSelect is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+If the WCheckBoxSelect is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a HTML [span] element. This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
 
-This arrangement allows the use of semantically correct and specification compliant grouping using a fieldset as well as design and usability consistency for complex UIs where a compound control such as a WCheckBoxSelect is arranged in a layout which also includes simple form controls and their labels. It is illustrated below.
+This arrangement allows the use of semantically correct and specification compliant grouping using a [fieldset] as well as design and usability consistency for complex UIs where a compound control such as a WCheckBoxSelect is arranged in a layout which also includes simple form controls and their labels. It is illustrated below.
 
 ![WCheckBoxSelect with a WLabel in a WFieldLayout](img/WCheckBoxSelect_fieldLayout.png)
 
@@ -169,7 +162,7 @@ A WCheckBoxSelect may be constrained to accept a minimum or maximum number of se
 
 ### Mandatory
 
-A WCheckBoxSelect may be marked as being a mandatory field in the UI and is set using `setMandatory(boolean)` or by a [[WSubordinateControl]]. A [[WLabel]] associated with the component is also decorated with a visual indicator that the component is mandatory. When a WCheckBoxSelect is marked as mandatory **_no individual check box is mandatory_**. Mandatory indicates that at least one option from the set must be selected. This property does not apply if the WCheckBoxSelect is in a [read-only state](#read-only).
+A WCheckBoxSelect may be marked as being a mandatory field in the UI and is set using `setMandatory(boolean)` or by a [[WSubordinateControl]]. A [[WLabel]] associated with the component is also decorated with a visual indicator that the component is mandatory. When a WCheckBoxSelect is marked as mandatory **_no individual check box is mandatory_**. Mandatory indicates that at least one option from the set must be selected. This property does not apply if the WCheckBoxSelect is in a [read-only state][read-only].
 
 ```java
 // given WCheckBoxSelect cbSelect ...
@@ -180,7 +173,7 @@ The mandatory state of a control may be set by a [[WSubordinateControl]] in whic
 
 ### Minimum selection
 
-WCheckBoxSelect may enforce a minimum number of options which should be selected **if any selection is made**. It should never be specified as 1; if the component must have a selection then it should be made [mandatory](#mandatory), if the component is optional and the minimum number of selections, if any are made, is 1 then setting the min property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This property does not apply if the WCheckBoxSelect is in a [read-only state](#read-only).
+WCheckBoxSelect may enforce a minimum number of options which should be selected **if any selection is made**. It should never be specified as 1; if the component must have a selection then it should be made [mandatory](#mandatory), if the component is optional and the minimum number of selections, if any are made, is 1 then setting the min property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This property does not apply if the WCheckBoxSelect is in a [read-only state][read-only].
 
 ```java
 // given WCheckBoxSelect cbSelect
@@ -199,7 +192,7 @@ cbSelect.setMinSelect(3);
 
 ### Maximum selection
 
-WCheckBoxSelect may enforce a maximum number of options which may be selected. Whilst undertaking selection the user may select more than max so long as no more than max is selected at the time of submission. This allows a user to, for example, use a [[WSelectToggle]] to select all options then deselect those which are not required. This makes selection quicker if more than half of the available options are to be selected. This property does not apply if the WCheckBoxSelect is in a [read-only state](#read-only).
+WCheckBoxSelect may enforce a maximum number of options which may be selected. Whilst undertaking selection the user may select more than max so long as no more than max is selected at the time of submission. This allows a user to, for example, use a [[WSelectToggle]] to select all options then deselect those which are not required. This makes selection quicker if more than half of the available options are to be selected. This property does not apply if the WCheckBoxSelect is in a [read-only state][read-only].
 
 If this property is set then an indication of the maximum number of allowed selections should be given to the user within the associated [[WLabel]].
 
@@ -211,7 +204,7 @@ cbSelect.setMaxSelect(3);
 
 ## Appearance
 
-WCheckBoxSelect will render a group of checkboxes and their labels. The actual appearance of the checkboxes is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout](#layouts). The group of checkboxes are wrapped in a fieldset element; the [fieldset border](#frame) can be turned on and off.
+WCheckBoxSelect will render a group of checkboxes and their labels. The actual appearance of the checkboxes is platform and (to a less extent) browser dependent. The arrangement of checkboxes is determined by [the layout][layouts]. The group of checkboxes are wrapped in a [fieldset] element; the [fieldset border](#frame) can be turned on and off.
 
 The illustration below shows a typical output on OS X.
 
@@ -245,7 +238,7 @@ cbSelect.setButtonLayout(WCheckBoxSelect.Layout.FLAT);
 
 #### Columns
 
-If [`layout`](#layouts) is `WCheckBoxSelect.Layout.COLUMN` then the number of columns may be specified. The number of options in each column is the **ceiling** of the number of options divided by the number of columns. If the number of options is not a multiple of the number of columns then the last column will have fewer options than the other columns. If this is not set then all of the options are placed into a single column equivalent to `WCheckBoxSelect.Layout.STACKED`.
+If the [layout][layouts] is `WCheckBoxSelect.Layout.COLUMN` then the number of columns may be specified. The number of options in each column is the **ceiling** of the number of options divided by the number of columns. If the number of options is not a multiple of the number of columns then the last column will have fewer options than the other columns. If this is not set then all of the options are placed into a single column equivalent to `WCheckBoxSelect.Layout.STACKED`.
 
 ```java
 // To set a layot using three columns:
@@ -260,7 +253,7 @@ The output when the column count is set to three will be something like:
 
 ### Frame
 
-WCheckBoxSelect (when not in a read-only state) is wrapped in a HTML fieldset element. This element may have a border or other default styling (dependent on your theme). This border/default styling may then be enabled or disabled using the `setFrameless(boolean)` method.
+WCheckBoxSelect (when not in a read-only state) is wrapped in a HTML [fieldset] element. This element may have a border or other default styling (dependent on your theme). This border/default styling may then be enabled or disabled using the `setFrameless(boolean)` method.
 
 ```java
 WCheckBoxSelect cbSelect = new WCheckBoxSelect();
@@ -268,7 +261,7 @@ WCheckBoxSelect cbSelect = new WCheckBoxSelect();
 cbSelect.setFrameless(true);
 ```
 
-This is commonly used if the WCheckBoxSelect is added to a [[WFieldLayout]] with a FLAT layout where the fieldset legend is visually replaced with a placeholder to look like other field labels. By default this property does not apply if the WCheckBoxSelect is in a [read-only state](#read-only) as that state does not generally output an element usually styled with a border.
+This is commonly used if the WCheckBoxSelect is added to a [[WFieldLayout]] with a FLAT layout where the [legend] is visually replaced with a placeholder to look like other field labels. By default this property does not apply if the WCheckBoxSelect is in a [read-only state][read-only] as that state does not generally output an element usually styled with a border.
 
 - A frameless WCheckBoxSelect:
 
@@ -294,16 +287,16 @@ cbSelect.setHtmlClass("myMagicClass anotherMagicClass");
 
 ### Responsive design
 
-Default responsive design for WCheckBoxSelect applies if the [layout](#layouts) is `WCheckBoxSelect.Layout.COLUMN`. When viewed on a narrow viewport the [column count](#columns) is ignored and all checkbox/label pairs are displayed in a single column. See [[Responsive Design]] for more information.
+Default responsive design for WCheckBoxSelect applies if the [layout][layouts] is `WCheckBoxSelect.Layout.COLUMN`. When viewed on a narrow viewport the [column count](#columns) is ignored and all checkbox/label pairs are displayed in a single column. See [[Responsive Design]] for more information.
 
 ## HTML output
 
-WCheckBoxSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The check boxes are then placed inside this fieldset. The arrangement of the check boxes within the fieldset is determined by the layout and layoutColumnCount properties.
+WCheckBoxSelect is a [[compound form control|WComponent form controls#wcomponents-which-output-complex-form-controls]], therefore it outputs a HTML [fieldset] element. The check boxes are then placed inside this [fieldset]. The arrangement of the check boxes within the [fieldset] is determined by the [layout][layouts] and layoutColumnCount properties.
 
-If the readOnly property is set `true` then the WCheckBoxSelect will output HTML dependent upon the number of selected options:
+In a [read-only] state WCheckBoxSelect will output HTML dependent upon the number of selected options:
 
-- when the number of selected options is zero or one the WCheckBoxSelect will output a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) which (if exactly one option is selected) will contain the text equivalent of the selected option;
-- when the number of selected options is greater than one the WCheckBoxSelect will output a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) containing one or more [unordered lists](https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element) of the selected options and in this case WCheckBoxSelect outputs non-phrasing content.
+- when the number of selected options is zero or one the WCheckBoxSelect will output a HTML [span] element which (if exactly one option is selected) will contain the text equivalent of the selected option;
+- when the number of selected options is greater than one the WCheckBoxSelect will output a HTML [div] element containing one or more [unordered lists][ul] of the selected options and in this case WCheckBoxSelect outputs non-phrasing content.
 
 Unlike [[WCheckBox]] no graphic marker is used to indicate the selected state of the read-only options. This is because only the selected option(s) are output and the label for each check box is inextricably linked with the check box.
 
@@ -335,15 +328,15 @@ A WCheckBoxSelect in a readOnly state may be the target of a [[WSubordinateContr
 
 ## Disabling
 
-A WCheckBoxSelect may be disabled on page load. When disabled the WCheckBoxSelect will not respond to user input or interaction and all check boxes will be disabled. This property does not apply if the WCheckBoxSelect is in a [read-only state](#read-only). The selected state of all check boxes in this case is the same as if they were all unchecked. This is important: a disabled check box **is not checked**.
+A WCheckBoxSelect may be disabled on page load. When disabled the WCheckBoxSelect will not respond to user input or interaction and all check boxes will be disabled. This property does not apply if the WCheckBoxSelect is in a [read-only state][read-only]. The selected state of all check boxes in this case is the same as if they were all unchecked. This is important: a disabled check box **is not checked**.
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. If the control is disabled/enabled by a [[WSubordinateControl]] then there is no need to explicitly disable the control: the state will be calculated by the [[WSubordinateControl]]'s rules.
 
-A WCheckBoxSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [read-only state](#read-only).
+A WCheckBoxSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [read-only state][read-only].
 
 ### UI designer note
 
-A disabled check box has no rational checked state: a checked, disabled check box is the same as an unchecked disabled check box and **both** will be considered unchecked.
+A disabled check box has no rational checked state: a checked, disabled check box is the same as an unchecked disabled check box and **both** are deemed unchecked.
 
 ## Hiding
 
@@ -359,7 +352,7 @@ A WCheckBoxSelect may be associated with a [[WButton]] in a way that if the user
 cbSelect.setDefaultSubmitButton(button);
 ```
 
-This setting is not used if the WCheckBoxSelect is in a [read-only state](#read-only) or is a trigger for a [[WAjaxControl]].
+This setting is not used if the WCheckBoxSelect is in a [read-only state][read-only] or is a trigger for a [[WAjaxControl]].
 
 ## Testing
 
@@ -438,3 +431,17 @@ element.toggle(option);
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBoxSelect.html);
 - [[Responsive design]];
 - [[List of WComponents]].
+
+
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[layouts]: #layouts
+[disabled]: #disabling
+[read-only]: #read-only
+[hidden]: #hiding
+[compare]: #compared-with-a-group-of-wcheckbox-components
+
+[fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[ul]: https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element

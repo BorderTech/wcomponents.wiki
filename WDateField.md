@@ -1,28 +1,26 @@
 WDateField is a component for creating a date input field or reporting a date.
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WDateField](#why-use-wdatefield)
 - [Creating a WDateField](#creating-a-wdatefield)
-  - [Setting a date](#setting-a-date)
-  - [Input constraints](#input-constraints)
-    - [Mandating input](#mandating-input)
-    - [Earliest date](#earliest-date)
-    - [Latest date](#latest-date)
+    - [Setting a date](#setting-a-date)
+    - [Input constraints](#input-constraints)
+        - [Mandating input](#mandating-input)
+        - [Earliest date](#earliest-date)
+        - [Latest date](#latest-date)
 - [Accessibility](#accessibility)
-  - [Custom control](#custom-control)
-    - [Keyboard use](#keyboard-use)
-  - [Labeling a WDateField](#labeling-a-wdatefield)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
-  - [Default focus](#default-focus)
+    - [Custom control](#custom-control)
+        - [Keyboard use](#keyboard-use)
+    - [Labeling a WDateField](#labeling-a-wdatefield)
+        - [Exposing constraints](#exposing-constraints)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
+    - [Default focus](#default-focus)
 - [Appearance](#appearance)
-  - [Native control](#native-control)
-  - [Custom control](#custom-control)
-  - [Setting input size](#setting-input-size)
-  - [Customising based on HTML class](#customising-based-on-html-class)
+    - [Native control](#native-control)
+    - [Custom control](#custom-control)
+    - [Setting input size](#setting-input-size)
+    - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [Supported date formats](#supported-date-formats)
 - [Read-only](#read-only)
@@ -32,8 +30,6 @@ WDateField is a component for creating a date input field or reporting a date.
 - [Default submit button](#default-submit-button)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WDateField
 
@@ -68,7 +64,7 @@ WDateField's input may be constrained in various ways.
 
 #### Mandating input
 
-A WDateField may be marked as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. This property does not apply if in a [read-only state](#read-only).
+A WDateField may be marked as being a mandatory field in the UI. The [[WLabel]] for the component is also decorated with a visual indicator that the component is mandatory. This property does not apply if in a [read-only] state.
 
 ``` java
 // make WDateField `field` mandatory
@@ -77,7 +73,7 @@ field.setMandatory(true);
 
 #### Earliest date
 
-The `min` property is used to set the earliest date which is acceptable if any date is entered by the user. If this property is set then this minimum date should be indicated in the [[WLabel]] for the component (for example in the [[WLabel]]'s hint). This property does not apply if in a [read-only state](#read-only).
+The `min` property is used to set the earliest date which is acceptable if any date is entered by the user. If this property is set then this minimum date should be indicated in the [[WLabel]] for the component (for example in the [[WLabel]]'s hint). This property does not apply if in a [read-only] state.
 
 ``` java
 // with WDateField df and Date date:
@@ -86,11 +82,11 @@ df.setMinDate(date);
 
 ##### Min does not imply mandatory
 
-Setting a `min` will not automatically make the component mandatory. The `min` is validated only if the user has entered a date. To make a component mandatory use the [mandatory setter](#mandating-input). These properties may be used in conjunction to enforce a required minimum date entry by the user.
+Setting a `min` will not automatically make the component mandatory. The `min` is validated only if the user has entered a date. To make a component mandatory use the [mandatory setter][mandatory]. These properties may be used in conjunction to enforce a required minimum date entry by the user.
 
 #### Latest date
 
-A WDateField can be constrained to accept a latest acceptable date which can be entered as a valid date. If set then the maximum date should be indicated to the user within the [[WLabel]] for the WDateField. This property does not apply if in a [read-only state](#read-only).
+A WDateField can be constrained to accept a latest acceptable date which can be entered as a valid date. If set then the maximum date should be indicated to the user within the [[WLabel]] for the WDateField. This property does not apply if in a [read-only] state.
 
 ``` java
 // with WDateField df and Date date:
@@ -99,13 +95,13 @@ df.setMaxDate(date);
 
 ## Accessibility
 
-When in an interactive mode WDateField will use the browser's native date input where possible. When not in a [read-only state](#read-only) the WDateField **must** be labelled (see [below](#labeling-a-wdatefield)).
+When in an interactive mode WDateField will use the browser's native date input where possible. When not in a [read-only] state the WDateField **must** be labelled (see [below][labeling]).
 
-When [read-only](#read-only) the date is output in a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) which provides for a machine-readable form of the date. **Note** [[WAbbrText]] must not be used to provide machine-readable dates.
+When [read-only] the date is output in a HTML [time] element which provides for a machine-readable form of the date. **Note** [[WAbbrText]] must not be used to provide machine-readable dates.
 
 ### Custom control
 
-If the browser does not provide a native input a custom control set is provided which is completely keyboard driveable and implemented in accordance with [WAI-ARIA guidelines](http://www.w3.org/TR/wai-aria-practices/#datepicker). The control provides a calendar based date picker and autocomplete suggestions if the user types directly into the input field.
+If the browser does not provide a native input a custom control set is provided which is completely keyboard driveable and implemented in accordance with [WAI-ARIA guidelines][datepicker]. The control provides a calendar based date picker and autocomplete suggestions if the user types directly into the input field.
 
 The displayed value of the custom control is theme dependent. The default is an internationalised unambiguous format.
 
@@ -132,6 +128,10 @@ All WDateFields in a UI must be associated with a label or otherwise have their 
 When designing a UI containing a WDateField the [[WLabel]] **must** be placed immediately **before or above** the control.
 
 A WDateField which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
+
+#### Exposing constraints
+
+If the WDateField has [input constraints][constraints] then there **must** be an indication of these [constraints] somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint. If the control is [mandatory] this indication is automatically generated within the label.
 
 ### Setting a toolTip
 
@@ -202,15 +202,7 @@ The screen captures in this section are from Firefox 52 on OS X.
 
 ### Setting input size
 
-The width of the input element of a WDateField is determined for the most part by the user agent.
-
-If the user agent supports native HTML date inputs then the whole component size is determined by the user agent.
-
-For user agents which do not support HTML date inputs the width may be modified using [[WField setInputWidth(int)|WField#controlling-input-width]] and in most browsers a WDateField will be no wider than its containing element.
-
-Note, however, that unlike text inputs (such as [[WTextField]]) there is no supported `size` or `columns` attribute on a WDateField.
-
-It is, of course, possible to restrain custom date input width using CSS in either a [[theme implementation|Creating a theme]] or as [[custom CSS|Adding custom CSS]].
+The width of the input element of a WDateField is determined for the most part by the user agent. If the user agent supports native HTML date inputs then the whole component size is determined by the user agent. For user agents which do not support HTML date inputs the width may be modified using [[WField setInputWidth(int)|WField#controlling-input-width]] and in most browsers a WDateField will be no wider than its containing element. Note, however, that unlike text inputs (such as [[WTextField]]) there is no supported `size` or `columns` attribute on a WDateField. It is, of course, possible to restrain custom date input width using CSS in either a [[theme implementation|Creating a theme]] or as [[custom CSS|Adding custom CSS]].
 
 ### Customising based on HTML class
 
@@ -218,11 +210,11 @@ WDateField may have one or more values to be added to the component's wrapper el
 
 ## HTML output
 
-If the user agent supports HTML inputs of type date then the native date control will be used but it will have a HTML `div` element wrapper.
+If the user agent supports HTML inputs of type date then the native date control will be used but it will have a HTML [div] element wrapper.
 
-Otherwise a WDateField will output a HTML `div` element which includes a HTML `input` element in the text state and a `button` element. If the calendar based picker is opened it will also contain a HTML `div` element and several other form controls. Under some use scenarios it may contain transient list artefact comprising a HTML `span` element with one or more child `span` elements. If the UI may be used with browsers which do not support native date inputs then WDateField **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+Otherwise a WDateField will output a HTML [div] element which includes a HTML [input] element in the text state and a [button] element. If the calendar based picker is opened it will also contain a HTML [div] element and several other form controls. Under some use scenarios it may contain transient list artefact comprising a HTML [span] element with one or more child [span] elements. If the UI may be used with browsers which do not support native date inputs then WDateField **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
-If the `readOnly` property is set then the output will be a [HTML time element](https://html.spec.whatwg.org/multipage/semantics.html#the-time-element) containing the text value of the component.
+In a [read-only] state the output will be a HTML [time] element containing the text value of the component.
 
 ## Supported date formats
 
@@ -255,7 +247,7 @@ If the user agent does not support the date state then the formats for date entr
 - Mdyy,
 - Mdyyyy
 
-The input field provides suggestions on user input. These suggestions are made using all of the [supported date formats](#supported-date-formats) which apply to the entered content. Upon leaving the input field the user entered date is converted to an unambiguous format if it matches a date using any of those [supported formats](#supported-date-formats).
+The input field provides suggestions on user input. These suggestions are made using all of the [supported date formats][formats] which apply to the entered content. Upon leaving the input field the user entered date is converted to an unambiguous format if it matches a date using any of those [supported formats][formats].
 
 ## Read-only
 
@@ -279,7 +271,7 @@ field.setActionOnChange(new Action() {
 
 ## Disabling
 
-A WDateField may be disabled on page load. When disabled the WDateField will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. This property does not apply if in a [read-only state](#read-only).
+A WDateField may be disabled on page load. When disabled the WDateField will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. This property does not apply if in a [read-only] state.
 
 ``` java
 // to disable WDateField `field`
@@ -294,7 +286,7 @@ A WDateField may be hidden on page load. When hidden the WDateField is not avail
 
 A WDateField may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WDateField has focus then the nominated [[WButton]] will be deemed to be the control which submits the form to the server. This is discussed in more detail in [[Implicit form submission]].
 
-This property does not apply if the WDateField is in a [read-only state](#read-only) or is a trigger for a [[WAjaxControl]].
+This property does not apply if the WDateField is in a [read-only] state or is a trigger for a [[WAjaxControl]].
 
 ## Related components
 
@@ -304,5 +296,19 @@ This property does not apply if the WDateField is in a [read-only state](#read-o
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDateField.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+
+[read-only]: #read-only
+[mandatory]: #mandating-input
+[constraints]: #input-constraints
+[labeling]: #labeling-a-wdatefield
+[formats]: #supported-date-formats
+
+[time]: https://html.spec.whatwg.org/multipage/semantics.html#the-time-element
+[datepicker]: http://www.w3.org/TR/wai-aria-practices/#datepicker
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element

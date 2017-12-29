@@ -1,34 +1,30 @@
 WHeading is a component for creating headings.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [Why use WHeading](#why-use-wheading)
 - [When not to use](#when-not-to-use)
 - [Creating a WHeading](#creating-a-wheading)
-  - [Heading level](#heading-level)
-  - [Content](#content)
-    - [Unescaped text](#unescaped-text)
+    - [Heading level](#heading-level)
+    - [Content](#content)
+        - [Unescaped text](#unescaped-text)
 - [Accessibility](#accessibility)
 - [Appearance](#appearance)
-  - [Margins](#margins)
-  - [Customising based on HTML class](#customising-based-on-html-class)
+    - [Margins](#margins)
+    - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [WComponents which are not headings](#wcomponents-which-are-not-headings)
 - [Theme developers notes](#theme-developers-notes)
-  - [Sass](#sass)
-    - [Default heading states](#default-heading-states)
-    - [Page headers](#page-headers)
-    - [Section headings](#section-headings)
-    - [WCollapsible headings](#wcollapsible-headings)
-    - [WDialog headings](#wdialog-headings)
+    - [Sass](#sass)
+        - [Default heading states](#default-heading-states)
+        - [Page headers](#page-headers)
+        - [Section headings](#section-headings)
+        - [WCollapsible headings](#wcollapsible-headings)
+        - [WDialog headings](#wdialog-headings)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WHeading
 
-WHeading creates heading elements `h1` to `h6`. If the UI requires an application to be broken up by heading then WHeading will allow this. Note, however, that there are other ways to apply headings. Section content with in-built headings can be created using [[WSection]], [[WPanel]] PanelType.CHROME and [[WPanel]] PanelType.ACTION. [[WCollapsible]] can also create a heading from its labelling content.
+WHeading creates heading elements `h1` to `h6`. If the UI requires an application to be broken up by heading then WHeading will allow this. Note, however, that there are other ways to apply headings. Section content with in-built headings can be created using [[WSection]], [[WPanel]] `Type.CHROME` and [[WPanel]] `Type.ACTION`. [[WCollapsible]] can also create a heading from its labelling content.
 
 ## When not to use
 
@@ -183,7 +179,7 @@ Variable                 | Notes
 
 - [[HeadingLevel]]
 - [[WSection]] will output a `h1` element as part of its header
-- [[WPanel]] of `PanelType.CHROME` or `PanelType.ACTION` will output a h1 element as its header
+- [[WPanel]] of `Type.CHROME` or `Type.ACTION` will output a h1 element as its header
 - [[WCollapsible]] _may_ use a heading element as part of its labelling content if it has a [[HeadingLevel]] set
 
 ## Further information

@@ -1,22 +1,17 @@
 WCollapsibleToggle is a component which outputs a tool used to expand or collapse a [[group|CollapsibleGroup]] of [[WCollapsibles|WCollapsible]] or [[accordions|WTabSet#accordions]].
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WCollapsibleToggle](#why-use-wcollapsibletoggle)
 - [Creating a WCollapsibleToggle](#creating-a-wcollapsibletoggle)
 - [Accessibility](#accessibility)
-	- [Positioning WCollapsibleToggle](#positioning-wcollapsibletoggle)
-	- [Keyboard driving](#keyboard-driving)
+    - [Positioning WCollapsibleToggle](#positioning-wcollapsibletoggle)
+    - [Keyboard driving](#keyboard-driving)
 - [Using WCollapsibleToggle](#using-wcollapsibletoggle)
-	- [Associating with a CollapsibleGroup](#associating-with-a-collapsiblegroup)
-	- [Reporting state](#reporting-state)
+    - [Associating with a CollapsibleGroup](#associating-with-a-collapsiblegroup)
+    - [Reporting state](#reporting-state)
 - [HTML output](#html-output)
-	- [Screenshot](#screenshot)
+- [Sample appearance](#sample-appearance)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WCollapsibleToggle
 
@@ -80,7 +75,7 @@ The effect of the WCollapsibleToggle is purely client-side. The individual colla
 
 ## HTML output
 
-WCollapsibleToggle outputs a [HTML ul element](https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element) with two list items: one to expand all and one to collapse all. The ul element has a WAI-ARIA role of `radiogroup`. The items each contain a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) with a WAI-ARIA role of `radio` since their selection is mutually exclusive.
+WCollapsibleToggle outputs a HTML [ul] element with two list items: one to expand all and one to collapse all. The [ul] element has a [WAI-ARIA] `role` of `radiogroup`. The items each contain a HTML [button] element with a [WAI-ARIA] `role` of `radio` since their selection is mutually exclusive.
 
 ## Sample appearance
 
@@ -95,3 +90,8 @@ WCollapsibleToggle outputs a [HTML ul element](https://html.spec.whatwg.org/mult
 ## Further information
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsibleToggle.html);
 * [[List of WComponents]].
+
+
+[ul]: https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[WAI-ARIA]: https://www.w3.org/TR/wai-aria/

@@ -2,8 +2,6 @@ The WComponents listed on this page will output at least one HTML element which 
 
 Most WComponents which output a form control have a read-only state. When in this state the output will be a static, non-interactive rendering of the content of that component. These alternate renderings are explained in each component's documentation. This document only refers to input components which are **not** in a read-only state.
 
-## Contents
-- [Contents](#contents)
 - [Accessibility](#accessibility)
 - [Map](#map)
     - [To get simple input](#to-get-simple-input)
@@ -15,7 +13,6 @@ Most WComponents which output a form control have a read-only state. When in thi
     - [Single select controls](#single-select-controls)
     - [Multi-select controls](#multi-select-controls)
 - [Further information](#further-information)
-
 
 ## Accessibility
 

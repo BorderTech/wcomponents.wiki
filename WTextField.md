@@ -1,15 +1,7 @@
 WTextField is a component for creating a text input control.
 
-Many of the methods and properties of WTextField also apply to [[WEmailField]],
-[[WPasswordField]] and [[WPhoneNumberField]] and documentation of those pages
-may redirect readers here. In these cases references to WTextField may be read
-as applying equally to these other input components as exceptions are
-documented in those components' pages.
+Many of the methods and properties of WTextField also apply to [[WEmailField]], [[WPasswordField]] and [[WPhoneNumberField]] and documentation of those pages may redirect readers here. In these cases references to WTextField may be read as applying equally to these other input components as exceptions are documented in those components' pages.
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Contents](#contents)
 - [Why use WTextField](#why-use-wtextfield)
     - [When not to use](#when-not-to-use)
 - [Creating a WTextField](#creating-a-wtextfield)
@@ -45,8 +37,6 @@ documented in those components' pages.
 - [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WTextField
 
@@ -109,7 +99,7 @@ A WTextField which is _not_ appropriately labelled may display an [[unlabelled c
 
 #### Exposing constraints
 
-If the WTextField has [input constraints][constraints] then there **must** be an indication of these [constraints] somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint. If the control is [mandatory][mandatory] this indication is automatically generated within the label.
+If the WTextField has [input constraints][constraints] then there **must** be an indication of these [constraints] somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint. If the control is [mandatory] this indication is automatically generated within the label.
 
 ### Setting a toolTip
 

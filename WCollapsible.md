@@ -1,13 +1,11 @@
 WCollapsible is a component for adding a section of content which is able to be collapsed down to a label.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WCollapsible](#why-use-wcollapsible)
 - [Creating a WCollapsible](#creating-a-wcollapsible)
 - [Accessibility](#accessibility)
     - [Keyboard control](#keyboard-control)
     - [Labelling](#labelling)
-        - [Using a heading as the label element](#using-a-heading-as-the-label-element)
+        - [Headings](#headings)
 - [Usability](#usability)
     - [Open state](#open-state)
     - [Expansion modes](#expansion-modes)
@@ -20,8 +18,6 @@ WCollapsible is a component for adding a section of content which is able to be 
 - [Naming contexts](#naming-contexts)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WCollapsible
 
@@ -77,11 +73,11 @@ WCollapsible collapsible = new WCollapsible(collapsibleContent,
 
 ### Keyboard control
 
-The open state of a WCollapsible may be toggled from the keyboard using the SPACE bar. If the user agent has no native support for details/summary then the summary element has a role of `button` and the open state of the details element is reflected in the `aria-expanded` attribute.
+The open state of a WCollapsible may be toggled from the keyboard using the `SPACE` bar. If the user agent has no native support for [details]/[summary] then the [summary] element has a role of `button` and the open state of the [details] element is reflected in the `aria-expanded` attribute.
 
-The summary content may be exposed as a heading using the [`headingLevel` property](#using-a-heading-as-the-label-element) which may help some user agents and assistive technologies provide landmarks and navigation cues for complex interfaces.
+The summary content may be exposed as a heading using the [headingLevel] property which may help some user agents and assistive technologies provide landmarks and navigation cues for complex interfaces.
 
-The summary is generated from WDecoratedLabel so _could_ contain complex content. This should be avoided and the summary content must comply with the content model of the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element). More importantly: the summary should stand as a brief and meaningful summation of the WCollapsible's content.
+The [summary] element content is generated from WDecoratedLabel so _could_ contain complex content. This should be avoided and the summary content must comply with the content model of the [summary] element. More importantly: the summary should stand as a brief and meaningful summation of the WCollapsible's content.
 
 ### Labelling
 
@@ -91,13 +87,13 @@ The WCollapsible's labelling element must comply with the following requirements
 - the content must include palpable content;
 - the content must include content which is available to assistive technologies, for example if the labelling element contains only an image then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the WCollapsible's labelling element and content;
 - the content must contain only phrasing content;
-- the content must be suitable for a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
+- the content must be suitable for a HTML [summary] element.
 
 It is recommended that the [[labelling element|WDecoratedLabel]] should not contain any [[interactive content|WComponent content models#interactive-components]] as this may lead to usability problems when the interactions with the [[labelling element|WDecoratedLabel]] which is also the controller for the open state of the WCollapsible may conflict with or be perturbed by the interactions for the added interactive content.
 
-#### Using a heading as the label element
+#### Headings
 
-The [[HeadingLevel]] property allows the WCollapsible's labelling component to be exposed as a [HTML heading element h1-h6](https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements). This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario _could_ be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems.
+The [[HeadingLevel]] property allows the WCollapsible's labelling component to be exposed as a [HTML heading element h1-h6][heading]. This can improve accessibility for views which contain many WCollapsibles with repeated content. This scenario _could_ be considered a design flaw. This property must be used with caution though as it can lead to the creation of other accessibility problems. **Note** that if the browser does not implement native [details] element support then the summary will be given a `role` of "button" and several `aria-*` attributes. THe button role overrides the native semantics of any descendant element, which will make the heading level completely pointless and _possibly_ make applications less accessible.
 
 If the headingLevel is set then the appropriate [[HeadingLevel]] must be used. A WCollapsible does not create a sectioning root. Therefore the [[HeadingLevel]] should almost certainly **not** be `HeadingLevel.H1`. The heading **must** be sequential within the nearest ancestor sectioning root. See [[specifying the HeadingLevel|HeadingLevel#specifying-the-headinglevel]] for more information.
 
@@ -107,7 +103,7 @@ If the headingLevel is set then the appropriate [[HeadingLevel]] must be used. A
 collapsible.setHeadingLevel(HeadingLevel.H2);
 ```
 
-**Note** that the [[labelling component|WDecoratedLabel]] of a WCollapsible will remain a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element). If the [[heading level|HeadingLevel]] is set then the content of the labelling component must comply with the content requirements and restrictions of both the [summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element) and a [heading element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
+**Note** that the [[labelling component|WDecoratedLabel]] of a WCollapsible will remain a HTML [summary] element. If the [[heading level|HeadingLevel]] is set then the content of the labelling component must comply with the content requirements and restrictions of both the [summary] element and a [heading] element.
 
 ##  Usability
 
@@ -162,7 +158,7 @@ The default theme styles all heading levels so that they appear exactly as a WCo
 
 ## HTML output
 
-WCollapsible outputs a [HTML details element](https://html.spec.whatwg.org/multipage/forms.html#the-details-element). The WCollapsible's labelling element outputs a [HTML summary element](https://html.spec.whatwg.org/multipage/forms.html#the-summary-element).
+WCollapsible outputs a HTML [details] element. The WCollapsible's labelling element outputs a HTML [summary] element.
 
 Any WComponent may be added to the content of a WCollapsible.
 
@@ -185,7 +181,7 @@ A WCollapsible may be grouped by:
   WCollapsible collapsible = new WCollapsible(collapsibleContent,
     label, mode, group);
   ```
-  
+
 - Setting the CollapsibleGroup on the WCollapsible;
   ``` java
   // given a WComponent collapsibleContent,
@@ -225,5 +221,11 @@ WCollapsible may be used to create a [[naming context|WNamingContext#using-namin
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsible.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-details-element);
+- [HTML Specification][details];
 - [[List of WComponents]].
+
+
+[headingLevel]: #headings
+[details]: https://html.spec.whatwg.org/multipage/forms.html#the-details-element
+[summary]: https://html.spec.whatwg.org/multipage/forms.html#the-summary-element
+[heading]: https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements

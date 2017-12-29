@@ -1,13 +1,11 @@
 WCheckBox is a component used to make a checkbox form control. A CheckBox is a binary selection control which is able to be both selected and deselected by the user independent of any other control in the view.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Creating a WCheckBox](#creating-a-wcheckbox)
 - [Accessibility](#accessibility)
-  - [Labeling a WCheckBox](#labeling-a-wcheckbox)
-  - [Setting a toolTip](#setting-a-tooltip)
-  - [Additional labelling text](#additional-labelling-text)
-  - [Access Keys](#access-keys)
+    - [Labeling a WCheckBox](#labeling-a-wcheckbox)
+    - [Setting a toolTip](#setting-a-tooltip)
+    - [Additional labelling text](#additional-labelling-text)
+    - [Access Keys](#access-keys)
 - [Default focus](#default-focus)
 - [HTML output](#html-output)
 - [Read-only](#read-only)
@@ -15,18 +13,16 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 - [Selected state](#selected-state)
 - [Change action](#change-action)
 - [Grouping WCheckBoxes](#grouping-wcheckboxes)
-  - [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
+    - [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
 - [Disabling](#disabling)
-  - [UI designer note](#ui-designer-note)
+    - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
 - [Testing](#testing)
-  - [Related Selenium components](#related-selenium-components)
+    - [Related Selenium components](#related-selenium-components)
 - [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Creating a WCheckBox
 
@@ -96,11 +92,11 @@ cb.setFocussed();
 
 ## HTML output
 
-A WCheckBox will output a [HTML input element](https://html.spec.whatwg.org/multipage/forms.html#the-input-element) in the checkbox state wrapped in a HTML `span` element.
+A WCheckBox will output a HTML [input] element in the checkbox state wrapped in a HTML [span] element.
 
 ![A check box with its label](img/WCheckBox.png)
 
-When a WCheckBox is in a [read-only state](#read-only) the output is a span element decorated to indicate the selected state of the control and with appropriate exposure of the state to assistive technologies.
+When a WCheckBox is in a [read-only state][ro] the output is a span element decorated to indicate the selected state of the control and with appropriate exposure of the state to assistive technologies.
 
 ![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
@@ -108,7 +104,7 @@ When a WCheckBox is in a [read-only state](#read-only) the output is a span elem
 
 WCheckBox appears as a graphical representation of the control when in a read-only state. This representation will be of the state set when last updated. The control is not able to be interacted with by the user and does not return any value back to the application.
 
-A WCheckBox in a readOnly state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the readOnly setting.
+A WCheckBox in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the read-only setting.
 
 ![WCheckBoxes in the read-only state](img/WCheckBox_readonly.png)
 
@@ -149,7 +145,7 @@ if (cb.isSelected()) {
 
 ## Change action
 
-A WCheckBox may be used to trigger an [[Action]] which runs if the field's [selected state](#selected-state) changes.
+A WCheckBox may be used to trigger an [[Action]] which runs if the field's [selected state][selected] changes.
 
 ``` java
 // with WCheckBox `field`
@@ -165,11 +161,8 @@ field.setActionOnChange(new Action() {
 
 A WCheckBox may be placed into a group. A Group of WCheckBoxes is a multi-selection (0...n of n options) tool which supports [[implicit null selection|WComponents null selection]]. Check boxes would be grouped because:
 
-1. The check boxes form a set of non-mutually-exclusive responses to a given
-   "question"; and (optionally)
-2. The check boxes may be controlled by [[another component|WSelectToggle]] to
-   select and deselect all of them in a single action in which case they should
-   be added to a WComponentGroup.
+1. The check boxes form a set of non-mutually-exclusive responses to a given "question"; and (optionally)
+2. The check boxes may be controlled by [[another component|WSelectToggle]] to select and deselect all of them in a single action in which case they should be added to a WComponentGroup.
 
 If a set of check boxes are grouped then the appropriate grouping mechanisms are:
 
@@ -199,11 +192,11 @@ Logical groups of check boxes should be usually implemented using a [[WCheckBoxS
 - The check boxes are not visually grouped within a single section of the UI which can contain a HTML fieldset element. For example if the check boxes occupy a column of a [[WTable]] or are dispersed in the UI (though this last case is problematic for usability and accessibility).
 - The labels of the check boxes contain content other than plain text. In this case each WCheckBox will have to be associated with a [[WLabel]] as [[WCheckBoxSelect]] allows for only plain text labels of each option.
 
-If a group of WCheckBoxes must be used then they must be grouped in the UI as described [above](#grouping-wcheckboxes).
+If a group of WCheckBoxes must be used then they must be grouped in the UI as described [above][grouping].
 
 ## Disabling
 
-A WCheckBox may be disabled on page load. When disabled the WCheckBox will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] to enable or disable content without making another server call. In this case the state is managed by the [[WSubordinateControl]] and does not have to be set explicitly. The disabled state is ignored if the WCheckBox is also in a [read-only](#read-only) state.
+A WCheckBox may be disabled on page load. When disabled the WCheckBox will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] to enable or disable content without making another server call. In this case the state is managed by the [[WSubordinateControl]] and does not have to be set explicitly. The disabled state is ignored if the WCheckBox is in a [read-only][ro] state.
 
 ![WCheckBox in the disabled state](img/WCheckBox_disabled.png)
 
@@ -225,7 +218,7 @@ A WCheckBox may be associated with a [[WButton]] in a way that if the user hits 
 cb.setDefaultSubmitButton(button);
 ```
 
-This setting is not used if the WCheckBox is in a [read-only state](#read-only) or is a trigger for a [[WAjaxControl]].
+This setting is not used if the WCheckBox is in a [read-only state][ro] or is a trigger for a [[WAjaxControl]].
 
 ## Testing
 
@@ -277,5 +270,12 @@ cb.setHtmlClass("myMagicClass anotherMagicClass");
 ## Further information
 
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+[ro]: #read-only
+[selected]: #selected-state
+[grouping]: #grouping-wcheckboxes
+
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element

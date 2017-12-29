@@ -1,21 +1,17 @@
 WColumn is a required component of a [[WRow]]. Each WColumn holds content, the [[WRow]] holds the columns.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WColumn](#why-use-wcolumn)
-  - [When not to use](#when-not-to-use)
-  - [Diagram information](#diagram-information)
+    - [When not to use](#when-not-to-use)
+    - [Diagram information](#diagram-information)
 - [Creating a WColumn](#creating-a-wcolumn)
-  - [Setting width](#setting-width)
-  - [Setting alignment](#setting-alignment)
+    - [Setting width](#setting-width)
+    - [Setting alignment](#setting-alignment)
 - [HTML output](#html-output)
-- [Modifying with HTML class](#modifyingwith-html-class)
+- [Modifying with HTML class](#modifying-with-html-class)
 - [Responsive design](#responsive-design)
 - [Naming contexts](#naming-contexts)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WColumn
 
@@ -58,7 +54,7 @@ The width of a WColumn, if specified in Java, is always deemed to be a percentag
 
 The width may be set during instantiation or using a setter.
 
-``` java 
+``` java
 // a column of width 15%:
 WColumn col15 = new WColumn(15);
 // with WColumn `col`
@@ -68,7 +64,7 @@ col.setWidth(15);
 
 To 'unset' the width of a WColumn set its width to `0`.
 
-``` java 
+``` java
 // with WColumn `col`
 // unset width
 col.setWidth(0);
@@ -95,11 +91,11 @@ Col.setAlignment(Alignment.RIGHT);
 ```
 ![Screen shot of WColumns with different alignment](img/WColumn-alignment.png)
 
-Alignment may be set using [[custom CSS|Adding custom CSS]] just as with [width](#setting-width).
+Alignment may be set using [[custom CSS|Adding custom CSS]] just as with [width].
 
 ## HTML output
 
-WColumn outputs a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element). Any component may be added to a WColumn.
+WColumn outputs a HTML [div] element. Any component may be added to a WColumn.
 
 ## Modifying with HTML class
 
@@ -122,3 +118,6 @@ WColumn may be used to create a [[naming context|WNamingContext#using-naming-con
 * [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WColumn.html);
 * [[Responsive design]];
 * [[List of WComponents]].
+
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[width]: #setting-width
