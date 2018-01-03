@@ -5,25 +5,16 @@ The purpose of this is to provide a quick-and-**dirty*- implementation of a cont
 - continual update of live data; or
 - access to slow or unreliable web services without delaying the rest of the UI.
 
+- [Warning](#warning)
+- [Accessibility](#accessibility)
+- [Example](#example)
+- [Problems with WAjaxPollingRegion](#problems-with-wajaxpollingregion)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
 ## Warning
 
 This component is a legacy of a poor design decision and is almost always unfit for purpose. It may also result in uncontrollable accessibility problems for some users. It is **strongly recommended*- this portmanteau component is never used in a real application.
-
-## Contents
-
-- [Warning](#warning)
-- [Contents](#contents)
-- [Accessibility](#accessibility)
-- [Example](#example)
-- [Problems with WAjaxPollingRegion](#problems-with-wajaxpollingregion)
-- [Related components](#related-components)
-- [Further information](#further-information)
-
-- [Accessibility](#accessibility)
-- [Example](#example)
-- [Problems with WAjaxPollingRegion](#problems-with-wajaxpollingregion)
-- [Related components](#related-components)
-- [Further information](#further-information)
 
 ## Accessibility
 
@@ -75,12 +66,14 @@ For these reasons it may be more appropriate and better practice to construct cu
 - [Conformance Requirement 5: Non-Interference][cc5]
 - [[Ajax modes]];
 - [WCAG quick guide][quickref];
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxPollingRegion.html);
+- [JavaDoc];
 - [[List of WComponents]].
 
-[quickref](https://www.w3.org/WAI/WCAG20/quickref/)
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxPollingRegion.html
+[quickref]: https://www.w3.org/WAI/WCAG20/quickref/
+[threshold]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/seizure-does-not-violate.html#general-thresholddef
 [cc5]: https://www.w3.org/TR/2008/REC-WCAG20-20081211/#cc5
 [2.2]: https://www.w3.org/WAI/WCAG20/quickref/#time-limits
 [2.3]: https://www.w3.org/WAI/WCAG20/quickref/#seizure
 [2.3.1]: https://www.w3.org/WAI/WCAG20/quickref/#seizure-does-not-violate
-[threshold]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/seizure-does-not-violate.html#general-thresholddef

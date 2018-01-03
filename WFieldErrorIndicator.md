@@ -6,12 +6,15 @@ The error comprises one or more [[WMessages]] or [[WValidationErrors]].
 
 ## Related components
 
-* [[WFieldWarningIndicator]]
-* [[WMessageBox]]
-* [[WMessages]]
-* [[WValidationErrors]]
+- [[WFieldWarningIndicator]]
+- [[WMessageBox]]
+- [[WMessages]]
+- [[WValidationErrors]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldErrorIndicator.html);
-* [[List of WComponents]].
+- [JavaDoc];
+- [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldErrorIndicator.html

@@ -30,4 +30,7 @@ The dimension vars in `/src/main/sass/vars/space.scss` are the ones to override.
 
 - [[Theme intra component spacing]]
 - [[Margin]]
-- [Javadoc](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Size.html)
+- [Javadoc]
+
+<!-- external links -->
+- [Javadoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Size.html

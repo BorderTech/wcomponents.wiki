@@ -1,7 +1,5 @@
 WSubMenu is a component for adding a sub menu to a [[WMenu]]. The appearance and interaction model of a sub menu is determined by the [[WMenu]]'s' `MenuType` property. WSubMenus may be nested inside other WSubMenus.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WSubMenu](#why-use-wsubmenu)
   - [When not to use](#when-not-to-use)
 - [Sample appearance](#sample-appearance)
@@ -24,8 +22,6 @@ WSubMenu is a component for adding a sub menu to a [[WMenu]]. The appearance and
 - [Responsive design](#responsive-design)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WSubMenu
 

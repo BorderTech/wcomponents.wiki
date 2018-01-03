@@ -4,12 +4,15 @@ The warning comprises one or more [[WMessages]].
 
 ## Related components
 
-* [[WFieldErrorIndicator]]
-* [[WMessageBox]]
-* [[WMessages]]
-* [[WValidationErrors]]
+- [[WFieldErrorIndicator]]
+- [[WMessageBox]]
+- [[WMessages]]
+- [[WValidationErrors]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldWarningIndicator.html);
-* [[List of WComponents]].
+- [JavaDoc];
+- [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldWarningIndicator.html

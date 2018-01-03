@@ -183,7 +183,7 @@ The text inputs within a WMultiTextField may be specified to be a particular wid
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiTextField.html);
+- [JavaDoc];
 - [[List of WComponents]].
 
 <!-- internal links -->
@@ -195,6 +195,7 @@ The text inputs within a WMultiTextField may be specified to be a particular wid
 <!-- external links -->
 [fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
 [input]: https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiTextField.html
 [label]: https://html.spec.whatwg.org/multipage/forms.html#the-label-element
 [legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
 [pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute

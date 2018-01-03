@@ -1,11 +1,8 @@
 TLDR? [[Theme creation step by step]] gives a quick overview of creating a simple theme but you _will_ want to come back here.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Introduction](#introduction)
 - [Edit the excludes file (if required)](#edit-the-excludes-file-if-required)
   - [Example](#example)
-  - [Special exclude conditions for XSLT](#special-exclude-conditions-for-xslt)
 - [File naming](#file-naming)
   - [Example](#example)
 - [Inheriting from another Implementation](#inheriting-from-another-implementation)
@@ -13,11 +10,6 @@ TLDR? [[Theme creation step by step]] gives a quick overview of creating a simpl
   - [Changing theme colors](#changing-theme-colors)
   - [Changing and adding graphics](#changing-and-adding-graphics)
   - [Changing and adding Sass](#changing-and-adding-sass)
-  - [Changing the HTML output](#changing-the-html-output)
-    - [The XSLT build process](#the-xslt-build-process)
-    - [Overriding a complete XSLT file](#overriding-a-complete-xslt-file)
-    - [Overriding a template within a file](#overriding-a-template-within-a-file)
-    - [Adding new transforms](#adding-new-transforms)
   - [Changing the JavaScript](#changing-the-javascript)
 - [Including and excluding components](#including-and-excluding-components)
   - [Requiring JavaScript](#requiring-javascript)
@@ -25,13 +17,11 @@ TLDR? [[Theme creation step by step]] gives a quick overview of creating a simpl
   - [Excluding Sass](#excluding-sass)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Introduction
 
 A WComponents theme should extend the default `wcomponents-theme`. A theme may also extend another theme which itself extends `wcomponents-theme`. It is _possible_ to create a complete theme from scratch (which does not extend `wcomponents-theme`) but that is not recommended.
 
-The WComponents themes represent the client layer. The theme for a web application will consist of XSLT, JavaScript, Sass, XML and images required to represent the application's user interface in a browser. The intention of the implementation mechanism is to allow customization of `wcomponents-theme`. A typical reason to do this is to change the default banner, the colors, icons, images etc. Other reasons may be to make the scripts smaller by excluding functionality you do not need or to add support for browsers not catered for by WComponents out of the box.
+The WComponents themes represent the client layer. The theme for a web application will consist of JavaScript, Sass, XML, HTML and images required to represent the application's user interface in a browser. The intention of the implementation mechanism is to allow customization of `wcomponents-theme`. A typical reason to do this is to change the default banner, the colors, icons, images etc. Other reasons may be to make the scripts smaller by excluding functionality you do not need or to add support for browsers not catered for by WComponents out of the box.
 
 Customizations are achieved by:
 
@@ -52,8 +42,7 @@ myimplementation <-- THE NAME OF THE IMPLEMENTATION
   |   |-- images
   |   |-- js
   |   |-- resource
-  |   |-- sass
-  |   '-- xslt
+  |   '-- sass
   |
   '-- test
     '-- intern
@@ -75,13 +64,9 @@ One does not need to exclude JavaScript files. The JavaScript is included only i
 
 ### Example
 
-To exclude all tabsets the excludes file entry would be: **wc.ui.tabset.**. This will exclude `wc.ui.tabset.scss` (and `wc.ui.tabset.\*.scss` and `wc.ui.tabset.xsl`.
+To exclude all tabsets the excludes file entry would be: **wc.ui.tabset.**. This will exclude `wc.ui.tabset.scss` (and `wc.ui.tabset.\*.scss`). This is being made easier by using Sass partials for as much of the non-component base Sass as possible.
 
-If your implementation is for an application which is to be served over slow connections we recommend all UI controls which will not be used in the application be excluded. This will reduce the size of the JavaScript, Sass and XSLT loaded and improve performance, especially in Internet Explorer.
-
-### Special exclude conditions for XSLT
-
-It is perfectly valid to exclude XSLT using this mechanism. Excluding a component does not prevent the application developer using that component, it will simply stop the component from working. It is possible therefore to have a component which does not transform. This can cause significant problems. We recommend for components which are to be excluded that in addition to listing them in the excludes file that a transform in the `wc` namespace be created in the implementation which transforms the component to nothing. For more details see ["Excluding XSLT" below](#excluding-xslt).
+If your implementation is for an application which is to be served over slow connections we recommend all UI controls which will not be used in the application be excluded. This will reduce the size of the JavaScript and CSS loaded and improve performance, especially in Internet Explorer.
 
 ## File naming
 
@@ -91,8 +76,6 @@ The files in your theme implementation must use the appropriate file extension t
 
 - Javascript: .js
 - Sass: .scss
-- XML: .xml
-- XSLT: .xsl
 
 **NOTE:** There are a set of special naming rules for Sass that should only load in specific browsers/platforms. See the README.md in the Sass directory for more information. We **strongly recommend** the following naming convention for files which are adding to the common source:
 
@@ -124,7 +107,7 @@ determined by the Sass variables in `vars_colorscheme.scss`. You can also update
 
 ### Changing and adding graphics
 
-The default theme in `wcomponents-theme` includes very few images and inbuilt iconography is done using [Font Awesome](http://fontawesome.io/). Other images should be added to your implementation's `images` directory and added to Sass as required.
+The default theme in `wcomponents-theme` includes very few images and inbuilt iconography is done using [Font Awesome]. Other images should be added to your implementation's `images` directory and added to Sass as required.
 
 ### Changing and adding Sass
 
@@ -132,43 +115,17 @@ The Sass is modular based on the UI components. There is also generic Sass in `w
 
 Overriding or adding to the Sass is undertaken in the common way: a file with the same name as a common file will replace that common file, a file with a different name will add. When the Sass is built the implementation specific Sass is appended to the file created from the concatenation of the `wcomponents-theme` Sass. This allows the use of selectors with the same specificity in an implementation to override `wcomponents-theme` selectors.
 
-### Changing the HTML output
-
-**NOTE** the ability to override the XSLT (and therefore change the HTML output by a component) has been removed from v1.4.
-
-WComponents produce XML which is then transformed to HTML using XSLT. The common XSLT outputs HTML5.
-
-All XSLT changes should be made within the implementation directory structure. The usual naming convention operates: to override a common file use the same name, to add to it use a different name. Most XSLT files contain only a single template (match or named) which makes overriding as simple as creating a new file with the same name.
-
-#### The XSLT build process
-
-The XSLT is built in two stages. First the files are concatenated with property replacement to an intermediate XML file. This file is then transformed to a final XSLT file. This allows us to have XSLT complete source files which help with code completion and debugging in development and define all elements in a way which will not cause output issues in some browsers but still output a tight well formed XSLT at the end. The intermediate transform is undertaken by `build_all.xsl` and requires an XSLT2 capable transform engine.
-
-#### Overriding a complete XSLT file
-
-If you create an implementation file with the same name as a `wcomponents-theme` file you to completely replace a component. It is recommended that, should you do this, you should start by copying the `wcomponents-theme` file to your implementation then change it. The `wcomponents-theme` files should contain enough information to allow them to be changed by any moderately competent XSLT developer.
-
-#### Overriding a template within a file
-
-Some XSLT files contain a number of templates. These should not usually need to be changed. If you do need to change one (or more) of these templates without changing or copying the whole file you should start by making a new XSLT file with the implementation prefix and copying the template(s) to be changed into that file.
-
-Make your changes then give the new template a priority of greater than 1, we use priorities in steps of 5 which is way more than a normal match with predicate selector priority. The intermediate transform will collect all templates with the same name, same match and mode, or same match with no mode and only copy the one with the highest priority to the output XSLT, this XSLT to XSLT transform will also remove the priority attribute so it is safe to use it on named templates which would otherwise not conform with the specification.
-
-#### Adding new transforms
-
-To add new templates simply create a new XSLT file for each template in the implementation and name it with the implementation prefix. We recommend making the file a stand-alone valid XSLT file to make your life easier but the intermediate transform does not require this.
-
 ### Changing the JavaScript
 
 To override a script file make a new file with the same name as a common file. To add extensions make files with new file names. The code standards, conventions and requirements are complex and outlined separately from this document as it goes beyond themeing into component development.
 
 ## Including and excluding components
 
-Each UI control consists of XSLT, JavaScript and Sass. The XSLT and Sass are included by default and if never required may be added to the excludes.txt file. The JavaScript is only included if required.
+Each UI control consists of XSLT, JavaScript and Sass. The XSLT is never sent to the client but processed in Java, the Sass is included by default and if never required may be added to the excludes.txt file. The JavaScript is only included if required.
 
 ### Requiring JavaScript
 
-The XSLT sets up the JavaScript requires for every component in the output XML. This may be short-cut by adding commnly used UI controls to a theme's `wc/common.js` file.
+The XSLT sets up the JavaScript requires for every component in the output XML. This may be short-cut by adding commonly used UI controls to a theme's `wc/common.js` file.
 
 ### Including Sass
 
@@ -195,3 +152,6 @@ If a particular component is never required its CSS may be excluded by adding it
 - [[Internationalisation|Theme i18n]];
 - [[Adding custom CSS]];
 - [[Adding custom JavaScript]].
+
+<!-- external links -->
+[Font Awesome]: http://fontawesome.io/

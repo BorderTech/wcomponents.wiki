@@ -42,9 +42,11 @@ The components which create sections within a WComponents application are:
 
 ## Further Reading
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/HeadingLevel.html);
+- [JavaDoc];
 - [HTML Specification][html];
 - [[List of WComponents]].
 
-[4311]: https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections
+<!-- external links -->
 [html]: https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/HeadingLevel.html
+[4311]: https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections

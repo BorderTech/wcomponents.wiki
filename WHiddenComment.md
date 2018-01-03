@@ -6,5 +6,8 @@ WHiddenComment may be used to provide debug markers for developers but it is _hi
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHiddenComment.html);
-* [[List of WComponents]].
+- [JavaDoc];
+- [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHiddenComment.html

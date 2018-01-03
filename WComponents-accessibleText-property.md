@@ -16,7 +16,7 @@ Accessible text may only be a simple (internationalisable) string with no mark u
 
 ``` java
 // usually internationalised rather than hard coded...
-private static final String LABEL_TEXT = 
+private static final String LABEL_TEXT =
   "Enter your given name as it appears on your birth certificate."
 // ...
 
@@ -37,9 +37,10 @@ givenNameField.setAccessibleText(LABEL_TEXT);
 
 - [[Accessibility]]
 - [aria-label]
-- [WCAG 2.0 H65](https://www.w3.org/TR/WCAG20-TECHS/H65.html)
+- [WCAG 2.0 H65][H65]
 - [[List of WComponents]]
 
+<!-- external links -->
 [aria-label]: https://www.w3.org/TR/wai-aria/states_and_properties#aria-label
-[H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html
 [attribute-restrictions]: https://html.spec.whatwg.org/multipage/introduction.html#restrictions-on-content-models-and-on-attribute-values
+[H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html

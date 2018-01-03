@@ -220,7 +220,7 @@ WCollapsible may be used to create a [[naming context|WNamingContext#using-namin
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsible.html);
+- [JavaDoc];
 - [HTML Specification][details];
 - [[List of WComponents]].
 
@@ -230,4 +230,5 @@ WCollapsible may be used to create a [[naming context|WNamingContext#using-namin
 <!-- external links -->
 [details]: https://html.spec.whatwg.org/multipage/forms.html#the-details-element
 [heading]: https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsible.html
 [summary]: https://html.spec.whatwg.org/multipage/forms.html#the-summary-element

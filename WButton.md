@@ -424,7 +424,7 @@ In addition to those button specific classes the following may be applied to WBu
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WButton.html);
+- [JavaDoc];
 - [HTML Specification][button-el];
 - [[List of WComponents]].
 
@@ -443,4 +443,5 @@ In addition to those button specific classes the following may be applied to WBu
 [button-el]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
 [Font Awesome]: http://fontawesome.io
 [image-el]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WButton.html
 [type-attr]: https://html.spec.whatwg.org/multipage/forms.html#attr-button-type

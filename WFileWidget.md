@@ -2,17 +2,17 @@
 
 - [When to use](#when-to-use)
 - [Creating WFileWidget](#creating-wfilewidget)
-    - [Input constraints](#input-constraints)
-        - [Mandatory](#mandatory)
-        - [Limit file types](#limit-file-types)
-        - [Limit file size](#limit-file-size)
+  - [Input constraints](#input-constraints)
+    - [Mandatory](#mandatory)
+    - [Limit file types](#limit-file-types)
+    - [Limit file size](#limit-file-size)
 - [Accessibility](#accessibility)
-    - [Labeling](#labeling)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
+  - [Labeling](#labeling)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
 - [HTML output](#html-output)
-    - [Read only mode](#read-only-mode)
+- [Read only](#read-only)
 - [Appearance](#appearance)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
@@ -52,7 +52,7 @@ Valid values for this property are:
 - the string `"audio/*"`;
 - the string `"video/*"`;
 - the string `"image/*"`;
-- any valid MIME type with no parameters (see [RFC 2616 s3.7](http://tools.ietf.org/html/rfc2616#section-3.7)); or
+- any valid MIME type with no parameters (see [RFC 2616 s3.7][RFC2616-s3.7]); or
 - any comma separated combination of these.
 
 If the user attempts to upload a file which is in conflict with this setting they will receive an error message indicating the file type is not supported and cannot be uploaded.
@@ -122,9 +122,13 @@ A [[WLabel]] for a WFileWidget may be given an [[access key|Using access keys]] 
 
 WFileWidget outputs a HTML input element of type="file" which is wrapped in a span element.
 
-### Read only mode
+When in a [read-only] state the WFileWidget will output a HTML span element.
 
-When in read-only mode the WFileWidget will output a HTML span element.
+## Read only
+
+The read-only state changes the output rendering of the WFileWidget so that it appears as a reference to the uploaded file (if any). The control does not return any value back to the application.
+
+A WFileWidget in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the read-only setting.
 
 ## Appearance
 
@@ -138,7 +142,7 @@ When a file is added to the control WFileWidget simply shows the file name in th
 
 ## Disabling
 
-A WFileWidget may be disabled on page load. When disabled the WFileWidget will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. This property is ignored if the WFileWidget is in a [read only state](#read-only).
+A WFileWidget may be disabled on page load. When disabled the WFileWidget will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. This property is ignored if the WFileWidget is in a [read-only] state.
 
 ``` java
 // given WFileWidget `upload`
@@ -157,6 +161,14 @@ A WFileWidget may be hidden on page load. When hidden the WFileWidget is not ava
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFileWidget.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [JavaDoc];
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[read-only]: #read-only
+
+<!-- external links -->
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFileWidget.html
+[RFC2616-s3.7]: http://tools.ietf.org/html/rfc2616#section-3.7

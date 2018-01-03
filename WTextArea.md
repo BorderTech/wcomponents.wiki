@@ -465,6 +465,7 @@ In v1.3 and before the override of `boolean isReadOnly()` in `SeleniumWTextAreaW
 [read only]: #read-only
 [rich text mode]: #rich-text-mode
 [cols]: #width-in-columns
+
 <!-- external links -->
 [div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html

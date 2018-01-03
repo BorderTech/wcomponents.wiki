@@ -2,11 +2,10 @@ WApplication is the fundamental WComponent of each application. All WComponents 
 
 - [Creating WApplication](#creating-wapplication)
 - [UI aspects of WApplication](#ui-aspects-of-wapplication)
-    - [Warning of unsaved changes](#warning-of-unsaved-changes)
-    - [Default focus](#default-focus)
+  - [Warning of unsaved changes](#warning-of-unsaved-changes)
+  - [Default focus](#default-focus)
 - [HTML output](#html-output)
 - [Further information](#further-information)
-
 
 ## Creating WApplication
 
@@ -47,8 +46,11 @@ WApplication outputs a [HTML form element][form].
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WApplication.html);
+- [JavaDoc];
 - [HTML Specification][form];
 - [[List of WComponents]].
 
+
+<!-- external links -->
 [form]: https://html.spec.whatwg.org/multipage/forms.html#the-form-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WApplication.html

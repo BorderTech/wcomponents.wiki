@@ -3,11 +3,11 @@ WCollapsibleToggle is a component which outputs a tool used to expand or collaps
 - [Why use WCollapsibleToggle](#why-use-wcollapsibletoggle)
 - [Creating a WCollapsibleToggle](#creating-a-wcollapsibletoggle)
 - [Accessibility](#accessibility)
-    - [Positioning WCollapsibleToggle](#positioning-wcollapsibletoggle)
-    - [Keyboard driving](#keyboard-driving)
+  - [Positioning WCollapsibleToggle](#positioning-wcollapsibletoggle)
+  - [Keyboard driving](#keyboard-driving)
 - [Using WCollapsibleToggle](#using-wcollapsibletoggle)
-    - [Associating with a CollapsibleGroup](#associating-with-a-collapsiblegroup)
-    - [Reporting state](#reporting-state)
+  - [Associating with a CollapsibleGroup](#associating-with-a-collapsiblegroup)
+  - [Reporting state](#reporting-state)
 - [HTML output](#html-output)
 - [Sample appearance](#sample-appearance)
 - [Related components](#related-components)
@@ -88,10 +88,11 @@ WCollapsibleToggle outputs a HTML [ul] element with two list items: one to expan
 * [[WTabSet]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsibleToggle.html);
+* [JavaDoc];
 * [[List of WComponents]].
 
-
-[ul]: https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element
+<!-- external links -->
 [button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCollapsibleToggle.html
+[ul]: https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element
 [WAI-ARIA]: https://www.w3.org/TR/wai-aria/

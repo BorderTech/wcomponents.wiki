@@ -1,10 +1,10 @@
 WContainer is a particularly remarkable WComponent and one which is rarely considered: but ought be. WContainer is remarkable because it has absolutely no UI artifact or impact. It does not exist in the XML output by the WComponents Java and does not, therefore have a transform or any client side code.
 
 - [Why use WContainer](#why-use-wcontainer)
-    - [Explicit specification](#explicit-specification)
-        - [Content component for other containers](#content-component-for-other-containers)
-        - [As a Naming context](#as-a-naming-context)
-    - [When not to use](#when-not-to-use)
+  - [Explicit specification](#explicit-specification)
+    - [Content component for other containers](#content-component-for-other-containers)
+    - [As a Naming context](#as-a-naming-context)
+  - [When not to use](#when-not-to-use)
 - [Creating WContainer](#creating-wcontainer)
 - [Related WComponents](#related-wcomponents)
 - [Further information](#further-information)
@@ -67,10 +67,13 @@ That is all there is (then let's keep dancing).
 
 ## Related WComponents
 
-* [[WPanel]]
+- [[WPanel]]
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContainer.html);
-* [[WComponents without UI artefacts]]
-* [[List of WComponents]].
+- [JavaDoc];
+- [[WComponents without UI artefacts]]
+- [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WContainer.html

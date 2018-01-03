@@ -4,7 +4,7 @@ This page discusses the design approach to widgets on the client side and is pri
 
 Client side components avoid storing state. Instead the DOM is the source of truth and javascript widget controller modules know how to read and write state for their particular widget in the DOM. These widget controllers are singleton instances which respond to user interaction.
 
-A simple example is [wc/ui/printButton](https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/ui/printButton.js). It listens to all clicks in the document and performs an action if a "print button" has been clicked (yes, print buttons are silly, but it is a nice simple example).
+A simple example is [wc/ui/printButton][printbutton]. It listens to all clicks in the document and performs an action if a "print button" has been clicked (yes, print buttons are silly, but it is a nice simple example).
 
 ## Simplified Example
 
@@ -46,7 +46,7 @@ define([
           // A click on a Print Button which is not disabled
           $event.preventDefault();
           // "do stuff"
-          window.print();  
+          window.print();
         }
       }
 
@@ -58,17 +58,19 @@ define([
        */
       this.initialise = function(element) {
         // listen to click events on the document body
-        event.add(element, event.TYPE.click, clickEvent);  
+        event.add(element, event.TYPE.click, clickEvent);
       };
     }
 
     // create a singleton instance
-    var instance = new PrintButton();  
+    var instance = new PrintButton();
     // register with the initialise lifecycle
     // (see "Lifecycle on client side" wiki page)
-    initialise.register(instance);  
+    initialise.register(instance);
     // return our singleton to the AMD loader
     // (so it can be "required" - not likely for this controller)
-    return instance;  
+    return instance;
 });
 ```
+<!-- external links -->
+[printbutton]: https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/ui/printButton.js

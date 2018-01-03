@@ -2,10 +2,6 @@ WEmailField is a component for creating a text input field with specific constra
 
 For further information see [[WTextField]]; the remainder of this document is concerned with differences between WEmailField and [[WTextField]].
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WEmailField](#why-use-wemailfield)
 - [Accessibility](#accessibility)
 - [HTML output](#html-output)
@@ -15,8 +11,6 @@ For further information see [[WTextField]]; the remainder of this document is co
 - [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WEmailField
 

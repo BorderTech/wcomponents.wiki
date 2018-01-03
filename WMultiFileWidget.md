@@ -232,7 +232,7 @@ When in read-only mode the WMultiFileWidget will output a HTML div element conta
 
 ## Read only
 
-The read-only state changes the output rendering of the WMultiFileWidget so that it appears as a representation of the control which cannot change the existying files list. The control does not return any value back to the application. Files which exist within the component are rendered (with optional thumbnails) and may be accessed for viewing. Files may not be selected or deselected, added or removed.
+The read-only state changes the output rendering of the WMultiFileWidget so that it appears as a representation of the control which cannot change the existing files list. The control does not return any value back to the application. Files which exist within the component are rendered (with optional thumbnails) and may be accessed for viewing. Files may not be selected or deselected, added or removed.
 
 A WMultiFileWidget in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the read-only setting.
 

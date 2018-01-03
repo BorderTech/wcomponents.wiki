@@ -1,8 +1,6 @@
 WAbbrText is a component used to create abbreviations and acronyms. WAbbrText should be used for _the first use of_ an abbreviation or acronym in any view where that abbreviation may not be familiar to users without expansion. It is optional for other instances of the same abbreviation in the same view or for common abbreviations.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
- - [Accessibility](#accessibility)
+- [Accessibility](#accessibility)
   - [Specifying abbreviations](#specifying-abbreviations)
   - [Do not use for dates](#do-not-use-for-dates)
 - [HTML Output](#html-output)
@@ -12,8 +10,6 @@ WAbbrText is a component used to create abbreviations and acronyms. WAbbrText sh
 - [Lists of abbreviations](#lists-of-abbreviations)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Accessibility
 
@@ -96,12 +92,13 @@ for (Object entry : lookup.getTable("table_name")) {
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html);
+- [JavaDoc];
 - [HTML Specification][abbr];
 - [[List of WComponents]].
 
-
+<!-- external links -->
 [abbr]: https://html.spec.whatwg.org/multipage/semantics.html#the-abbr-element
-[time]: https://html.spec.whatwg.org/multipage/semantics.html#the-time-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html
 [setTextWithCode]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithCode-java.lang.Object-
 [setTextWithDesc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAbbrText.html#setTextWithDesc-java.lang.Object-
+[time]: https://html.spec.whatwg.org/multipage/semantics.html#the-time-element

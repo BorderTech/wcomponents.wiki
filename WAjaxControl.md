@@ -72,12 +72,13 @@ See [[WApplication]] for information regarding setting [[default focus|Setting f
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html);
+- [JavaDoc];
 - [JavaDoc AjaxTrigger][AjaxTrigger];
 - [JavaDoc AjaxTarget][AjaxTarget]
 - [[Ajax modes]];
 - [[List of WComponents]].
 
-
+<!-- external links -->
 [AjaxTrigger]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTrigger.html
 [AjaxTarget]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AjaxTarget.html
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAjaxControl.html
