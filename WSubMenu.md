@@ -64,11 +64,11 @@ A sub menu for a [[WMenu]] of [[MenuType.BAR|WMenu#menutype-bar]] or [[MenuType.
 
 ## Accessibility
 
-WSubMenu may be accessed and opened from the keyboard. It implements the key navigation suggested by the [WAI-ARIA authoring practices for a menu](https://www.w3.org/TR/wai-aria-practices/#menu). The accessibility of a WSubMenu is dependent on the quality of its label content.
+WSubMenu may be accessed and opened from the keyboard. It implements the key navigation suggested by the [WAI-ARIA authoring practices for a menu][aria-ap-menu]. The accessibility of a WSubMenu is dependent on the quality of its label content.
 
 ### Label content
 
-WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to provide the content of the sub-menu opening control. This opening control is a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) and its labeling component must comply with:
+WSubMenu uses [[WDecoratedLabel]] as its labeling component and this is used to provide the content of the sub-menu opening control. This opening control is a [button] element and its labeling component must comply with:
 
 - the content must include palpable content
 - the content must include content which is available to assistive technologies, for example if the WSubMenu's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate 'alt' attribute which indicates the intent and purpose of the sub menu;
@@ -79,7 +79,7 @@ It is strongly recommended that the content consist of plain text (with optional
 
 ### Access Keys
 
-A WSubMenu may be given an access key to provide rapid keyboard access. This will only be available is the WSubMenu is added directly to a [[WMenu]]. For WSubMenus which are inside another WSubMenu the [WAI-ARIA recommendation for keyboard interaction for a menu](https://www.w3.org/TR/wai-aria-practices/#menu) which stipulates that pressing a letter key will focus the next visible node the label of which begins with the letter pressed.
+A WSubMenu may be given an access key to provide rapid keyboard access. This will only be available is the WSubMenu is added directly to a [[WMenu]]. For WSubMenus which are inside another WSubMenu the [WAI-ARIA recommendation for keyboard interaction for a menu][aria-ap-menu] which stipulates that pressing a letter key will focus the next visible node the label of which begins with the letter pressed.
 
 ## Open sub-menus
 
@@ -144,7 +144,12 @@ See [[Responsive Design]] for more information about responsive design built in 
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubMenu.html);
-- [WAI-ARIA authoring practices for a menu](https://www.w3.org/TR/wai-aria-practices/#menu);
+- [JavaDoc];
+- [WAI-ARIA authoring practices for a menu][aria-ap-menu];
 - [[Responsive design]];
 - [[List of WComponents]].
+
+<!-- external links -->
+[aria-ap-menu]: https://www.w3.org/TR/wai-aria-practices/#menu
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubMenu.html

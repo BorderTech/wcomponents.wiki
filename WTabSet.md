@@ -1,8 +1,5 @@
 WTabSet is a component used to create tabbed or accordion interfaces. Each tab is created from a [[WTab]].
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WTabSet](#why-use-wtabset)
   - [Suggested uses](#suggested-uses)
   - [When not to use](#when-not-to-use)
@@ -27,8 +24,6 @@ WTabSet is a component used to create tabbed or accordion interfaces. Each tab i
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WTabSet
 
 The one true answer to this is "don't". However, if an application has a need for a tabbed or accordion interface then WTabSet will do that and do it in a manner compatible with WCAG 2.0 guidelines.
@@ -46,10 +41,10 @@ The main differences between these are:
 
 - A tab set has a group of openers (the tabs) and a single panel in which the content of the 'open' tab is displayed; whereas an accordion has the openers and content interleaved.
 - A tab set must have exactly one tab 'open' whereas an accordion may have 0...`n` of `n` tabs open.
-- As a corollary to the above in a tab set opening a closed tab will always close the currently open tab and a tab may only be closed by opening another tab in the same tab set; whereas in an accordion opening and closing tabs is independent of all other tabs in the accordion (unless the [single property](#open-tabs) is `true`) and an open tab may be closed directly.
+- As a corollary to the above in a tab set opening a closed tab will always close the currently open tab and a tab may only be closed by opening another tab in the same tab set; whereas in an accordion opening and closing tabs is independent of all other tabs in the accordion (unless the [single property][open] is `true`) and an open tab may be closed directly.
 - The interaction models for the two components differ in important areas and if you intend to design a UI which uses a WTabSet then you should be familiar with the WAI-ARIA authoring practices for each:
-  - [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
-  - [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
+  - [WAI-ARIA Authoring Practices for tab sets][aria-ap-tabsets];
+  - [WAI-ARIA Authoring Practices for accordions][aria-ap-accordions];
 
 ### Suggested uses
 
@@ -69,7 +64,7 @@ If a requirement of moving through a process involves disabling other [tabs|WTab
 
 ## Creating a WTabSet
 
-WTabSet has two simple constructors, the default constructor will create a WTabSet of the default [`TabSetType.TOP`](#types-of-tabset). The alternative is to pass the [`TabSetType`](#types-of-tabset) as an argument which **must** be used if a [`TabSetType`](#types-of-tabset) other than the default is required.
+WTabSet has two simple constructors, the default constructor will create a WTabSet of the default [TabSetType.TOP][TabSetType]. The alternative is to pass the [TabSetType] as an argument which **must** be used if a [TabSetType] other than the default is required.
 
 ``` java
 // a default tabset (tabs on top)
@@ -86,7 +81,7 @@ The underlying structure of a tab set and an accordion has been carefully determ
 
 It is still possible to build an inaccessible tab set by specifying non-palpable or inaccessible content as the sole content of a [[tab's|WTab]] [[label|WDecoratedLabel]].
 
-When the WTabSet outputs a tab set the [[tab openers|WTab]] are grouped into an element with a [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist). The tab content is output into a container with a [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel).
+When the WTabSet outputs a tab set the [[tab openers|WTab]] are grouped into an element with a [WAI-ARIA role of tablist][aria-tablist]. The tab content is output into a container with a [WAI-ARIA role of tabpanel][aria-tabpanel].
 
 Keyboard navigation between [[tab openers|WTab]] in a WTabSet is outlined in [[this section of the WTab documentation|WTab#keyboard-control]].
 
@@ -171,7 +166,7 @@ accordion.setSingle(false);
 
 ## Tabs
 
-Each [[WTab]] is added to a WTabSet using `add(WTab)`. Each [[WTab]]'s rendering, visibility, content loading mode and disabled state is able to be manipulated individually. The disabled state of tabs will, however, inherit the [disabled state](#disabling) of the WTabSet to which they are added.
+Each [[WTab]] is added to a WTabSet using `add(WTab)`. Each [[WTab]]'s rendering, visibility, content loading mode and disabled state is able to be manipulated individually. The disabled state of tabs will, however, inherit the [disabled] state of the WTabSet to which they are added.
 
 ``` java
 // add a WTab `tab` to WTabSet `tabset`
@@ -208,11 +203,17 @@ int numberOfTabs = tabset.getTotalTabs();
 
 ### The open tab
 
-The open [[WTab]] is usually determined programmatically based on user interaction. The default open [[WTab]] for first presentation of the WTabSet may be set using `setActiveIndex(int)` or `setActiveTab(WTab)` if the WTabSet may have only one tab open or `setActiveIndices(int[])` if the tabset is an `ACCORDION` and may have multiple (or zero) tabs open.
+The open [[WTab]] is usually determined programmatically based on user interaction. The default open [[WTab]] for first presentation of the WTabSet may be set using `setActiveIndex(int)` or `setActiveTab(WTab)` if the WTabSet may have only one tab open or `setActiveIndices(int[])` if the tabset is an `ACCORDION` and may have multiple (or zero) tabs open **unless the single property is set true`**.
+
+``` java
+// force an accordion to have no more than one tab open at a time
+// with WTabSet `accordionTabSet`
+accordionTabSet.setSingle(true);
+```
 
 Note that if more than one [[WTab]] is set to be open on load for instances of WTabSet which do not support multiple open tabs only one will be deemed to be open and there is **no guarantee** which one will be open.
 
-If a WTabSet's active tab is not set then it will default to the first [[WTab]] in the WTabSet which is in a state which will be rendered and is not [hidden](#hiding) in the UI - even if that [[WTab]] is in a disabled state.
+If a WTabSet's active tab is not set then it will default to the first [[WTab]] in the WTabSet which is in a state which will be rendered and is not [hidden] in the UI - even if that [[WTab]] is in a disabled state.
 
 The active tab(s) in a WTabSet may be accessed as indices or WTabs.
 
@@ -269,7 +270,7 @@ A WTabSet may be hidden on page load. When hidden the WTabSet is not available t
 
 ## HTML output
 
-The wrapper element of a WTabSet if a [HTML div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element). WTabSet **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+The wrapper element of a WTabSet if a [div] element. WTabSet **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 ## Margins
 
@@ -288,10 +289,10 @@ tabset.setGroup(group);
 
 ## Responsive design
 
-The arrangement of [[tabs|WTab]] in a WTabSet may result in sub-optimal rendering on small screens if the [TabSetType](#the-type-property) is not `ACCORDION`. To overcome this the following responsive design aspects are built in to WComponents but may be overridden using [application level CSS|Adding custom CSS]].
+The arrangement of [[tabs|WTab]] in a WTabSet may result in sub-optimal rendering on small screens if the [TabSetType] is not `ACCORDION`. To overcome this the following responsive design aspects are built in to WComponents but may be overridden using [application level CSS|Adding custom CSS]].
 
-- When the viewport width is 1000px or below [TabSetType](#the-type-property) `LEFT` and `RIGHT` are rendered with the tabs on top of the content as per [type](#the-type-property) `TOP`.
-- When the viewport width is 773px or below then **all** [TabSetTypes](#the-type-property) are rendered as accordions. WTabSets which are not of [TabSetType](#the-type-property) `ACCORDION` are all treated as [single-opening accordions](#open-tabs) and are restored to their former [TabSetType](#the-type-property) if the viewport width subsequently returns to greater than 773px.
+- When the viewport width is 1000px or below [TabSetType] `LEFT` and `RIGHT` are rendered with the tabs on top of the content as per [TabSetType] `TOP`.
+- When the viewport width is 773px or below then **all** [TabSetTypes][TabSetType] are rendered as accordions. WTabSets which are not of [TabSetType] `ACCORDION` are all treated as [single-opening accordions][open] and are restored to their former [TabSetType] if the viewport width subsequently returns to greater than 773px.
 
 More information, including information regarding customising responsive design, can be found in [[Responsive design]].
 
@@ -305,10 +306,24 @@ More information, including information regarding customising responsive design,
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTabSet.html);
-- [WAI-ARIA role of tablist](http://www.w3.org/TR/wai-aria/roles#tablist);
-- [WAI-ARIA role of tabpanel](http://www.w3.org/TR/wai-aria/roles#tabpanel);
-- [WAI-ARIA Authoring Practices for tab sets](http://www.w3.org/TR/wai-aria-practices/#tabpanel);
-- [WAI-ARIA Authoring Practices for accordions](http://www.w3.org/TR/wai-aria-practices/#accordion);
+- [JavaDoc];
+- [WAI-ARIA role of tablist][aria-tablist];
+- [WAI-ARIA role of tabpanel][aria-tabpanel];
+- [WAI-ARIA Authoring Practices for tab sets][aria-ap-tabsets];
+- [WAI-ARIA Authoring Practices for accordions][aria-ap-accordions];
 - [[Responsive design]];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[disabled]: #disabling
+[hidden]: #hiding
+[open]: #open-tabs
+[TabSetType]: #types-of-tabset
+
+<!-- external links -->
+[aria-ap-accordions]: http://www.w3.org/TR/wai-aria-practices/#accordion
+[aria-ap-tabsets]: http://www.w3.org/TR/wai-aria-practices/#tabpanel
+[aria-tablist]: http://www.w3.org/TR/wai-aria/roles#tablist
+[aria-tabpanel]: http://www.w3.org/TR/wai-aria/roles#tabpanel
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTabSet.html

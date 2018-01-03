@@ -1,19 +1,13 @@
-# The WSubordinateControl
-
 WSubordinateControl was a means to provide some simple client-level state control in a Java API. It is a weak mechanism which is an artefact of a past time with flawed framework design paradigms.
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Using WSubordinateControl](#using-wsubordinatecontrol)
 - [The Java API](#the-java-api)
-	- [Alternative syntax](#alternative-syntax)
+  - [Alternative syntax](#alternative-syntax)
 - [WSubordinateControl actions](#wsubordinatecontrol-actions)
 - [Trigger components](#trigger-components)
 - [Target components](#target-components)
-	- [Invoking unsupported actions](#invoking-unsupported-actions)
+  - [Invoking unsupported actions](#invoking-unsupported-actions)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Using WSubordinateControl
 
@@ -131,11 +125,11 @@ The following actions are available:
 
 ## Trigger components
 
-WComponents which may be WSubordinateControl triggers implement the [`SubordinateTrigger` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTrigger.html). The best source of information for a complete list of such components is the [JavaDoc for com.github.bordertech.wcomponents.SubordinateTrigger](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTrigger.html).
+WComponents which may be WSubordinateControl triggers implement the [SubordinateTrigger] interface. The best source of information for a complete list of such components is the [JavaDoc for com.github.bordertech.wcomponents.SubordinateTrigger][SubordinateTrigger].
 
 ## Target components
 
-WComponents which may be the target of a WSubordinateControl implement the [`SubordinateTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTarget.html). The best source of information for a complete list of such components is the [JavaDoc for com.github.bordertech.wcomponents.SubordinateTarget](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTarget.html).
+WComponents which may be the target of a WSubordinateControl implement the [SubordinateTarget] interface. The best source of information for a complete list of such components is the [JavaDoc for com.github.bordertech.wcomponents.SubordinateTarget][SubordinateTrigger].
 
 Note that not all target components support all types of subordinate control action. For example a [[WPanel]] may be hidden (or shown) but not disabled or made mandatory. This is the _weakest_ aspect of WSubordinateControl and the implications of this design have never really been investigated.
 
@@ -143,11 +137,17 @@ Note that not all target components support all types of subordinate control act
 
 An action which is applied to a SubordinateTarget which does not implement it is ignored except for `disable` and `enable` which are treated as follows.
 
-When a WSubordinateControl action is to disable or enable a target and the target component does not implement the [`Disableable` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Disableable.html) then the behaviour is agreed by convention. The children of the component will be tested recursively until a component that _does_ implement [`Disableable`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Disableable.html) is found and that component will be actioned. This leads to a problem if the target component is a `WDataTable` as it implements [`Disableable`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Disableable.html) but the client code does not allow tables to be disabled as it is not informed if a table is the output of [[WTable]] or `WDataTable`. This is one of the minor reasons why `WDataTable` was removed.
+When a WSubordinateControl action is to disable or enable a target and the target component does not implement the [Disableable] interface then the behaviour is agreed by convention. The children of the component will be tested recursively until a component that _does_ implement [Disableable] is found and that component will be actioned. This leads to a problem if the target component is a `WDataTable` as it implements [Disableable] but the client code does not allow tables to be disabled as it is not informed if a table is the output of [[WTable]] or `WDataTable`. This is one of the minor reasons why `WDataTable` was removed.
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubordinateControl.html);
-- [`SubordinateTrigger` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTrigger.html);
-- [`SubordinateTarget` interface](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTarget.html);
+- [JavaDoc];
+- [SubordinateTrigger] interface;
+- [SubordinateTarget] interface;
 - [[List of WComponents]].
+
+<!-- external links -->
+[Disableable]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Disableable.html
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSubordinateControl.html
+[SubordinateTarget]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTarget.html
+[SubordinateTrigger]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/SubordinateTrigger.html

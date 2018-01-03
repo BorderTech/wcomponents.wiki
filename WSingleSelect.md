@@ -2,9 +2,6 @@
 
 WSingleSelect allows for [[implicit null selection|WComponents null selection]] (unlike [[WDropdown]]).
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WSingleSelect](#why-use-wsingleselect)
   - [When not to use](#when-not-to-use)
 - [Creating WSingleSelect](#creating-wsingleselect)
@@ -18,6 +15,7 @@ WSingleSelect allows for [[implicit null selection|WComponents null selection]] 
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
   - [Default focus](#default-focus)
+  - [Submit on change](#submit-on-change)
 - [Selection constraints](#selection-constraints)
   - [Mandatory selection](#mandatory-selection)
 - [Appearance](#appearance)
@@ -30,8 +28,6 @@ WSingleSelect allows for [[implicit null selection|WComponents null selection]] 
 - [Related components](#related-components)
   - [Alternative single selection components](#alternative-single-selection-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WSingleSelect
 
@@ -162,7 +158,7 @@ WSingleSelect outputs a HTML `select` element and the appearance is determined b
 
 ### Adjusting the appearance
 
-The only appearance option is the number of rows to show in the select (i.e. the height of the component). If this is not set it is determined by the browser and is commonly **4 rows**. Note that this constraint is **not** applied when the component is in a [read-only state](#read-only) and is not implemented by Apple in iOS for reasons known only to them.
+The only appearance option is the number of rows to show in the select (i.e. the height of the component). If this is not set it is determined by the browser and is commonly **4 rows**. Note that this constraint is **not** applied when the component is in a [read-only] state and is not implemented by Apple in iOS for reasons known only to them.
 
 ``` java
 // with WSingleSelect `field`
@@ -180,13 +176,13 @@ field.setRows(12);
 
 The width of a WSingleSelect is determined by the visible width of the characters in its longest option. This width may be constrained by the component's container, for example by a [[WColumn]] width or an `inputWidth` setting on a [[WField]].
 
-Other [customisations are available](#custom-design-and-behaviour) within an individual application.
+Other [customisations are available][customisation] within an individual application.
 
 ## HTML output
 
-WSingleSelect both outputs a HTML select element. This is a labelable, interactive form-bound control and may not be placed in any context which forbids this content type.
+WSingleSelect both outputs a [select] element. This is a labelable, interactive form-bound control and may not be placed in any context which forbids this content type.
 
-When [read-only](#read-only) the WSingleSelect's selected option is output in a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). Only the selected option (if any) is output.
+When [read-only] the WSingleSelect's selected option is output in a [span] element. Only the selected option (if any) is output.
 
 ## Read-only
 
@@ -208,7 +204,7 @@ The selected state of all options in this case is the same as if they were all d
 
   ![disabled select](img/WSingleSelect-disabled.png)
 
-A WSingleSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [read-only state](#read-only).
+A WSingleSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use the [read-only] state.
 
 ## Hiding
 
@@ -238,6 +234,15 @@ field.setHtmlClass("myMagicClass anotherMagicClass");
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSingleSelect.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-select-element);
+- [JavaDoc];
+- [HTML Specification][select];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[customisation]: #custom-design-and-behaviour
+[read-only]: #read-only
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSingleSelect.html
+[select]: https://html.spec.whatwg.org/multipage/forms.html#the-select-element
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element

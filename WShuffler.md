@@ -1,14 +1,11 @@
 WShuffler is a component designed to provide a mechanism for a user to set the order of a list of options. Its use is limited but is used, for example, to set the preferred order of columns in a user-configurable [[WTable]].
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WShuffler](#why-use-wshuffler)
-    - [Sample appearance](#sample-appearance)
+  - [Sample appearance](#sample-appearance)
 - [Accessibility](#accessibility)
-	- [Labeling a WShuffler](#labeling-a-wshuffler)
-	- [Setting a toolTip](#setting-a-tooltip)
-	- [Access Keys](#access-keys)
+  - [Labeling a WShuffler](#labeling-a-wshuffler)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Access Keys](#access-keys)
 - [Height](#height)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
@@ -16,8 +13,6 @@ WShuffler is a component designed to provide a mechanism for a user to set the o
 - [Read-only](#read-only)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WShuffler
 
@@ -27,7 +22,7 @@ If the use case allows for the options to be deselected as well as re-ordered th
 
 ### Sample appearance
 
-WShuffler is a compound control consisting of a multi-selectable [HTML select element](https://html.spec.whatwg.org/multipage/forms.html#the-select-element) and a set of buttons used to move the options within the select.
+WShuffler is a compound control consisting of a multi-selectable [select] element and a set of buttons used to move the options within the select.
 
 ![A WShuffler](img/WShuffler.png)
 
@@ -84,9 +79,9 @@ A WShuffler may be hidden on page load. When hidden the WShuffler is not availab
 
 ## HTML output
 
-WShuffler outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element) containing a [HTML select element](https://html.spec.whatwg.org/multipage/forms.html#the-select-element) and a group of [HTML button elements](https://html.spec.whatwg.org/multipage/forms.html#the-button-element). It outputs [[non-phrasing content|WComponent content models#components-which-require-phrasing-content]]] and [[interactive form-bound controls|WComponent content models#components-which-must-not-include-interactive-controls]] and therefore must not be placed in any context which forbids these content categories.
+WShuffler outputs a [fieldset] element containing a [select] element and a group of [button] elements. It outputs [[non-phrasing content|WComponent content models#components-which-require-phrasing-content]]] and [[interactive form-bound controls|WComponent content models#components-which-must-not-include-interactive-controls]] and therefore must not be placed in any context which forbids these content categories.
 
-When in a read-only state the WShuffler outputs a [HTML ul element](https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element) with a [li element](https://html.spec.whatwg.org/multipage/semantics.html#the-li-element) for each option. **TODO** since the purpose of WShuffler is to set a user-defined order then the read-only output _should_ be an ol element (see [#972](https://github.com/BorderTech/wcomponents/issues/972)).
+When in a read-only state the WShuffler outputs a [ol] element with a [li] element for each option.
 
 ## Read-only
 
@@ -107,5 +102,16 @@ shuffler.setReadOnly(true);
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WShuffler.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+
+<!-- external links -->
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WShuffler.html
+[li]: https://html.spec.whatwg.org/multipage/semantics.html#the-li-element
+[select]: https://html.spec.whatwg.org/multipage/forms.html#the-select-element
+[ol]: https://html.spec.whatwg.org/multipage/grouping-content.html#the-ol-element
+[issue-972]: https://github.com/BorderTech/wcomponents/issues/972

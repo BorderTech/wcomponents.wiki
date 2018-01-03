@@ -1,10 +1,5 @@
 WSection is a component used to create discrete major sections in pages. These sections must have a meaningful heading.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Contents](#contents)
 - [Appearance](#appearance)
   - [Heading](#heading)
 - [HTML output](#html-output)
@@ -24,8 +19,6 @@ WSection is a component used to create discrete major sections in pages. These s
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Appearance
 
 WSection is a major content container with a title. Its appearance is entirely determined by the theme in use. The illustration below is of the default theme as of version 1.2.6 viewed in Google Chrome on OS X.
@@ -38,11 +31,11 @@ The default arrangement of the [[WDecoratedLabel]] is that the body segment is e
 
 ## HTML output
 
-A WSection outputs a [HTML section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element). WSection outputs non-phrasing content and **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+A WSection outputs a [section] element. WSection outputs non-phrasing content and **must not** be placed in any container WComponent which may only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 ### The Heading
 
-The [[WDecoratedLabel]] outputs a [HTML header element](https://html.spec.whatwg.org/multipage/semantics.html#the-header-element) containing a [div element](https://html.spec.whatwg.org/multipage/semantics.html#the-div-element) for each of the [[WDecoratedLabel]]'s head and tail and a [h1 element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) for the body. The head and tail can contain any other WComponent whereas the body may only contain text or WComponents which output phrasing content (as per [[WHeading]]).
+The [[WDecoratedLabel]] outputs a [header] element containing a [div] element for each of the [[WDecoratedLabel]]'s head and tail and a [h1] element for the body. The head and tail can contain any other WComponent whereas the body may only contain text or WComponents which output phrasing content (as per [[WHeading]]).
 
 The body element of the WDecoratedLabel **must** contain at least one of: text content (which is not merely whitespace); or an image with a non-empty `alt` attribute. If this is not done a placeholder title _may_ be inserted.
 
@@ -60,7 +53,7 @@ The `mode` property is used to set the AJAX content loading mode for the WSectio
 
 ## Hiding
 
-A WSection may be hidden on page load. When hidden the WSection is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WSection is hidden its heading and all of its content is hidden. If a WSection has a [`mode`](#the-mode-property) of `LAZY` then its content will be fetched only if it is made visible.
+A WSection may be hidden on page load. When hidden the WSection is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WSection is hidden its heading and all of its content is hidden. If a WSection has a [mode] of `LAZY` then its content will be fetched only if it is made visible.
 
 ## Margins
 
@@ -90,11 +83,11 @@ Under some circumstances a [[WMenu]] of [[MenuType.BAR|WMenu#types]] may be posi
 
 ## HeadingLevels in content
 
-If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed into the content [[WPanel]] of a WSection it should have a [[HeadingLevel]] set appropriately. The highest level of heading **must** use `HeadingLevel.H2`. The [[WDecoratedLabel]] body segment produces a [h1 element](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) which provides the context for the [h2](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements).
+If a [[WHeading]] or [[WCollapsible]] (with its [[HeadingLevel]] set) is placed into the content [[WPanel]] of a WSection it should have a [[HeadingLevel]] set appropriately. The highest level of heading **must** use `HeadingLevel.H2`. The [[WDecoratedLabel]] body segment produces a [h1] element which provides the context for the [h2][h1].
 
 ## Theme developers notes
 
-There is a lot going on here and some overlap with [[WPanel]] Types `CHROME` and `ACTION`, [[WMessageBox]] and the message box portion of [[WValidationErrors]].
+There is a lot going on here and some overlap with [[WPanel]] `Type.CHROME` and `Type.ACTION`, [[WMessageBox]] and the message box portion of [[WValidationErrors]].
 
 ### Sass
 
@@ -123,17 +116,27 @@ WSection colours are only applied to the headers and also apply to [[WPanel]] [[
 
 The header of WSection uses a table layout to allow the [[WDecoratedLabel]]'s body segment to occupy as much space as possible. We think you should probably leave this alone for your own sanity. The decision to make the [[WDecoratedLabel]]'s head and tail segments not wrap was done to allow them to flex out (without using a flex layout) whilst still allowing the body to occupy most of the space.
 
-Why have this convoluted set up? Well a section element needs a heading and we decided to apply `h1` to sections as it is allowed by the spec and WCAG 2.0 and it makes it easier for developers to get the heading levels right. But `h1` can only accept phrasing content so it prevents us from doing smart things like putting a menu into the header bar.
+Why have this convoluted set up? Well a section element needs a heading and we decided to apply [h1] to sections as it is allowed by the spec and WCAG 2.0 and it makes it easier for developers to get the heading levels right. But [h1] can only accept phrasing content so it prevents us from doing smart things like putting a menu into the header bar.
 
 Come up with a better solution and we will happily take it!
 
 ## Related Components
 
-* [[WPanel]]
-* [[WPanel Type ACTION]];
-* [[WPanel Type CHROME]];
+- [[WPanel]]
+- [[WPanel Type ACTION]];
+- [[WPanel Type CHROME]];
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSection.html);
-* [[List of WComponents]].
+- [JavaDoc];
+- [[List of WComponents]].
+
+<!-- internal links -->
+[mode]: #content-mode
+
+<!-- external links -->
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[header]: https://html.spec.whatwg.org/multipage/semantics.html#the-header-element
+[h1]: https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSection.html
+[section]: https://html.spec.whatwg.org/multipage/semantics.html#the-section-element

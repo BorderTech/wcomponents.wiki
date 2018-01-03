@@ -1,49 +1,40 @@
-WTextArea is a component for creating a multi-line text input field. It has an
-option to use a [rich-text](#rich-text-mode) (actually HTML) input which for
-convenience we will refer to as "rich-text mode".
+WTextArea is a component for creating a multi-line text input field. It has an option to use a [rich-text][rich text mode] (actually HTML) input which for convenience we will refer to as "rich-text mode".
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
-- [Contents](#contents)
 - [Why use WTextArea](#why-use-wtextarea)
-    - [Creating a WTextArea](#creating-a-wtextarea)
-    - [Using Rich Text](#using-rich-text)
-    - [Setting value](#setting-value)
-        - [Set text value](#set-text-value)
-        - [Set data value](#set-data-value)
+  - [Creating a WTextArea](#creating-a-wtextarea)
+  - [Using Rich Text](#using-rich-text)
+  - [Setting value](#setting-value)
+    - [Set text value](#set-text-value)
+    - [Set data value](#set-data-value)
 - [Accessibility](#accessibility)
-    - [Labeling a WTextArea](#labeling-a-wtextarea)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
-    - [User override of width and height](#user-override-of-width-and-height)
+  - [Labeling a WTextArea](#labeling-a-wtextarea)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
+  - [User override of width and height](#user-override-of-width-and-height)
 - [Input constraints](#input-constraints)
-    - [Mandatory](#mandatory)
-    - [Maximum length](#maximum-length)
-        - [Minimum length](#minimum-length)
+  - [Mandatory](#mandatory)
+  - [Maximum length](#maximum-length)
+    - [Minimum length](#minimum-length)
 - [Appearance](#appearance)
-    - [Setting height](#setting-height)
-    - [Setting width](#setting-width)
-        - [Width in columns](#width-in-columns)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Setting height](#setting-height)
+  - [Setting width](#setting-width)
+    - [Width in columns](#width-in-columns)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [Change action](#change-action)
 - [Rich text mode](#rich-text-mode)
-    - [Setting a tinyMCE configuration](#setting-a-tinymce-configuration)
+  - [Setting a tinyMCE configuration](#setting-a-tinymce-configuration)
 - [Read only](#read-only)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Placeholder](#placeholder)
 - [Testing](#testing)
-    - [Known errors](#known-errors)
+  - [Known errors](#known-errors)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WTextArea
 
@@ -75,20 +66,20 @@ taLabel = new WLabel(LABEL_STRING);
 layout.addField(taLabel, textarea);
 ```
 
-For more information about alternative ways to ensure a WTextArea is accessible see [Labeling a WTextArea](#labeling-a-wtextarea).
+For more information about alternative ways to ensure a WTextArea is accessible see [Labeling a WTextArea][labeling].
 
 ### Using Rich Text
 
-WTextArea has an option to output a [rich-text](#rich-text-mode) (actually HTML) input using [tinyMCE](https://www.tinymce.com/).
+WTextArea has an option to output a [rich-text][rich text mode] (actually HTML) input using [tinyMCE].
 
 ``` java
 WTextArea taRichText = new WTextArea();
 // turn on rich-text
 taRichText.setRichTextArea(true);
 ```
-When in [rich text mode](#rich-text-mode) any input from the user is sanitized using [[HtmlSanitizerUtil]] and a rather strict default policy.
+When in [rich text mode] any input from the user is sanitized using [[HtmlSanitizerUtil]] and a rather strict default policy.
 
-When in a [read only state](#read-only) the WTextArea outputs unescaped XHTML as part of its payload. To provide a performant mechanism to improve output safety WTextArea provides a mechanism to use [[HtmlSanitizerUtil]] to sanitize content in the output stream. For more details see [[HtmlSanitizerUtil]]. The default for sanitization was changed from false to true in v1.4.
+When in a [read only] state the WTextArea outputs unescaped XHTML as part of its payload. To provide a performant mechanism to improve output safety WTextArea provides a mechanism to use [[HtmlSanitizerUtil]] to sanitize content in the output stream. For more details see [[HtmlSanitizerUtil]]. The default for sanitization was changed from false to true in v1.4.
 
 ``` java
 WTextArea taRichText = new WTextArea();
@@ -133,9 +124,9 @@ A WTextArea which is _not_ appropriately labelled may display an [[unlabelled co
 
 #### Exposing constraints
 
-If the WTextArea has [input constraints](#input-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+If the WTextArea has [input constraints][input constraints] then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-If the control is [mandatory](#mandatory) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the control is [mandatory] this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
 ### Setting a toolTip
 
@@ -163,7 +154,7 @@ A [[WLabel]] for a WTextArea may be given an [[access key|Using access keys]] to
 
 A WTextArea in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view.
 
-This property will probably be ignored if the WTextArea is in [rich text mode](#rich-text-mode). A WTextArea in a [read only state](#read-only) must not be set as the default focus point as it will not be focusable.
+This property will probably be ignored if the WTextArea is in [rich text mode]. A WTextArea in a [read only] state must not be set as the default focus point as it will not be focusable.
 
 See [[Setting focus]] for more information.
 
@@ -177,7 +168,7 @@ The input allowed in WTextArea may be constrained in several ways.
 
 ### Mandatory
 
-A WTextArea may be marked as being a mandatory field in the UI. Its accessors are `setMandatory(boolean)` and  `getMandatory()`. The textarea component of the WTextArea has the `required` attribute set and any [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory. If the WTextArea does not have a [placeholder](#placeholder) set then it will have a default placeholder (this defaults to the word "required").
+A WTextArea may be marked as being a mandatory field in the UI. Its accessors are `setMandatory(boolean)` and  `getMandatory()`. The textarea component of the WTextArea has the `required` attribute set and any [[WLabel]] for the component is decorated with a visual indicator that the component is mandatory. If the WTextArea does not have a [placeholder] set then it will have a default placeholder (this defaults to the word "required").
 
 ``` java
 // given WTextArea `field`
@@ -191,7 +182,7 @@ A WTextArea may be constrained to accept a maximum number of input characters. T
 
 A user may enter more than the `maxLength` number of characters, unlike [[WTextField|WTextField#maximum-length]]. This is to allow users to enter or paste a large amount of text (possibly from an existing, external source) and then edit it down to fit.
 
-This property is ignored if the WTextArea is in a [read only state](#read-only).
+This property is ignored if the WTextArea is in a [read only] state.
 
 ``` java
 // given WTextArea `field`
@@ -201,10 +192,10 @@ field.setMaxLength(1000);
 
 ##### The characters remaining ticker
 
-The characters remaining ticker is a usability enhancement for text-mode WTextArea with [`maxLength`](#maximum-length) set. It provides the user with
-feedback of how many characters remain within the allowed [`maxLength`](#maximum-length). This is a guide only as it reports keyboard characters and does not take into account any keyboard character in the content which may be HTML escaped (such as &lt; or &amp;). When the user has entered more than `maxLength` characters the counter will display a negative number and the WTextArea may be placed in an invalid state but the user will still be able to enter further text.
+The characters remaining ticker is a usability enhancement for text-mode WTextArea with [maxLength] set. It provides the user with
+feedback of how many characters remain within the allowed [maxLength]. This is a guide only as it reports keyboard characters and does not take into account any keyboard character in the content which may be HTML escaped (such as &lt; or &amp;). When the user has entered more than [maxLength] characters the counter will display a negative number and the WTextArea may be placed in an invalid state but the user will still be able to enter further text.
 
-The characters remaining ticker is incompatible with [rich text mode](#rich-text-mode).
+The characters remaining ticker is incompatible with [rich text mode].
 
 ![example WTextArea showing characters remaining](img/WTextArea-ticker.png)
 
@@ -212,7 +203,7 @@ The characters remaining ticker is incompatible with [rich text mode](#rich-text
 
 WTextArea may be constrained to accept a minimum number of characters which will be considered acceptable input if any input is added at all. This is based on characters, not on bytes, and is character set dependent.
 
-This property is ignored if the WTextArea is in a [read only state](#read-only).
+This property is ignored if the WTextArea is in a [read only] state.
 
 ``` java
 // given WTextArea `field`
@@ -220,7 +211,7 @@ This property is ignored if the WTextArea is in a [read only state](#read-only).
 field.setMinLength(10);
 ```
 
-Setting a [minimum length](#minimum-length) will not automatically make the WTextArea [mandatory](#mandatory). The [minimum length](#minimum-length) is validated only if the WTextArea has user input. To make a WTextArea mandatory use the `required` property. These properties may be used in conjunction to enforce a required minimum content input by the user.
+Setting a [minimum length] will not automatically make the WTextArea [mandatory]. The [minimum length] is validated only if the WTextArea has user input. To make a WTextArea mandatory use [mandatory]. These properties may be used in conjunction to enforce a required minimum content input by the user.
 
 ``` java
 // given WTextArea `field`
@@ -231,7 +222,7 @@ field.setMandatory(true);
 
 ## Appearance
 
-WTextArea will output a standard HTML textarea element and its appearance is determined by the user agent. When in [rich text mode](#rich-text-mode) the appearance is determined by [tinyMCE](https://www.tinymce.com).
+WTextArea will output a standard HTML textarea element and its appearance is determined by the user agent. When in [rich text mode] the appearance is determined by [tinyMCE].
 
 ![example WTextArea](img/WTextArea.png)
 
@@ -249,12 +240,12 @@ field.setRows(10);
 If this property is not specified the height of the textarea will be determined
 by the user agent.
 
-This property is ignored if the WTextArea is in a [read only state](#read-only)
-or in [rich text mode](#rich-text-mode).
+This property is ignored if the WTextArea is in a [read only] state
+or in [rich text mode].
 
 ### Setting width
 
-The width of a WTextArea's input control (when not in [rich text mode](#rich-text-mode)) may be set using the [`cols` property](#width-in-columns), by CSS or by using [[WField setInputWidth(int)|WField#controlling-input-width]].
+The width of a WTextArea's input control (when not in [rich text mode]) may be set using the [`cols` property][cols], by CSS or by using [[WField setInputWidth(int)|WField#controlling-input-width]].
 
 It is, of course, possible to restrain textarea width using CSS in either a [[theme implementation|Creating a theme]] or as [[custom CSS|Adding custom CSS]].
 
@@ -262,7 +253,7 @@ Wherever possible a WTextArea will be constrained to be no wider than its contai
 
 #### Width in columns
 
-The number of 'columns' to display may be set on a WTextArea. This is used to set the vertical size of the HTML textarea to this number of visible 'columns'. This is not implemented in [rich text mode](#rich-text-mode).
+The number of 'columns' to display may be set on a WTextArea. This is used to set the vertical size of the HTML textarea to this number of visible 'columns'. This is not implemented in [rich text mode].
 
 ``` java
 // given WTextArea field
@@ -277,7 +268,7 @@ Setting `cols` _may_ result in the textarea not being able to be resized to fit 
 
 ![example WTextArea with cols set](img/WTextArea-cols.png)
 
-This property is ignored if the WTextArea is in a [read only state](#read-only) or in [rich text mode](#rich-text-mode).
+This property is ignored if the WTextArea is in a [read only] state or in [rich text mode].
 
 ### Customising based on HTML class
 
@@ -285,13 +276,13 @@ WTextArea may have one or more values to be added to the component's wrapper ele
 
 For more information see [[WComponents HTML class property]].
 
-The values added using this property will **probably** be ignored if the WTextArea is in [rich text mode](#rich-text-mode).
+The values added using this property will **probably** be ignored if the WTextArea is in [rich text mode].
 
 ## HTML output
 
-When interactive but not in rich-text mode a WTextArea will output a `span` wrapping a [HTML textarea element](https://html.spec.whatwg.org/multipage/forms.html#the-textarea-element) (and optionally a [HTML output element](https://html.spec.whatwg.org/multipage/forms.html#the-output-element)). This textarea element is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
+When interactive but not in [rich text mode] a WTextArea will output a [span] wrapping a [textarea] element (and optionally a [output] element). This textarea element is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
 
-If the WTextArea is in [rich text mode](#rich-text-mode) it will output an application which includes non-phrasing content and form-bound content and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]]. The Rich-text control is implemented using [tinyMCE](https://www.tinymce.com/).
+If the WTextArea is in [rich text mode] it will output an application which includes non-phrasing content and form-bound content and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]]. The Rich-text control is implemented using [tinyMCE].
 
 When in read-only mode a rich-text WTextArea will output a div element and the HTML content of that WTextArea. The HTML content is not escaped but _may_ be sanitized.
 
@@ -313,13 +304,13 @@ field.setActionOnChange(new Action() {
 
 ## Rich text mode
 
-This is used to indicate that the WTextArea should provide a means for the user to input HTML content. The default implementation uses [tinyMCE](https://www.tinymce.com). The global [tinyMCE](https://www.tinymce.com) configuration is set in theme JavaScript and individual instances of WTextArea may have their own configuration.
+This is used to indicate that the WTextArea should provide a means for the user to input HTML content. The default implementation uses [tinyMCE]. The global [tinyMCE] configuration is set in theme JavaScript and individual instances of WTextArea may have their own configuration.
 
 ![example rich-text mode WTextArea](img/WTextArea-richtext.png)
 
 ### Setting a tinyMCE configuration
 
-Configuration of [tinyMCE](https://www.tinymce.com) should be as per [their documentation](https://www.tinymce.com/docs/configure/) but needs to be applied to WTextArea using WComponents' JavaScript configuration module `wc/config`.
+Configuration of [tinyMCE] should be as per [their documentation][tinymce-doc] but needs to be applied to WTextArea using WComponents' JavaScript configuration module `wc/config`.
 
 ``` javascript
 require(["wc/config"], function (wcconfig) {
@@ -337,9 +328,9 @@ require(["wc/config"], function (wcconfig) {
 
 ## Read only
 
-The read-only state changes the output rendering of the WTextArea but this output is also altered by the [rich-text mode](#rich-text-mode):
+The read-only state changes the output rendering of the WTextArea but this output is also altered by the [rich text mode]:
 
-- when in text mode the output is a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) which holds simple text and _may_ retain white-space in the content;
+- when in text mode the output is a [span] elementwhich holds simple text and _may_ retain white-space in the content;
 
   ![example text mode WTextArea in read-only mode](img/WTextArea-readonly.png)
 
@@ -360,7 +351,7 @@ A WTextArea may be disabled on page load. When disabled the WTextArea will not r
 
 This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call.
 
-This property is ignored if the WTextArea is in a [read only state](#read-only).
+This property is ignored if the WTextArea is in a [read only] state.
 
 ``` java
 // given WTextArea `field`
@@ -372,7 +363,7 @@ field.setDisabled(true);
 
 A WTextArea may be hidden on page load. When hidden the WTextArea is not available to any compliant user agent. It is present in the source and is not obscured in any way. This property is determined by a [[WSubordinateControl]]. When a WTextArea is hidden any [[WLabel]] associated with it is also hidden.
 
-This property is ignored if the WTextArea is in a [read only state](#read-only).
+This property is ignored if the WTextArea is in a [read only] state.
 
 ## Placeholder
 
@@ -382,7 +373,7 @@ One should **note** that the placeholder is
 
 - not visible in all browsers;
 - is not visible if the WTextArea contains _any_ input; and
-- **must not** be used as a replacement for a [label](#labeling-a-wtextarea).
+- **must not** be used as a replacement for a [label][labeling].
 
 ``` java
 // given WTextArea `field`
@@ -390,7 +381,7 @@ One should **note** that the placeholder is
 field.setPlaceholder("type here");
 ```
 
-This property is ignored if the WTextArea is in a [read only state](#read-only).
+This property is ignored if the WTextArea is in a [read only] state.
 
 ## Testing
 
@@ -451,7 +442,7 @@ From v1.4 onwards `SeleniumWTextAreaWebElement` also provides:
 
 ### Known errors
 
-In v1.3 and before the override of `boolean isReadOnly()` in `SeleniumWTextAreaWebElement` will provide a false negative if the WTextArea is in [rich-text mode](#rich-text-mode).
+In v1.3 and before the override of `boolean isReadOnly()` in `SeleniumWTextAreaWebElement` will provide a false negative if the WTextArea is in [rich text mode].
 
 ## Related components
 
@@ -461,5 +452,24 @@ In v1.3 and before the override of `boolean isReadOnly()` in `SeleniumWTextAreaW
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[input constraints]: #input-constraints
+[labeling]: #labeling-a-wtextarea
+[mandatory]: #mandatory
+[maxLength]: #maximum-length
+[minimum length]: #minimum-length
+[placeholder]: #placeholder
+[read only]: #read-only
+[rich text mode]: #rich-text-mode
+[cols]: #width-in-columns
+<!-- external links -->
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextArea.html
+[output]: https://html.spec.whatwg.org/multipage/forms.html#the-output-element
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element
+[textarea]: https://html.spec.whatwg.org/multipage/forms.html#the-textarea-element
+[tinyMCE]: https://www.tinymce.com
+[tinymce-doc]: https://www.tinymce.com/docs/configure/

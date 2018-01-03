@@ -1,16 +1,10 @@
 WSuggestions is a component which provides suggested but not exclusive input values for an associated field, thereby converting that simple input field into a combo-box control. This component replaces the `COMBO` type of [[WDropdown]].
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Suggestion modes](#suggestion-modes)
-- [Components which support WSuggestions](#components-which-support-wsuggestions)
 - [When to use WSuggestions](#when-to-use-wsuggestions)
+- [Components which support WSuggestions](#components-which-support-wsuggestions)
+- [Suggestion modes](#suggestion-modes)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## When to use WSuggestions
 
@@ -49,5 +43,8 @@ The suggestions may consist of:
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSuggestions.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSuggestions.html

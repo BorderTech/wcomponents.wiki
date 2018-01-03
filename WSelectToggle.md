@@ -1,9 +1,5 @@
 WSelectToggle is a component which creates a tool for selecting all or none of a set of [[WCheckBox]] and/or [[WCheckBoxSelect]] components.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WSelectToggle](#why-use-wselecttoggle)
   - [Sample appearance](#sample-appearance)
   - [When not to use](#when-not-to-use)
@@ -20,15 +16,13 @@ WSelectToggle is a component which creates a tool for selecting all or none of a
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WSelectToggle
 
 If a UI involves a coherent group of check boxes (either individual [[WCheckBox]] components or as a [[WCheckBoxSelect]]) and it is reasonable for a user to select or deselect all of the check boxes within a specified part of the UI then it is appropriate to provide a WSelectToggle to allow them to do this.
 
 ### Sample appearance
 
-WSelectToggle's appearance is determined by the [display mode](#display-modes).
+WSelectToggle's appearance is determined by the [display mode].
 
 - A WSelectToggle in text-like display mode (no selection)
 
@@ -37,10 +31,10 @@ WSelectToggle's appearance is determined by the [display mode](#display-modes).
 - A WSelectToggle in check-box-like display mode (no selection)
 
   ![A WSelectToggle in checkbox mode](img/WSelectToggle-control.png)
-  
+
 ### When not to use
 
-WSelectToggle is not appropriate if the target contains only a single (interactive) checkbox (either a single [[WCheckBox]] or a [[WCheckBoxSelect]] with one option) or if the target does not contain any [toggleable components](#toggleable-wcomponents).
+WSelectToggle is not appropriate if the target contains only a single (interactive) checkbox (either a single [[WCheckBox]] or a [[WCheckBoxSelect]] with one option) or if the target does not contain any [toggleable components][toggleable].
 
 If the overwhelmingly most common use-case is for the user to select a very small number (maybe around 0-3) checkboxes from a rather large group; or commonly select several to many (with a reasonably large proportion left in the other state) of the available options then it _may_ not be appropriate to use a WSelectToggle as in this case it may be less effort to select the individual options.
 
@@ -82,7 +76,7 @@ WSelectToggle acts on any of the following when they are in an interactive state
 
 ### Setting targets
 
-WSelectToggle has a WComponent target. It is expected that this target will, at the very least, be or include a [toggleable component](#toggleable-wcomponents) and the target **should** include more than one individual interactive checkbox (or row). If the WSelectToggle does not target a [toggleable component](#toggleable-wcomponents) nor contains one or more [toggleable component](#toggleable-wcomponents) then the WSelectToggle is still outputinto the UI but is useless.
+WSelectToggle has a WComponent target. It is expected that this target will, at the very least, be or include a [toggleable component][toggleable] and the target **should** include more than one individual interactive checkbox (or row). If the WSelectToggle does not target a [toggleable component][toggleable] nor contains one or more [toggleable component][toggleable] then the WSelectToggle is still outputinto the UI but is useless.
 
 If the WSelectToggle targets a component which is or contains exactly one interactive checkbox (or row) then it is **almost** useless: the same effect is obtained by the user simply toggling the control directly.
 
@@ -112,11 +106,11 @@ toggle.setTarget(container);
 
 ## Accessibility
 
-WSelectToggle is output as either a single button element with `role="checkbox"` or a pair of buttons with `role="radio"` (based on [display mode](#display-modes)). In both cases the buttons are also marked as controlling the [target component(s)](#setting-the-target). Even with this, though, the purpose of the control may not be obvious, therefore the WSelectToggle _may_ be labelled.
+WSelectToggle is output as either a single button element with `role="checkbox"` or a pair of buttons with `role="radio"` (based on [display mode]). In both cases the buttons are also marked as controlling the [target component(s)][target]. Even with this, though, the purpose of the control may not be obvious, therefore the WSelectToggle _may_ be labelled.
 
 ### Labeling WSelectToggle
 
-WSelectToggle _should_ be labelled but this is not mandatory. The default state of an unlabelled WSelectToggle is _arguably_ accessible (certainly if in [text-like display mode](#display-modes)) but this can be improved by associating the WSelectToggle with a [[WLabel]]. This can be done directly or through using the WSelectToggle as the input control in a [[WField]].
+WSelectToggle _should_ be labelled but this is not mandatory. The default state of an unlabelled WSelectToggle is _arguably_ accessible (certainly if in [text-like display mode][display-mode]) but this can be improved by associating the WSelectToggle with a [[WLabel]]. This can be done directly or through using the WSelectToggle as the input control in a [[WField]].
 
 ``` java
 // with WSelectToggle toggle
@@ -131,19 +125,19 @@ label.setForComponent(toggle);
 layout.addField("Everything please", toggle);
 ```
 
-This association can certainly improve usability since whilst when in [text-like display mode](#display-modes) it may be a little more clear to users what these controls do; when in [check-box-like display mode](#display-modes) a WSelectToggle without a [[Wlabel]] is simply a control which looks like an unlabelled check box.
+This association can certainly improve usability since whilst when in [text-like display mode][display-mode] it may be a little more clear to users what these controls do; when in [check-box-like display mode][display-mode] a WSelectToggle without a [[Wlabel]] is simply a control which looks like an unlabelled check box.
 
 The effect of associating a WSelectToggle with a [[WLabel]] is as follows:
 
-- when in [text-like display mode](#display-modes) the [[WLabel]] is placed within the WSelectToggle replacing the word "Select" (or equivalent).
+- when in [text-like display mode][display-mode] the [[WLabel]] is placed within the WSelectToggle replacing the word "Select" (or equivalent).
 
 ![A labelled WSelectToggle in text mode](img/WSelectToggle-text-label.png)
 
-- when in [check-box-like display mode](#display-modes) the [[WLabel]] is placed immediately after the WSelectToggle as for a [[check box|WCheckBox]].
+- when in [check-box-like display mode][display-mode] the [[WLabel]] is placed immediately after the WSelectToggle as for a [[check box|WCheckBox]].
 
  ![A labelled WSelectToggle in control mode](img/WSelectToggle-control-label.png)
 
-When a WSelectToggle has a [check-box-like display mode](#display-modes) it _may_ be appropriate to use the [[toolTip|WComponents toolTip property]] or [[accessibleText|WComponents accessibleText property]] instead of being associated with a [[WLabel]], though these may result in other accessibility issues.
+When a WSelectToggle has a [check-box-like display mode][display-mode] it _may_ be appropriate to use the [[toolTip|WComponents toolTip property]] or [[accessibleText|WComponents accessibleText property]] instead of being associated with a [[WLabel]], though these may result in other accessibility issues.
 
 ### Placing WSelectToggle
 
@@ -196,7 +190,7 @@ A WSelectToggle may be disabled on page load. When disabled the WSelectToggle wi
 
 ## HTML output
 
-The output of WSelectToggle depends upon the value of its [display mode](#display-modes). When this is 'text-like' the WSelectToggle outputs a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) wrapper containing a [span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element) with the term "Select" (or the content of an associated [[WLabel]]) and two [HTML button elements](https://html.spec.whatwg.org/multipage/forms.html#the-button-element); otherwise the output is a single [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element). In both cases the output includes interactive, form bound control(s) and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
+The output of WSelectToggle depends upon the value of its [display mode]. When this is 'text-like' the WSelectToggle outputs a [span] element wrapper containing a [span] element with the term "Select" (or the content of an associated [[WLabel]]) and two [button] elements; otherwise the output is a single [button] element. In both cases the output includes interactive, form bound control(s) and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models#components-which-must-not-include-interactive-controls]].
 
 ## Related components
 
@@ -205,5 +199,15 @@ The output of WSelectToggle depends upon the value of its [display mode](#displa
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSelectToggle.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[display mode]: #display-modes
+[target]: #setting-targets
+[toggleable]: #toggleable-wcomponents
+
+<!-- external links -->
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSelectToggle.html
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element

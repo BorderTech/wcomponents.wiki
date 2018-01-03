@@ -17,5 +17,8 @@ You **must never** specify WText with the encoded property false where:
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WText.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WText.html

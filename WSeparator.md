@@ -1,5 +1,11 @@
 WSeparator is a component used to provide a **visual** separator between [[WMenuItem]]s and [[WSubMenu]]s within a [[WMenu]] or [[WSubMenu]].
 
+- [Use of WSeparator](#use-of-wseparator)
+  - [Over use of WSeparator](#over-use-of-wseparator)
+  - [Separators between hide-able components](#separators-between-hide-able-components)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
 ## Use of WSeparator
 
 WSeparator may **only** be added to [[WMenu]] or [[WSubMenu]].
@@ -18,12 +24,15 @@ One issue to be aware of is that [[WSubMenu]] and [[WMenuItem]] may be hidden bu
 
 ## Related components
 
-* [[WMenu]]
-* [[WMenuItem]]
-* [[WSubMenu]]
-* [[WHorizontalRule]] is used to create horizontal visual separators but has no semantics.
+- [[WMenu]]
+- [[WMenuItem]]
+- [[WSubMenu]]
+- [[WHorizontalRule]] is used to create horizontal visual separators but has no semantics.
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSeparator.html);
-* [[List of WComponents]].
+- [JavaDoc];
+- [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WSeparator.html

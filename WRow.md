@@ -2,10 +2,6 @@ WRow is a component for laying out a set of columns. It is merely a container fo
 
 [[Columns|WColumn]] within a WRow may have their relative width and content alignment set. See the documentation of [[WColumn]] for more detail.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WRow](#why-use-wrow)
 - [Creating WRow](#creating-wrow)
   - [Adding columns](#adding-columns)
@@ -17,15 +13,13 @@ WRow is a component for laying out a set of columns. It is merely a container fo
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WRow
 
 WRow represents a single row which may contain a mutable number of columns. It is useful for creating some layouts but is more restrictive than a completely custom layout (as are all WComponents layouts). WRow (or a number of concurrent WRows) should be used when the [[columns|WColumn]] in the row may be individually hidden, added or removed or have their size or alignment changed based on user actions. If the UI segment being constructed has more than one row containing a set of equivalent columns which do not change based on user context then a [[WPanel]] with [[ColumnLayout|WPanel ColumnLayout]] _may_ be more appropriate.
 
 ## Creating WRow
 
-WRow has two constructors, the default constructor creates a row with no space between columns. The alternate takes a [[Size]] argument which is used as the basis of the [space between columns](#spacing-rows-and-columns).
+WRow has two constructors, the default constructor creates a row with no space between columns. The alternate takes a [[Size]] argument which is used as the basis of the [space between columns][space].
 
 ``` java
 WRow gaplessRow = new WRow();
@@ -62,7 +56,7 @@ There is no default space applied between [[columns|WColumn]] in a WRow. [[WColu
 WRow rowWithGaps = new WRow(GAP);
 ```
 
-For more information regarding the application of the [[Size]] enum to gaps see [[Theme intra component spacing]]. 
+For more information regarding the application of the [[Size]] enum to gaps see [[Theme intra component spacing]].
 
 ## Responsive design
 
@@ -88,5 +82,11 @@ Customising the responsive design for one's particular interface will almost alw
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRow.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[space]: #spacing-rows-and-columns
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRow.html
