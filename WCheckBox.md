@@ -2,10 +2,10 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 
 - [Creating a WCheckBox](#creating-a-wcheckbox)
 - [Accessibility](#accessibility)
-    - [Labeling a WCheckBox](#labeling-a-wcheckbox)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
+  - [Labeling a WCheckBox](#labeling-a-wcheckbox)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
 - [Default focus](#default-focus)
 - [HTML output](#html-output)
 - [Read-only](#read-only)
@@ -13,13 +13,13 @@ WCheckBox is a component used to make a checkbox form control. A CheckBox is a b
 - [Selected state](#selected-state)
 - [Change action](#change-action)
 - [Grouping WCheckBoxes](#grouping-wcheckboxes)
-    - [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
+  - [When to use a group of WCheckBoxes](#when-to-use-a-group-of-wcheckboxes)
 - [Disabling](#disabling)
-    - [UI designer note](#ui-designer-note)
+  - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
 - [Testing](#testing)
-    - [Related Selenium components](#related-selenium-components)
+  - [Related Selenium components](#related-selenium-components)
 - [Custom design and behaviour](#custom-design-and-behaviour)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -269,13 +269,16 @@ cb.setHtmlClass("myMagicClass anotherMagicClass");
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html);
+- [JavaDoc];
 - [HTML Specification][input];
 - [[List of WComponents]].
 
+<!-- internal links -->
+[grouping]: #grouping-wcheckboxes
 [ro]: #read-only
 [selected]: #selected-state
-[grouping]: #grouping-wcheckboxes
 
+<!-- external links -->
 [input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WCheckBox.html
 [span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element

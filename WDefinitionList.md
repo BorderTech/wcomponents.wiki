@@ -1,19 +1,19 @@
 WDefinitionList is a component for creating a read-only list of key:value(s) pairs. This is a one-to-one match with a HTML [dl] element in which the terms become the HTML [dt] elements and the data becomes the HTML [dd] elements.
 
 - [Using WDefinitionList](#using-wdefinitionlist)
-    - [Naming contexts](#naming-contexts)
+  - [Naming contexts](#naming-contexts)
 - [Creating WDefinitionList](#creating-wdefinitionlist)
 - [Terms](#terms)
-    - [Removing content](#removing-content)
-    - [Accessing content](#accessing-content)
+  - [Removing content](#removing-content)
+  - [Accessing content](#accessing-content)
 - [HTML output](#html-output)
-    - [The definition list terms](#the-definition-list-terms)
-    - [The definition list data](#the-definition-list-data)
+  - [The definition list terms](#the-definition-list-terms)
+  - [The definition list data](#the-definition-list-data)
 - [Appearance](#appearance)
-    - [Layouts](#layouts)
-    - [Sample screen captures](#sample-screen-captures)
-    - [Margins](#margins)
-    - [Modifying with HTML class](#modifying-with-html-class)
+  - [Layouts](#layouts)
+  - [Sample screen captures](#sample-screen-captures)
+  - [Margins](#margins)
+  - [Modifying with HTML class](#modifying-with-html-class)
 - [Hiding](#hiding)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -170,10 +170,12 @@ A WDefinitionList may be hidden on page load. When hidden the WDefinitionList is
 - [HTML Specification][dl];
 - [[List of WComponents]].
 
+<!-- internal links -->
 [constructor]: #creating-wdefinitionlist
 [layout]: #layouts
 
-[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDefinitionList.html
+<!-- external links -->
+[dd]: https://html.spec.whatwg.org/multipage/semantics.html#the-dd-element
 [dl]: https://html.spec.whatwg.org/multipage/semantics.html#the-dl-element
 [dt]: https://html.spec.whatwg.org/multipage/semantics.html#the-dt-element
-[dd]: https://html.spec.whatwg.org/multipage/semantics.html#the-dd-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDefinitionList.html

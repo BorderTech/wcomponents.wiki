@@ -2,10 +2,6 @@ WPasswordField is a component for creating an input field with specific constrai
 
 For further information see [[WTextField]]; the remainder of this document is concerned with differences between WPasswordField and [[WTextField]].
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WPasswordField](#why-use-wpasswordfield)
 - [Accessibility](#accessibility)
   - [Password constraints](#password-constraints)
@@ -14,8 +10,6 @@ For further information see [[WTextField]]; the remainder of this document is co
 - [Read only](#read-only)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WPasswordField
 
@@ -45,13 +39,13 @@ WPasswordField creates a simple text input control. When content is entered into
 
 ## HTML output
 
-A WPasswordField will output a `span` wrapping a [HTML input element in the password state](https://html.spec.whatwg.org/multipage/forms.html#password-state-(type=password)). This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
+A WPasswordField will output a [span] wrapping a HTML [input] element in the [password state][type-password]. This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]].
 
-When in a [[read-only state|WTextField#read-only]] the output will be a HTML `span` element placeholder with **no content**: the application cannot send the value of a WPasswordField back to the user.
+When in a [[read-only state|WTextField#read-only]] the output will be a HTML [span] element placeholder with **no content**: the application cannot send the value of a WPasswordField back to the user.
 
 ## Read only
 
-When in a [[read-only state|WTextField#read-only]] a WPasswordField is merely an empty `span` element as the application cannot send the value of a WPasswordField back to the user. A WPasswordField should **rarely** be output in a [[read-only state|WTextField#read-only]]. The main exception to this is if the UI allows read-only fields to be made editable using an [[Action]] triggered by a [[WAjaxControl]]; in which case it _may_ be appropriate to have the empty read-only artefact.
+When in a [[read-only state|WTextField#read-only]] a WPasswordField is merely an empty [span] element as the application cannot send the value of a WPasswordField back to the user. A WPasswordField should **rarely** be output in a [[read-only state|WTextField#read-only]]. The main exception to this is if the UI allows read-only fields to be made editable using an [[Action]] triggered by a [[WAjaxControl]]; in which case it _may_ be appropriate to have the empty read-only artefact.
 
 ## Related components
 
@@ -60,6 +54,12 @@ When in a [[read-only state|WTextField#read-only]] a WPasswordField is merely an
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPasswordField.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [JavaDoc];
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+<!-- external links -->
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPasswordField.html
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element
+[type-password]: https://html.spec.whatwg.org/multipage/forms.html#password-state-(type=password)

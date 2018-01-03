@@ -2,8 +2,6 @@ BorderLayout is used to arrange content in a [[WPanel]] into up to five segments
 
 **NOTE** that BorderLayout was originally designed as an emulation of a Java AWT or Swing BorderLayout. It has no real use-case in web applications and should not be used. If we were able to design this from scratch rather than inheriting an 11 year-old Swing-like API we would not have this layout and it is now deprecated.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Diagram information](#diagram-information)
 - [Using BorderLayout](#using-borderlayout)
 - [Layout configuration](#layout-configuration)
@@ -15,8 +13,6 @@ BorderLayout is used to arrange content in a [[WPanel]] into up to five segments
 - [Empty Cells](#empty-cells)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Diagram information
 
@@ -112,5 +108,8 @@ BorderLayout with missing cells:
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/BorderLayout.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/BorderLayout.html

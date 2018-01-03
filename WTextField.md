@@ -3,29 +3,29 @@ WTextField is a component for creating a text input control.
 Many of the methods and properties of WTextField also apply to [[WEmailField]], [[WPasswordField]] and [[WPhoneNumberField]] and documentation of those pages may redirect readers here. In these cases references to WTextField may be read as applying equally to these other input components as exceptions are documented in those components' pages.
 
 - [Why use WTextField](#why-use-wtextfield)
-    - [When not to use](#when-not-to-use)
+  - [When not to use](#when-not-to-use)
 - [Creating a WTextField](#creating-a-wtextfield)
-    - [Setting value](#setting-value)
-        - [Set text value](#set-text-value)
-        - [Set data value](#set-data-value)
+  - [Setting value](#setting-value)
+    - [Set text value](#set-text-value)
+    - [Set data value](#set-data-value)
 - [Accessibility](#accessibility)
-    - [Labeling a WTextField](#labeling-a-wtextfield)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
-    - [Submit on change](#submit-on-change)
-    - [Default focus](#default-focus)
+  - [Labeling a WTextField](#labeling-a-wtextfield)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Submit on change](#submit-on-change)
+  - [Default focus](#default-focus)
 - [Input constraints](#input-constraints)
-    - [Mandatory](#mandatory)
-    - [Maximum length](#maximum-length)
-    - [Minimum length](#minimum-length)
-    - [Input pattern](#input-pattern)
+  - [Mandatory](#mandatory)
+  - [Maximum length](#maximum-length)
+  - [Minimum length](#minimum-length)
+  - [Input pattern](#input-pattern)
 - [Appearance](#appearance)
-    - [Size](#size)
-        - [Width as columns](#width-as-columns)
-        - [Using WField input width](#using-wfield-input-width)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Size](#size)
+    - [Width as columns](#width-as-columns)
+    - [Using WField input width](#using-wfield-input-width)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [Read only](#read-only)
 - [Change action](#change-action)
@@ -389,17 +389,20 @@ For more information on members provided by `SeleniumWTextFieldWebElement` see:
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextField.html);
+- [JavaDoc];
 - [HTML Specification][input];
 - [[List of WComponents]].
 
-[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
-[pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute
-[type]: https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)
-
-[ro]: #read-only
+<!-- internal links -->
 [columns]: #width-as-columns
 [constraints]: #input-constraints
+[labeling]: #labeling-a-wtextfield
 [mandatory]: #mandatory
 [placeholder]: #placeholder
-[labeling]: #labeling-a-wtextfield
+[ro]: #read-only
+
+<!-- external links -->
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTextField.html
+[pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute
+[type]: https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)

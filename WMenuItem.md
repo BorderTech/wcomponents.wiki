@@ -1,13 +1,12 @@
 WMenuItem is a component used to create functional items within a [[WMenu]]. The appearance and interaction model for a menu item is determined by the [[WMenu MenuType property|WMenu#types]].
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Accessibility](#accessibility)
-    - [Access Keys](#access-keys)
+  - [Access Keys](#access-keys)
+  - [Opening new windows](#opening-new-windows)
 - [Commands](#commands)
-    - [Confirmation of actions](#confirmation-of-actions)
-        - [The cancel property](#the-cancel-property)
-        - [The msg property](#the-msg-property)
+  - [Confirmation of actions](#confirmation-of-actions)
+    - [The cancel property](#the-cancel-property)
+    - [The msg property](#the-msg-property)
 - [URLs](#urls)
 - [Selectability](#selectability)
 - [HTML output](#html-output)
@@ -17,22 +16,29 @@ WMenuItem is a component used to create functional items within a [[WMenu]]. The
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Accessibility
 
-WMenuItem uses [[WDecoratedLabel]] as its labeling component. When output as a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) WMenuItem outputs an interactive control and its labeling component must comply with:
+WMenuItem uses [[WDecoratedLabel]] as its labeling component. When output as a HTML [button] element WMenuItem outputs an interactive control and its labeling component must comply with:
 
 - the content must include palpable content
 - the content must include content which is available to assistive technologies, for example if the WMenuItem's [[WDecoratedLabel]] contains only an [[image|WImage]] then that image must have an appropriate `alt` attribute which indicates the intent and purpose of the menu item;
 - the content must contain only phrasing content which precludes all WComponents which output [[non-phrasing content|WComponent content models#flow-content-which-is-not-phrasing-content]];
 - the content may not contain any [[interactive content|WComponent content models#interactive-components]] or [[labels|WLabel]].
 
-If the WMenuItem's [`url` property](#the-url-property) and [`targetWindow` property](#the-targetwindow-property) are both set then the content _should_ indicate to all users that invoking the button will open a new window/browser tab.
+If the WMenuItem has a [URL] and [opens a new window or tab][new-window] then the content _should_ indicate to all users that invoking the button will open a new window/browser tab.
 
 ### Access Keys
 
-A WMenuItem may be given an [[access key|Using access keys]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu).
+A WMenuItem may be given an [[access key|Using access keys]] to provide rapid keyboard access. This will only be available is the WMenuItem is added directly to a [[WMenu]]. Keyboard access to other menu items is through the initial letter of the item's text label as per the [WAI-ARIA authoring practices for a menu][aria-ap-menu].
+
+### Opening new windows
+
+If a WMenuItem has a [URL] then this may be used to open the linked resource in a new tab or window using the targetwindow property. This _may_ cause problems for some users and should be avoided where possible. In the case where this is unavoidable the WMenuItem's [button] will have the attribute `aria-haspopup="true"`.
+
+``` java
+// with WMenuItem `linkItem`
+linkItem.setTargetWindow("_blank");
+```
 
 ## Commands
 
@@ -64,7 +70,7 @@ item.setAction(new ValidatingAction(messages.getValidationErrors(), target) {
 
 ### Confirmation of actions
 
-There are two mechanisms which will result in a user being asked to confirm a button click. If the WMenuItem has its [`cancel` property](#the-cancel-property) set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the menu item has its [`msg` property](#confirmation) set to a non-empty String the user will always be asked to confirm the action (unless the [`cancel` property](#the-cancel-property) is also set in which case the action will only need to be confirmed if there are unsaved changes).
+There are two mechanisms which will result in a user being asked to confirm a button click. If the WMenuItem has its [cancel] property set `true` the user will be asked to confirm the cancel action if there are unsaved changes. If the menu item has its [msg property] set to a non-empty String the user will always be asked to confirm the action (unless the [cancel] property is also set in which case the action will only need to be confirmed if there are unsaved changes).
 
 #### The cancel property
 
@@ -110,11 +116,11 @@ If an application has a [[WSubMenu]] (or [[WMenu]]) which supports selection of 
 
 Conversely, if you have a [[WSubMenu]] or [[WMenu]] which does not support selection you must specify explicitly any WMenuItem which is able to support being selected; otherwise no WMenuItems will be able to be selected.
 
-If a WMenuItem does not have an [[Action]] or a [URL](#urls) then it may still be selectable. The impact of this is entirely dependent on the application context. If a tree-like selection tool is required then [[WTree]] _may_ be a more appropriate tool.
+If a WMenuItem does not have an [[Action]] or a [URL] then it may still be selectable. The impact of this is entirely dependent on the application context. If a tree-like selection tool is required then [[WTree]] _may_ be a more appropriate tool.
 
 ## HTML output
 
-WMenuItem will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) if it has an [[Action]] or [URL](#urls); otherwise a HTML div element.
+WMenuItem will output a HTML [button] element if it has an [[Action]] or [URL]; otherwise a HTML div element.
 
 ## Disabling
 
@@ -150,9 +156,23 @@ To maximise the user's comfort in using a WMenuItem with an image the following 
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMenuItem.html);
-- [WAI-ARIA menuitem role](http://www.w3.org/TR/wai-aria/roles#menuitem);
-- [WAI-ARIA menu menuitemcheckbox](http://www.w3.org/TR/wai-aria/roles#menuitemcheckbox);
-- [WAI-ARIA menu menuitemradio](http://www.w3.org/TR/wai-aria/roles#menuitemradio);
-- [WAI-ARIA authoring practices for a menu](http://www.w3.org/TR/wai-aria-practices/#menu);
+- [JavaDoc];
+- [WAI-ARIA menuitem role][aria-menuitem];
+- [WAI-ARIA menu menuitemcheckbox][aria-menuitemcheckbox];
+- [WAI-ARIA menu menuitemradio][aria-menuitemradio];
+- [WAI-ARIA authoring practices for a menu][aria-ap-menu];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[cancel]: #the-cancel-property
+[msg property]: #the-msg-property
+[new-window]: #opening-new-windows
+[URL]: #urls
+
+<!-- external links -->
+[aria-ap-menu]: http://www.w3.org/TR/wai-aria-practices/#menu
+[aria-menuitem]: http://www.w3.org/TR/wai-aria/roles#menuitem
+[aria-menuitemcheckbox]: http://www.w3.org/TR/wai-aria/roles#menuitemcheckbox
+[aria-menuitemradio]: http://www.w3.org/TR/wai-aria/roles#menuitemradio
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMenuItem.html

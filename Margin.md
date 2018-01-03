@@ -1,10 +1,5 @@
 Margin is used to set space around a container component. It is usually better to do this in [[application specific CSS|Adding custom CSS]].
 
-
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Introduction](#introduction)
 - [Why use Margin](#why-use-margin)
 - [Adding margin](#adding-margin)
@@ -16,8 +11,6 @@ Margin is used to set space around a container component. It is usually better t
   - [Templates](#templates)
 - [Older versions](#older-versions)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Introduction
 
@@ -141,7 +134,9 @@ Before v1.4 Margins were set as integers but then manipulated in the client code
 - [JavaDoc]
 - [[List of WComponents]]
 
-
+<!-- internal links -->
 [marginable]: #marginable-wcomponents
-[JavaDoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Marginable.html
 [sizes]: #margin-sizes
+
+<!-- external links -->
+[JavaDoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Marginable.html

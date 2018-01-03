@@ -9,13 +9,13 @@ The [list of WComponents below][listed components]: don't add them by themselves
 - [What it is all about](#what-it-is-all-about)
 - [List of WComponents](#list-of-wcomponents)
 - [Rendering problems](#rendering-problems)
-    - [Empty containers](#empty-containers)
-        - [How to add these components](#how-to-add-these-components)
-        - [Special condition for BorderLayout](#special-condition-for-borderlayout)
-    - [Empty content](#empty-content)
-        - [Avoiding this issue](#avoiding-this-issue)
-    - ["Empty" repeated controls](#empty-repeated-controls)
-        - [Avoiding empty repeated controls](#avoiding-empty-repeated-controls)
+  - [Empty containers](#empty-containers)
+    - [How to add these components](#how-to-add-these-components)
+    - [Special condition for BorderLayout](#special-condition-for-borderlayout)
+  - [Empty content](#empty-content)
+    - [Avoiding this issue](#avoiding-this-issue)
+  - ["Empty" repeated controls](#empty-repeated-controls)
+    - [Avoiding empty repeated controls](#avoiding-empty-repeated-controls)
 - [Hint: use WContainer](#hint-use-wcontainer)
 - [Special conditions for WLabel](#special-conditions-for-wlabel)
 - [Hidden components](#hidden-components)
@@ -154,7 +154,10 @@ Components in this state are considered to be in an error state. The theme will 
 - [[WContainer]];
 - [[List of WComponents]].
 
-[palpable content]: https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2
-[listed components]: #list-of-wcomponents
+<!-- internal links -->
 [empty container]: #empty-containers
+[listed components]: #list-of-wcomponents
 [specialwlabel]: #special-conditions-for-wlabel
+
+<!-- external links -->
+[palpable content]: https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2

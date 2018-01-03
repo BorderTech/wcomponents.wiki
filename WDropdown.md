@@ -3,32 +3,32 @@ WDropdown is a component used to make a space-limited (usually single line) sing
 WDropdown _may_ be used to create [combo-boxes][combo] but this is better implemented using [[WTextField]] with [[WSuggestions]].
 
 - [Why use WDropdown](#why-use-wdropdown)
-    - [When not to use](#when-not-to-use)
+  - [When not to use](#when-not-to-use)
 - [Creating WDropdown](#creating-wdropdown)
-    - [Cacheable options and performance](#cacheable-options-and-performance)
+  - [Cacheable options and performance](#cacheable-options-and-performance)
 - [Selection constraints](#selection-constraints)
-    - [Mandatory selection](#mandatory-selection)
-    - [Allowing no selection](#allowing-no-selection)
+  - [Mandatory selection](#mandatory-selection)
+  - [Allowing no selection](#allowing-no-selection)
 - [Accessibility](#accessibility)
-    - [Use without a mouse](#use-without-a-mouse)
-        - [Type-ahead](#type-ahead)
-    - [Labeling a WDropdown](#labeling-a-wdropdown)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
-    - [Submit on change](#submit-on-change)
+  - [Use without a mouse](#use-without-a-mouse)
+    - [Type-ahead](#type-ahead)
+  - [Labeling a WDropdown](#labeling-a-wdropdown)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
+  - [Submit on change](#submit-on-change)
 - [Read only](#read-only)
 - [Appearance](#appearance)
-    - [Design notes](#design-notes)
-    - [Customising based on HTML class](#customising-based-on-html-class)
-    - [The size of a WDropdown](#the-size-of-a-wdropdown)
+  - [Design notes](#design-notes)
+  - [Customising based on HTML class](#customising-based-on-html-class)
+  - [The size of a WDropdown](#the-size-of-a-wdropdown)
 - [COMBO form](#combo-form)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Related components](#related-components)
-    - [Alternate single selection components](#alternate-single-selection-components)
+  - [Alternate single selection components](#alternate-single-selection-components)
 - [Further information](#further-information)
 
 ## Why use WDropdown
@@ -215,15 +215,15 @@ A WDropdown may be hidden on page load. When hidden the WDropdown is not availab
 - [WAI-ARIA combobox guidelines][aria-combo]
 - [[List of WComponents]].
 
-
-[no-select]: #allowing-no-selection
+<!-- internal links -->
 [combo]: #combo-form
 [constraints]: #selection-constraints
 [design]: #design-notes
 [mandatory]: #mandatory-selection
+[no-select]: #allowing-no-selection
 [read-only]: #read-only
 
-
+<!-- external links -->
 [aria-combo]: http://www.w3.org/TR/wai-aria-practices/#combobox
-[select]: https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDropdown.html
+[select]: https://html.spec.whatwg.org/multipage/form-elements.html#the-select-element

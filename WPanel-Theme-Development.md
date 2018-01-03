@@ -1,6 +1,6 @@
 WPanel appearance in the default theme is purposely minimal and can mostly be updated to meet branding standards by over-riding Sass variables and by extension.
 
-The appearance of decorated [Types](#type) such as [Type.HEADER](#typeheader), is a primary differentiator of applications from different themes. The theme appearance is all determined in CSS through the theme Sass source and is adjustable at theme build time and within an application using any theme. This section is concerned only with theme build-time options. For information about extending the appearance in a theme see [[Creating a theme]] and for application level changes see [[Adding custom CSS]]. In both cases the [[Theme class name conventions]] may prove useful.
+The appearance of decorated [[Types|WPanel#type]] such as [[WPanel.Type.HEADER|WPanel#typeheader]], is a primary differentiator of applications from different themes. The theme appearance is all determined in CSS through the theme Sass source and is adjustable at theme build time and within an application using any theme. This section is concerned only with theme build-time options. For information about extending the appearance in a theme see [[Creating a theme]] and for application level changes see [[Adding custom CSS]]. In both cases the [[Theme class name conventions]] may prove useful.
 
 ## Core variables
 

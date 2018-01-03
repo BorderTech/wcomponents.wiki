@@ -1,5 +1,4 @@
 WMessageBox is a component for containing and highlighting feedback messages including [[WValidationErrors]].
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Using WMessageBox](#using-wmessagebox)
 - [Creating a WMessageBox](#creating-a-wmessagebox)
@@ -13,8 +12,6 @@ WMessageBox is a component for containing and highlighting feedback messages inc
   - [Context sensitive messages](#context-sensitive-messages)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Using WMessageBox
 
@@ -84,7 +81,7 @@ One would expect a message box containing information pertinent to completing a 
 
 ## HTML output
 
-WMessageBox outputs a [HTML section element](https://html.spec.whatwg.org/multipage/semantics.html#the-section-element) and must not be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
+WMessageBox outputs a [section] element and must not be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]].
 
 ## Appearance
 
@@ -134,5 +131,9 @@ WMessageBox may be hidden (and shown) by a [[WSubordinateControl]] allowing mess
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessageBox.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessageBox.html
+[section]: https://html.spec.whatwg.org/multipage/semantics.html#the-section-element

@@ -1,11 +1,11 @@
 WColumn is a required component of a [[WRow]]. Each WColumn holds content, the [[WRow]] holds the columns.
 
 - [Why use WColumn](#why-use-wcolumn)
-    - [When not to use](#when-not-to-use)
-    - [Diagram information](#diagram-information)
+  - [When not to use](#when-not-to-use)
+  - [Diagram information](#diagram-information)
 - [Creating a WColumn](#creating-a-wcolumn)
-    - [Setting width](#setting-width)
-    - [Setting alignment](#setting-alignment)
+  - [Setting width](#setting-width)
+  - [Setting alignment](#setting-alignment)
 - [HTML output](#html-output)
 - [Modifying with HTML class](#modifying-with-html-class)
 - [Responsive design](#responsive-design)
@@ -80,9 +80,9 @@ The illustration below shows a [[WRow]] with several WColumns with different wid
 
 The alignment property determines how the components added to the WColumn will be presented in the UI. This is set using the `WColumn.Alignment` enum. Available settings for this property are:
 
-* `LEFT` (default) in which components in a WColumn are left aligned relative to the column;
-* `RIGHT` in which components in a WColumn are right aligned relative to the column;
-* `CENTER` in which components in a WColumn are center aligned relative to the column.
+- `LEFT` (default) in which components in a WColumn are left aligned relative to the column;
+- `RIGHT` in which components in a WColumn are right aligned relative to the column;
+- `CENTER` in which components in a WColumn are center aligned relative to the column.
 
 ``` java
 // with WColumn col
@@ -111,13 +111,18 @@ WColumn may be used to create a [[naming context|WNamingContext#using-naming-con
 
 ## Related components
 
-* [[WRow]]
-* [[ColumnLayout|WPanel ColumnLayout]]
+- [[WRow]]
+- [[ColumnLayout|WPanel ColumnLayout]]
 
 ## Further information
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WColumn.html);
-* [[Responsive design]];
-* [[List of WComponents]].
 
-[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+- [JavaDoc];
+- [[Responsive design]];
+- [[List of WComponents]].
+
+<!-- internal links -->
 [width]: #setting-width
+
+<!-- external links -->
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WColumn.html

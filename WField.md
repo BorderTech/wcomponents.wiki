@@ -2,15 +2,15 @@ WField is the container for each individual label:control pair in a [[WFieldLayo
 
 - [Why use WField](#why-use-wfield)
 - [Creating a WField](#creating-a-wfield)
-    - [Fields without labels](#fields-without-labels)
-    - [Fields with non-Input components](#fields-with-non-input-components)
+  - [Fields without labels](#fields-without-labels)
+  - [Fields with non-Input components](#fields-with-non-input-components)
 - [Sample appearance](#sample-appearance)
 - [Accessing the control and label](#accessing-the-control-and-label)
-    - [The control](#the-control)
-    - [The label](#the-label)
-    - [Label text](#label-text)
+  - [The control](#the-control)
+  - [The label](#the-label)
+  - [Label text](#label-text)
 - [Input validation](#input-validation)
-    - [Warning messages](#warning-messages)
+  - [Warning messages](#warning-messages)
 - [Controlling input width](#controlling-input-width)
 - [Hiding](#hiding)
 - [Theme development](#theme-development)
@@ -269,6 +269,9 @@ Support for `inputWidth` may be extended. Each WField which has inputWidth set h
 - [JavaDoc];
 - [[List of WComponents]].
 
+<!-- internal links -->
 [theme development]: #theme-development
+
+<!-- external links -->
 [input-javadoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Input.html
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WField.html

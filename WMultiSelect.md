@@ -2,10 +2,6 @@
 
 WMultiSelect allows for [[implicit null selection|WComponents null selection]] (unlike [[WDropdown]] or [[WRadioButtonSelect]]).
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WMultiSelect](#why-use-wmultiselect)
   - [When not to use](#when-not-to-use)
 - [Creating WMultiSelect](#creating-wmultiselect)
@@ -15,6 +11,7 @@ WMultiSelect allows for [[implicit null selection|WComponents null selection]] (
   - [Use without a mouse](#use-without-a-mouse)
     - [Type-ahead](#type-ahead)
   - [Labeling](#labeling)
+    - [Exposing constraints](#exposing-constraints)
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
@@ -35,8 +32,6 @@ WMultiSelect allows for [[implicit null selection|WComponents null selection]] (
 - [Related components](#related-components)
   - [Alternative multi selection components](#alternative-multi-selection-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WMultiSelect
 
@@ -119,9 +114,9 @@ A WMultiSelect which is _not_ appropriately labelled may display an [[unlabelled
 
 #### Exposing constraints
 
-If the WMultiSelect has [selection constraints](#selection-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+If the WMultiSelect has [selection constraints] then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-If the control is [mandatory](#mandatory-selection) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the control is [mandatory] this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
 ### Setting a toolTip
 
@@ -168,7 +163,7 @@ field.setMandatory(true);
 
 The minimum number of selected options which constitutes a valid selection, **if any selection is made at all** may be set on any WMultiSelect in an interactive state.
 
-This property is set as an integer. It should not be specified as 1; if the component must have a selection then the [mandatory state](#mandatory-selection) should be used, if the component is optional and the minimum number of selections, if any are made, is 1 then setting the min property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This could be done in the label text or as a [[label hint|WLabel#hints]].
+This property is set as an integer. It should not be specified as 1; if the component must have a selection then the [mandatory] state should be used, if the component is optional and the minimum number of selections, if any are made, is 1 then setting the min property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This could be done in the label text or as a [[label hint|WLabel#hints]].
 
 ``` java
 // with WMultiSelect `field`
@@ -177,7 +172,7 @@ field.setMinSelect(3);
 fieldLabel.setHint("select at least three options");
 ```
 
-Setting a minimum number of selected options **will not automatically make the component mandatory**. The number selected is validated only if the user has made a selection. To make a component mandatory use the [mandatory state](#mandatory-selection). These may be used in conjunction to enforce a required minimum selection by the user.
+Setting a minimum number of selected options **will not automatically make the component mandatory**. The number selected is validated only if the user has made a selection. To make a component mandatory use the [mandatory] state. These may be used in conjunction to enforce a required minimum selection by the user.
 
 ### Maximum selections
 
@@ -208,7 +203,7 @@ WMultiSelect outputs a browser-determined HTML `select` element with the `multip
 
 ### Adjusting the appearance
 
-The only appearance option is the number of rows to show in the select (i.e. the height of the component). If this is not set it is determined by the browser and is commonly **4 rows**. Note that this constraint is **not** applied when the component is in a [read-only state](#read-only) and is not implemented by Apple in iOS for reasons known only to them.
+The only appearance option is the number of rows to show in the select (i.e. the height of the component). If this is not set it is determined by the browser and is commonly **4 rows**. Note that this constraint is **not** applied when the component is in a [read-only] state and is not implemented by Apple in iOS for reasons known only to them.
 
 ``` java
 // with WMultiSelect `field`
@@ -228,13 +223,13 @@ The minimum allowed rows is 2 which was determined to remove usability problems 
 
 The width of a WMultiSelect is determined by the visible width of the characters in its longest option. This width may be constrained by the component's container, for example by a [[WColumn]] width or an `inputWidth` setting on a [[WField]].
 
-Other [customisations are available](#custom-design-and-behaviour) within an individual application.
+Other [customisations are available][customisations] within an individual application.
 
 ## HTML output
 
-WMultiSelect outputs a HTML select element. This is a labelable, interactive form-bound control and may not be placed in any context which forbids this content type. WMultiSelect has the HTML select element's `multiple` attribute set.
+WMultiSelect outputs a HTML [select] element. This is a labelable, interactive form-bound control and may not be placed in any context which forbids this content type. WMultiSelect has the HTML [select] element's `multiple` attribute set.
 
-When in a [read-only state](#tread-only) the WMultiSelect's selected options are output in a [HTML ul element](https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element). Only the selected options (if any) are output.
+When in a [read-only] state the WMultiSelect's selected options are output in a [HTML ul element][ul]. Only the selected options (if any) are output.
 
 ## Read-only
 
@@ -260,7 +255,7 @@ The selected state of all options in this case is the same as if they were all d
 
   ![disabled select with selections](img/WMultiSelect-selected-disabled.png)
 
-A WMultiSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use a [read-only state](##read-only).
+A WMultiSelect should not be output in a disabled state if the intent is to not allow the user to enable the control through the use of a [[WSubordinateControl]]. In this case it is more appropriate to use a [read-only] state.
 
 ## Hiding
 
@@ -290,6 +285,17 @@ field.setHtmlClass("myMagicClass anotherMagicClass");
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelect.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-select-element);
+- [JavaDoc];
+- [HTML Specification][select];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[customisations]: #custom-design-and-behaviour
+[mandatory]: #mandatory-selection
+[read-only]: #read-only
+[selection constraints]: #selection-constraints
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelect.html
+[select]: https://html.spec.whatwg.org/multipage/forms.html#the-select-element
+[ul]: https://html.spec.whatwg.org/multipage/grouping-content.html#the-ul-element

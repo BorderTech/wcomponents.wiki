@@ -1,6 +1,4 @@
-WImage is a component for adding content images to an application. WImage outputs a [HTML img element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element) and may be placed in the content of any other container WComponent.
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+WImage is a component for adding content images to an application. WImage outputs a HTML [img] element and may be placed in the content of any other container WComponent.
 
 - [Creating WImage](#creating-wimage)
   - [Attaching an image](#attaching-an-image)
@@ -15,11 +13,9 @@ WImage is a component for adding content images to an application. WImage output
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Creating WImage
 
-WImage has three constructors. The default constructor creates a WImage which has no actual image. A WImage may be created using an ImageResource or with a `String` path to a resource on the classpath and a `String` [description](#text-equivalent).
+WImage has three constructors. The default constructor creates a WImage which has no actual image. A WImage may be created using an ImageResource or with a `String` path to a resource on the classpath and a `String` [description].
 
 ``` java
 // Create an empty WImage
@@ -78,11 +74,11 @@ wImage.setCacheKey(VERSION);
 
 ## Accessibility
 
-The main accessibility issues surrounding WImage are those which apply to [non-text content](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html). Most simply [the image description](#text-equivalent) must be appropriate for the image and its use-case. For example, where a WImage is used as a decorative icon on a [[WButton]] which also has a text label the most appropriate description is probably an empty string. For more information see [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html).
+The main accessibility issues surrounding WImage are those which apply to [non-text content][text-equiv]. Most simply [the image description][description] must be appropriate for the image and its use-case. For example, where a WImage is used as a decorative icon on a [[WButton]] which also has a text label the most appropriate description is probably an empty string. For more information see [Understanding WCAG 2.0 - text equivalent][text-equiv].
 
 ### Text equivalent
 
-The WImage description sets the HTML img element's `alt` attribute. This is a mandatory attribute in the HTML5 specification for all images with a content implication and is required to provide a text alternative to indicate the content and purpose of the image (see the [HTML5 specification](https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-alt) and [WCAG 2.0 guidelines](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html)).
+The WImage description sets the HTML img element's `alt` attribute. This is a mandatory attribute in the HTML5 specification for all images with a content implication and is required to provide a text alternative to indicate the content and purpose of the image (see the [HTML5 specification][alt] and [WCAG 2.0 guidelines][text-equiv]).
 
 If the image is part of the page content (such as an identification photograph) then the `alt` property **must** be specified and **specified appropriately**. The `alt` property is expected to provide a text equivalent for the image, not a complete description. The text equivalent should be as brief as possible whilst still supplying the information needed so that the page's meaning does not change if the image is replaced by its text equivalent.
 
@@ -100,11 +96,11 @@ wImage.setAlternativeText(DESCRIPTION);
 wImage.setAlternativeText("");
 ```
 
-For more information about image descriptions see [the WCAG 2.0 guidelines for text equivalence](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html).
+For more information about image descriptions see [the WCAG 2.0 guidelines for text equivalence][text-equiv].
 
 ### Size
 
-Another issue which is often overlooked is the use of images of an inappropriate [size](#dimensions). If a WImage is used as the _only_ visible content of a [[Wlink]], for example, then it should be large enough to both be easily discernible and make the link hit zone a reasonable size; it should not, however, be so big that it causes wrapping or overflow issues on small screened devices.
+Another issue which is often overlooked is the use of images of an inappropriate [size]. If a WImage is used as the _only_ visible content of a [[Wlink]], for example, then it should be large enough to both be easily discernible and make the link hit zone a reasonable size; it should not, however, be so big that it causes wrapping or overflow issues on small screened devices.
 
 ## Accessing the image
 
@@ -157,7 +153,17 @@ A WImage may be hidden on page load. When hidden the WImage is not available to 
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WImage.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element);
-- [Understanding WCAG 2.0 - text equivalent](http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html);
+- [JavaDoc];
+- [HTML Specification][img];
+- [Understanding WCAG 2.0 - text equivalent][text-equiv];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[description]: #text-equivalent
+[size]: #dimensions
+
+<!-- external links -->
+[alt]: https://html.spec.whatwg.org/multipage/embedded-content.html#attr-img-alt
+[img]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WImage.html
+[text-equiv]: http://www.w3.org/TR/UNDERSTANDING-WCAG20/text-equiv.html

@@ -1,7 +1,5 @@
 WMessages is the component used to add each message to a WMessageBox.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Using WMessages](#using-wmessages)
   - [Adding messages](#adding-messages)
 - [Arrangement of messages](#arrangement-of-messages)
@@ -10,8 +8,6 @@ WMessages is the component used to add each message to a WMessageBox.
 - [HTML output](#html-output)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Using WMessages
 
@@ -63,7 +59,7 @@ messages.setLayout(new FlowLayout(FlowLayout.Alignment.VERTICAL, 12));
 
 WMessages extends [[WPanel]]. Therefore many of the [[WPanel]] properties _may_ be applied to WMessages. It is **strongly** recommended that most be avoided and that the [[WPanel]] `Type` is **never** set: the output of WMessages appears to be wrapped in a [[WPanel]] and setting the `Type` may have unexpected results.
 
-The WMessages may have a Layout (see [arrangement of messages](#arrangement-of-messages)) and a [[Margin]]. All other options are best avoided.
+The WMessages may have a Layout (see [arrangement of messages][layout]) and a [[Margin]]. All other options are best avoided.
 
 ## Accessing a message box
 
@@ -95,5 +91,12 @@ The [[WMessageBox]] wrappers are themselves in a [[WPanel]].
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+
+<!-- internal links -->
+[layout]: #arrangement-of-messages
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMessages.html

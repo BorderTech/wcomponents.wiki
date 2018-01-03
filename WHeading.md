@@ -3,28 +3,28 @@ WHeading is a component for creating headings.
 - [Why use WHeading](#why-use-wheading)
 - [When not to use](#when-not-to-use)
 - [Creating a WHeading](#creating-a-wheading)
-    - [Heading level](#heading-level)
-    - [Content](#content)
-        - [Unescaped text](#unescaped-text)
+  - [Heading level](#heading-level)
+  - [Content](#content)
+    - [Unescaped text](#unescaped-text)
 - [Accessibility](#accessibility)
 - [Appearance](#appearance)
-    - [Margins](#margins)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Margins](#margins)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [WComponents which are not headings](#wcomponents-which-are-not-headings)
 - [Theme developers notes](#theme-developers-notes)
-    - [Sass](#sass)
-        - [Default heading states](#default-heading-states)
-        - [Page headers](#page-headers)
-        - [Section headings](#section-headings)
-        - [WCollapsible headings](#wcollapsible-headings)
-        - [WDialog headings](#wdialog-headings)
+  - [Sass](#sass)
+    - [Default heading states](#default-heading-states)
+    - [Page headers](#page-headers)
+    - [Section headings](#section-headings)
+    - [WCollapsible headings](#wcollapsible-headings)
+    - [WDialog headings](#wdialog-headings)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
 ## Why use WHeading
 
-WHeading creates heading elements `h1` to `h6`. If the UI requires an application to be broken up by heading then WHeading will allow this. Note, however, that there are other ways to apply headings. Section content with in-built headings can be created using [[WSection]], [[WPanel]] `Type.CHROME` and [[WPanel]] `Type.ACTION`. [[WCollapsible]] can also create a heading from its labelling content.
+WHeading creates heading elements [`h1` to `h6`][h1]. If the UI requires an application to be broken up by heading then WHeading will allow this. Note, however, that there are other ways to apply headings. Section content with in-built headings can be created using [[WSection]], [[WPanel]] `Type.CHROME` and [[WPanel]] `Type.ACTION`. [[WCollapsible]] can also create a heading from its labelling content.
 
 ## When not to use
 
@@ -61,17 +61,16 @@ mainHeading.setHeadingLevel(HeadingLevel.H2);
 
 ### Content
 
-The content of a WHeading must be appropriate for a heading and must describe the content to which the heading forms the header. For more information see [HTML specification](https://html.spec.whatwg.org/multipage/sections.html#headings-and-sections), [WCAG 2 SC 2.4.6](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-descriptive.html) and [WCAG G130](https://www.w3.org/TR/2016/NOTE-WCAG20-TECHS-20161007/G130).
+The content of a WHeading must be appropriate for a heading and must describe the content to which the heading forms the header. For more information see [HTML specification][semantics], [WCAG 2 SC 2.4.6][SC246] and [WCAG G130][G130].
 
-A WHeading may contain simple text (which may be [unescaped](#unescaped-text)) or a [[WDecoratedLabel]]. When using [unescaped text](#unescaped-text) or [[WDecoratedLabel]] the content must still be appropriate for a heading and be phrase content only (see [[WComponent content models|WComponent content models|#phrasing-content]]).
+A WHeading may contain simple text (which may be [unescaped][unescaped]) or a [[WDecoratedLabel]]. When using [unescaped text][unescaped] or [[WDecoratedLabel]] the content must still be appropriate for a heading and be phrase content only (see [[WComponent content models|WComponent content models|#phrasing-content]]).
 
 #### Unescaped text
 
 WHeading supports unescaped content. This means it is possible to have raw HTML in a WComponent. This is best avoided, for example the following option for creating a coloured heading is usually a **very bad idea**:
 
 ```java
-WHeading unescapedHeading = new WHeading(
-  HeadingLevel.H3,
+WHeading unescapedHeading = new WHeading(HeadingLevel.H3,
   "<span style='color:red'>Red H3 (unescaped text)</span>");
 
 unescapedHeading.setEncodeText(false);
@@ -80,19 +79,17 @@ unescapedHeading.setEncodeText(false);
 If a heading contains punctuation unescaped content may be appropriate:
 
 ```java
-WHeading unescapedHeading = new WHeading(
-  HeadingLevel.H3, "The User‘s Details");
+WHeading unescapedHeading = new WHeading(HeadingLevel.H3, "The User‘s Details");
 // if not unescaped would output "The User&quot;s Details"
 unescapedHeading.setEncodeText(false);
 // will now output "The User’s Details"
 ```
 
-
 ## Accessibility
 
 All WHeadings must have palpable content and should _preferably_ have text content. The content of the heading should be appropriate for a section heading and not usually contain meta-data. Headings should be brief but descriptive. Within any given section (actual or virtual) heading should be unique. It is preferred that all headings in any screen be unique.
 
-All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the HTML specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) and its [semantics of headings and sections](https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections).
+All WHeadings must have an appropriate [[HeadingLevel]] which conforms with [the HTML specification][h1] and its [semantics of headings and sections][semantics].
 
 WHeading outputs non-phrasing content and **must not** be placed in WComponents which must only [[contain phrasing content|WComponent content models#components-which-require-phrasing-content]]. The content model of WHeading is phrase content and so must **only** contain text or components which outputs [[phrasing content|WComponent content models#phrasing-content]]. It could be deemed inappropriate to add [[form controls|WComponent form controls]] or similar interactive components since it is difficult to argue that a control forms part of a heading. This construct is not enforced, however, so long as the components are of the correct content category.
 
@@ -114,11 +111,11 @@ For more information see [[WComponents HTML class property]].
 
 ## HTML output
 
-WHeading outputs an element dependent upon its [[HeadingLevel]] property. These are [h1, h2, h3, h4, h5 or h6](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements) elements.
+WHeading outputs an element dependent upon its [[HeadingLevel]] property. These are [h1, h2, h3, h4, h5 or h6][h1] elements.
 
 ## WComponents which are not headings
 
-Some WComponents contain labeling elements which may appear similar to headings. No WComponent outputs a `h2`...`h6` element other than WHeading. Only those components which output a default heading output a `h1` element. The components which are most commonly confused with WHeadings are:
+Some WComponents contain labeling elements which may appear similar to headings. No WComponent outputs a [`h2`...`h6`][h1] element other than WHeading. Only those components which output a default heading output a [h1] element. The components which are most commonly confused with WHeadings are:
 
 - the summary element of a [[WCollapsible]] (unless the [[HeadingLevel]] property is set);
 - the legend of a [[WFieldSet]]; and
@@ -183,8 +180,18 @@ Variable                 | Notes
 - [[WCollapsible]] _may_ use a heading element as part of its labelling content if it has a [[HeadingLevel]] set
 
 ## Further information
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHeading.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements);
-- [WCAG SC 2.4.6](https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-descriptive.html);
-- [WCAG G130](https://www.w3.org/TR/2016/NOTE-WCAG20-TECHS-20161007/G130);
+- [JavaDoc];
+- [HTML Specification][h1];
+- [WCAG SC 2.4.6][SC246];
+- [WCAG G130][G130];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[unescaped]: #unescaped-text
+
+<!-- external links -->
+[G130]: https://www.w3.org/TR/2016/NOTE-WCAG20-TECHS-20161007/G130
+[h1]: https://html.spec.whatwg.org/multipage/semantics.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHeading.html
+[SC246]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/navigation-mechanisms-descriptive.html
+[semantics]: https://html.spec.whatwg.org/multipage/semantics.html#headings-and-sections

@@ -1,18 +1,12 @@
 WPrintButton is a component for printing the current screen. It is a client-only print and the output is determined by the user's print and browser settings.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [Creating a WPrintButton](#creating-a-wprintbutton)
 - [Accessibility](#accessibility)
-	- [Access Keys](#access-keys)
-	- [Setting a tool tip](#setting-a-tool-tip)
+  - [Access Keys](#access-keys)
+  - [Setting a tool tip](#setting-a-tool-tip)
 - [HTML output](#html-output)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Creating a WPrintButton
 
@@ -28,7 +22,7 @@ WButton button = new WButton("Print this page");
 
 ## Accessibility
 
-WPrintButton will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final button because an [image](#images-in-buttons) is displayed as the only content of the button.
+WPrintButton will be accessible if it is created with a reasonable labelling string - even if this string is not displayed on the final button because an [[image|WButton#images-in-buttons]] is displayed as the only content of the button.
 
 ``` java
 WPrintButton printButton = new WPrintButton("Print");
@@ -52,7 +46,7 @@ See [[toolTip|WComponents toolTip property]].
 
 ## HTML output
 
-WPrintButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element). This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category. The allowed content of WPrintButton is a String label and optional image.
+WPrintButton will output a HTML [button] element. This is an interactive, form bound control and therefore may not be used in any context where the content model forbids this content category. The allowed content of WPrintButton is a String label and optional image.
 
 Refer to the information on [[WButton]] for more details about creating and adding content to a WPrintButton and the properties available. The following aspects of [[WButton]] are not applicable to WPrintButton:
 
@@ -67,5 +61,9 @@ Refer to the information on [[WButton]] for more details about creating and addi
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPrintButton.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- external links -->
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPrintButton.html

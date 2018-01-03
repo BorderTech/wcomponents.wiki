@@ -1,7 +1,5 @@
 ListLayout is a content layout model for [[WPanel]]. It produces a list where each WComponent added to the ListLayout forms one list item. Ordered and unordered lists are able to be made using ListLayout. Lists may be vertical or horizontal and unordered lists have a choice of item dividers.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [WList](#wlist)
   - [Repeated Component](#repeated-component)
 - [Layout configuration](#layout-configuration)
@@ -17,8 +15,6 @@ ListLayout is a content layout model for [[WPanel]]. It produces a list where ea
 - [Related Components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## WList
 
 WList is a special purpose WComponent for making lists from a repeated component. For all design purposes it is identical to ListLayout and the XML output is identical. WList is a specific form of [[WRepeater]] and each item in the list is an instance of the [[WRepeater]]'s repeated component.
@@ -29,9 +25,9 @@ A WList repeated component may be any WComponent with a UI artefact. It **must n
 
 ## Layout configuration
 
-The properties of a ListLayout which effect the rendering are the [Type](#type), [gap](#spacing), [separator](#separator) and [alignment](#alignment).
+The properties of a ListLayout which effect the rendering are the [Type], [gap], [separator] and [alignment].
 
-The [ordered](#ordered-lists) property is used to create an ordered list. This is a semantic rather than stylistic property: an ordered list should be used only (and whenever) the order of items in a list is meaningful and incremental.
+The [ordered] property is used to create an ordered list. This is a semantic rather than stylistic property: an ordered list should be used only (and whenever) the order of items in a list is meaningful and incremental.
 
 ### Type
 
@@ -99,7 +95,7 @@ The default for this setting is to have no marker even for a normal bullet list.
 
 Lists are, by default, not ordered. To make an ordered list the ordered property is used. If the list is ordered then the separator property will be ignored unless it is NONE and all lists will be numbered as per the user agent default ordering system.
 
-When the list is ordered and the [Type](#type) is `FLAT` and the [separator](#separator) is not `NONE` then the list will be ordered using a generic counter consisting of the incremental count integer followed immediately by a FULL STOP (".") character.
+When the list is ordered and the [Type] is `FLAT` and the [separator] is not `NONE` then the list will be ordered using a generic counter consisting of the incremental count integer followed immediately by a FULL STOP (".") character.
 
 #### Ordered Lists
 
@@ -180,6 +176,17 @@ The following is typical output for a ListLayout. In this example the list os no
 
 ## Further information
 
-- [JavaDoc for ListLayout](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ListLayout.html);
-- [JavaDoc for WList](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WList.html);
+- [JavaDoc for ListLayout];
+- [JavaDoc for WList];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[alignment]: #alignment
+[gap]: #spacing
+[ordered]: #ordered-lists
+[separator]: #separator
+[Type]: #type
+
+<!-- external links -->
+[JavaDoc for ListLayout]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ListLayout.html
+[JavaDoc for WList]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WList.html

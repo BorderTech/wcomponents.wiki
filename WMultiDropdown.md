@@ -1,36 +1,33 @@
-WMultiDropdown is a component for creating a multi-select tool from a sequence of single-select dropdowns (using [HTML select elements](https://html.spec.whatwg.org/multipage/forms.html#the-select-element)). WMultiDropdown does not support [[implicit null selection|WComponents null selection]]. If a null option is a valid selection then it must be explicitly added to the Selectable Options.
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+WMultiDropdown is a component for creating a multi-select tool from a sequence of single-select dropdowns (using HTML [select] elements). WMultiDropdown does not support [[implicit null selection|WComponents null selection]]. If a null option is a valid selection then it must be explicitly added to the Selectable Options.
 
 - [Why use WMultiDropdown](#why-use-wmultidropdown)
 - [Creating a WMultiDropdown](#creating-a-wmultidropdown)
-    - [Cacheable options and performance](#cacheable-options-and-performance)
-    - [Setting selections](#setting-selections)
+  - [Cacheable options and performance](#cacheable-options-and-performance)
+  - [Setting selections](#setting-selections)
 - [Accessibility](#accessibility)
-    - [Use without a mouse](#use-without-a-mouse)
-        - [Type-ahead](#type-ahead)
-    - [Labeling](#labeling)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
-    - [Submit on change](#submit-on-change)
+  - [Use without a mouse](#use-without-a-mouse)
+    - [Type-ahead](#type-ahead)
+  - [Labeling](#labeling)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
+  - [Submit on change](#submit-on-change)
 - [Selection constraints](#selection-constraints)
-    - [Mandatory selection](#mandatory-selection)
-    - [Minimum selection](#minimum-selection)
-    - [Maximum selections](#maximum-selections)
+  - [Mandatory selection](#mandatory-selection)
+  - [Minimum selection](#minimum-selection)
+  - [Maximum selections](#maximum-selections)
 - [HTML output](#html-output)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Read only](#read-only)
 - [Appearance](#appearance)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [Related components](#related-components)
-    - [Alternative multi selection components](#alternative-multi-selection-components)
+  - [Alternative multi selection components](#alternative-multi-selection-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
 
 ## Why use WMultiDropdown
 
@@ -114,9 +111,9 @@ add(field);
 
 A WMultiDropdown which is _not_ appropriately labelled may display an [[unlabelled control warning|unlabelled inputs]].
 
-A label for a WMultiDropdown is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiDropdown's fieldset.
+A label for a WMultiDropdown is implemented as a HTML [legend] element immediate child of the WMultiDropdown's fieldset.
 
-If the WMultiDropdown is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+If the WMultiDropdown is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a HTML [span] element. This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
 
 Under most circumstances the pseudo-label will be hidden from all users and the legend will be visible. When in a [[WFieldLayout]] with `LAYOUT_FLAT`, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiDropdown consistent with [[WLabel]]s for simple inputs.
 
@@ -124,9 +121,9 @@ Where a WMultiDropdown has its [[toolTip|WComponents toolTip property]] property
 
 #### Exposing constraints
 
-If the WMultiDropdown has [selection constraints](#selection-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+If the WMultiDropdown has [selection constraints] then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-If the control is [mandatory](#mandatory-selection) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the control is [mandatory] this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
 ### Setting a toolTip
 
@@ -175,7 +172,7 @@ field.setMandatory(true);
 
 The minimum number of selected options which constitutes a valid selection may be set on any WMultiDropdown in an interactive state.
 
-This property is set as an integer. It should not be specified as 1; if the component must have a selection then the [mandatory state](#mandatory-selection) should be used, if the component is optional and the minimum number of selections, if any are made, is 1 then setting the `min` property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This could be done in the label text or as a [[label hint|WLabel#hints]].
+This property is set as an integer. It should not be specified as 1; if the component must have a selection then the [mandatory] state should be used, if the component is optional and the minimum number of selections, if any are made, is 1 then setting the `min` property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This could be done in the label text or as a [[label hint|WLabel#hints]].
 
 ``` java
 // with WMultiDropdown `field`
@@ -184,7 +181,7 @@ field.setMinSelect(3);
 fieldLabel.setHint("select at least three options");
 ```
 
-Setting a minimum number of selected options **will not automatically make the component mandatory**. To make a component mandatory use the [mandatory state](#mandatory-selection). These may be used in conjunction to enforce a required minimum selection by the user.
+Setting a minimum number of selected options **will not automatically make the component mandatory**. To make a component mandatory use the [mandatory] state. These may be used in conjunction to enforce a required minimum selection by the user.
 
 ### Maximum selections
 
@@ -199,9 +196,9 @@ fieldLabel.setHint("select no more than least three options");
 
 ## HTML output
 
-WMultiDropdown outputs a [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The [select elements](https://html.spec.whatwg.org/multipage/forms.html#the-select-element) are then placed inside this fieldset. WMultiDropdown outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [toolTip](#setting-a-tooltip)) for a WMultiDropdown is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
+WMultiDropdown outputs a HTML [fieldset] element. The [select] elements are then placed inside this fieldset. WMultiDropdown outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories. The [[WLabel]] (or content of the [toolTip]) for a WMultiDropdown is output as the fieldset's [legend] element.
 
-When in [read-only](#read-only) state WMultiDropdown outputs non-phrasing content.
+When in [read-only] state WMultiDropdown outputs non-phrasing content.
 
 ## Disabling
 
@@ -215,9 +212,9 @@ A WMultiDropdown may be hidden on page load. When hidden the WMultiDropdown is n
 
 ## Read only
 
-The [read-only](#read-only) state changes the output rendering of the WMultiDropdown so that it appears as a text representation of the control. The control is not able to be interacted with by the user and does not return any value back to the application. Only those options which are selected according to the last submitted state of the control are output.
+The read-only state changes the output rendering of the WMultiDropdown so that it appears as a text representation of the control. The control is not able to be interacted with by the user and does not return any value back to the application. Only those options which are selected according to the last submitted state of the control are output.
 
-A WMultiDropdown in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the [read-only](#read-only) setting.
+A WMultiDropdown in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]]. If it is the target of an AJAX action its state may be changed to remove the read-only setting.
 
 ![Sample read-only WMultiDropdown](img/WMultiDropdown-readonly.png)
 
@@ -248,5 +245,18 @@ For more information see [[WComponents HTML class property]].
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiDropdown.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[mandatory]: #mandatory-selection
+[read-only]: #read-only
+[selection constraints]: #selection-constraints
+[toolTip]: #setting-a-tooltip
+
+<!-- external links -->
+[fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiDropdown.html
+[legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
+[select]: https://html.spec.whatwg.org/multipage/forms.html#the-select-element
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element

@@ -2,25 +2,25 @@ WDateField is a component for creating a date input field or reporting a date.
 
 - [Why use WDateField](#why-use-wdatefield)
 - [Creating a WDateField](#creating-a-wdatefield)
-    - [Setting a date](#setting-a-date)
-    - [Input constraints](#input-constraints)
-        - [Mandating input](#mandating-input)
-        - [Earliest date](#earliest-date)
-        - [Latest date](#latest-date)
+  - [Setting a date](#setting-a-date)
+  - [Input constraints](#input-constraints)
+    - [Mandating input](#mandating-input)
+    - [Earliest date](#earliest-date)
+    - [Latest date](#latest-date)
 - [Accessibility](#accessibility)
-    - [Custom control](#custom-control)
-        - [Keyboard use](#keyboard-use)
-    - [Labeling a WDateField](#labeling-a-wdatefield)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
+  - [Custom control](#custom-control)
+    - [Keyboard use](#keyboard-use)
+  - [Labeling a WDateField](#labeling-a-wdatefield)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
 - [Appearance](#appearance)
-    - [Native control](#native-control)
-    - [Custom control](#custom-control)
-    - [Setting input size](#setting-input-size)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Native control](#native-control)
+  - [Custom control](#custom-control)
+  - [Setting input size](#setting-input-size)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [HTML output](#html-output)
 - [Supported date formats](#supported-date-formats)
 - [Read-only](#read-only)
@@ -295,20 +295,22 @@ This property does not apply if the WDateField is in a [read-only] state or is a
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDateField.html);
+- [JavaDoc];
 - [HTML Specification][input];
 - [[List of WComponents]].
 
-
-[read-only]: #read-only
-[mandatory]: #mandating-input
+<!-- internal links -->
 [constraints]: #input-constraints
-[labeling]: #labeling-a-wdatefield
 [formats]: #supported-date-formats
+[labeling]: #labeling-a-wdatefield
+[mandatory]: #mandating-input
+[read-only]: #read-only
 
-[time]: https://html.spec.whatwg.org/multipage/semantics.html#the-time-element
-[datepicker]: http://www.w3.org/TR/wai-aria-practices/#datepicker
-[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
-[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
-[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+<!-- external links -->
 [button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[datepicker]: http://www.w3.org/TR/wai-aria-practices/#datepicker
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDateField.html
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
+[time]: https://html.spec.whatwg.org/multipage/semantics.html#the-time-element

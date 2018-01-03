@@ -95,12 +95,14 @@ For more information on members provided by `SeleniumWEmailFieldWebElement` see:
 - [HTML Specification][input];
 - [[List of WComponents]].
 
+<!-- internal links -->
 [pattern]: #input-patterns
 [read-only]: #read-only
 
+<!-- external links -->
 [a]: https://html.spec.whatwg.org/multipage/semantics.html#the-a-element
+[email]: https://html.spec.whatwg.org/multipage/forms.html#valid-e-mail-address
 [input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WEmailField.html
 [span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
 [type-attr]: https://html.spec.whatwg.org/multipage/forms.html#e-mail-state-(type=email)
-[email]: https://html.spec.whatwg.org/multipage/forms.html#valid-e-mail-address
-[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WEmailField.html

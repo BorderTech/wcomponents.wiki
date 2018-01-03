@@ -1,8 +1,6 @@
 ColumnLayout is used to arrange content in a [[WPanel]] into a set of columns. The number, relative size and alignment of the columns is determined within the application but cannot be changed after the layout is set. Each WComponent added to a ColumnLayout will create a column. If the number of WComponents added to the layout exceeds the number of columns in the ColumnLayout then a new row of columns will be created.
 
-If your UI design requires mutable columns then [[WRow]] and [[WColumn]] must be used.
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+If a UI design requires mutable columns then [[WRow]] and [[WColumn]] must be used.
 
 - [Diagram information](#diagram-information)
 - [Using ColumnLayout](#using-columnlayout)
@@ -18,8 +16,6 @@ If your UI design requires mutable columns then [[WRow]] and [[WColumn]] must be
   - [Custom responsive design](#custom-responsive-design)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Diagram information
 
@@ -163,6 +159,9 @@ Customising the responsive design for one's particular interface will almost alw
 
 ## Further information
 
-* [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ColumnLayout.html);
+* [JavaDoc];
 * [[Responsive design]];
 * [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ColumnLayout.html

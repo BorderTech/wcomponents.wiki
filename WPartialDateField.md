@@ -1,21 +1,15 @@
-WPartialDateField is a component for creating an input which is able to accept text or numeric input which may be read as parts of a date.
-
-## Not a date input
-
-**NOTE** WPartialDateField **does not** provide date input. It provides text (String) input which may, under some circumstances, be able to be parsed into a date or may be read as **ambiguously** representing parts of a date. If you require date input then you should use [[WDateField]].
-
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
+WPartialDateField is a component for creating a **text** input which is able to accept text input which may be read as parts of a date. WPartialDateField is **not a date input** control. For that use [[WDateField]].
 
 - [Not a date input](#not-a-date-input)
 - [Why use WPartialDateField](#why-use-wpartialdatefield)
   - [When not to use](#when-not-to-use)
 - [Creating a WPartialDateField](#creating-a-wpartialdatefield)
   - [Input constraints](#input-constraints)
+    - [Mandatory input](#mandatory-input)
   - [Padding character](#padding-character)
 - [Accessibility](#accessibility)
   - [Labeling a WPartialDateField](#labeling-a-wpartialdatefield)
+    - [Keyboard use](#keyboard-use)
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
@@ -23,6 +17,7 @@ WPartialDateField is a component for creating an input which is able to accept t
 - [HTML output](#html-output)
 - [Date formats](#date-formats)
   - [Suggestions](#suggestions)
+- [Change action](#change-action)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Read only](#read-only)
@@ -30,11 +25,13 @@ WPartialDateField is a component for creating an input which is able to accept t
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
+## Not a date input
+
+**NOTE** WPartialDateField **does not** provide date input. It provides text (String) input which may, under some circumstances, be able to be parsed into a date or may be read as **ambiguously** representing parts of a date. If you require date input then you should use [[WDateField]].
 
 ## Why use WPartialDateField
 
-It is **very** difficult to justify WPartialDateField. It produces a text input which accepts any content then uses opaque algorithms to try to [parse the input](#date-formats) into parts of an unambiguous date. For almost all purposes date input should be done using [[WDateField]] and a date range (e.g. any date in June 2016) should be done using a set of [[WDateField]] components.
+It is **very** difficult to justify WPartialDateField. It produces a text input which accepts any content then uses opaque algorithms to try to [parse the input][formats] into parts of an unambiguous date. For almost all purposes date input should be done using [[WDateField]] and a date range (e.g. any date in June 2016) should be done using a set of [[WDateField]] components.
 
 ### When not to use
 
@@ -69,7 +66,7 @@ The parts of a (recognised) date which are absent from a partial date (for the p
 
 ## Accessibility
 
-WPartialDateField is a complex widget which contains aspects of a combo-box (to supply completion suggestions) but which also may contain an owned calendar-based date picker. Note, however, that this date picker may be dropped as it causes significant ambiguity in the use of WPartialDateField. The calendar based date picker works in the same way as the [[custom control version of WDateField|WDateField#custom-control]]. The combo-box nature of WPartialDateField works as per the [WAI-ARIA authoring practices](https://www.w3.org/TR/wai-aria-practices/#combobox).
+WPartialDateField is a complex widget which contains aspects of a combo-box (to supply completion suggestions) but which also may contain an owned calendar-based date picker. Note, however, that this date picker may be dropped as it causes significant ambiguity in the use of WPartialDateField. The calendar based date picker works in the same way as the [[custom control version of WDateField|WDateField#custom-control]]. The combo-box nature of WPartialDateField works as per the [WAI-ARIA authoring practices][aria-ap-combo].
 
 ### Labeling a WPartialDateField
 
@@ -85,7 +82,7 @@ A WPartialDateField which is _not_ appropriately labelled may display an [[unlab
 
 #### Keyboard use
 
-The date picker calendar may be launched using only the keyboard using `ALT + DOWN` as per the WAI-ARIA combo widget and common native implementations. The calendar is completely keyboard drivable including using the `ARROW` keys to move in two dimensions through the calendar grid. The calendar is closed by selecting a date _or_ by pressing the `ESCAPE` key. If date [suggestions](#suggestions) are provided they may be accessed from the text box using the `DOWN` and `UP` `ARROW` keys and a suggestion is selected using the `ENTER`/`RETURN` key _or_ `SPACEBAR`.
+The date picker calendar may be launched using only the keyboard using `ALT + DOWN` as per the WAI-ARIA combo widget and common native implementations. The calendar is completely keyboard drivable including using the `ARROW` keys to move in two dimensions through the calendar grid. The calendar is closed by selecting a date _or_ by pressing the `ESCAPE` key. If date [suggestions] are provided they may be accessed from the text box using the `DOWN` and `UP` `ARROW` keys and a suggestion is selected using the `ENTER`/`RETURN` key _or_ `SPACEBAR`.
 
 Shortcuts are also available:
 
@@ -123,9 +120,9 @@ A WPartialDateField in an enabled, interactive state may be set as the default f
 
 ## HTML output
 
-A WPartialDateField will output a HTML div element which includes a HTML input element in the text state and a button element. It may contain transient list artefact comprising a HTML span element with an appropriate role and (when the calendar is launched) a HTML div element with table, select, input and button element descendants. WPartialDateField must not be placed into any [[component which has a content model of phrase content|WComponent content models#components-which-require-phrasing-content]].
+A WPartialDateField will output a HTML [div] element which includes a HTML [input] element in the text state and a button element. It may contain transient list artefact comprising a HTML [span] element with an appropriate role and (when the calendar is launched) a HTML [div] element with table, select, input and button element descendants. WPartialDateField must not be placed into any [[component which has a content model of phrase content|WComponent content models#components-which-require-phrasing-content]].
 
-If the component is in a [read-only state](#read-only) then the output will be a HTML span element containing the text value of the component.
+If the component is in a [read-only] state then the output will be a HTML [span] element containing the text value of the component.
 
 ## Date formats
 
@@ -175,7 +172,7 @@ In English all dates are displayed in the unambiguous format `dd MON yyyy` for f
 
 ### Suggestions
 
-A list of suggestions is provided once enough text content is entered into the text input to generate potential dates based on the current input and supported [date formats](#date-formats). For example:
+A list of suggestions is provided once enough text content is entered into the text input to generate potential dates based on the current input and supported date [formats]. For example:
 
 - `1` provides suggestions of `Jan` and `01`;
 - `11` provides `2011` (year), `Nov` (month 11), `01 Jan` (day 1 of January in an unknown year) and `11` (day 11);
@@ -211,13 +208,19 @@ A WPartialDateField may be hidden on page load. When hidden the WPartialDateFiel
 
 The readOnly property changes the output rendering of the WPartialDateField so that it appears as text output of the value of the control (converted to a predetermined human readable format). The control is not able to be interacted with by the user and does not return any value back to the application.
 
-A WPartialDateField in a `readOnly` state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]] If it is the target of an AJAX action its state may be changed to remove the `readOnly` setting.
+``` java
+// With WPartialDateField `roInput`
+// to set read-only
+roInput.setReadOnly(true);
+```
+
+A WPartialDateField in a read-only state may be the target of a [[WSubordinateControl]] or [[WAjaxControl]] If it is the target of an AJAX action its state may be changed to remove the read-only setting.
 
 ## Default submit button
 
 This property is used to create a relationship between the WPartialDateField and a [[WButton]] for controlling form submission when the user presses the `ENTER` key. This is discussed in more detail in [[Implicit form submission]].
 
-This setting is not used if the WPartialDateField is in a [`read-only` state](#read-only) or is a trigger for a [[WAjaxControl]].
+This setting is not used if the WPartialDateField is in a [read-only] state or is a trigger for a [[WAjaxControl]].
 
 ## Related components
 
@@ -226,6 +229,18 @@ This setting is not used if the WPartialDateField is in a [`read-only` state](#r
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPartialDateField.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [JavaDoc];
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[formats]: #date-formats
+[read-only]: #read-only
+[suggestions]: #suggestions
+
+<!-- external links -->
+[aria-ap-combo]: https://www.w3.org/TR/wai-aria-practices/#combobox
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPartialDateField.html
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element

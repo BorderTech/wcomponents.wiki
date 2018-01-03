@@ -1,15 +1,11 @@
 WMultiSelectPair is a component for creating a multi select tool which allows for [[implicit null selection|WComponents null selection]]. It also contains the ability to have the user determine the order of the selected options.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Contents](#contents)
 - [Why use WMultiSelectPair](#why-use-wmultiselectpair)
   - [When not to use](#when-not-to-use)
 - [Accessibility](#accessibility)
   - [Keyboard operation](#keyboard-operation)
   - [Labelling](#labelling)
+    - [Exposing constraints](#exposing-constraints)
   - [Labelling the option lists](#labelling-the-option-lists)
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
@@ -33,8 +29,6 @@ WMultiSelectPair is a component for creating a multi select tool which allows fo
   - [Alternate multi select components](#alternate-multi-select-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WMultiSelectPair
 
 WMultiSelectPair is a good tool for selecting multiple non-contiguous options from a large list. It implements a selection paradigm which is complex but not unusual and therefore is generally a better option than [[WMultiDropdown]]. WMultiSelectPair does support no selection and is therefore a better choice for mandatory selection than [[WMultiDropdown]].
@@ -42,15 +36,15 @@ WMultiSelectPair is a good tool for selecting multiple non-contiguous options fr
 WMultiSelectPair does have problems:
 
 - it occupies a **lot** of horizontal space, especially when the options are long as the width of each list will potentially be the length of the longest option plus scroll bars;
-- it is _almost_ unusable on iOS (see [below](#when-not-to-use) for more details).
+- it is _almost_ unusable on iOS.
 
 ### When not to use
 
-At the time of writing (WComponents 1.4.x) it is _recommended_ that WMultiSelectPair is not used in any application which may have an audience which includes iOS users. iOS takes an interesting approach to rendering [select elements in the multiple state](https://html.spec.whatwg.org/multipage/forms.html#attr-select-multiple) which causes significant usability problems.
+At the time of writing (WComponents 1.4.x) it is _recommended_ that WMultiSelectPair is not used in any application which may have an audience which includes iOS users. iOS takes an interesting approach to rendering [select elements in the multiple state][multiple-attr] which causes significant usability problems.
 
 It is proposed that WMultiSelectPair be completely rewritten in WComponents v2 to overcome this limitation.
 
-See [alternate multi-select components listed below](#alternate-multi-select-components) for possible alternatives. [[WCheckBoxSelect]] may be a better choice for making selections from a small number of options. If the primary use case is to make one or few (fewer than four) selections from a moderate list or selections which are often contiguous then [[WMultiSelect]] is a significantly better option.
+See [alternate multi-select components listed below][alternatives] for possible alternatives. [[WCheckBoxSelect]] may be a better choice for making selections from a small number of options. If the primary use case is to make one or few (fewer than four) selections from a moderate list or selections which are often contiguous then [[WMultiSelect]] is a significantly better option.
 
 ## Accessibility
 
@@ -75,9 +69,9 @@ A WMultiSelectPair which is _not_ appropriately labelled may display an [[unlabe
 
 The [[WLabel]] should be added to the UI **before** the WMultiSelectPair. The best way to add a WMultiSelectPair and its [[WLabel]] to a UI is to add it to a [[WFieldLayout]].
 
-A label for a WMultiSelectPair is implemented as a [HTML legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element) immediate child of the WMultiSelectPair's fieldset.
+A label for a WMultiSelectPair is implemented as a HTML [legend] element immediate child of the WMultiSelectPair's fieldset.
 
-If the WMultiSelectPair is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element). This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
+If the WMultiSelectPair is associated with a [[WLabel]] (including by being added to a [[WField]]) then the content of the label is also output in-situ as a HTML [span] element. This span is then marked as `aria-hidden="true"` to prevent double reading in PC mode but has scripted helpers to ensure it behaves in a manner equivalent to a legend (for access key support) and a label (for mouse users).
 
 Under most circumstances the pseudo-label will be hidden from all users and the legend will be visible. When in a [[WFieldLayout]] with LAYOUT_FLAT, however, this is changed and the pseudo-label is made visible and the legend moved out of viewport (not hidden). This keeps the label for a WMultiSelectPair consistent with [[WLabel]]s for simple inputs.
 
@@ -85,13 +79,13 @@ Where a WMultiSelectPair has its [[toolTip|WComponents toolTip property]] proper
 
 #### Exposing constraints
 
-If the WMultiSelectPair has [selection constraints](#selection-constraints) then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
+If the WMultiSelectPair has [selection constraints][constraints] then there **must** be an indication of these constraints somewhere in the UI and available to all users. The appropriate place for this information is in the [[WLabel]] hint.
 
-If the control is [mandatory](#mandatory-selection) this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
+If the control is [mandatory] this indication is automatically generated within the legend element and the legend (if visible) and pseudo-label (if present) are both decorated accordingly.
 
 ### Labelling the option lists
 
-The two option lists are labelled using the [`fromListName` and `toListName` properties](#the-fromlistname-and-tolistnames-properties). If these are set they must have a value which adequately describes the purpose of the list.
+The two option lists are labelled using the [`fromListName` and `toListName` properties][inner-labels]. If these are set they must have a value which adequately describes the purpose of the list.
 
 ### Setting a toolTip
 
@@ -140,7 +134,7 @@ field.setMandatory(true);
 
 The minimum number of selected options which constitutes a valid selection may be set on any WMultiSelectPair in an interactive state.
 
-This property is set as an integer. It should not be specified as 1; if the component must have a selection then the [mandatory state](#mandatory-selection) should be used, if the component is optional and the minimum number of selections, if any are made, is 1 then setting the `min` property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This could be done in the label text or as a [[label hint|WLabel#hints]].
+This property is set as an integer. It should not be specified as 1; if the component must have a selection then the [mandatory] state should be used, if the component is optional and the minimum number of selections, if any are made, is 1 then setting the `min` property is superfluous and merely adds unnecessary testing overhead. If this property is set then the minimum number of options which are to be selected should be indicated in the [[WLabel]] for the component. This could be done in the label text or as a [[label hint|WLabel#hints]].
 
 ``` java
 // with WMultiSelectPair `field`
@@ -149,7 +143,7 @@ field.setMinSelect(3);
 fieldLabel.setHint("select at least three options");
 ```
 
-Setting a minimum number of selected options **will not automatically make the component mandatory**. The minimum selection is validated only if the user has made any selection. To make a component mandatory use the [mandatory state](#mandatory-selection). These may be used in conjunction to enforce a required minimum selection by the user.
+Setting a minimum number of selected options **will not automatically make the component mandatory**. The minimum selection is validated only if the user has made any selection. To make a component mandatory use the [mandatory] state. These may be used in conjunction to enforce a required minimum selection by the user.
 
 ### Maximum selections
 
@@ -190,7 +184,7 @@ For more information see [[WComponents HTML class property]].
 
 ## HTML output
 
-WMultiSelectPair outputs a  [HTML fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element). The [select elements](https://html.spec.whatwg.org/multipage/forms.html#the-select-element) are then placed inside this fieldset. The selection tools consist of two internally labelled selection lists, a set of buttons for moving options from one list to the other and an optional set of buttons for adjusting the order of selected options. The [[WLabel]] (or content of the [`toolTip` property](#setting-a-tooltip)) for a WMultiSelectPair is output as the fieldset's [legend element](https://html.spec.whatwg.org/multipage/forms.html#the-legend-element).
+WMultiSelectPair outputs a  HTML [fieldset] element. The [select] elements are then placed inside this fieldset. The selection tools consist of two internally labelled selection lists, a set of buttons for moving options from one list to the other and an optional set of buttons for adjusting the order of selected options. The [[WLabel]] (or content of the [toolTip]) for a WMultiSelectPair is output as the fieldset's [legend] element.
 
 WMultiSelectPair outputs non-phrasing content and form-related interactive content and must not be used in any context which forbids these content categories.
 
@@ -225,5 +219,20 @@ A WMultiSelectPair in a read-only state may be the target of a [[WSubordinateCon
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelectPair.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[alternatives]: #alternate-multi-select-components
+[constraints]: #selection-constraints
+[inner-labels]: #inner-labels
+[mandatory]: #mandatory-selection
+[toolTip]: #setting-a-tooltip
+
+<!-- external links -->
+[fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiSelectPair.html
+[legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
+[multiple-attr]: https://html.spec.whatwg.org/multipage/forms.html#attr-select-multiple
+[select]: https://html.spec.whatwg.org/multipage/forms.html#the-select-element
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element

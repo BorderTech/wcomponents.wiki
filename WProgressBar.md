@@ -1,9 +1,5 @@
 WProgressBar is a component for creating progress bars (or progress bar emulators in non-HTML5 compliant user agents).
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [When to use](#when-to-use)
 - [Creating WProgressBar](#creating-wprogressbar)
 - [Accessibility](#accessibility)
@@ -11,17 +7,16 @@ WProgressBar is a component for creating progress bars (or progress bar emulator
   - [Setting a toolTip](#setting-a-tooltip)
   - [Additional labelling text](#additional-labelling-text)
 - [Appearance](#appearance)
-- [HTML output](#html-output)
+- [Small progress bars](#small-progress-bars)
 - [Current value](#current-value)
 - [Maximum value](#maximum-value)
 - [Hiding](#hiding)
+- [HTML output](#html-output)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## When to use
 
-WProgressBar should be used to provide an indication of the state of progress through a linear process. From the [HTML specification](https://html.spec.whatwg.org/multipage/forms.html#the-progress-element):
+WProgressBar should be used to provide an indication of the state of progress through a linear process. From the [HTML specification][progress]:
 
 > The progress element represents the completion progress of a task. The progress is either indeterminate, indicating that progress is being made but that it is not clear how much more work remains to be done before the task is complete (e.g. because the task is waiting for a remote host to respond), or the progress is a number in the range zero to a maximum, giving the fraction of work that has so far been completed.
 
@@ -35,7 +30,7 @@ WProgressBar has two useful constructors. The default constructor will create a 
 WProgressBar bar = new WProgressBar();
 ```
 
-A constructor taking a single int argument will create a normal WProgressBar with a [maximum value](#maximum-value).
+A constructor taking a single int argument will create a normal WProgressBar with a [maximum value].
 
 ``` java
 // max of 10
@@ -51,8 +46,8 @@ WProgressBar merely indicates progress but does not, in itself, indicate **what*
 WProgressBar **should** be labelled. This may be done using (in order of preference):
 
 - [[WLabel]]; or
-- a [toolTip](#setting-a-tooltip); or
-- [additional labelling text](#additional-labelling-text).
+- a [toolTip]; or
+- [additional labelling text][aria-label].
 
 ### Setting a toolTip
 
@@ -139,9 +134,18 @@ A WProgressBar may be hidden on page load. When hidden the WProgressBar is not a
 
 ## HTML output
 
-WProgressBar outputs a [HTML progress element](https://html.spec.whatwg.org/multipage/forms.html#the-progress-element).
+WProgressBar outputs a HTML [progress] element.
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WProgressBar.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[aria-label]: #additional-labelling-text
+[maximum value]: #maximum-value
+[toolTip]: #setting-a-tooltip
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WProgressBar.html
+[progress]: https://html.spec.whatwg.org/multipage/forms.html#the-progress-element

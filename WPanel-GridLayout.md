@@ -1,10 +1,8 @@
 GridLayout is used to arrange content in a [[WPanel]] into a grid. The number of rows and/or columns in the grid is specified and each WComponent added to the GridLayout occupies one cell in the grid. The width of cells in the grid is determined by the number of columns in the grid and each cell will have the same width.
 
-**NOTE**, though, that GridLayout was originally designed as an emulation of a Java AWT or Swing GridLayout without any attempt to normalise the row height (though this can be done within a consuming application on a case by case basis). It is important that one **does not** confuse [[WPanel]]'s GridLayout with a generic layout grid system like [960gs](http://960.gs/) and its more modern offshoots. If we were able to design this from scratch rather than inheriting an 11 year-old Swing-like API we would not have this layout.
+**NOTE**, though, that GridLayout was originally designed as an emulation of a Java AWT or Swing GridLayout without any attempt to normalise the row height (though this can be done within a consuming application on a case by case basis). It is important that one **does not** confuse [[WPanel]]'s GridLayout with a generic layout grid system like [960gs] and its more modern offshoots. If we were able to design this from scratch rather than inheriting an 11 year-old Swing-like API we would not have this layout.
 
 GridLayout is considered a **legacy layout** and should be _avoided_ in modern applications; especially those which need to be responsive to small screens.
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
 
 - [Diagram information](#diagram-information)
 - [Calculating the grid](#calculating-the-grid)
@@ -12,15 +10,15 @@ GridLayout is considered a **legacy layout** and should be _avoided_ in modern a
 - [Layout configuration](#layout-configuration)
   - [Concerning GridLayout spacing](#concerning-gridlayout-spacing)
   - [Horizontal spacing](#horizontal-spacing)
+    - [Calculating horizontal spaces](#calculating-horizontal-spaces)
   - [Vertical spacing](#vertical-spacing)
+    - [Calculating vertical spaces](#calculating-vertical-spaces)
   - [Responsive design](#responsive-design)
 - [Empty Cells](#empty-cells)
 - [HTML output](#html-output)
   - [Example HTML](#example-html)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Diagram information
 
@@ -48,7 +46,7 @@ GridLayout is a rigid predetermined content layout mechanism, therefore it has f
 
 ### Concerning GridLayout spacing
 
-GridLayout supports two properties which are used to put space between cells and rows of cells. These are outlined in [horizontal spacing](#horizontal-spacing) for space between cells and [vertical spacing](#vertical spacing) for space between rows of cells. To put space around a GridLayout use its containing [[WPanel]] [[Margin]].
+GridLayout supports two properties which are used to put space between cells and rows of cells. These are outlined in [horizontal spacing] for space between cells and [vertical spacing] for space between rows of cells. To put space around a GridLayout use its containing [[WPanel]] [[Margin]].
 
 The default for any GridLayout is to not apply any space between cells or rows of cells. Any required space must be specified in the UI specification.
 
@@ -62,7 +60,7 @@ The `hgap` property specifies the horizontal space between cells in a row. Half 
 
 From WComponents 1.1.4 onwards the `hgap` will be applied as described in [[Theme intra component spacing]]. The `hgap` class values are applied to the GridLayout root `div`. In WComponents 1.1.3 and before the `hgap` was applied as a number of pixels (half the requested `hgap` each) as inline CSS on _every cell_ in the grid.
 
-This change was made as part of addressing [Issue #571](https://github.com/BorderTech/wcomponents/issues/571) since by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+This change was made as part of addressing [Issue #571][571] since by moving the `hgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
 ### Vertical spacing
 
@@ -76,7 +74,7 @@ The `vgap` property specifies the space between rows of cells in a GridLayout. T
 
 From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the GridLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each row in the grid other than the first.
 
-This change was made as part of addressing [Issue #571](https://github.com/BorderTech/wcomponents/issues/571) since by moving the `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
+This change was made as part of addressing [Issue #571][571] since by moving the `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
 
 ### Responsive design
 
@@ -162,6 +160,15 @@ The following is typical output for a GridLayout. In this example the grid has 3
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/GridLayout.html);
+- [JavaDoc];
 - [[Responsive design]];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[horizontal spacing]: #horizontal-spacing
+[vertical spacing]: #vertical spacing
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/GridLayout.html
+[571]: https://github.com/BorderTech/wcomponents/issues/571
+[960gs]: http://960.gs/

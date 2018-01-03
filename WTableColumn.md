@@ -3,7 +3,7 @@ WTableColumn represents a column in a [[WTable]].
 - [Creating a WTableColumn](#creating-a-wtablecolumn)
 - [Accessibility](#accessibility)
 - [Header](#header)
-    - [Getting the header content](#getting-the-header-content)
+  - [Getting the header content](#getting-the-header-content)
 - [Content](#content)
 - [Alignment](#alignment)
 - [Width](#width)
@@ -80,13 +80,13 @@ The header content can be accessed as a String if:
 
 - the column was originally created with a String as the label; or
 - the WDecoratedLabel has a body component which is any one of:
-  - [[WText]], 
-  - [[WAbbrText]], 
-  - [[WAbbrText]], 
-  - [[WStyledText]], 
-  - [[WHeading]], 
-  - [[WLabel]], 
-  - [[WButton]] or 
+  - [[WText]],
+  - [[WAbbrText]],
+  - [[WAbbrText]],
+  - [[WStyledText]],
+  - [[WHeading]],
+  - [[WLabel]],
+  - [[WButton]] or
   - [[WLink]].
 
 In these cases `getHeadingText()` will return the value of the original String or the text content of the body component of the [[WDecoratedLabel]]. If the WDecoratedLabel was constructed in any other way then getHeadingText() will return `null`.
@@ -97,7 +97,7 @@ WDecoratedLabel header = new WDecoratedLabel(new WAbbrText("ID", "User ID"));
 // ...
 WTableColumn col = new WTableColumn(header, MyColumnContentRenderer.class);
 
-// ... 
+// ...
 // somewhere else, maybe a different class ...
 // get the header component from WTableColumn `col`
 String headerContent = col.getHeadingText();
@@ -150,9 +150,14 @@ col.setWidth(18);
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTableColumn.html)
-- [table element specification](https://html.spec.whatwg.org/multipage/tables.html#the-table-element)
+- [JavaDoc]
+- [table element specification][table]
 - [[List of WComponents]]
 
-[header]: #header
+<!-- internal links -->
 [content]: #content
+[header]: #header
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTableColumn.html
+[table]: https://html.spec.whatwg.org/multipage/tables.html#the-table-element

@@ -2,18 +2,12 @@ Some WComponents produce [HTML input elements][input] which allow the encompassi
 
 This default behaviour is not necessarily the desired or expected behaviour, therefore WComponents provides a mechanism to change this in-built behaviour of web browsers by specifying an explicit default button for some components.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [The default submit button](#the-default-submit-button)
 - [Using a default submit button](#using-a-default-submit-button)
-	- [Use with WPanel](#use-with-wpanel)
-	- [Use with an input control](#use-with-an-input-control)
+  - [Use with WPanel](#use-with-wpanel)
+  - [Use with an input control](#use-with-an-input-control)
 - [Input components which support defaultSubmitButton](#input-components-which-support-defaultsubmitbutton)
 - [Internet Explorer](#internet-explorer)
-
-<!-- /TOC -->
 
 ## The default submit button
 
@@ -119,14 +113,14 @@ WComponents attempts to capture this and prevent [implicit submission] if the co
 
 In this section "implicit focus" is a state in which a non-focusable element (such as a [div] which has does not have `tabindex` set to 0 or above) behaves as if it has focus. This can be achieved by clicking on a non-focusable element. It is a "feature" both amusing and annoying.
 
+<!-- internal links -->
+[support]: #input-components-which-support-defaultsubmitbutton
 
-[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
-[form]: (https://html.spec.whatwg.org/multipage/forms.html#the-form-element
+<!-- external links -->
+[AbstractInput]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html
 [div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
-
+[form]: (https://html.spec.whatwg.org/multipage/forms.html#the-form-element
 [implicit submission]: https://html.spec.whatwg.org/multipage/forms.html#implicit-submission
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
 [submit button]: https://html.spec.whatwg.org/multipage/forms.html#concept-submit-button
 [tree order]: https://dom.spec.whatwg.org/#concept-tree-order
-
-[AbstractInput]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractInput.html
-[support]: #input-components-which-support-defaultsubmitbutton

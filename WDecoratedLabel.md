@@ -1,16 +1,16 @@
 WDecoratedLabel is a labeling component for a number of other WComponents but may also be used as a stand-alone component. It contains one to three sub components. The styling and relationship of these sub components is determined by the parent WComponent.
 
 - [Why use WDecoratedLabel](#why-use-wdecoratedlabel)
-    - [When not to use](#when-not-to-use)
+  - [When not to use](#when-not-to-use)
 - [Creating WDecoratedLabel](#creating-wdecoratedlabel)
-    - [Implicit constructors](#implicit-constructors)
+  - [Implicit constructors](#implicit-constructors)
 - [Adding content](#adding-content)
-    - [Content restrictions](#content-restrictions)
+  - [Content restrictions](#content-restrictions)
 - [Structure](#structure)
-    - [Accessing content](#accessing-content)
+  - [Accessing content](#accessing-content)
 - [WComponents using WDecoratedLabel](#wcomponents-using-wdecoratedlabel)
 - [Hiding](#hiding)
-    - [Do not hide labelling elements](#do-not-hide-labelling-elements)
+  - [Do not hide labelling elements](#do-not-hide-labelling-elements)
 - [Further information](#further-information)
 
 ## Why use WDecoratedLabel
@@ -170,9 +170,12 @@ If the WDecoratedLabel is a [labelling component of another WComponent][use] the
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDecoratedLabel.html);
+- [JavaDoc];
 - [[List of WComponents]].
 
-
+<!-- internal links -->
 [use]: #wcomponents-using-wdecoratedlabel
 [structure]: #structure
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDecoratedLabel.html

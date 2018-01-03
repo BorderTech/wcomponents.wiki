@@ -4,8 +4,6 @@ The rest of this document applies only to WComponents versions before 1.4.
 
 WindowAttributes is a sub-component of [[WLink]], [[WInternalLink|WLink]] and [[WContentLink|WLink]]. It is used to provide a set of parameters for opening a new window when invoking a link. This is considered harmful.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Using WindowAttributes](#using-windowattributes)
 - [Usability](#usability)
   - [Mobile usability](#mobile-usability)
@@ -15,6 +13,7 @@ WindowAttributes is a sub-component of [[WLink]], [[WInternalLink|WLink]] and [[
   - [Warning](#warning)
   - [User overrides](#user-overrides)
   - [WindowName](#windowname)
+    - [Internet Explorer Issue](#internet-explorer-issue)
   - [Top](#top)
   - [Left](#left)
   - [Width](#width)
@@ -28,11 +27,9 @@ WindowAttributes is a sub-component of [[WLink]], [[WInternalLink|WLink]] and [[
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Using WindowAttributes
 
-WindowAttributes is used with [[WLink]]. The easiest way to create a [[WLink]] with WindowAttributes is to use [`WLink.Builder`](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html) which supports chaining to set the various properties.
+WindowAttributes is used with [[WLink]]. The easiest way to create a [[WLink]] with WindowAttributes is to use [WLink.Builder] which supports chaining to set the various properties.
 
 ```java
 // Build a WLink with WindowAttributes. THis assumes strings
@@ -55,7 +52,7 @@ WLink aLink = new WLink.Builder(DESCRIPTION, URL)
     .build();
 ```
 
-Under most circumstances only `windowName` should be set. This will create a [HTML a element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) with a target attribute set. If any other properties are set then the [[WLink]] will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element). See [[WLink|WLink#html-output]] for more details.
+Under most circumstances only `windowName` should be set. This will create a [HTML a element][a] with a target attribute set. If any other properties are set then the [[WLink]] will output a HTML [button] element. See [[WLink|WLink#html-output]] for more details.
 
 ```java
 // With strings
@@ -80,11 +77,11 @@ attrib.setWindowName(someWindowName);
 
 ## Usability
 
-WindowAttributes is used to make a [[Wlink]] open in a pop-up window or tab. If it is **absolutely required** that a [[WLink]] does this then, under **most** circumstances it is **strongly recommended** that **only** the [windowName property](#windowName) be set. See [MDN](https://developer.mozilla.org/en-US/docs/Web/API/Window/open#Usability_issues) for a good discussion of usability issues of `window.open` which is the ultimate output of WindowAttributes if properties other than [windowName](#windowName) are set.
+WindowAttributes is used to make a [[Wlink]] open in a pop-up window or tab. If it is **absolutely required** that a [[WLink]] does this then, under **most** circumstances it is **strongly recommended** that **only** the [windowName] property be set. See [MDN][mdn-usability] for a good discussion of usability issues of `window.open` which is the ultimate output of WindowAttributes if properties other than [windowName] are set.
 
 ### Mobile usability
 
-Pop-up windows are very bad for all users and particularly bad for mobile users. In particular, if an application is likely to be used on a mobile device then the [top](#top), [left](#left), [width](#width) and [height](#height) properties should never be set and it is **strongly recommended** that if a [[WLink]] _must_ open a popup window that **only** [windowName](#windowname) should be set.
+Pop-up windows are very bad for all users and particularly bad for mobile users. In particular, if an application is likely to be used on a mobile device then the [top], [left], [width] and [height] properties should never be set and it is **strongly recommended** that if a [[WLink]] _must_ open a popup window that **only** [windowName] should be set.
 
 ### IE on Windows Mobile 8
 
@@ -92,7 +89,7 @@ No popups will work on Windows Mobile 8, including links using the target attrib
 
 ## Accessibility
 
-When a [[Wlink]] has WindowAttributes with properties in addition to [windowName](#windowName) the [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) produced to open the pop-up will be marked with the attribute `aria-haspopup="true"`. This is the minimum we can do to help AT users be pre-informed that a button will open a pop-up but it is not in itself sufficient. It is best practice to ensure that all users are aware a link or button will open a new window (or browser tab) before they invoke the link. This is best done in the link text as it is then available to all users.
+When a [[Wlink]] has WindowAttributes with properties in addition to [windowName] the [button] element produced to open the pop-up will be marked with the attribute `aria-haspopup="true"`. This is the minimum we can do to help AT users be pre-informed that a button will open a pop-up but it is not in itself sufficient. It is best practice to ensure that all users are aware a link or button will open a new window (or browser tab) before they invoke the link. This is best done in the link text as it is then available to all users.
 
 ## Properties of WindowAttributes
 
@@ -112,7 +109,7 @@ Some user agents may ignore any of the following properties other than the name 
 
 This is an internal reference to the window name and is not exposed to the user. Several [[WLink]] components may have WindowAttributes with the same name property. These will cause the pop-up to open in the same window as each other with all invocations after the first replacing the previous content.
 
-If a [[WLink]] is to open in a new window this property must be explicitly specified for each instance of a WLink with a pop-up in your UI. A new and unique window may be specified using the name `_blank` if no other properties are specified; **note**, however, that this is considered a **[very bad thing](https://developer.mozilla.org/en-US/docs/Web/API/Window/open#Do_not_use_target_blank)**
+If a [[WLink]] is to open in a new window this property must be explicitly specified for each instance of a WLink with a pop-up in your UI. A new and unique window may be specified using the name `_blank` if no other properties are specified; **note**, however, that this is considered a **[very bad thing][mdn-blank]**
 
 ```java
 // A WLink which will _always_ open a new window/tab. Using strings
@@ -237,6 +234,23 @@ attrib.setScrollbars(true);
 
 ## Further information
 
-- [MDN window.open](https://developer.mozilla.org/en-US/docs/Web/API/Window/open)
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.WindowAttributes.html)
-- [WebAIM information on popup windows](http://webaim.org/techniques/javascript/other#popups)
+- [MDN window.open][mdn-open]
+- [JavaDoc]
+- [WebAIM information on popup windows][webaim-popup]
+
+<!-- internal links -->
+[height]: #height
+[left]: #left
+[top]: #top)
+[width]: #width
+[windowName]: #windowname
+
+<!-- external links -->
+[a]: https://html.spec.whatwg.org/multipage/semantics.html#the-a-element
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.WindowAttributes.html
+[mdn-blank]: https://developer.mozilla.org/en-US/docs/Web/API/Window/open#Do_not_use_target_blank
+[mdn-open]: https://developer.mozilla.org/en-US/docs/Web/API/Window/open
+[mdn-usability]: https://developer.mozilla.org/en-US/docs/Web/API/Window/open#Usability_issues
+[webaim-popup]: http://webaim.org/techniques/javascript/other#popups
+[WLink.Builder]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLink.Builder.html

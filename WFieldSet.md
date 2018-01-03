@@ -1,22 +1,22 @@
 WFieldSet is a component for grouping WComponents which output form controls into semantic sets. An example use of a WFieldSet would be to group all of the controls in an address block or credit card details block.
 
 - [Why use WFieldSet](#why-use-wfieldset)
-    - [Grouping fields](#grouping-fields)
-    - [How many fields make a set?](#how-many-fields-make-a-set)
-    - [When not to use a WFieldSet](#when-not-to-use-a-wfieldset)
-        - [WFieldSet and compound form components](#wfieldset-and-compound-form-components)
+  - [Grouping fields](#grouping-fields)
+  - [How many fields make a set?](#how-many-fields-make-a-set)
+  - [When not to use a WFieldSet](#when-not-to-use-a-wfieldset)
+    - [WFieldSet and compound form components](#wfieldset-and-compound-form-components)
 - [Creating a WFieldSet](#creating-a-wfieldset)
 - [Accessibility](#accessibility)
-    - [Labelling WFieldSet](#labelling-wfieldset)
-    - [Empty fieldsets](#empty-fieldsets)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
+  - [Labelling WFieldSet](#labelling-wfieldset)
+  - [Empty fieldsets](#empty-fieldsets)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
 - [Mandating a WFieldSet](#mandating-a-wfieldset)
 - [HTML output](#html-output)
 - [Appearance](#appearance)
-    - [Configuring appearance](#configuring-appearance)
-    - [Margins](#margins)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Configuring appearance](#configuring-appearance)
+  - [Margins](#margins)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -208,11 +208,13 @@ A WFieldSet may be hidden on page load. When hidden the WFieldSet is not availab
 - [H71: Providing a description for groups of form controls using fieldset and legend elements][H71]
 - [[List of WComponents]].
 
+<!-- internal links -->
 [appearance]: #configuring-appearance
 [label]: #labelling-wfieldset
 
+<!-- external links -->
 [fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
 [legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
+[H71]: https://www.w3.org/TR/WCAG20-TECHS/H71.html
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldSet.html
 [1.3.1]: http://www.w3.org/WAI/WCAG20/quickref/#qr-content-structure-separation-programmatic
-[H71]: https://www.w3.org/TR/WCAG20-TECHS/H71.html

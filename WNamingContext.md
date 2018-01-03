@@ -1,17 +1,14 @@
 WNamingContext is one form of naming context within WComponents. A naming context provides a means to isolate segments of a view to allow reuse of UI components without id duplication. In WComponents a naming context allows reuse of components with custom IDs. If custom IDs are not required then naming contexts are not required.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [Why use WNamingContext](#why-use-wnamingcontext)
 - [Using WNamingContext](#using-wnamingcontext)
-	- [Duplicate IDs](#duplicate-ids)
+  - [Duplicate IDs](#duplicate-ids)
+    - [Avoiding duplicate IDs](#avoiding-duplicate-ids)
 - [Using naming contexts](#using-naming-contexts)
-	- [WRepeater, WTable and naming contexts.](#wrepeater-wtable-and-naming-contexts)
+  - [WRepeater, WTable and naming contexts.](#wrepeater-wtable-and-naming-contexts)
 - ["Static" IDs](#static-ids)
-	- [What to do when IDs can't be static](#what-to-do-when-ids-cant-be-static)
+  - [What to do when IDs can't be static](#what-to-do-when-ids-cant-be-static)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WNamingContext
 
@@ -119,6 +116,9 @@ Test the return value for null then for nodeType to determine if you have a sing
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNamingContext.html);
+- [JavaDoc];
 - [[WComponents ID property]];
 - [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNamingContext.html

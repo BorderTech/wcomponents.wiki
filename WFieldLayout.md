@@ -1,17 +1,17 @@
 WFieldLayout is a component for setting a consistent layout for a group of form controls and their associated labels. When form controls are added to the UI they should almost always be added to a WFieldLayout. WFieldLayout may be the target of a [[WAjaxControl]] or [[WSubordinateControl]].
 
 - [Why use WFieldLayout](#why-use-wfieldlayout)
-    - [Naming context](#naming-context)
+  - [Naming context](#naming-context)
 - [Creating a WFieldLayout](#creating-a-wfieldlayout)
-    - [Adding fields](#adding-fields)
+  - [Adding fields](#adding-fields)
 - [Accessibility](#accessibility)
-    - [Choosing an appropriate layout](#choosing-an-appropriate-layout)
+  - [Choosing an appropriate layout](#choosing-an-appropriate-layout)
 - [Sample appearance](#sample-appearance)
 - [Layouts](#layouts)
-    - [Theme support](#theme-support)
+  - [Theme support](#theme-support)
 - [Label control split](#label-control-split)
-    - [Interaction of labelWidth and layout](#interaction-of-labelwidth-and-layout)
-    - [Theme support for labelWidth](#theme-support-for-labelwidth)
+  - [Interaction of labelWidth and layout](#interaction-of-labelwidth-and-layout)
+  - [Theme support for labelWidth](#theme-support-for-labelwidth)
 - [Hiding](#hiding)
 - [Responsive design](#responsive-design)
 - [Margins](#margins)
@@ -212,8 +212,10 @@ In some themes immediate sibling WFieldLayouts are automatically spaced so that 
 - [JavaDoc];
 - [[List of WComponents]].
 
-
-[layout]: #layouts
+<!-- internal links -->
 [labelwidth]: #label-control-split
+[layout]: #layouts
 [responsive design]: #responsive-design
+
+<!-- external links -->
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WFieldLayout.html

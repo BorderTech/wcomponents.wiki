@@ -2,11 +2,6 @@ WRadioButton is a component used to make a radio button form control. A radio bu
 
 A UI must **never** contain a single interactive, enabled, visible WRadioButton. A group of WRadioButtons must always contain exactly zero or at least two interactive, enabled, visible radio buttons.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Contents](#contents)
 - [Why use WRadioButton](#why-use-wradiobutton)
 - [Creating a WRadioButton](#creating-a-wradiobutton)
   - [RadioButtonGroup](#radiobuttongroup)
@@ -36,21 +31,19 @@ A UI must **never** contain a single interactive, enabled, visible WRadioButton.
 - [Related components](#related-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## Why use WRadioButton
 
-WRadioButton provides one optional response to a single selection in which once any selection is made there is no option to make no selections. It provides an adequate selection mechanism when the number of options is small ([see below](#how-many-is-small)). For _many_ `1 of n` selections a [[WDropdown]] or [[WSingleSelect]] may be more appropriate than a group of WRadioButtons. The main exception to this is when the selectable options are presented in a row or [[column|WTableColumn]] of a [[WTable]].
+WRadioButton provides one optional response to a single selection in which once any selection is made there is no option to make no selections. It provides an adequate selection mechanism when the number of options is small ([see below][how-many]). For _many_ `1 of n` selections a [[WDropdown]] or [[WSingleSelect]] may be more appropriate than a group of WRadioButtons. The main exception to this is when the selectable options are presented in a row or [[column|WTableColumn]] of a [[WTable]].
 
-Most logical groups of [radio buttons](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) should be implemented using a [[WRadioButtonSelect]] which is a significantly
+Most logical groups of [radio buttons][type-radio] should be implemented using a [[WRadioButtonSelect]] which is a significantly
 lighter component for this purpose. The following circumstances are when a [[WRadioButtonSelect]] is not appropriate:
 
-- the radio buttons are not visually grouped within a single section of the UI which can contain a [HTML Fieldset element](https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element), for example if the radio buttons occupy a row or [[column|WTableColumn]] of a [[WTable]] or are dispersed in the UI; or
-- the [[labels|WLabel]] of the [radio buttons](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)) contain content other than plain text as [[WRadioButtonSelect]] allows for only plain text labels.
+- the radio buttons are not visually grouped within a single section of the UI which can contain a [fieldset] element, for example if the radio buttons occupy a row or [[column|WTableColumn]] of a [[WTable]] or are dispersed in the UI; or
+- the [[labels|WLabel]] of the [radio buttons][type-radio] contain content other than plain text as [[WRadioButtonSelect]] allows for only plain text labels.
 
 ## Creating a WRadioButton
 
-Firstly there is **no such thing** as a single WRadioButton: see the [accessibility notes](#semantic-grouping) and the notes on [RadioButtonGroup](#radiobuttongroup).
+Firstly there is **no such thing** as a single WRadioButton: see the [accessibility notes][semantic-grouping] and the notes on [RadioButtonGroup].
 
 WRadioButton may only be created by being added to a RadioButtonGroup. The input component is the RadioButtonGroup; the individual WRadioButtons in the RadioButtonGroup are merely selectable options which form aspects of that input component.
 
@@ -62,7 +55,7 @@ WRadioButton rb2 = group.addRadioButton(VALUE_2);
 
 ![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
 
-There is an alternate overload of `addRadioButton` which does implicit bean binding. See the [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/RadioButtonGroup.html#addRadioButton--) for more information.
+There is an alternate overload of `addRadioButton` which does implicit bean binding. See the [addRadioButton JavaDoc] for more information.
 
 ``` java
 WRadioButton rb3 = group.addRadioButton();
@@ -70,7 +63,7 @@ WRadioButton rb3 = group.addRadioButton();
 
 ### RadioButtonGroup
 
-A WRadioButton **must** be placed into a RadioButtonGroup. In most cases a logical group of radio buttons is best implemented through [[WRadioButtonSelect]]. Aspects of groups of WRadioButton which have an accessibility aspect are discussed in [semantic grouping](#semantic-grouping)
+A WRadioButton **must** be placed into a RadioButtonGroup. In most cases a logical group of radio buttons is best implemented through [[WRadioButtonSelect]]. Aspects of groups of WRadioButton which have an accessibility aspect are discussed in [semantic grouping][semantic-grouping].
 
 A RadioButtonGroup is a single selection tool. It only support zero selections if:
 
@@ -135,7 +128,7 @@ rbutton.setSelected(true);
 group.setSelectedValue(SOME_STRING);
 ```
 
-**Note** that a WRadioButton in a [disabled state](#disabling) may not be selected.
+**Note** that a WRadioButton in a [disabled] state may not be selected.
 
 Only one WRadioButton in a RadioButtonGroup may be marked as selected on page load. When a WRadioButton is selected it forms the tab stop for all radio buttons in its group. Dispersing the WRadioButtons around the UI may cause accessibility and / or usability issues for keyboard users.
 
@@ -145,7 +138,7 @@ The interaction model for a group of radio buttons makes it extremely problemati
 
 ### Mandating a WRadioButton
 
-A RadioButtonGroup may be marked as being a mandatory field in the UI. Its accessors are `setMandatory(boolean)` and  `getMandatory()`. The input components of each WRadioButton in the RadioButtonGroup' has the `required` attribute set. The [[WLabel]] for the WRadioButton is **not** decorated with a visual indicator that the component is mandatory since the WRadioButton is the answer: the question should be marked as mandatory. See [required field markers](#required-field-markers) for more information.
+A RadioButtonGroup may be marked as being a mandatory field in the UI. Its accessors are `setMandatory(boolean)` and  `getMandatory()`. The input components of each WRadioButton in the RadioButtonGroup' has the `required` attribute set. The [[WLabel]] for the WRadioButton is **not** decorated with a visual indicator that the component is mandatory since the WRadioButton is the answer: the question should be marked as mandatory. See [required field markers] for more information.
 
 ``` java
 // given RadioButtonGroup `group`
@@ -169,7 +162,7 @@ A WRadioButton **must** be placed into a semantic group. This is **not** the sam
 
 A UI must **never** contain a single interactive, enabled, visible WRadioButton. A group of WRadioButtons must always contain exactly zero or at least two interactive, enabled, visible radio buttons.
 
-Aspects of groups of WRadioButton which do not have an accessibility aspect are discussed in [RadioButtonGroup](#radiobuttongroup).
+Aspects of groups of WRadioButton which do not have an accessibility aspect are discussed in [RadioButtonGroup].
 
 ### Labeling
 
@@ -220,7 +213,7 @@ A WRadioButton in an enabled, interactive state may be set as the default focus 
 
 ## Appearance
 
-WRadioButton (when not in a [read only](#read-only) state) outputs a [HTML input element in the radio state](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
+WRadioButton (when not in a [read-only] state) outputs a [HTML input element in the radio state][type-radio]. The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome v53.x on OS X.
 
 ![A RadioButtonGroup of two WRadioButtons](img/WRadioButton.png)
 
@@ -246,13 +239,13 @@ group.setActionOnChange(new Action() {
 
 ## HTML output
 
-A WRadioButton will output a [HTML input element in the radio state](https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio). When in a read-only state the component will output a [HTML span element](https://html.spec.whatwg.org/multipage/semantics.html#the-span-element).
+A WRadioButton will output a [HTML input element in the radio state][type-radio]. When in a read-only state the component will output a [span] element.
 
 The RadioButtonGroup component has no [[UI artefact at all|WComponents without UI artefacts]].
 
 ## Disabling
 
-A WRadioButton may be disabled on page load. When disabled the WRadioButton will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. The disabled state is ignored if the WRadioButton is also in a [read-only state](#read-only).
+A WRadioButton may be disabled on page load. When disabled the WRadioButton will not respond to user input or interaction. This property may be used in conjunction with [[WSubordinateControl]] controls to enable or disable content without making another server call. The disabled state is ignored if the WRadioButton is also in a [read-only] state.
 
 A RadioButtonGroup may be set disabled. In this case all WRadioButtons in the RadioButtonGroup will be disabled.
 
@@ -280,7 +273,7 @@ A RadioButtonGroup may be set as read-only. In this case all WRadioButtons in th
 
 A WRadioButton may be associated with a [[WButton]] in a way that if the user hits the `ENTER` key whilst the WRadioButton has focus then the nominated WButton will be deemed to be the control which submits the form to the server. This is discussed in more detail in [[Implicit form submission]].
 
-This setting is not used if the WRadioButton is in a [read only state](#read-only) or is a trigger for a [[WAjaxControl]].
+This setting is not used if the WRadioButton is in a [read-only] state or is a trigger for a [[WAjaxControl]].
 
 ## Testing
 
@@ -305,7 +298,7 @@ The `SeleniumWRadioButtonWebElement` extension provides:
 - methods provided by [[SeleniumWComponentInputWebElement]]; and
 - methods provided by [[SeleniumWComponentWebElement]].
 
-Note that when the WRadioButton is not in a [read-only](#read-only) state some common Selenium actions and tests are passed to the input element within the WRadioButton's root element. An example is, for example, `click` will click the radio button input not the component (which is the wrapper).
+Note that when the WRadioButton is not in a [read-only] state some common Selenium actions and tests are passed to the input element within the WRadioButton's root element. An example is, for example, `click` will click the radio button input not the component (which is the wrapper).
 
 ``` java
 @Test
@@ -326,7 +319,7 @@ public void testDoClick() {
 
 #### Determining selected state
 
-`boolean SeleniumWRadioButtonWebElement.isSelected()` works on WRadioButton in an interactive or [read-only](#read-only) state.
+`boolean SeleniumWRadioButtonWebElement.isSelected()` works on WRadioButton in an interactive or [read-only] state.
 
 ## Related components
 
@@ -336,6 +329,22 @@ public void testDoClick() {
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButton.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
+- [JavaDoc];
+- [HTML Specification][input];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[disabled]: #disabling
+[how-many]: #how-many-is-small
+[RadioButtonGroup]: #radiobuttongroup
+[read-only]: #read-only
+[required field markers]: #required-field-markers
+[semantic-grouping]: #semantic-grouping
+
+<!-- external links -->
+[addRadioButton JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/RadioButtonGroup.html#addRadioButton--
+[fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WRadioButton.html
+[span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
+[type-radio]: https://html.spec.whatwg.org/multipage/forms.html#radio-button-state-(type=radio)

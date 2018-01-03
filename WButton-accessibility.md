@@ -6,8 +6,6 @@ The easiest and best way to ensure a button is accessible is to give it visible 
 
 ## Contents
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [Buttons showing only an image](#buttons-showing-only-an-image)
   - [Using hidden text](#using-hidden-text)
   - [Using the button's title attribute](#using-the-buttons-title-attribute)
@@ -17,8 +15,6 @@ The easiest and best way to ensure a button is accessible is to give it visible 
   - [Note on using Font Awesome classes](#note-on-using-font-awesome-classes)
 - [Opening a WPopup](#opening-a-wpopup)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Buttons showing only an image
 
@@ -157,6 +153,9 @@ A button which is an immediate trigger to open a [[WDialog]] (rather than a [[WP
 - [[WComponents accessibleText property]]
 - [[WComponents toolTip property]]
 
-[WCAG]: https://www.w3.org/TR/WCAG20/
-[Font Awesome]: http://fontawesome.io/
+<!-- internal links -->
 [title]: #using-the-buttons-title-attribute
+
+<!-- external links -->
+[Font Awesome]: http://fontawesome.io/
+[WCAG]: https://www.w3.org/TR/WCAG20/

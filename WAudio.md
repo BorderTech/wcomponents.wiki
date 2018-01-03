@@ -1,28 +1,24 @@
 WAudio is a component for creating audio output controls.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WAudio](#why-use-waudio)
-    - [When not to use](#when-not-to-use)
+  - [When not to use](#when-not-to-use)
 - [Creating WAudio](#creating-waudio)
-    - [Adding sources](#adding-sources)
+  - [Adding sources](#adding-sources)
 - [Accessibility](#accessibility)
-    - [Audio controls](#audio-controls)
-    - [Autoplay](#autoplay)
-    - [Looping](#looping)
-    - [Setting a toolTip](#setting-a-tooltip)
+  - [Audio controls](#audio-controls)
+  - [Autoplay](#autoplay)
+  - [Looping](#looping)
+  - [Setting a toolTip](#setting-a-tooltip)
 - [Usability](#usability)
-    - [Recommended formats](#recommended-formats)
+  - [Recommended formats](#recommended-formats)
 - [Appearance](#appearance)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
 - [HTML output](#html-output)
-    - [Legacy support](#legacy-support)
+  - [Legacy support](#legacy-support)
 - [Audio streams](#audio-streams)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WAudio
 
@@ -165,20 +161,18 @@ Audio clip =  new AudioResource("/audio/aac.aac",
 - [HTML Specification][audio];
 - [[List of WComponents]].
 
-
-[stream]: #audio-streams
+<!-- internal links -->
 [accessibility]: #accessibility
-
-[audio]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element
-
-[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html
-[Audio JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Audio.html
-[AudioResource]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AudioResource.html
-
-[requirements]: https://www.w3.org/TR/media-accessibility-reqs/
+[stream]: #audio-streams
+<!-- external links -->
 [1.2]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv
 [1.4.2]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133#visual-audio-contrast-dis-audio
-[u142]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html
 [1.4.7]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio
-[u147]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html
+[audio]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-audio-element
+[Audio JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Audio.html
+[AudioResource]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AudioResource.html
 [G171]: http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WAudio.html
+[requirements]: https://www.w3.org/TR/media-accessibility-reqs/
+[u142]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html
+[u147]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html

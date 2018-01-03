@@ -1,41 +1,41 @@
 WCheckBoxSelect is a component for creating a set of related [check boxes][input] based on a list of options. The checkboxes then form a single multiple selection (0...n of n) component with support for [[implicit null selection|WComponents null selection]].
 
 - [Why use WCheckBoxSelect](#why-use-wcheckboxselect)
-    - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
-    - [When not to use](#when-not-to-use)
+  - [Compared with a group of WCheckBox components](#compared-with-a-group-of-wcheckbox-components)
+  - [When not to use](#when-not-to-use)
 - [Creating a WCheckBoxSelect](#creating-a-wcheckboxselect)
 - [Accessibility](#accessibility)
-    - [Labeling a WCheckBoxSelect](#labeling-a-wcheckboxselect)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a tool tip](#setting-a-tool-tip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Keyboard navigation and selection](#keyboard-navigation-and-selection)
-        - [Range selection](#range-selection)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
+  - [Labeling a WCheckBoxSelect](#labeling-a-wcheckboxselect)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a tool tip](#setting-a-tool-tip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Keyboard navigation and selection](#keyboard-navigation-and-selection)
+    - [Range selection](#range-selection)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
 - [Selection constraints](#selection-constraints)
-    - [Mandatory](#mandatory)
-    - [Minimum selection](#minimum-selection)
-    - [Maximum selection](#maximum-selection)
+  - [Mandatory](#mandatory)
+  - [Minimum selection](#minimum-selection)
+  - [Maximum selection](#maximum-selection)
 - [Appearance](#appearance)
-    - [Layouts](#layouts)
-        - [Columns](#columns)
-    - [Frame](#frame)
-    - [Custom design and behaviour](#custom-design-and-behaviour)
-    - [Responsive design](#responsive-design)
+  - [Layouts](#layouts)
+    - [Columns](#columns)
+  - [Frame](#frame)
+  - [Custom design and behaviour](#custom-design-and-behaviour)
+  - [Responsive design](#responsive-design)
 - [HTML output](#html-output)
 - [Read-only](#read-only)
 - [Disabling](#disabling)
-    - [UI designer note](#ui-designer-note)
+  - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
 - [Default submit button](#default-submit-button)
 - [Testing](#testing)
-    - [Interacting with options](#interacting-with-options)
-        - [Deselecting an option](#deselecting-an-option)
-        - [Toggling the selection of an option](#toggling-the-selection-of-an-option)
-    - [Related Selenium components](#related-selenium-components)
+  - [Interacting with options](#interacting-with-options)
+    - [Deselecting an option](#deselecting-an-option)
+    - [Toggling the selection of an option](#toggling-the-selection-of-an-option)
+  - [Related Selenium components](#related-selenium-components)
 - [Related components](#related-components)
-    - [Alternative multi selection components](#alternative-multi-selection-components)
+  - [Alternative multi selection components](#alternative-multi-selection-components)
 - [Further information](#further-information)
 
 ## Why use WCheckBoxSelect
@@ -432,16 +432,17 @@ element.toggle(option);
 - [[Responsive design]];
 - [[List of WComponents]].
 
-
-[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
-[layouts]: #layouts
-[disabled]: #disabling
-[read-only]: #read-only
-[hidden]: #hiding
+<!-- internal links -->
 [compare]: #compared-with-a-group-of-wcheckbox-components
+[disabled]: #disabling
+[hidden]: #hiding
+[layouts]: #layouts
+[read-only]: #read-only
 
+<!-- external links -->
+[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
 [fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
 [legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
 [span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
-[div]: https://html.spec.whatwg.org/multipage/semantics.html#the-div-element
 [ul]: https://html.spec.whatwg.org/multipage/semantics.html#the-ul-element

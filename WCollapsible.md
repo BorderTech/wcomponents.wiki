@@ -3,18 +3,18 @@ WCollapsible is a component for adding a section of content which is able to be 
 - [Why use WCollapsible](#why-use-wcollapsible)
 - [Creating a WCollapsible](#creating-a-wcollapsible)
 - [Accessibility](#accessibility)
-    - [Keyboard control](#keyboard-control)
-    - [Labelling](#labelling)
-        - [Headings](#headings)
-- [Usability](#usability)
-    - [Open state](#open-state)
-    - [Expansion modes](#expansion-modes)
-- [Appearance](#appearance)
+  - [Keyboard control](#keyboard-control)
+  - [Labelling](#labelling)
     - [Headings](#headings)
+- [Usability](#usability)
+  - [Open state](#open-state)
+  - [Expansion modes](#expansion-modes)
+- [Appearance](#appearance)
+  - [Headings](#headings)
 - [HTML output](#html-output)
 - [Hiding](#hiding)
 - [Grouping](#grouping)
-    - [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
+  - [Grouped behaviour for nested WCollapsibles](#grouped-behaviour-for-nested-wcollapsibles)
 - [Naming contexts](#naming-contexts)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -224,8 +224,10 @@ WCollapsible may be used to create a [[naming context|WNamingContext#using-namin
 - [HTML Specification][details];
 - [[List of WComponents]].
 
-
+<!-- internal links -->
 [headingLevel]: #headings
+
+<!-- external links -->
 [details]: https://html.spec.whatwg.org/multipage/forms.html#the-details-element
-[summary]: https://html.spec.whatwg.org/multipage/forms.html#the-summary-element
 [heading]: https://html.spec.whatwg.org/multipage/sections.html#the-h1,-h2,-h3,-h4,-h5,-and-h6-elements
+[summary]: https://html.spec.whatwg.org/multipage/forms.html#the-summary-element

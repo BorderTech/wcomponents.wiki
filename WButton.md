@@ -2,37 +2,34 @@ WButton is a component for making buttons. Buttons are useful but **must** be [[
 
 The helper classes [WCancelButton][cancel] and [WConfirmationButton][msg] exist as backwards-compatibility to very old versions of WComponents.
 
-## Contents
-
-- [Contents](#contents)
 - [Why use WButton](#why-use-wbutton)
-    - [Other options](#other-options)
+  - [Other options](#other-options)
 - [Accessibility](#accessibility)
-    - [Access Keys](#access-keys)
-    - [Setting a tool tip](#setting-a-tool-tip)
-    - [Invoking pop-up Windows](#invoking-pop-up-windows)
+  - [Access Keys](#access-keys)
+  - [Setting a tool tip](#setting-a-tool-tip)
+  - [Invoking pop-up Windows](#invoking-pop-up-windows)
 - [WButton interactions](#wbutton-interactions)
 - [Creating a WButton](#creating-a-wbutton)
 - [Adding a button action](#adding-a-button-action)
-    - [Input validation](#input-validation)
-    - [Specifying validation](#specifying-validation)
-    - [Invoking JavaScript commands](#invoking-javascript-commands)
-        - [Attaching a UI command](#attaching-a-ui-command)
+  - [Input validation](#input-validation)
+  - [Specifying validation](#specifying-validation)
+  - [Invoking JavaScript commands](#invoking-javascript-commands)
+    - [Attaching a UI command](#attaching-a-ui-command)
 - [Rendering modes](#rendering-modes)
-    - [Screen shots](#screen-shots)
+  - [Screen shots](#screen-shots)
 - [Confirmation of actions](#confirmation-of-actions)
-    - [Cancel buttons](#cancel-buttons)
-        - [Setting an unsavedChanges flag](#setting-an-unsavedchanges-flag)
-    - [Confirmation](#confirmation)
+  - [Cancel buttons](#cancel-buttons)
+    - [Setting an unsavedChanges flag](#setting-an-unsavedchanges-flag)
+  - [Confirmation](#confirmation)
 - [Images in buttons](#images-in-buttons)
-    - [Adding an image](#adding-an-image)
-    - [Setting the image position](#setting-the-image-position)
+  - [Adding an image](#adding-an-image)
+  - [Setting the image position](#setting-the-image-position)
 - [HTML output](#html-output)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Styling](#styling)
-    - [Customising](#customising)
-    - [Inbuilt optional style classes](#inbuilt-optional-style-classes)
+  - [Customising](#customising)
+  - [Inbuilt optional style classes](#inbuilt-optional-style-classes)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -431,17 +428,19 @@ In addition to those button specific classes the following may be applied to WBu
 - [HTML Specification][button-el];
 - [[List of WComponents]].
 
+<!-- internal links -->
+[cancel]: #cancel-buttons
 [imageinbtn]: #images-in-buttons
+[imagePosition]: #setting-the-image-position
 [interactions]: #wbutton-interactions
 [jsactions]: #invoking-javascript-commands
-[cancel]: #cancel-buttons
 [msg]: #confirmation
-[unsavedChanges]: #setting-an-unsavedchanges-flag
-[imagePosition]: #setting-the-image-position
 [renderAsLink]: #the-renderaslink-property
+[unsavedChanges]: #setting-an-unsavedchanges-flag
 
+<!-- external links -->
+[a-el]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
+[button-el]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
 [Font Awesome]: http://fontawesome.io
 [image-el]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-img-element
-[button-el]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
-[a-el]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-a-element
 [type-attr]: https://html.spec.whatwg.org/multipage/forms.html#attr-button-type

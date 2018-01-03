@@ -1,33 +1,30 @@
 WLabel is a component used for adding labels to [[WComponents which output form controls|WComponent form controls]]. It is notionally possible to associate a WLabel with any WComponent but not all components produce labellable elements, therefore WLabel will output the correct HTML element dependent upon the component being labeled.
 
-## Contents
-
-- [Contents](#contents)
 - [Why use WLabel](#why-use-wlabel)
-    - [When to use WLabel](#when-to-use-wlabel)
+  - [When to use WLabel](#when-to-use-wlabel)
 - [Creating WLabel](#creating-wlabel)
 - [Input component](#input-component)
-    - [Accessing the Input](#accessing-the-input)
-    - [Input constraints](#input-constraints)
+  - [Accessing the Input](#accessing-the-input)
+  - [Input constraints](#input-constraints)
 - [Label content](#label-content)
-    - [Unescaped text](#unescaped-text)
-        - [Sanitizing content](#sanitizing-content)
-    - [Hints](#hints)
-    - [Nesting WComponents](#nesting-wcomponents)
+  - [Unescaped text](#unescaped-text)
+    - [Sanitizing content](#sanitizing-content)
+  - [Hints](#hints)
+  - [Nesting WComponents](#nesting-wcomponents)
 - [Accessibility](#accessibility)
-    - [Writing a label](#writing-a-label)
-    - [Positioning labels](#positioning-labels)
-    - [Access keys](#access-keys)
-    - [Mandatory field indicators](#mandatory-field-indicators)
-    - [Setting a toolTip](#setting-a-tooltip)
+  - [Writing a label](#writing-a-label)
+  - [Positioning labels](#positioning-labels)
+  - [Access keys](#access-keys)
+  - [Mandatory field indicators](#mandatory-field-indicators)
+  - [Setting a toolTip](#setting-a-tooltip)
 - [HTML output](#html-output)
 - [Appearance](#appearance)
-    - [Customising based on HTML class](#customising-based-on-html-class)
+  - [Customising based on HTML class](#customising-based-on-html-class)
 - [Hiding](#hiding)
 - [Long labels](#long-labels)
-    - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
-    - [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
-    - [Using the label hint](#using-the-label-hint)
+  - [Positioning a label above a form control](#positioning-a-label-above-a-form-control)
+  - [Placing a long label beside a control](#placing-a-long-label-beside-a-control)
+  - [Using the label hint](#using-the-label-hint)
 - [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
@@ -36,7 +33,7 @@ WLabel is a component used for adding labels to [[WComponents which output form 
 
 WLabel allows [[WComponents which output form controls|WComponent form controls]] to be labelled in an appropriate way irrespective of the output of the component. If a WLabel is applied to any other WComponent it will still output an [appropriate HTML element][html-output].
 
-It is a fundamental requirement that all form controls should be appropriately labelled to meet [WCAG Success Criterion 3.3.2][WCAG332]. It could even be argued that this is the first port of call for accessibility and the simplest to implement. It is staggering how often this is not done. WLabel, especially in conjunction with [[WFieldLayout]], makes it easier to meet basic accessibility requirements.
+It is a fundamental requirement that all form controls should be appropriately labelled to meet [WCAG Success Criterion 3.3.2][332]. It could even be argued that this is the first port of call for accessibility and the simplest to implement. It is staggering how often this is not done. WLabel, especially in conjunction with [[WFieldLayout]], makes it easier to meet basic accessibility requirements.
 
 ### When to use WLabel
 
@@ -312,27 +309,16 @@ SeleniumWLabelWebElement extends [[SeleniumWComponentWebElement]] so also implem
 ## Further information
 
 - [[Unlabelled inputs]];
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html);
+- [JavaDoc];
 - [HTML Specification][label];
-- [Labels or Instructions: Understanding SC 3.3.2][WCAG332]
+- [Labels or Instructions: Understanding SC 3.3.2][332]
 - [G131: Providing descriptive labels][G131]
 - [H44: Using label elements to associate text labels with form controls][H44]
 - [H65: Using the title attribute to identify form controls when the label element cannot be used][H65]
 - [G162: Positioning labels to maximize predictability of relationships][G162]
 - [[List of WComponents]].
 
-
-[WCAG332]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html
-[G162]: https://www.w3.org/TR/WCAG20-TECHS/G162.html
-[G131]: https://www.w3.org/TR/WCAG20-TECHS/G131.html
-[H44]: https://www.w3.org/TR/WCAG20-TECHS/H44.html
-[H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html
-
-[label]: https://html.spec.whatwg.org/multipage/forms.html#the-label-element
-[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element
-[legend]: https://html.spec.whatwg.org/multipage/form-elements.html#the-legend-element
-[fieldset]: https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element
-
+<!-- internal links -->
 [creating-wlabel]: #creating-wlabel
 [hiding]: #hiding
 [hint]: #hints
@@ -340,3 +326,15 @@ SeleniumWLabelWebElement extends [[SeleniumWComponentWebElement]] so also implem
 [input-component]: #input-component
 [label-content]: #label-content
 [long-labels]: #long-labels
+
+<!-- external links -->
+[fieldset]: https://html.spec.whatwg.org/multipage/form-elements.html#the-fieldset-element
+[G162]: https://www.w3.org/TR/WCAG20-TECHS/G162.html
+[G131]: https://www.w3.org/TR/WCAG20-TECHS/G131.html
+[H44]: https://www.w3.org/TR/WCAG20-TECHS/H44.html
+[H65]: https://www.w3.org/TR/WCAG20-TECHS/H65.html
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WLabel.html
+[label]: https://html.spec.whatwg.org/multipage/forms.html#the-label-element
+[legend]: https://html.spec.whatwg.org/multipage/form-elements.html#the-legend-element
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element
+[332]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-cues.html

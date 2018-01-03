@@ -2,21 +2,15 @@ WPhoneNumberField is a component for creating an input field with specific input
 
 For further information see [[WTextField]]; the remainder of this document is concerned with differences between WPhoneNumberField and [[WTextField]].
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WPhoneNumberField](#why-use-wphonenumberfield)
 - [Accessibility](#accessibility)
-- [Sample appearance](#sample-appearance)
+- [Appearance](#appearance)
 - [HTML output](#html-output)
 - [Read only](#read-only)
 - [Input pattern](#input-pattern)
 - [Testing](#testing)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WPhoneNumberField
 
@@ -28,9 +22,9 @@ WPhoneNumberField enhances accessibility by providing phone number enhanced inpu
 
 See [[accessibility notes of WTextField|WTextField#accessibility]] as they all apply to WPhoneNumberField.
 
-## Sample appearance
+## Appearance
 
-WPhoneNumberField (when not in a [[read-only state|WTextField#read-only]]) outputs a [HTML INPUT element in the telephone state](https://html.spec.whatwg.org/multipage/forms.html#telephone-state-(type=tel)). The appearance of this is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
+The appearance of the WPhoneNumberField is dependent on the user agent. The illustrations in this document were all created using Google Chrome on OS X.
 
 - a WPhoneNumberField with no input
 
@@ -40,15 +34,19 @@ WPhoneNumberField (when not in a [[read-only state|WTextField#read-only]]) outpu
 
   ![A typical WPhoneNumberField with user input](img/WPhoneNumberField-content.png)
 
+- a WPhoneNumberField with content in a read-only state
+
+  ![A typical WPhoneNumberField in a readOnly state](img/WPhoneNumberField-ro.png)
+
 ## HTML output
 
-A WPhoneNumberField will output a `span` wrapping a [HTML INPUT element in the telephone state](https://html.spec.whatwg.org/multipage/forms.html#telephone-state-(type=tel)). This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]]. At the moment there is no validation or customisation of input for WPhoneNumberField compared with [[WTextField]].
+A WPhoneNumberField (when not in a [[read-only|WTextField#read-only]] state) will output a wrapping a HTML [input] element in the [telephone state][type-tel]. This is an interactive, form bound control and therefore may not be used in any context where the content model [[forbids this content category|WComponent content models##components-which-must-not-include-interactive-controls]]. At the moment there is no validation or customisation of input for WPhoneNumberField compared with [[WTextField]].
 
-If in a [read-only state](#read-only) then the output will be a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) containing the text value of the component as a `tel:` protocol link (see [RFC3966](https://tools.ietf.org/html/rfc3966)).
+If in a [read-only] state the output will be a [HTML a element][a] containing the text value of the component as a `tel:` protocol link (see [RFC3966]).
 
 ## Read only
 
-See [[WTextField|WTextField#read-only]]. When in the readOnly state WPhoneNumberField will output a [HTML `a` element](https://html.spec.whatwg.org/multipage/semantics.html#the-a-element) which can invoke a soft phone if available or dial a mobile phone if allowed by the user.
+See [[WTextField|WTextField#read-only]]. When in the readOnly state WPhoneNumberField will output a [HTML `a` element][a] which can invoke a soft phone if available or dial a mobile phone if allowed by the user.
 
 - a WPhoneNumberField with content in a read-only state
 
@@ -89,7 +87,18 @@ For more information on members provided by `SeleniumWWPhoneNumberFieldWebElemen
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPhoneNumberField.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-input-element);
-- [RFC3966 tel URI](https://tools.ietf.org/html/rfc3966)
+- [JavaDoc];
+- [HTML Specification][input];
+- [RFC3966 tel URI]([RFC3966]
 - [[List of WComponents]].
+
+<!-- internal links -->
+[read-only]: #read-only
+
+<!-- external links -->
+[a]: https://html.spec.whatwg.org/multipage/semantics.html#the-a-element
+[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WPhoneNumberField.html
+[RFC3966]: https://tools.ietf.org/html/rfc3966
+[span]: https://html.spec.whatwg.org/multipage/text-level-semantics.html#the-span-element
+[type-tel]: https://html.spec.whatwg.org/multipage/forms.html#telephone-state-(type=tel)

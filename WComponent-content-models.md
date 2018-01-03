@@ -1,13 +1,13 @@
 - [WComponents by content type](#wcomponents-by-content-type)
-    - [Any content](#any-content)
-    - [Components which require phrasing content](#components-which-require-phrasing-content)
-    - [Components which must not include interactive controls](#components-which-must-not-include-interactive-controls)
+  - [Any content](#any-content)
+  - [Components which require phrasing content](#components-which-require-phrasing-content)
+  - [Components which must not include interactive controls](#components-which-must-not-include-interactive-controls)
 - [WComponents by category](#wcomponents-by-category)
-    - [Phrasing content](#phrasing-content)
-    - [Flow content which is not phrasing content](#flow-content-which-is-not-phrasing-content)
-    - [Sectioning content](#sectioning-content)
-        - [Sectioning roots](#sectioning-roots)
-    - [form-bound controls](#form-bound-controls)
+  - [Phrasing content](#phrasing-content)
+  - [Flow content which is not phrasing content](#flow-content-which-is-not-phrasing-content)
+  - [Sectioning content](#sectioning-content)
+    - [Sectioning roots](#sectioning-roots)
+  - [form-bound controls](#form-bound-controls)
 - [Interactive components](#interactive-components)
 - [No output](#no-output)
 - [Further information](#further-information)
@@ -154,8 +154,10 @@ The following WComponents will output a sectioning root.
 - [[WComponent form controls]]
 - [[WComponents without UI artefacts]]
 
-[model]: https://html.spec.whatwg.org/#content-models
-[category]: https://html.spec.whatwg.org/#content-categories
-[palpable content]: https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2
-
+<!-- internal links -->
 [block]: #flow-content-which-is-not-phrasing-content
+
+<!-- external links -->
+[category]: https://html.spec.whatwg.org/#content-categories
+[model]: https://html.spec.whatwg.org/#content-models
+[palpable content]: https://html.spec.whatwg.org/multipage/dom.html#palpable-content-2

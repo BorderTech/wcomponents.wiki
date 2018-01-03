@@ -1,14 +1,12 @@
-FlowLayout is a component layout mechanism for [[WPanel]]. It is used to place WComponents into a [[WPanel]] with a particular spatial arrangement. The arrangements are described in [the `align` property below](#alignment).
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+FlowLayout is a component layout mechanism for [[WPanel]]. It is used to place WComponents into a [[WPanel]] with a particular spatial arrangement. The arrangements are described in [Layout configuration][configuration].
 
 - [Diagram information](#diagram-information)
 - [Wrapping](#wrapping)
 - [Layout configuration](#layout-configuration)
   - [Alignment](#alignment)
+  - [Vertical alignment](#vertical-alignment)
   - [Layout spacing](#layout-spacing)
     - [Inconsistent spacing due to "empty" cells](#inconsistent-spacing-due-to-empty-cells)
-  - [Vertical alignment](#vertical-alignment)
 - [Known issues with FlowLayout](#known-issues-with-flowlayout)
   - [Horizontal FlowLayout cells are elastic](#horizontal-flowlayout-cells-are-elastic)
   - [Determining the wrap point of a cell](#determining-the-wrap-point-of-a-cell)
@@ -21,8 +19,6 @@ FlowLayout is a component layout mechanism for [[WPanel]]. It is used to place W
   - [Hints for specifying FlowLayout](#hints-for-specifying-flowlayout)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Diagram information
 
@@ -92,7 +88,7 @@ Available settings for this property are:
 
 FlowLayout uses an optional `gap` property to put space between components in the flow. To place space around a FLowLayout use the containing [[WPanel]]'s [[Margin]]. The default for any flow is to not apply any space between components. Any required space must be specified in the UI specification.
 
-When the [alignment](#alignment) is `VERTICAL` the `gap` is applied to the top of each component cell in the list excluding the first. Otherwise the gap is applied to the left of each cell other than the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this. See [[Theme intra component spacing]] for details of how gaps are applied.
+When the [alignment] is `VERTICAL` the `gap` is applied to the top of each component cell in the list excluding the first. Otherwise the gap is applied to the left of each cell other than the first. If the ListLayout components wrap the left gap is still applied. No attempt is made to calculate wrap points and allow for this. See [[Theme intra component spacing]] for details of how gaps are applied.
 
 The illustrations below show different flow alignments with gaps.
 
@@ -187,5 +183,12 @@ The cells in a horizontal FlowLayout will wrap when they come to the edge of the
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/FlowLayout.html);
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[alignment]: #alignment
+[configuration]: #layout-configuration
+
+<!-- external links -->
+[JavaDoc]:https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/FlowLayout.html

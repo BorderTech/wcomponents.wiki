@@ -1,33 +1,29 @@
 WMultiTextField is a component for creating a multi-input tool from a sequence of single line text fields.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WMultiTextField](#why-use-wmultitextfield)
-    - [When not to use](#when-not-to-use)
+  - [When not to use](#when-not-to-use)
 - [Accessibility](#accessibility)
-    - [Keyboard operation](#keyboard-operation)
-    - [Labeling a WMultiTextField](#labeling-a-wmultitextfield)
-        - [Exposing constraints](#exposing-constraints)
-    - [Setting a toolTip](#setting-a-tooltip)
-    - [Additional labelling text](#additional-labelling-text)
-    - [Access Keys](#access-keys)
-    - [Default focus](#default-focus)
+  - [Keyboard operation](#keyboard-operation)
+  - [Labeling a WMultiTextField](#labeling-a-wmultitextfield)
+    - [Exposing constraints](#exposing-constraints)
+  - [Setting a toolTip](#setting-a-tooltip)
+  - [Additional labelling text](#additional-labelling-text)
+  - [Access Keys](#access-keys)
+  - [Default focus](#default-focus)
 - [Input constraints](#input-constraints)
-    - [Mandatory](#mandatory)
-    - [Maximum values](#maximum-values)
-    - [Maximum length](#maximum-length)
-    - [Minimum length](#minimum-length)
-    - [Input pattern](#input-pattern)
+  - [Mandatory](#mandatory)
+  - [Maximum values](#maximum-values)
+  - [Maximum length](#maximum-length)
+  - [Minimum length](#minimum-length)
+  - [Input pattern](#input-pattern)
 - [HTML output](#html-output)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
 - [Read-only](#read-only)
 - [Appearance](#appearance)
-    - [Modifying input width](#modifying-input-width)
+  - [Modifying input width](#modifying-input-width)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WMultiTextField
 
@@ -190,15 +186,17 @@ The text inputs within a WMultiTextField may be specified to be a particular wid
 - [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WMultiTextField.html);
 - [[List of WComponents]].
 
-[WAI-ARIA]: https://www.w3.org/TR/wai-aria/
+<!-- internal links -->
+[constraints]: #input-constraints
+[mandatory]: #mandatory
+[ro]: #read-only
+[toolTip]: #setting-a-tooltip
+
+<!-- external links -->
 [fieldset]: https://html.spec.whatwg.org/multipage/forms.html#the-fieldset-element
 [input]: https://html.spec.whatwg.org/multipage/forms.html#text-(type=text)-state-and-search-state-(type=search)
 [label]: https://html.spec.whatwg.org/multipage/forms.html#the-label-element
 [legend]: https://html.spec.whatwg.org/multipage/forms.html#the-legend-element
 [pattern]: https://html.spec.whatwg.org/multipage/forms.html#the-pattern-attribute
 [span]: https://html.spec.whatwg.org/multipage/semantics.html#the-span-element
-
-[mandatory]: #mandatory
-[constraints]: #input-constraints
-[ro]: #read-only
-[toolTip]: #setting-a-tooltip
+[WAI-ARIA]: https://www.w3.org/TR/wai-aria/

@@ -5,40 +5,39 @@ A dialog may be [modal] which prevents the user interacting with the underlying 
 **One probably ought avoid dialogs** (or, slightly less pompously: just don't OK!).
 
 - [When to use WDialog](#when-to-use-wdialog)
-    - [When not to use](#when-not-to-use)
+  - [When not to use](#when-not-to-use)
 - [Creating a WDialog](#creating-a-wdialog)
-    - [Attaching a trigger](#attaching-a-trigger)
-    - [Dialog content](#dialog-content)
+  - [Attaching a trigger](#attaching-a-trigger)
+  - [Dialog content](#dialog-content)
 - [Appearance](#appearance)
-    - [Dialog position](#dialog-position)
+  - [Dialog position](#dialog-position)
 - [Accessibility](#accessibility)
-    - [Dialog interactions](#dialog-interactions)
-        - [Resizing a dialog](#resizing-a-dialog)
-        - [Moving a dialog](#moving-a-dialog)
-        - [Closing a dialog](#closing-a-dialog)
-        - [Interacting with dialog content](#interacting-with-dialog-content)
-        - [Dialog focus](#dialog-focus)
-    - [Dialog title](#dialog-title)
+  - [Dialog interactions](#dialog-interactions)
+    - [Resizing a dialog](#resizing-a-dialog)
+    - [Moving a dialog](#moving-a-dialog)
+    - [Closing a dialog](#closing-a-dialog)
+    - [Interacting with dialog content](#interacting-with-dialog-content)
+    - [Dialog focus](#dialog-focus)
+  - [Dialog title](#dialog-title)
 - [Modal dialogs](#modal-dialogs)
 - [Dimensions](#dimensions)
-    - [Width](#width)
-    - [Height](#height)
-    - [Scrolling](#scrolling)
+  - [Width](#width)
+  - [Height](#height)
+  - [Scrolling](#scrolling)
 - [Opening a dialog](#opening-a-dialog)
 - [HTML output](#html-output)
 - [Styling WDialog](#styling-wdialog)
-    - [Sass configuration](#sass-configuration)
-        - [Colours](#colours)
-        - [Title font](#title-font)
-        - [Minimum width and height](#minimum-width-and-height)
-    - [JavaScript configuration](#javascript-configuration)
-        - [Fullscreen changeover point](#fullscreen-changeover-point)
-        - [Vertical offset](#vertical-offset)
-    - [Responsive design](#responsive-design)
+  - [Sass configuration](#sass-configuration)
+    - [Colours](#colours)
+    - [Title font](#title-font)
+    - [Minimum width and height](#minimum-width-and-height)
+  - [JavaScript configuration](#javascript-configuration)
+    - [Fullscreen changeover point](#fullscreen-changeover-point)
+    - [Vertical offset](#vertical-offset)
+  - [Responsive design](#responsive-design)
 - [Testing](#testing)
 - [Known issues](#known-issues)
 - [Further information](#further-information)
-
 
 ## When to use WDialog
 
@@ -194,11 +193,11 @@ WDialog may be (pseudo-)modal. This means that we make every possible attempt to
 dialog.setModal(true);
 ```
 
-- [modal dialog](https://www.w3.org/TR/wai-aria-practices/#dialog_modal)
+- [modal dialog][aria-modal]
 
   ![A modal dialog](img/WDialog.png)
 
-- [non-modal dialog](https://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal)
+- [non-modal dialog][aria-non-modal]
 
   ![A non-modal dialog](img/WDialog-non-modal.png)
 
@@ -208,7 +207,7 @@ The intitial width and height (in pixels) may be set for a WDialog. THese will d
 
 The width and height will be the maximum allowed on open: the dialog will be no bigger than the viewport. On narrow viewports (such as mobile devices) WDialogs open full-screen and are not resizeable. A theme may set a minimum width and/or height for a dialog - this is not enforced in the Java API but does help prevent users from reducing the size of a dialog down to unusable levels.
 
-The following illustration shows a WDialog with [`width`](#width) and [`height`](#height) set to 600. It can be seen that setting the dimensions (especially [`height`](#height)) may cause a sub-optimal UI so these properties should be used with care.
+The following illustration shows a WDialog with [width] and [height] set to 600. It can be seen that setting the dimensions (especially [height]) may cause a sub-optimal UI so these properties should be used with care.
 
 ![A sized dialog](img/WDialog-sized.png)
 
@@ -413,24 +412,28 @@ The best way to get a WDialog from a test view is by using [[SeleniumWComponents
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDialog.html);
+- [JavaDoc];
 - [HTML Specification][dialog-el];
 - [[List of WComponents]].
 
-
+<!-- internal links -->
 [a11y]: #accessibility
 [closing]: #closing-a-dialog
 [dimensions]: #dimensions
+[height]: #height
 [interactions]: #dialog-interactions
+[jsconfig]: #fullscreen-changeover-point
 [modal]: #modal-dialogs
 [moveable]: #moving-a-dialog
 [resizeable]: #resizing-a-dialog
 [styling]: #styling-wdialog
 [title]: #dialog-title
-[vertical]: #vertical-offset
 [trigger]: #attaching-a-trigger
-[jsconfig]: #fullscreen-changeover-point
+[vertical]: #vertical-offset
+[width]: #width
 
-[aria-modal]: http://www.w3.org/TR/wai-aria-practices/#dialog_modal
-[aria-non-modal]: http://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal
+<!-- internal links -->
+[aria-modal]: https://www.w3.org/TR/wai-aria-practices/#dialog_modal
+[aria-non-modal]: https://www.w3.org/TR/wai-aria-practices/#dialog_nonmodal
 [dialog-el]: https://html.spec.whatwg.org/multipage/interactive-elements.html#the-dialog-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WDialog.html
