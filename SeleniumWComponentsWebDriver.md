@@ -1,14 +1,11 @@
 SeleniumWComponentsWebDriver extends `org.openqa.selenium.WebDriver` to provide hooks for testing WComponents UIs.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Getting components](#getting-components)
 - [Ready state](#ready-state)
 - [Session handling](#session-handling)
 - [Other functionality](#other-functionality)
+- [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Getting components
 
@@ -34,7 +31,7 @@ Note, though, that some overridden methods may have an in-built wait for page re
 SeleniumWComponentsWebDriver provides means to access or manipulate application sessions during tests.
 
 - `void newSession()` creates a new session;
-- `void newSession(final String url)` clears all current cookies and gets a new session at the provided URL then waits for [page ready](#ready-state);
+- `void newSession(final String url)` clears all current cookies and gets a new session at the provided URL then waits for [page ready];
 - `boolean hasSession()` indicates if a session is available;
 - `String getSessionId()` provides a handle to the current session.
 
@@ -58,3 +55,6 @@ From v1.4 the following methods are available to help with writing tests of labe
 ## Further information
 
 - [[Testing]]
+
+<!-- internal links -->
+[page ready]:#ready-state

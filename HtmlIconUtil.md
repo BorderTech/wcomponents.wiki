@@ -2,16 +2,12 @@ HtmlIconUtil is a utility class which supplies helpers to set theme-based icons 
 
 These helpers use className strings derived from [[HtmlClassProperties]].
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Static Strings](#static-strings)
 - [Helper methods](#helper-methods)
 - [Using HtmlIconUtil](#using-htmliconutil)
-    - [Icon size and colour](#icon-size-and-colour)
+  - [Icon size and colour](#icon-size-and-colour)
 - [Related topics](#related-topics)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Static Strings
 

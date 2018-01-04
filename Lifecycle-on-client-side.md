@@ -1,11 +1,4 @@
-This section discusses the lifecycle in the browser. It is intended to assist those who wish to author javascript modules that integrate with WComponents in the browser.
-
-It focuses on the key topics of:
-
-- Running a script when the "page" is "ready"
-- Adding parameters when posting back to the server
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+This section discusses the lifecycle in the browser. It is intended to assist those who wish to author javascript modules that integrate with WComponents in the browser. It focuses on the key topics of **running a script when the "page" is "ready"**.
 
 - [Script initialisation](#script-initialisation)
   - [Initialise lifecycle](#initialise-lifecycle)
@@ -14,8 +7,6 @@ It focuses on the key topics of:
   - [Submittable HTML form components](#submittable-html-form-components)
   - [ARIA Form Components](#aria-form-components)
   - [Custom Widgets](#custom-widgets)
-
-<!-- /TOC -->
 
 ## Script initialisation
 
@@ -66,7 +57,7 @@ require(["wc/dom/initialise"], function(initialise) {
 ```
 **Advanced Tip:** the lifecycle can be paused by returning a `thenable` (e.g. a Promise) from your callback. The current phase will not end until all returned `thenables` have been resolved.
 
-For example [the i18n module returns a promise](https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/i18n/i18n.js#L87) in `preInit` to pause the lifecycle until it has loaded its translation bundle.
+For example [the i18n module returns a promise][promise] in `preInit` to pause the lifecycle until it has loaded its translation bundle.
 
 ## Posting back to the server
 
@@ -76,7 +67,7 @@ The module `wc/dom/formUpdateManager` is responsible for orchestrating state wri
 
 ### Submittable HTML form components
 
-[Submittable HTML form components](https://www.w3.org/TR/html5/forms.html#category-submit) require no scripting to have their state included when posting back to the server, these will be automatically included either:
+[Submittable HTML form components][submittable] require no scripting to have their state included when posting back to the server, these will be automatically included either:
 
 - natively, by the browser, on page round trip; _or_
 - by `wc/dom/formUpdateManager` on AJAX post
@@ -88,13 +79,11 @@ The module `wc/dom/formUpdateManager` is responsible for orchestrating state wri
 </form>
 ```
 
-**Note:** because we rely on native serialization you need to understand the [rules of form serialization](https://www.w3.org/TR/html5/forms.html#constructing-form-data-set), for example the state of disabled form components is not included in the post.
+**Note:** because we rely on native serialization you need to understand the [rules of form serialization][serialization], for example the state of disabled form components is not included in the post.
 
 ### ARIA Form Components
 
-WComponents ensures that ARIA widgets post their values back to the server with no additional scripting.
-This is handled by the module `wc/dom/ariaAnalog` and it's subclasses (for example `wc/ui/checkboxAnalog`).
-There are some basic conventions that must be adhered to:
+WComponents ensures that ARIA widgets post their values back to the server with no additional scripting. This is handled by the module `wc/dom/ariaAnalog` and it's subclasses (for example `wc/ui/checkboxAnalog`). There are some basic conventions that must be adhered to:
 
 - `data-wc-name` attribute is used as the component name
 - `data-wc-value` attribute is used as the component value (unless a specific ARIA value attribute makes more sense)
@@ -115,8 +104,7 @@ Instead you should subscribe to `wc/dom/formUpdateManager`.
 
 The `wc/dom/formUpdateManager` module API includes a `subscribe` method which takes either a function or an object with a `writeState` method.
 
-The subscriber will be notified when state needs to be written and posted back to the server.
-It will be passed two DOM elements, the HTML form being posted and a "state container" which is where you are expected to write your custom state as [Submittable HTML form components](https://www.w3.org/TR/html5/forms.html#category-submit) (typically hidden inputs).
+The subscriber will be notified when state needs to be written and posted back to the server. It will be passed two DOM elements, the HTML form being posted and a "state container" which is where you are expected to write your custom state as [Submittable HTML form components][submittable] (typically hidden inputs).
 
 The easiest way to write these state fields is to use the `writeStateField` method provided by the `wc/dom/formUpdateManager` module.
 
@@ -137,3 +125,8 @@ require(["wc/dom/formUpdateManager"],
   });
 });
 ```
+
+<!-- external links -->
+[promise]: https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/i18n/i18n.js#L87
+[serialization]: https://www.w3.org/TR/html5/forms.html#constructing-form-data-set
+[submittable]: https://www.w3.org/TR/html5/forms.html#category-submit

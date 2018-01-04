@@ -1,27 +1,22 @@
 The WComponents library is configured using the Apache Configuration API. This allows developers to programmatically integrate the WComponents configuration with whatever mechanism is used to configure their applications.
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [The default WComponents configuration](#the-default-wcomponents-configuration)
 - [Integrating WComponents configuration with your application's using the Config class](#integrating-wcomponents-configuration-with-your-applications-using-the-config-class)
-	- [Implement the interface used by the Service Loader:](#implement-the-interface-used-by-the-service-loader)
-	- [Creating the `META-INF/services` JAR content](#creating-the-meta-infservices-jar-content)
-		- [Maven](#maven)
-		- [Auto-service Annotation](#auto-service-annotation)
+  - [Implement the interface used by the Service Loader:](#implement-the-interface-used-by-the-service-loader)
+  - [Creating the `META-INF/services` JAR content](#creating-the-meta-infservices-jar-content)
+    - [Maven](#maven)
+    - [Auto-service Annotation](#auto-service-annotation)
 - [Testing](#testing)
 - [Example properties file](#example-properties-file)
 - [Factory parameters](#factory-parameters)
 - [Complete list of configuration options](#complete-list-of-configuration-options)
-	- [Deployment configuration](#deployment-configuration)
-	- [Application behaviour](#application-behaviour)
-	- [Performance](#performance)
-	- [Developer / debugging](#developer-debugging)
-	- [LDE configuration](#lde-configuration)
-	- [Selenium configuration](#selenium-configuration)
-	- [Misc.](#misc)
-
-<!-- /TOC -->
+  - [Deployment configuration](#deployment-configuration)
+  - [Application behaviour](#application-behaviour)
+  - [Performance](#performance)
+  - [Developer / debugging](#developer-debugging)
+  - [LDE configuration](#lde-configuration)
+  - [Selenium configuration](#selenium-configuration)
+  - [Misc.](#misc)
 
 ## The default WComponents configuration
 
@@ -82,9 +77,9 @@ The auto-service project https://github.com/google/auto/tree/master/service has 
 
 The following methods in the Config class are useful for unit testing:
 
-* `reset()` - will restore the default WComponents internal configuration.
+- `reset()` - will restore the default WComponents internal configuration.
 
-* `copyConfiguration(Configuration)` - will perform a deep-copy of the given configuration. This is useful when you need to create a backup copy of the current configuration before modifying it for a particular test.
+- `copyConfiguration(Configuration)` - will perform a deep-copy of the given configuration. This is useful when you need to create a backup copy of the current configuration before modifying it for a particular test.
 
 Configuration parameters can be read from the current configuration as follows:
 

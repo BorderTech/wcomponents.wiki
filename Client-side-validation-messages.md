@@ -2,14 +2,10 @@ The following is the list of English-language [[Client side validation]] message
 
 **TODO** This is now part of the components-i18n module and should be updated accordingly. The content is still applicable as at 1.4.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [The messages](#the-messages)
-	- [Generic messages](#generic-messages)
+  - [Generic messages](#generic-messages)
 - [User agent variations](#user-agent-variations)
 - [Further Information](#further-information)
-
-<!-- /TOC -->
 
 ## The messages
 

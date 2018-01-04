@@ -1,5 +1,3 @@
-# Performance considerations
-
 The WComponents library has been written with performance in mind but it is still possible to write applications which perform poorly. This section details solutions to some common application problems which are specifically related to they way in which WComponents are used.
 
 ## CPU usage
@@ -12,9 +10,9 @@ The result is that WComponents now emit all their mark-up directly from Java cod
 ## Memory use - session sizes
 Developers should try to minimise the amount of data which is stored in the session. The session must not be used as an application cache. In general only conversation state should be kept in the session:
 
-* Application state such as the unique identifier of a record which is being viewed.
-* UI navigational state such as the active [[tab|WTab]] in a [[tabset|WTabSet]], which is stored automatically by WComponents.
-* Partial data which has been entered by the user and not persisted, which is also stored automatically by WComponents.
+- Application state such as the unique identifier of a record which is being viewed.
+- UI navigational state such as the active [[tab|WTab]] in a [[tabset|WTabSet]], which is stored automatically by WComponents.
+- Partial data which has been entered by the user and not persisted, which is also stored automatically by WComponents.
 
 ## Improving Performance
 The rest of this section describes some of the common coding patterns which may result in excessive memory usage.

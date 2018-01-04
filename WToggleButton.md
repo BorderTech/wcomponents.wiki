@@ -1,7 +1,5 @@
 WToggleButton is a component used to make a single on/off switch control. It can be used as a trigger for a [[WSubordinateControl]] or [[WAjaxControl]].
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Why use WToggleButton](#why-use-wtogglebutton)
 - [Creating a WToggleButton](#creating-a-wtogglebutton)
 - [Accessibility](#accessibility)
@@ -10,11 +8,11 @@ WToggleButton is a component used to make a single on/off switch control. It can
   - [Additional labelling text](#additional-labelling-text)
   - [Access Keys](#access-keys)
   - [Default focus](#default-focus)
-- [HTML output](#html-output)
 - [Variations from WCheckBox](#variations-from-wcheckbox)
   - [Note for Developers](#note-for-developers)
   - [Text content](#text-content)
 - [Default selection](#default-selection)
+- [HTML output](#html-output)
 - [Disabling](#disabling)
   - [UI designer note](#ui-designer-note)
 - [Hiding](#hiding)
@@ -23,8 +21,6 @@ WToggleButton is a component used to make a single on/off switch control. It can
   - [Customising based on HTML class](#customising-based-on-html-class)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Why use WToggleButton
 
@@ -82,7 +78,7 @@ A [[WLabel]] for a WToggleButton may be given an [[access key|Using access keys]
 
 A WToggleButton in an enabled, interactive state may be set as the default focus point for a page. If this is specified it **must** comply with accessibility principles regarding focus and not put users into a position where they may skip content required for full understanding of the current view. See [[Setting focus]] for more information.
 
-This property is ignored if the WToggleButton is in a [read only state](#read-only).
+This property is ignored if the WToggleButton is in a [read-only] state.
 
 ## Variations from WCheckBox
 
@@ -133,7 +129,7 @@ WToggleButton may be selected on load. This property is most usually set based o
 
 ## HTML output
 
-A WToggleButton will output a [HTML button element](https://html.spec.whatwg.org/multipage/forms.html#the-button-element) in the checkbox state.
+A WToggleButton will output a [button] element in the checkbox state.
 
 When a WToggleButton is in a read-only state the output is a span element decorated to indicate the selected state of the control.
 
@@ -179,6 +175,13 @@ toggle.setHtmlClass("myMagicClass anotherMagicClass");
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WToggleButton.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/forms.html#the-button-element);
+- [JavaDoc];
+- [HTML Specification][button];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[read-only]: #read-only
+
+<!-- external links -->
+[button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WToggleButton.html

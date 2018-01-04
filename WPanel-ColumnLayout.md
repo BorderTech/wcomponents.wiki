@@ -59,9 +59,9 @@ Each column may be aligned independently. The alignment determines how the compo
 
 Available settings for this property are:
 
-* `LEFT` (default) in which components in a column are left aligned relative to the column;
-* `RIGHT` in which components in a column are right aligned relative to the column;
-* `CENTER` in which components in a column are center aligned relative to the column.
+- `LEFT` (default) in which components in a column are left aligned relative to the column;
+- `RIGHT` in which components in a column are right aligned relative to the column;
+- `CENTER` in which components in a column are center aligned relative to the column.
 
 ![Column Alignment](img/ColumnLayout-align.png)
 
@@ -150,18 +150,18 @@ Customising the responsive design for one's particular interface will almost alw
 
 ## Related Components
 
-* [[WPanel]]
-* [[BorderLayout|WPanel BorderLayout]]
-* [[FlowLayout|WPanel FlowLayout]]
-* [[GridLayout|WPanel GridLayout]]
-* [[ListLayout|WPanel ListLayout]]
-* [[WRow]] and [[WColumn]]
+- [[WPanel]]
+- [[BorderLayout|WPanel BorderLayout]]
+- [[FlowLayout|WPanel FlowLayout]]
+- [[GridLayout|WPanel GridLayout]]
+- [[ListLayout|WPanel ListLayout]]
+- [[WRow]] and [[WColumn]]
 
 ## Further information
 
-* [JavaDoc];
-* [[Responsive design]];
-* [[List of WComponents]].
+- [JavaDoc];
+- [[Responsive design]];
+- [[List of WComponents]].
 
 <!-- external links -->
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/ColumnLayout.html

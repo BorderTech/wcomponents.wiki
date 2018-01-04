@@ -1,13 +1,8 @@
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Introduction](#introduction)
+  - [Theme support](#theme-support)
 - [Components with in-built responsive design](#components-with-in-built-responsive-design)
 - [Components with opt-in responsive design](#components-with-opt-in-responsive-design)
 - [Optimising layouts](#optimising-layouts)
-
-<!-- /TOC -->
 
 ## Introduction
 
@@ -41,7 +36,7 @@ If responsive CSS is built into the theme there are other properties which then 
 
 Some components which produce complex artefacts or multi-column input sets have basic responsive design built in. This may be overridden using [[application level CSS|Adding custom CSS]] but this is complex and should not usually be necessary.
 
-The following components have in built responsive design (unless disabled by the [theme](#theme-support)) which is invoked when the viewport falls below 774px (as of WComponents v1.2) unless stated otherwise.
+The following components have in built responsive design (unless disabled by the [theme]) which is invoked when the viewport falls below 774px (as of WComponents v1.2) unless stated otherwise.
 
 - [[WCheckBoxSelect]] and [[WRadioButtonSelect]] with `COLUMN` layout the checkboxes will be laid out in a single column.
 - [[WTabSet]] of all types except accordion the [[WTabSet]] will take on an accordion appearance and functionality when the viewport width is 1000px or below.
@@ -87,3 +82,6 @@ The following components have this opt-in which applies when the viewport width 
 If the application is complex or the audience predominantly mobile it is probably more appropriate to create layouts using a [[WTemplate]] and employing a responsive layout library than to attempt to use [[WPanel]] layouts. The layout components in WComponents are considered legacy components and _may_ be phased out.
 
 The core dev team is continually looking into alternate layout libraries and we are keen to work with anyone who has some good ideas/suggestions in this area.
+
+<!-- internal links -->
+[theme]: #theme-support

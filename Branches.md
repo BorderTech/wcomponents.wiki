@@ -1,4 +1,3 @@
-# Our Git Branches
 This page is to help contributors understand which branch to work against.
 
 ## Short Story
@@ -12,8 +11,8 @@ GitHub will set the defaults for you when creating a pull request, so if in doub
 ## Release Branches
 Our branch model is designed to support development on parallel releases. For example suppose the latest release branch is named `narcissus` and the previous one is `medea`. In this example:
 
-* `medea` is bugfixes only
-* `narcissus` is active development
+- `medea` is bugfixes only
+- `narcissus` is active development
 
 Any changes to `medea` must be merged into `narcissus`.
 Any changes to `narcissus` will generally not be merged into `medea`.
@@ -21,6 +20,6 @@ Any changes to `narcissus` will generally not be merged into `medea`.
 ## Master Branch
 The `master` branch is our "mainline" and is never touched in normal development.
 Release branches are created off the `master` branch.
-Immediately before creating a release branch the latest release branch will be merged back into `master`. 
+Immediately before creating a release branch the latest release branch will be merged back into `master`.
 
 The creation of a new release from `master` would generally coincide with cessation of development on the penultimate release - for example when creating `oedipus` all work would typically stop on `medea` which would essentially be frozen (while `narcissus` would become bugfixes only).

@@ -2,8 +2,6 @@
 
 WTree is a **selection component** with the appearance of a branching tree.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [When to use WTree](#when-to-use-wtree)
   - [Why is WTree a selection tool?](#why-is-wtree-a-selection-tool)
   - [When not to use](#when-not-to-use)
@@ -30,11 +28,9 @@ WTree is a **selection component** with the appearance of a branching tree.
   - [Alternative single selection components](#alternative-single-selection-components)
 - [Further information](#further-information)
 
-<!-- /TOC -->
-
 ## When to use WTree
 
-WTree is a complex **selection tool**. It is useful for selecting from a large heirarchic set of options. For most applications a WTree is over-kill and [other selection tools](#related-components) should be investigated first.
+WTree is a complex **selection tool**. It is useful for selecting from a large heirarchic set of options. For most applications a WTree is over-kill and [other selection tools][related] should be investigated first.
 
 WTree is a **selection component** with the appearance of a branching tree. The closest analog to WTree with which many people may be familiar is the tree structure found in a file manager such as windows explorer or OX X finder app. The tree in these applications is used to select a file or directory, the act of selection then determines what happens with the selected item.
 
@@ -42,12 +38,12 @@ It is _not_ incorrect to use a tree as a navigation tool so long as the state of
 
 ### Why is WTree a selection tool?
 
-A tree is a selection tool because that is what it is. In common web use a tree may be used as a navigation tool, but this is a side effect. WTree is exposed as a compound widget with a [WAI-ARIA role of `tree`](http://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#tree). This role is a subclass of the [`select` role](http://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#select) which is:
+A tree is a selection tool because that is what it is. In common web use a tree may be used as a navigation tool, but this is a side effect. WTree is exposed as a compound widget with a [WAI-ARIA role of `tree`][aria-tree]. This role is a subclass of the [`select` role][aria-select] which is:
 
 > A form widget that allows the user to make selections from a set of choices.
 > http://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#select
 
-Each item in a WTree is exposed with the [WAI-ARIA `treeitem` role](http://www.w3.org/TR/wai-aria/roles#treeitem).
+Each item in a WTree is exposed with the [WAI-ARIA `treeitem` role][aria-treeitem].
 
 ### When not to use
 
@@ -65,11 +61,11 @@ So when is it appropriate to use WTree? Almost never.
 
 ### Access without a mouse
 
-All of the interactions of a tree are able to be driven from a keyboard or other device. The interactions are based on the [WAI-ARIA authoring practices for a tree view](http://www.w3.org/TR/wai-aria-practices/#TreeView)
+All of the interactions of a tree are able to be driven from a keyboard or other device. The interactions are based on the [WAI-ARIA authoring practices for a tree view][aria-ap-tree]
 
-For keyboard users a WTree provides a single focus point and focus within the tree is generally driven from the `ARROW` keys. In [VERTICAL orientation](#type) pressing `TAB` will exit the tree, in [HORIZONTAL orientation](#type) `TAB` will first move to the last branch resize handle (if any) then the next `TAB` will exit the tree.
+For keyboard users a WTree provides a single focus point and focus within the tree is generally driven from the `ARROW` keys. In [VERTICAL orientation][type] pressing `TAB` will exit the tree, in [HORIZONTAL orientation][type] `TAB` will first move to the last branch resize handle (if any) then the next `TAB` will exit the tree.
 
-When in [HORIZONTAL tree orientation](#type) the branches may be resized by tabbing to the resize handles and using the `ARROW` keys.
+When in [HORIZONTAL tree orientation][type] the branches may be resized by tabbing to the resize handles and using the `ARROW` keys.
 
 Pressing an alpha-numeric key when a tree has focus will move the selection cursor to the next available item which starts with a case-insensitive match of the key pressed (if any) **and select that item**.
 
@@ -178,7 +174,7 @@ WTree will, if not disabled, send the following state items to the application d
 - the row identifier of each selected item;
 - the row identifier of each expanded item.
 
-If the [expansion mode](#expansion-mode) is either `LAZY` or `DYNAMIC` then each request for new items will _only_ report the row identifier of the item currently being expanded.
+If the [expansion mode] is either `LAZY` or `DYNAMIC` then each request for new items will _only_ report the row identifier of the item currently being expanded.
 
 ## AJAX and WTree
 
@@ -209,8 +205,20 @@ Triggering a [[WAjaxControl]] is not undertaken on expand/collapse as branch exp
 
 ## Further information
 
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTree.html);
-- [WAI-ARIA tree role](http://www.w3.org/TR/wai-aria/roles#tree);
-- [WAI-ARIA treeitem role](http://www.w3.org/TR/wai-aria/roles#treeitem);
-- [WAI-ARIA authoring practices for a tree](http://www.w3.org/TR/wai-aria-practices/#TreeView);
+- [JavaDoc];
+- [WAI-ARIA tree role][aria-tree];
+- [WAI-ARIA treeitem role][aria-treeitem];
+- [WAI-ARIA authoring practices for a tree][aria-ap-tree];
 - [[List of WComponents]].
+
+<!-- internal links -->
+[expansion mode]:#expansion-mode
+[related]: #related-components
+[type]: #type
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WTree.html
+[aria-select]: http://www.w3.org/TR/2011/CR-wai-aria-20110118/roles#select
+[aria-tree]: http://www.w3.org/TR/wai-aria/roles#tree
+[aria-treeitem]: http://www.w3.org/TR/wai-aria/roles#treeitem
+[aria-ap-tree]: http://www.w3.org/TR/wai-aria-practices/#TreeView

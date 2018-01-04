@@ -14,9 +14,9 @@ WHorizontalRule **must never** be used to group form controls into semantic part
 
 ## Further Reading
 
-* [JavaDoc];
-* [HTML Specification][hr];
-* [[List of WComponents]].
+- [JavaDoc];
+- [HTML Specification][hr];
+- [[List of WComponents]].
 
 
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WHorizontalRule.html

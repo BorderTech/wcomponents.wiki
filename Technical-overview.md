@@ -1,5 +1,3 @@
-# WComponents - A technical overview
-
 WComponents is a component based web UI tool kit. It interacts with clients via a request/response paradigm and assumes
 responsibility for key concerns such as persistent state storage and URL construction for HTTPS transport.
 

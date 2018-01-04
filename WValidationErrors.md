@@ -2,21 +2,17 @@ WValidationErrors is a component for reporting input errors to users. The errors
 
 WValidationErrors writes error messages from the server application. This means the user will have already undertaken a submission (or ajax request) before receiving error messages which is a sub-optimal experience. Validation of most common scenarios is available purely in the client by using [[Client side validation]] either built into the theme or as a [[script addition per required page|Client side validation#implementing-client-side-validation]].
 
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Creating WValidationErrors](#creating-wvalidationerrors)
+  - [Explicit instantiation](#explicit-instantiation)
   - [Default validation](#default-validation)
 - [UI Artefacts](#ui-artefacts)
   - [Older version artefacts](#older-version-artefacts)
 - [WValidationErrors error message](#wvalidationerrors-error-message)
-- [Indication of error state](#indication-of-error-state)
+  - [Indication of error state](#indication-of-error-state)
 - [Unusual error states](#unusual-error-states)
   - [Examples of unusual error states](#examples-of-unusual-error-states)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Creating WValidationErrors
 
@@ -117,7 +113,7 @@ The error messages for input controls, for example, use the text content of the 
 
 If a custom error message is required, or custom validation sceanrios are to be created, then the error message must be explicitly specified for each such component in each target language.
 
-**The error message must be a simple text string to meet [WCAG 2.0 guideline 3.3.1 (level A)](http://www.w3.org/TR/WCAG20/#minimize-error-identified)**.
+**The error message must be a simple text string to meet [WCAG 2.0 guideline 3.3.1 (level A)][331]**.
 
 ### Indication of error state
 
@@ -149,7 +145,12 @@ If a design requires this type of validation then the validation scenario and cu
 
 ## Further information
 
-- [WCAG 2.0 Guideline 3.3.1: error identification](http://www.w3.org/TR/WCAG20/#minimize-error-identified);
-- [WCAG 2.0 technique G83: Providing text descriptions to identify required fields that were not completed](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G83);
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WValidationErrors.html);
+- [WCAG 2.0 Guideline 3.3.1: error identification][331];
+- [WCAG 2.0 technique G83: Providing text descriptions to identify required fields that were not completed][g83];
+- [JavaDoc];
 - [[List of WComponents]].
+
+<!-- external links -->
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WValidationErrors.html
+[g83]: http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G83
+[331]: http://www.w3.org/TR/WCAG20/#minimize-error-identified

@@ -1,18 +1,14 @@
 HtmlSanitizerUtil provides basic HTML sanitizer using [AntiSamy]. It provides two levels of sanitization, one optimized for input sanitization of user entered content through [[WTextArea]] and a more permissive option recommended for output sanitization. Both may be overridden by a particular application.
 
-<!-- TOC depthFrom:2 depthTo:3 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Input sanitization](#input-sanitization)
-    - [Implementing input sanitization](#implementing-input-sanitization)
+  - [Implementing input sanitization](#implementing-input-sanitization)
 - [Modifying input sanitization](#modifying-input-sanitization)
 - [Output sanitization](#output-sanitization)
-    - [Modifying output sanitization](#modifying-output-sanitization)
-    - [Applying output sanitization to a custom component](#applying-output-sanitization-to-a-custom-component)
+  - [Modifying output sanitization](#modifying-output-sanitization)
+  - [Applying output sanitization to a custom component](#applying-output-sanitization-to-a-custom-component)
 - [To do](#to-do)
 - [Related components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Input sanitization
 

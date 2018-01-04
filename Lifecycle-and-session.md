@@ -1,5 +1,3 @@
-# WComponents lifecycle and session management
-
 This section covers how WComponents UIs are instantiated, how they handle multiple users and how applications should
 store custom data.
 
@@ -25,9 +23,9 @@ public class MyApplicationServlet extends WServlet {
 The UIRegistry will invoke the default public constructor of the top-level component. The constructor should set up
 the default state of the application by performing the following steps:
 
-* instantiate each of its child WComponents; then
-* add each child WComponent to the WComponents tree; then
-* set the default state of the application.
+- instantiate each of its child WComponents; then
+- add each child WComponent to the WComponents tree; then
+- set the default state of the application.
 
 Each application WComponent subclass should follow the same pattern: creating its content and setting the default state
 of its components. No user information is available during construction.

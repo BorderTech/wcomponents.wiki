@@ -3,10 +3,10 @@ function very differently from each other when interacted with by the user, but 
 
 Common developer functions include:
 
-* reading and modifying input values;
-* limiting the data which can be entered;
-* disabling components; and
-* field validation.
+- reading and modifying input values;
+- limiting the data which can be entered;
+- disabling components; and
+- field validation.
 
 ## Reading and modifying input values
 

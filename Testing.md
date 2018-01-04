@@ -1,6 +1,4 @@
-WComponents endeavors to provide first class support for automated testing. If you encounter any obstacles please report an [issue](https://github.com/BorderTech/wcomponents/issues).
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
+WComponents endeavors to provide first class support for automated testing. If you encounter any obstacles please report an [issue].
 
 - [Selenium](#selenium)
   - [Quick Start](#quick-start)
@@ -29,8 +27,6 @@ WComponents endeavors to provide first class support for automated testing. If y
   - [By ID](#by-id)
 - [Testing JavaScript](#testing-javascript)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Selenium
 
@@ -101,7 +97,7 @@ public void someTest() {
 
 ### Configuration
 
-The full list of configuration properties are available at [Configuration#selenium-configuration](https://github.com/BorderTech/wcomponents/wiki/Configuration-Properties#selenium-configuration)
+The full list of [[configuration properties are available here|Configuration Properties#selenium-configuration]].
 
 ### Utilities
 
@@ -170,7 +166,7 @@ The method `getDriver()` will create, launch and cache the configured driver aut
 
 ### Page Ready
 
-The JavaScript module [wc/a8n](https://github.com/BorderTech/wcomponents/blob/danni/wcomponents-theme/src/main/js/wc/a8n.js) provides both a javascript and pure DOM "hook" to determine if the page is "ready".
+The JavaScript module [wc/a8n] provides both a javascript and pure DOM "hook" to determine if the page is "ready".
 
 Ready means:
 
@@ -207,10 +203,15 @@ Static IDs are optional in WComponents but they make certain types of automated 
 
 ## Testing JavaScript
 
-The JavaScript in wcomponents-theme is tested by [the Intern](https://theintern.io). How to do it is detailed in [[Theme testing]].
+The JavaScript in wcomponents-theme is tested by [the Intern]. How to do it is detailed in [[Theme testing]].
 
 ## Further information
 
 - [[SeleniumWComponentsWebDriver]]
 - [[SeleniumWComponentWebElement]]
 - [[SeleniumWComponentInputWebElement]]
+
+<!-- external links -->
+[issue]: https://github.com/BorderTech/wcomponents/issues
+[the Intern]: https://theintern.io
+[wc/a8n]: https://github.com/BorderTech/wcomponents/blob/freddie/wcomponents-theme/src/main/js/wc/a8n.js

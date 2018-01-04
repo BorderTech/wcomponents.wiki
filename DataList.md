@@ -10,15 +10,13 @@ A typical example of this is a country code list. Take, for example, the case of
 
 Even for a single person it is common for screen to include a particular list several times. An application may, for example, provide lists for country of birth, country of citizenship and country of passport.
 
-These may be different lists and not an immediate candidate for data list. If, however, the application includes a review screen (as required to attain WCAG 2.0 compliance for a legally binding or financial transaction - [section 3.3.4 Error Prevention (Legal, Financial, Data)](http://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-reversible.html)) then the three lists, which will each be rather lengthy with a large number of options and some options being long strings, will be repeated within the same application flow and using a DataList for these options will measurably improve performance.
+These may be different lists and not an immediate candidate for data list. If, however, the application includes a review screen (as required to attain WCAG 2.0 compliance for a legally binding or financial transaction - [section 3.3.4 Error Prevention (Legal, Financial, Data)][334]) then the three lists, which will each be rather lengthy with a large number of options and some options being long strings, will be repeated within the same application flow and using a DataList for these options will measurably improve performance.
 
 ## Implementing Cacheable DataLists
 
 ### Requirements
 
-All of the list-type components support reading their options look-up table. For example, [[WDropdown]] component offers
-a constructor which takes in a table identifier. The table identifier has no special meaning to WComponents, and is used
-by the application to retrieve the data for the drop-down using an implementation of the `LookupTable` interface.
+All of the list-type components support reading their options look-up table. [[WDropdown]], for example, offers a constructor which takes in a table identifier. The table identifier has no special meaning to WComponents, and is used by the application to retrieve the data for the drop-down using an implementation of the `LookupTable` interface.
 
 The requirements for a client-side cacheable list are:
 
@@ -61,3 +59,6 @@ The following WComponents may implement a cacheable data list:
 - [[WMultiDropdown]]
 - [[WMultiSelect]]
 - [[WSingleSelect]]
+
+<!-- external links -->
+[334]: http://www.w3.org/TR/UNDERSTANDING-WCAG20/minimize-error-reversible.html

@@ -1,5 +1,3 @@
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Available Modes](#available-modes)
 - [Determining an appropriate mode](#determining-an-appropriate-mode)
   - [Suggestions for mode determination](#suggestions-for-mode-determination)
@@ -8,8 +6,6 @@
     - [DYNAMIC Mode](#dynamic-mode)
     - [EAGER Mode](#eager-mode)
 - [WComponents which have a mode property](#wcomponents-which-have-a-mode-property)
-
-<!-- /TOC -->
 
 The performance of your application will depend on a number of decisions which can go into the design specification. Even small changes to the way data is loaded or the interactions of a component can noticeably improve performance and the user experience.
 

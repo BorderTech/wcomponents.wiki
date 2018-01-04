@@ -1,13 +1,13 @@
 - [AMD modules](#amd-modules)
-    - [What's that pointless `define` JSDoc which is always ignored?](#whats-that-pointless-define-jsdoc-which-is-always-ignored)
+  - [What's that pointless `define` JSDoc which is always ignored?](#whats-that-pointless-define-jsdoc-which-is-always-ignored)
 - [Functions](#functions)
 - [Properties](#properties)
 
-JavaScript should be commented with [JSDoc 3](http://usejsdoc.org/). This is still a work in progress but new code _may_ not be accepted if it is not appropriately documented. Appropriate documentation is that at a minimum the public members of a module are fully documented.
+JavaScript should be commented with [JSDoc 3]. This is still a work in progress but new code _may_ not be accepted if it is not appropriately documented. Appropriate documentation is that at a minimum the public members of a module are fully documented.
 
 ## AMD modules
 
-The return function of the define should be tagged with the `@module` tag as per [JSDoc AMD modules](http://usejsdoc.org/howto-amd-modules.html). This is usually done before the define() declaration;
+The return function of the define should be tagged with the `@module` tag as per [JSDoc AMD modules]. This is usually done before the define() declaration;
 
 ``` javascript
 // use this:
@@ -66,3 +66,7 @@ Mandatory tags in a function header block are:
 Class level properties should be commented using `@var`, `@constant` etc. The comment should include the type and default value as well as a description of the variable.
 
 `@since`, `@author` and `@copyright` tags are optional. All WComponents core JavaScript IP is in accordance with the WComponents licence making `@copyright` mostly irrelevant.
+
+<!-- external links -->
+[JSDoc 3]: http://usejsdoc.org/
+[JSDoc AMD modules]: http://usejsdoc.org/howto-amd-modules.html

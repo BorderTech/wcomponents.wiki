@@ -2,13 +2,13 @@ WVideo is a component used to add an video player component to an application.
 
 **help required** Needs code snippets.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [When to use WVideo](#when-to-use-wvideo)
 - [Creating WVideo](#creating-wvideo)
 - [Accessibility](#accessibility)
   - [Alternate text](#alternate-text)
   - [Captioning and transcripts](#captioning-and-transcripts)
+  - [Autoplay](#autoplay)
+  - [Looping](#looping)
 - [Appearance](#appearance)
   - [Poster](#poster)
   - [Width](#width)
@@ -17,15 +17,11 @@ WVideo is a component used to add an video player component to an application.
   - [Recommended formats](#recommended-formats)
   - [Formats to avoid](#formats-to-avoid)
 - [Pre-loading](#pre-loading)
-- [Autoplay](#autoplay)
-- [Loop](#loop)
 - [Mute](#mute)
 - [HTML output](#html-output)
 - [Chapters](#chapters)
 - [Related Components](#related-components)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## When to use WVideo
 
@@ -37,9 +33,9 @@ You really need me to tell you this?
 
 ## Accessibility
 
-Every use of WVideo **must** comply with the requirements outlined in [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/).
+Every use of WVideo **must** comply with the requirements outlined in [Media Accessibility User Requirements][media-accessibility-reqs].
 
-The WCAG quick references pertinent to WVideo can be found at [Guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv) and if the video contains audio then those guidelines which pertain to audio content also apply. These are linked from the above document and are included in the documentation of [[WAudio]].
+The WCAG quick references pertinent to WVideo can be found at [Guideline 1.2][12] and if the video contains audio then those guidelines which pertain to audio content also apply. These are linked from the above document and are included in the documentation of [[WAudio]].
 
 It is recommended that a WVideo which has external non-video equivalent content (such as an external text description) and links to this content be encapsulated in a semantic wrapper such as a [[WFigure]].
 
@@ -56,18 +52,18 @@ It must be noted that the text equivalent applies only to the poster and not to 
 
 ### Captioning and transcripts
 
-Pre-recorded vido _should_ include an alternative as outlined in [Guideline 1.2.1](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133%2C122&currentsidebar=%23col_overview&levels=aaa&technologies=pdf%2Cflash%2Csl&techniques=advisory#media-equiv-av-only-alt)
+Pre-recorded vido _should_ include an alternative as outlined in [Guideline 1.2.1][121]
 > Either an alternative for time-based media or an audio track is provided that presents equivalent information for prerecorded video-only content.
 
 Where such a video includes an audio transcription or track then this track must comply with the accessibility requirements for audio which are described in the documentation for [[WAudio]].
 
-Captions and/or transcripts **must** be provided for pre-recorded video (with limited exceptions) to meet [WCAG guidelines 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv). WVideo supports closed captioning of pre-recorded video using WebVTT format captions. The following types of closed captioning are all independently available for any given video:
+Captions and/or transcripts **must** be provided for pre-recorded video (with limited exceptions) to meet [WCAG guidelines 1.2][12]. WVideo supports closed captioning of pre-recorded video using WebVTT format captions. The following types of closed captioning are all independently available for any given video:
 
 - Subtitles;
 - Captions; and
 - Descriptions.
 
-For more information about the different closed caption track types (and the chapters track which is also supported) see the [HTML track element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element). Implementation of the [track element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element) is user-agent dependent.
+For more information about the different closed caption track types (and the chapters track which is also supported) see the [track] element, iImplementation of which is user-agent dependent.
 
 It is recommended that all video should be accompanied by unencapsulated transcript or description so that users who are not able to access the video or its caption/transcript tracks may still be able to obtain equivalent content.
 
@@ -77,7 +73,7 @@ It is recommended that all video should be accompanied by unencapsulated transcr
 
 WVideo may be set to autoplay on load. This setting may be disregarded.
 
-Use of this setting is discouraged as it may conflict with [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio). It is recommended that clips containing audio be played _only_ on user request as outlined in [G171](http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171). Some common user agents which support native video players disable autoplay.
+Use of this setting is discouraged as it may conflict with [WCAG guideline 1.4.2][142]. It is recommended that clips containing audio be played _only_ on user request as outlined in [G171]. Some common user agents which support native video players disable autoplay.
 
 ### Looping
 
@@ -85,7 +81,7 @@ Looping will cause the video to automatically restart once it finishes. This def
 
 ## Appearance
 
-The appearance of a [HTML video element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element) is entirely user agent dependant. The following illustration shows a video element in Chrome 30-something on OS X
+The appearance of a [video] element is entirely user agent dependant. The following illustration shows a video element in Chrome 30-something on OS X
 
 ![Screen shot of a video element in Chrome on OS X](img/WVideo.png)
 
@@ -161,11 +157,11 @@ Setting the mute property `true` will cause the media to initially be muted.
 
 ## HTML output
 
-WVideo is based on a [HTML video element](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element). This is embedded content and is, in itself, phrasing content. However, it may be converted to, or be wrapped in, other components depending upon the user agent and the video media. For all design purposes you should assume that WVideo includes non-phrasing content and interactive controls.
+WVideo is based on a [video] element. This is embedded content and is, in itself, phrasing content. However, it may be converted to, or be wrapped in, other components depending upon the user agent and the video media. For all design purposes you should assume that WVideo includes non-phrasing content and interactive controls.
 
 ## Chapters
 
-If the video media is able to be divided into chapters then these chapters may be exposed to the media player, and hence the user, by creating a [WebVTT](https://w3c.github.io/webvtt/) format chapter document and delivering it as a [chapters track](https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element).
+If the video media is able to be divided into chapters then these chapters may be exposed to the media player, and hence the user, by creating a [WebVTT] format chapter document and delivering it as a [chapters track][track].
 
 ## Related Components
 
@@ -173,12 +169,26 @@ If the video media is able to be divided into chapters then these chapters may b
 
 ## Further information
 
-- [Media Accessibility User Requirements](https://www.w3.org/TR/media-accessibility-reqs/);
-- [WCAG guideline 1.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv);
-- [WCAG guideline 1.4.2](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio);
-- [Understanding 1.4.2](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html);
-- [WCAG guideline 1.4.7](https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio);
-- [Understanding 1.4.7](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html);
-- [JavaDoc](https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WViseo.html);
-- [HTML Specification](https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element);
+- [Media Accessibility User Requirements][media-accessibility-reqs];
+- [WCAG guideline 1.2][12];
+- [WCAG guideline 1.4.2][142];
+- [Understanding 1.4.2][u-142];
+- [WCAG guideline 1.4.7][147];
+- [Understanding 1.4.7][u-147];
+- [JavaDoc];
+- [HTML Specification][video];
 - [[List of WComponents]].
+
+<!-- external links -->
+[G171]: http://www.w3.org/TR/2012/NOTE-WCAG20-TECHS-20120103/G171
+[media-accessibility-reqs]: https://www.w3.org/TR/media-accessibility-reqs/
+[JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WViseo.html
+[track]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-track-element
+[video]: https://html.spec.whatwg.org/multipage/embedded-content.html#the-video-element
+[WebVTT]: https://w3c.github.io/webvtt/
+[12]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123#media-equiv
+[121]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133%2C122&currentsidebar=%23col_overview&levels=aaa&technologies=pdf%2Cflash%2Csl&techniques=advisory#media-equiv-av-only-alt
+[142]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-dis-audio
+[u-142]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-dis-audio.html
+[147]: https://www.w3.org/WAI/WCAG20/quickref/?showtechniques=123%2C133&techniques=advisory#visual-audio-contrast-noaudio
+[u-147]: https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-noaudio.html

@@ -1,17 +1,13 @@
 The purpose of this document is to give you a few quick steps to get you up and running with a custom theme for a corporate WComponents application. More details about creating a theme can be found in [[Creating a theme]].
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Set up the file system for your implementation](#set-up-the-file-system-for-your-implementation)
 - [Changing the look: Common Sass overrides](#changing-the-look-common-sass-overrides)
-	- [Sass variables](#sass-variables)
-	- [Page banner and Footer](#page-banner-and-footer)
-	- [Page structure and common elements](#page-structure-and-common-elements)
+  - [Sass variables](#sass-variables)
+  - [Page banner and Footer](#page-banner-and-footer)
+  - [Page structure and common elements](#page-structure-and-common-elements)
 - [Excluding components to improve performance](#excluding-components-to-improve-performance)
 - [Conclusion](#conclusion)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Set up the file system for your implementation
 

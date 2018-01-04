@@ -3,25 +3,20 @@ It is possible to add application-specific JavaScript to a WComponents applicati
 1. the functionality one is trying to implement is already available in the theme; and
 2. if not then should it be added to the theme?
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [Adding a cacheable JavaScript file](#adding-a-cacheable-javascript-file)
-  - [Using `WApplication`](#using-wapplication)
-  - [Using `Headers`](#using-headers)
+  - [Using WApplication](#using-wapplication)
 - [Adding inline JavaScript](#adding-inline-javascript)
   - [Using WText](#using-wtext)
   - [Using WTemplate](#using-wtemplate)
 - [Related topics](#related-topics)
 
-<!-- /TOC -->
-
 ## Adding a cacheable JavaScript file
 
 The most efficient way to add JavaScript is usually using a cacheable script file.
 
-### Using `WApplication`
+### Using WApplication
 
-`WApplication` has these methods which may be used to add a script element to the page head element:
+[[WApplication]] has these methods which may be used to add a script element to the page head element:
 
 - `addJsUrl(String url)`; and
 - `addJsFile(String fileName)`.
@@ -36,60 +31,6 @@ WApplication app = WebUtilities.getAncestorOfClass(WApplication.class, this);
 app.addJsFile("/path/to/resource/my_javascript_file.js");
 // Adding from a URL is similar. Use '//'' to avoid defining the protocol.
 app.addJsUrl("//example.com/path/to/static_js_file.js");
-```
-
-### Using `Headers`
-
-This technique is **being phased out** in favour of that outlined above but is available in WComponents 1.0.2 and before. The methods for setting and getting headlines shown in the example are all **deprecated**.
-
-A JavaScript file can be added to an application using [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String type, String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-) or [`com.github.bordertech.wcomponents.Headers.addUniqueHeadLine(String aLine)`](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-).
-
-**One possible** method of doing this could be by using WContent and an internal resource:
-
-```java
-private final WContent js = new WContent();
-
-// ...
-
-// Add a cache key to js so that it can be cached. This cache key
-// can then be changed if there is a need to update the JavaScript.
-css.setCacheKey("my.custom.js" + version);
-
-// The resource must be added to the output tree event though it is
-// not included in the XML output.
-add(js);
-
-// ...
-
-// At some point the js resource must be set up. This could be the
-// first time the object to which js was 'added' is painted in
-// preparePaintComponent
-@Override
-protected void preparePaintComponent(final Request request) {
-    super.preparePaintComponent(request);
-
-    // ...
-
-    if (!isInitialised()) {
-
-        // ...
-
-       js.setContentAccess(new InternalResource(
-            "/path/to/resource/my_custom_script.js",
-            "my_custom_script.js"));
-        setInitialised(true);
-    }
-
-    // ...
-
-    // Finally use addUniqueHeadLine To attach the script
-    UIContext uic = UIContextHolder.getCurrent();
-    uic.getHeaders().addUniqueHeadLine(
-        "<script type='text/javascript' "
-        + "src='"
-        + WebUtilities.encode(js.getUrl())
-        + "'></script>");
-}
 ```
 
 ## Adding inline JavaScript
@@ -111,10 +52,17 @@ The script element will be echoed to the output stream (HTML) in the position in
 
 ### Using WTemplate
 
-Custom JavaScript may be included in a view by adding it to a [[WTemplate]]. The same caveats apply as for [using WText](#using-wtext).
+Custom JavaScript may be included in a view by adding it to a [[WTemplate]]. The same caveats apply as for [using WText][using-wtext].
 
 ## Related topics
 
-* [[Adding custom CSS]]
-* [[Creating a theme]]
-* [[Lifecycle on client side]]
+- [[Adding custom CSS]]
+- [[Creating a theme]]
+- [[Lifecycle on client side]]
+
+<!-- internal links -->
+[using-wtext]: #using-wtext
+
+<!-- external links -->
+[addUniqueHeadLine-2]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-java.lang.String-
+[addUniqueHeadLine-1]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/Headers.html#addUniqueHeadLine-java.lang.String-

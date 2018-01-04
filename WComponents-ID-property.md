@@ -1,5 +1,5 @@
 - [Setting a custom ID attribute](#setting-a-custom-id-attribute)
-    - [Custom IDs, Immutable IDs and duplicate IDs](#custom-ids-immutable-ids-and-duplicate-ids)
+  - [Custom IDs, Immutable IDs and duplicate IDs](#custom-ids-immutable-ids-and-duplicate-ids)
 - [Naming contexts](#naming-contexts)
 - [Further information](#further-information)
 
@@ -11,7 +11,7 @@ The ID of a component is output as the `id` attribute of the outermost element i
 
 If a custom ID is required it can be set on a component using `setIdName(String id)`. The format for IDs is slightly restricted compared to the HTML id attribute and XML Schema id Type. In WComponents an ID:
 
-- **must** be able to be included in an XML document as an attribute of type [ID](https://www.w3.org/TR/xmlschema-2/#ID);
+- **must** be able to be included in an XML document as an attribute of type [ID];
 - **must not** cause potential clashes with generated IDs; and
 - **must not** be in a form which would require extensive escaping to use in CSS or a JavaScript query selector.
 
@@ -38,7 +38,11 @@ WComponents containers may implement the concept of a [[Naming context|WNamingCo
 
 ## Further information
 
-- [JavaDoc](http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractWComponent.html#setIdName-java.lang.String-);
+- [JavaDoc];
 - [[WNamingContext]]
 - [[WComponents HTML class property]];
 - [[List of WComponents]].
+
+<!-- external links -->
+[ID]: https://www.w3.org/TR/xmlschema-2/#ID
+[JavaDoc]: http://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/AbstractWComponent.html#setIdName-java.lang.String-

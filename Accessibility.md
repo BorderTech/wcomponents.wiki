@@ -6,8 +6,8 @@ WComponents aims to be able to create accessible rich Internet applications whic
 - [What is accessibility?](#what-is-accessibility)
 - [What is WCAG?](#what-is-wcag)
 - [How does this effect you?](#how-does-this-effect-you)
-    - [Java application developers](#java-application-developers)
-    - [Front-end/theme developers](#front-endtheme-developers)
+  - [Java application developers](#java-application-developers)
+  - [Front-end/theme developers](#front-endtheme-developers)
 - [Related concepts](#related-concepts)
 - [Further information](#further-information)
 
@@ -31,11 +31,11 @@ WComponents is used to create web applications. In Australia all content deliver
 
 ### Front-end/theme developers
 
-All front end code must result in a component which can be deemed to be accessible at [WCAG 2.0][WCAG] level AA. Any new components or changes to existing components must be able to demonstrate that they *do not* trigger *any* failure techniques and can be shown to be in accordance with the sufficient techniques for level AA.
+All front end code must result in a component which can be deemed to be accessible at [WCAG 2.0][WCAG] level AA. Any new components or changes to existing components must be able to demonstrate that they **do not** trigger **any** failure techniques and can be shown to be in accordance with the sufficient techniques for level AA.
 
 This means (but is not limited to):
 
-- all rendered HTML *must* be in accordance with the [specification][html] (by default we use HTML5 and the _only_ specification is that of the [WHATWG][html]);
+- all rendered HTML **must** be in accordance with the [specification][html] (by default we use HTML5 and the _only_ specification is that of the [WHATWG][html]);
 - all components must be operable without a mouse/pointing device and keyboard mappings should comply with [WAI-ARIA authoring practices][auth] where available;
 - all informative content must be able to be correctly interpreted by a screen reader and braille display;
 - all animations must be able to be stopped by the user if they repeat more than three times; and

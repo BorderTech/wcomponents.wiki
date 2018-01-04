@@ -1,5 +1,3 @@
-# WComponents application deployment
-
 The build and deploy process for WComponents applications depends on the target container.
 
 ## Running in a Servlet container
@@ -7,10 +5,10 @@ The build and deploy process for WComponents applications depends on the target 
 The easiest way to deploying a WComponents application as a Java web application is to create a WAR file containing the
 following:
 
-* an extension of the WServlet class, to serve up the UI;
-* the WComponents jar and its dependencies;
-* a web.xml file which registers your application's WServlet extension and the auxilliary WComponents servlets; and
-* the theme resources (JavaScript, CSS, etc.) and a configuration file to set the theme to be used.
+- an extension of the WServlet class, to serve up the UI;
+- the WComponents jar and its dependencies;
+- a web.xml file which registers your application's WServlet extension and the auxilliary WComponents servlets; and
+- the theme resources (JavaScript, CSS, etc.) and a configuration file to set the theme to be used.
 
 The WAR file is essentially a Zip file containing all the application resources. This can be built manually using any
 zip tool but it is recommended that you use a build tool such as Maven. Automated builds are easier to run and are much

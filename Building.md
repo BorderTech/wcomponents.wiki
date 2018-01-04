@@ -1,16 +1,11 @@
-Building is done using Maven and a normal Maven invocation. This document is not designed to teach you Maven ([that is better done by Apache](http://maven.apache.org/guides/)) but provides some hints and tips for specific build scenarios which may occur whilst working _on_ WComponents rather than _with_ WComponents.
-
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
+Building is done using Maven and a normal Maven invocation. This document is not designed to teach you Maven ([that is better done by Apache][maven]) but provides some hints and tips for specific build scenarios which may occur whilst working _on_ WComponents rather than _with_ WComponents.
 
 - [Building Java without running Selenium tests](#building-java-without-running-selenium-tests)
 - [Building Java without building the theme](#building-java-without-building-the-theme)
 - [Building the theme](#building-the-theme)
-	- [building for beginners](#building-for-beginners)
-	- [Building the theme from the parent](#building-the-theme-from-the-parent)
-	- [Theme build options](#theme-build-options)
-
-<!-- /TOC -->
+  - [building for beginners](#building-for-beginners)
+  - [Building the theme from the parent](#building-the-theme-from-the-parent)
+  - [Theme build options](#theme-build-options)
 
 ## Building Java without running Selenium tests
 
@@ -33,7 +28,7 @@ Note that we exclude wcomponents-theme explicitly as it is included as a module 
 
 ## Building the theme
 
-Maven for beginners: theme developers may not have Maven experience as it is a Java tool. So a few simple commands are listed below. A good, Maven aware IDE (such as [NetBeans](https://netbeans.org)) will provide point-and-click builds. The following are command-line suggestions. For information about using Maven see [the Maven guides](http://maven.apache.org/guides/).
+Maven for beginners: theme developers may not have Maven experience as it is a Java tool. So a few simple commands are listed below. A good, Maven aware IDE (such as [NetBeans]) will provide point-and-click builds. The following are command-line suggestions. For information about using Maven see [the Maven guides][maven].
 
 ### building for beginners
 
@@ -67,3 +62,7 @@ mvn -pl wcomponents-theme compile
 ### Theme build options
 
 There are a number of options which are able to be set when building the theme. These build options and how to implement them are detailed in `wcomponents-theme/user.xml`. All of these options have default settings which will build the theme as per the deployed version of WComponents.
+
+<!-- external links -->
+[maven]: http://maven.apache.org/guides/
+[NetBeans]: https://netbeans.org

@@ -1,12 +1,8 @@
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:1 orderedList:0 -->
-
 - [Debugging using the WComponents JAVA examples](#debugging-using-the-wcomponents-java-examples)
   - [Using a locally built theme with the WComponent examples](#using-a-locally-built-theme-with-the-wcomponent-examples)
   - [Changing the default session timeout](#changing-the-default-session-timeout)
 - [Testing theme JavaScript](#testing-theme-javascript)
 - [Further information](#further-information)
-
-<!-- /TOC -->
 
 ## Debugging using the WComponents JAVA examples
 
@@ -39,7 +35,7 @@ You can set a session session timeout using `bordertech.wcomponents.lde.session.
 
 ## Testing theme JavaScript
 
-The JavaScript in wcomponents-theme is tested by [the Intern](https://theintern.io). How to do it is detailed in [[Theme testing]].
+The JavaScript in wcomponents-theme is tested by [the Intern]. How to do it is detailed in [[Theme testing]].
 
 ## Further information
 
@@ -48,3 +44,6 @@ The JavaScript in wcomponents-theme is tested by [the Intern](https://theintern.
 - [[Theme server config]]
 - [[Theme testing]]
 - [[Accessibility]]
+
+<!-- external links -->
+[the Intern]: https://theintern.io

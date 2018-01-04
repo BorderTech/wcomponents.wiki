@@ -1,3 +1,12 @@
+- [Getting options](#getting-options)
+- [Getting a specific option](#getting-a-specific-option)
+- [Interacting with options](#interacting-with-options)
+  - [Selected state](#selected-state)
+  - [Clicking an option](#clicking-an-option)
+- [Getting the HTML form control](#getting-the-html-form-control)
+- [Related components](#related-components)
+- [Further information](#further-information)
+
 SeleniumCheckableGroupInputWebElement is an extension of [[SeleniumGroupInputWebElement]] which is specifically concerned with groups of checkable inputs.
 
 The WComponents which may be tested using SeleniumCheckableGroupInputWebElement are:
@@ -5,15 +14,6 @@ The WComponents which may be tested using SeleniumCheckableGroupInputWebElement 
 - [[WCheckBoxSelect]] (using `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWCheckBoxSelectWebElement`); and
 - [[WRadioButtonSelect]] (using `com.github.bordertech.wcomponents.test.selenium.element.SeleniumWRadioButtonSelectWebElement`).
 
-## Contents
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Getting options](#getting-options)
-- [Getting a specific option](#getting-a-specific-option)
-- [Interacting with options](#interacting-with-options)
-- [Clicking an option](#clicking-an-option)
-
-<!-- /TOC -->
 
 ## Getting options
 
@@ -34,7 +34,7 @@ WebElement option = element.getOption("New South Wales");
 
 ## Interacting with options
 
-Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [`getOption` methods](#getting-a-specific-option).
+Options may be interacted with based on their index, label text or by accessing the option's WebElement obtained from one of the [`getOption` methods][getoption].
 
 ### Selected state
 
@@ -111,3 +111,6 @@ input = element.getInput(option);
 ## Further information
 
 - [[Testing]]
+
+<!-- internal links -->
+[getoption]: #getting-a-specific-option

@@ -83,13 +83,13 @@ WCollapsibleToggle outputs a HTML [ul] element with two list items: one to expan
 
 ## Related components
 
-* [[WCollapsible]]
-* [[CollapsibleGroup]]
-* [[WTabSet]]
+- [[WCollapsible]]
+- [[CollapsibleGroup]]
+- [[WTabSet]]
 
 ## Further information
-* [JavaDoc];
-* [[List of WComponents]].
+- [JavaDoc];
+- [[List of WComponents]].
 
 <!-- external links -->
 [button]: https://html.spec.whatwg.org/multipage/forms.html#the-button-element

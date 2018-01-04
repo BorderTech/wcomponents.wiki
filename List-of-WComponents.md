@@ -2,10 +2,6 @@ The following are the WComponents which output UI controls and features. This is
 the pages which have been created may not contain all expected images and examples and mostly do not
 contain code samples. Help is always appreciated.
 
-## Contents
-
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
 - [UI controls and features](#ui-controls-and-features)
 - [Other UI constructs](#other-ui-constructs)
   - [WPanel layouts](#wpanel-layouts)
@@ -15,8 +11,6 @@ contain code samples. Help is always appreciated.
 - [Client constructs](#client-constructs)
   - [Accessibility and usability](#accessibility-and-usability)
   - [Styling and extending](#styling-and-extending)
-
-<!-- /TOC -->
 
 ## UI controls and features
 

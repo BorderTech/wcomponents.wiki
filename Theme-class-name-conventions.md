@@ -1,31 +1,25 @@
-## tl;dr
-
-This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here for theme developers and those who need to build [[application-level CSS|Adding custom CSS]].
-
-**NOTE:** This has changed significantly in WComponents 1.2.0 and all class names have been rationalised. This update _should_ allow for future expansion without further significant changes.
-
-## Contents
-
 - [tl;dr](#tldr)
-- [Contents](#contents)
 - [Default class names](#default-class-names)
-    - [UI components](#ui-components)
-    - [Classes based on properties](#classes-based-on-properties)
-        - [Example using properties](#example-using-properties)
-    - [Sub-components](#sub-components)
-    - [Margins](#margins)
+  - [UI components](#ui-components)
+  - [Classes based on properties](#classes-based-on-properties)
+    - [Example using properties](#example-using-properties)
+  - [Sub-components](#sub-components)
+  - [Margins](#margins)
 - [Class names not based on the XML schema](#class-names-not-based-on-the-xml-schema)
-    - [Common classes](#common-classes)
-    - [Utility classes](#utility-classes)
-        - [Special use utility classes](#special-use-utility-classes)
-    - [Icon colours](#icon-colours)
-    - [Included libraries](#included-libraries)
-    - [Other classes](#other-classes)
+  - [Common classes](#common-classes)
+  - [Utility classes](#utility-classes)
+    - [Special use utility classes](#special-use-utility-classes)
+  - [Icon colours](#icon-colours)
+  - [Included libraries](#included-libraries)
+  - [Other classes](#other-classes)
 - [Use in CSS](#use-in-css)
 - [Use in JavaScript](#use-in-javascript)
 - [Related topics](#related-topics)
 - [Notes](#notes)
 
+## tl;dr
+
+This is a very long page outlining _some_ of the HTML class attribute values used in wcomponents-theme. It is here for theme developers and those who need to build [[application-level CSS|Adding custom CSS]].
 
 ## Default class names
 
@@ -113,12 +107,12 @@ Note that in the table below the Java property is a private member of the WCompo
 |[[WLink]]                  |`renderAsButton`              |`@type`         |`wc-link-type-`           |if `false` `@type` not set <a href="#user-content-n3" name="a3"><sup>3</sup></a> |
 |WList (see [[WPanel ListLayout]])|`WList.Alignment`             |`@align`        |`wc-align-`               |`WList.Alignment.LEFT` <a href="#user-content-n2" name="a4"><sup>2</sup></a> |
 |WList (see [[WPanel ListLayout]])|`WList.Type`                  |`@type`         |`wc-listlayout-type-`     | none                        |
-|WList (see [[WPanel ListLayout]])|`WList.Separator`             |`@separator`    |`wc-listlayout-separator-`|`WList.Separator.NONE` @separator not set but has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
+|WList (see [[WPanel ListLayout]])|`WList.Separator`             |`@separator`    |`wc-listlayout-separator-`|`WList.Separator.NONE` @separator not set but has class name `wc_list_nb` (see [Utility classes])|
 |[[WMenu]]                  |`WMenu.Type`                  |`@type`         |`wc-menu-type`            |none                         |
 |[[WPanel ColumnLayout]]    |`ColumnLayout.Alignment`      |`@align` <a href="#user-content-n4" name="a6"><sup>4</sup></a>|`wc-align-`      |`ColumnLayout.Alignment.LEFT` <a href="#user-content-n2" name="a5"><sup>2</sup></a> |
 |[[WPanel ListLayout]]      |`ListLayout.Alignment`        |`@align`        |`wc-align-`               |`ListLayout.Alignment.LEFT` <a href="#user-content-n2" name="a7"><sup>2</sup></a> |
 |[[WPanel ListLayout]]      |`ListLayout.Type`             |`@type`         |`wc-listlayout-type-`     |none                         |
-|[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc-listlayout-separator-`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes](#utility-classes'))|
+|[[WPanel ListLayout]]      |`ListLayout.Separator`        |`@separator`    |`wc-listlayout-separator-`|`ListLayout.Separator.NONE` has class name `wc_list_nb` (see [Utility classes])|
 |[[WMessageBox]]            |`WMessageBox.Type`            |`@type`         |`wc-messagebox-type-`     |none                         |
 |[[WPanel]]                 |`WPanel.Type`                 |`@type`         |`wc-panel-type-`          |`WPanel.Type.PLAIN`          |
 |[[WProgressBar]]           |`WProgressBar.ProgressBarType`|`@type`         |`wc-progressbar-type-`    |`WProgressBar.ProgressBarType.NORMAL` |
@@ -235,7 +229,7 @@ The following classes are available to set the colour of an [[icon|HtmlIconUtil]
 
 WComponents version 1.1.0 and later will ship with [Font Awesome] compatibility. Therefore all classes exposed by [Font Awesome] may be used. We recommend using [[WStyledText]] with `setHtmlClass("wc-icon fa-icon-name")` as a simple means to add icons. These class values may also be used in [[WTemplate]] code. There is an example of this in the `wcomponents-examples` project.
 
-We will add any other libraries here as support is added. Of course one can add any other library using [[WApplication]]`.setCssUrl(String url)`. So to use a CDN version of [Unsemantic](http://unsemantic.com) grid system (for example) one could:
+We will add any other libraries here as support is added. Of course one can add any other library using [[WApplication]]`.setCssUrl(String url)`. So to use a CDN version of [Unsemantic] grid system (for example) one could:
 
 ``` java
 // with WApplication application
@@ -315,4 +309,9 @@ define(["wc/ui/controller"],
 3. <a name="n3">When</a> [[WLink]] has `renderAsButton == true` the output element is a button and no additional class is used. When [[WLink]] has `renderAsButton == false` but the output element is a button element for other reasons then the class value output includes `wc-linkbutton`. <a href="#user-content-a3">Back to WLink properties</a>.
 4. <a name="n4">The</a> [[WPanel ColumnLayout]] `@align` attribute is attached to the column sub-components. <a href="#user-content-a6">Back to ColumnLayout properties</a>.
 
+<!-- internal links -->
+[Utility classes]: #utility-classes
+
+<!-- external links -->
 [Font Awesome]: http://fontawesome.io
+[Unsemantic]:http://unsemantic.com

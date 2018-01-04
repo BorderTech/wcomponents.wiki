@@ -1,29 +1,25 @@
 This page is intended for WComponents framework developers with authority to deploy WComponents releases. The rest of this document assumes deployment to Maven Central.
 
-<!-- TOC depthFrom:2 depthTo:4 withLinks:1 updateOnSave:0 orderedList:0 -->
-
-- [Configuring the build machine - One time setup](#configuring-the-build-machine-one-time-setup)
-	- [OS X](#os-x)
+- [Configuring the build machine - One time setup](#configuring-the-build-machine---one-time-setup)
+  - [OS X](#os-x)
 - [Building](#building)
-	- [Create Release Activity Branch](#create-release-activity-branch)
-	- [mvn commands](#mvn-commands)
+  - [Create Release Activity Branch](#create-release-activity-branch)
+  - [mvn commands](#mvn-commands)
 - [Releasing to Central](#releasing-to-central)
 - [Pull Request](#pull-request)
 - [Release Notes](#release-notes)
 - [Dealing with failure](#dealing-with-failure)
-	- [Clean up steps](#clean-up-steps)
-	- [Some common gotchas](#some-common-gotchas)
+  - [Clean up steps](#clean-up-steps)
+  - [Some common gotchas](#some-common-gotchas)
 - [TODO](#todo)
-
-<!-- /TOC -->
 
 ## Configuring the build machine - One time setup
 
-On the build machine you need to install GPG and create a key pair so the build can cryptographically sign the built artefacts. [Read this](http://central.sonatype.org/pages/working-with-pgp-signatures.html).
+On the build machine you need to install GPG and create a key pair so the build can cryptographically sign the built artefacts. [Read this][sonatype-pgp].
 
 The configuration of the signing plugin does not go in the main pom file since it contains secrets and machine specific configuration. Instead you should create a profile in the settings.xml file (example below).
 
-You also need an [OSS Sonatype](https://oss.sonatype.org/) account with authority to deploy WComponents. The account credentials will need to be provided in the settings.xml file (example below).
+You also need an [OSS Sonatype][sonatype] account with authority to deploy WComponents. The account credentials will need to be provided in the settings.xml file (example below).
 
 Your settings.xml file should look a little something like this:
 
@@ -62,12 +58,12 @@ Your settings.xml file should look a little something like this:
 
 The build currently uses `maven-release-plugin` to save a lot of the manual "pom shuffle" work. It needs to connect to SCM so using GitHub as an example you would need to configure access by following these steps:
 
-1. [Generate new SSH key](https://help.github.com/articles/generating-ssh-keys#step-2-generate-a-new-ssh-key)
-2. [Add public SSH key to GitHub](https://help.github.com/articles/generating-ssh-keys#step-3-add-your-ssh-key-to-github)
+1. [Generate new SSH key][github-keygen]
+2. [Add public SSH key to GitHub][github-addkey]
 
 ### OS X
 
-To build the release on OS X you will need the [Xcode command line tools](https://developer.apple.com/downloads/).
+To build the release on OS X you will need the [Xcode command line tools][xcode].
 
 ## Building
 
@@ -90,23 +86,23 @@ The release process clones WComponents from GitHub to ensure that the clean code
 
 ## Releasing to Central
 
-The mvn release commands will have created a staging repository in [sonatype](https://oss.sonatype.org/). This needs to be `released` into the central repository.
+The mvn release commands will have created a staging repository in [sonatype]. This needs to be `released` into the central repository.
 
 Steps to Release the Deployment:-
-* Login into https://oss.sonatype.org/
-* Locate and Examine the `comgithubbordertech-*` repository under `Staging Repository`
-* Select the repository and click `Close` action
-* Select the repository and click `Release` action
+- Login into https://oss.sonatype.org/
+- Locate and Examine the `comgithubbordertech-*` repository under `Staging Repository`
+- Select the repository and click `Close` action
+- Select the repository and click `Release` action
 
 Refer to http://central.sonatype.org/pages/releasing-the-deployment.html for more detail.
 
 ## Pull Request
 
-The [building](#building) step will have committed the updated `pom.xml` files into your release activity branch. Create a `pull request` from this branch and merge.
+The [building] step will have committed the updated `pom.xml` files into your release activity branch. Create a `pull request` from this branch and merge.
 
 ## Release Notes
 
-Once you have successfully completed the release you should head over to https://github.com/BorderTech/wcomponents/tags and publish release notes on the `TAG` created by the `Building` step. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes).
+Once you have successfully completed the release you should head over to [WComponentgs tags][tags] and publish release notes on the `TAG` created by the `Building` step. Look at older releases for examples of what is expected (hint, the changelog entry for your release is essentially pasted into your release notes).
 
 ## Dealing with failure
 
@@ -117,14 +113,14 @@ If your release build fails (for a reason other than you did not test it first a
 You may not have to do all of these: it depends how far through the process the failure occurred.
 
 1. Delete your branch and sync so your origin is clean.
-2. If the branch made it as far as upstream (so only deployment failed) also delete the [branch fromGitHub](https://github.com/BorderTech/wcomponents/branches).
+2. If the branch made it as far as upstream (so only deployment failed) also delete the [branch fromGitHub][branches].
 3. Remove all `pom.xml.releaseBackup` files (one per module).
 4. Remove `release.properties` (in wcomponents-parent).
 5. Delete the tag wcomponents-parent-[RELEASE_NUMBER] For example to delete a failed build 0.0.1 the commands would be
   -  `git tag -d wcomponents-parent-0.0.1`
   -  `git push origin :refs/tags/wcomponents-parent-0.0.1`
   -  `git push remote :refs/tags/wcomponents-parent-0.0.1` (just in case it got this far)
-6. Delete the deployment [tag from GitHub](https://github.com/BorderTech/wcomponents/tags).
+6. Delete the deployment [tag from GitHub][tags].
 
 This should get you back to where you started. You probably want to re-sync everything _then_ create a new feature branch ready to start again.
 
@@ -141,3 +137,15 @@ The following have caused failures in the past:
 ## TODO
 
 Maybe this would be useful: http://central.sonatype.org/pages/manual-staging-bundle-creation-and-deployment.html
+
+<!-- internal links -->
+[building]: #building
+
+<!-- external links -->
+[branches]: https://github.com/BorderTech/wcomponents/branches
+[github-addkey]: https://help.github.com/articles/generating-ssh-keys#step-3-add-your-ssh-key-to-github
+[github-keygen]: https://help.github.com/articles/generating-ssh-keys#step-2-generate-a-new-ssh-key
+[sonatype]: https://oss.sonatype.org/
+[sonatype-pgp]: http://central.sonatype.org/pages/working-with-pgp-signatures.html
+[tags]: https://github.com/BorderTech/wcomponents/tags
+[xcode]: https://developer.apple.com/downloads/
