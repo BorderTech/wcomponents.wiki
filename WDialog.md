@@ -53,7 +53,7 @@ When considering the use of WDialog one should be familiar with al of the [acces
 
 ### When not to use
 
-Dialogs can cause some [accessibility] and usability issues for some users and should be used with extreme caution. It should rarely or **never** be the first tool in a designer's armoury.
+Dialogs can cause some [[accessibility|Accessibility]] and usability issues for some users and should be used with extreme caution. It should rarely or **never** be the first tool in a designer's armoury.
 
 Dialogs should not be used for:
 
