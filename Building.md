@@ -61,7 +61,33 @@ mvn -pl wcomponents-theme compile
 
 ### Theme build options
 
-There are a number of options which are able to be set when building the theme. These build options and how to implement them are detailed in `wcomponents-theme/user.xml`. All of these options have default settings which will build the theme as per the deployed version of WComponents.
+There are a few options which are able to be set when building the theme. These build options and how to implement them are detailed in `wcomponents-theme/user.xml`. All of these options have default settings which will build the theme as per the deployed version of WComponents.
+
+The following XML shows some of the properties @marksreeves commonly uses when debugging build issues. These are probably the only two build properties worth using. See [[Theme testing]] for information regarding properties used to configure JavaScript unit tests.
+
+``` xml
+<!-- 
+  Using a timestamp in a directory name is useful 
+  for comparing runs of a build change or tests.
+-->
+<tstamp>
+  <format
+    property="time.stamp"
+    pattern="yyyyMMdd-HHmmss"/>
+</tstamp>
+
+<!--
+  KEEP BUILD FILES IN A KNOWN LOCATION
+  Sometimes it is useful to keep the build temporary artefacts
+  if the build is not working as expected.
+-->
+<property 
+  name="tmp.dir" 
+  location="/PATH/TO/SOME/KNOWN/FOLDER/${time.stamp}"/>
+<property 
+  name="build.preserve.tmp.onexit" 
+  value="true"/>
+```
 
 <!-- external links -->
 [maven]: http://maven.apache.org/guides/
