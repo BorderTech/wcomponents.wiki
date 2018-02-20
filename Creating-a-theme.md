@@ -1,6 +1,7 @@
 TLDR? [[Theme creation step by step]] gives a quick overview of creating a simple theme but you _will_ want to come back here.
 
 - [Introduction](#introduction)
+  - [The POM](#the-pom)
 - [Edit the excludes file (if required)](#edit-the-excludes-file-if-required)
   - [Example](#example)
 - [File naming](#file-naming)
@@ -52,6 +53,55 @@ myimplementation <-- THE NAME OF THE IMPLEMENTATION
 Source code in `wcomponents-theme` will be built into each implementation. One could, for example, create an implementation out of nothing but empty directories and you will end up with a theme that is exactly the same as the default build with no customisation at all.
 
 Source code in the `myimplementation` directory will be integrated with the common code for your implementation. In the case of Sass/CSS where source order may be important the implementation CSS is appended to the default CSS so any rule with a selector of equal precedence in an implementation will override default.
+
+A sample set of them commands to get started is shown below.
+
+``` csh
+mkdir my-theme
+cd my-theme
+git init
+touch README.md
+touch POM.xml
+touch excludes.txt
+mkdir -p src/main/sass
+touch src/main/sass/_implementation_vars.scss
+```
+
+### The POM
+
+WComponents themes currently build using Maven. Therefore they need a POM. The following is a sample POM for the theme created using the commands above.
+
+``` xml
+<project xmlns="http://maven.apache.org/POM/4.0.0" 
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+  <modelVersion>4.0.0</modelVersion>
+
+  <parent>
+    <groupId>com.github.bordertech.wcomponents</groupId>
+    <artifactId>wcomponents-theme-parent</artifactId>
+    <!-- 
+      Manually change this to the desired version of WComponents AND 
+      change it in wc.project.version below. 
+    -->
+    <version>1.4.20</version>
+  </parent>
+
+  <properties>
+    <wc.project.version>1.4.20</wc.project.version>
+    <!-- Manually keep this in sync with the WComponents version we inherit from above. -->
+    <theme.dir>${basedir}${file.separator}..</theme.dir>
+    <theme.impl.dir>${theme.dir}</theme.impl.dir>
+    <theme.core.dir>${theme.unpack.dir}${file.separator}${theme.default.name}</theme.core.dir>
+    <theme.impl.name>${project.artifactId}</theme.impl.name>
+  </properties>
+
+  <version>1.0.0-SNAPSHOT</version>
+  <groupId>wcomponent</groupId>
+  <artifactId>theme-ha</artifactId>
+  <packaging>pom</packaging>
+</project>
+```
 
 ## Edit the excludes file (if required)
 The excludes file (excludes.txt) is created in the implementation root directory by the Ant script build-implementation.xml. If you have created the implementation tree manually you should create this file even if you will not be using any excludes.
