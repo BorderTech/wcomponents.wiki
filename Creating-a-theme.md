@@ -69,7 +69,9 @@ touch src/main/sass/_implementation_vars.scss
 
 ### The POM
 
-WComponents themes currently build using Maven. Therefore they need a POM. The following is a sample POM for the theme created using the commands above.
+WComponents themes currently build using Maven. Therefore they need a POM. Note though that the POM refers to the wcomponent-theme-parent as the current project's parent and the WComponents version used to create your theme must be added twice: once in the parent section as the parent version and once as a property which is then used during the rest fo the build cycle. This is unfortunate but, as usual, we can blame maven.
+
+The following is a sample POM for the theme created using the commands above.
 
 ``` xml
 <project xmlns="http://maven.apache.org/POM/4.0.0" 
@@ -88,11 +90,11 @@ WComponents themes currently build using Maven. Therefore they need a POM. The f
   </parent>
 
   <properties>
-    <wc.project.version>1.4.20</wc.project.version>
     <!--
       Manually keep this in sync with the WComponents version we
       inherit from above.
     -->
+    <wc.project.version>1.4.20</wc.project.version>
     <theme.dir>${basedir}${file.separator}..</theme.dir>
     <theme.impl.dir>${theme.dir}</theme.impl.dir>
     <theme.core.dir>${theme.unpack.dir}${file.separator}${theme.default.name}</theme.core.dir>
