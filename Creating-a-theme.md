@@ -89,7 +89,10 @@ WComponents themes currently build using Maven. Therefore they need a POM. The f
 
   <properties>
     <wc.project.version>1.4.20</wc.project.version>
-    <!-- Manually keep this in sync with the WComponents version we inherit from above. -->
+    <!--
+      Manually keep this in sync with the WComponents version we
+      inherit from above.
+    -->
     <theme.dir>${basedir}${file.separator}..</theme.dir>
     <theme.impl.dir>${theme.dir}</theme.impl.dir>
     <theme.core.dir>${theme.unpack.dir}${file.separator}${theme.default.name}</theme.core.dir>
@@ -104,6 +107,7 @@ WComponents themes currently build using Maven. Therefore they need a POM. The f
 ```
 
 ## Edit the excludes file (if required)
+
 The excludes file (excludes.txt) is created in the implementation root directory by the Ant script build-implementation.xml. If you have created the implementation tree manually you should create this file even if you will not be using any excludes.
 
 The excludes file contains a list of files to exclude with wildcards. If you are excluding complete UI components the filenames for these should be included in the excludes file with appropriate modifications.
