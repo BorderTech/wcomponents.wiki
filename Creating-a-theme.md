@@ -97,6 +97,8 @@ WComponents themes currently build using Maven. Therefore they need a POM. The f
     <theme.impl.dir>${theme.dir}</theme.impl.dir>
     <theme.core.dir>${theme.unpack.dir}${file.separator}${theme.default.name}</theme.core.dir>
     <theme.impl.name>${project.artifactId}</theme.impl.name>
+    <theme.skip.antrun>false</theme.skip.antrun>
+    <theme.skip.unpack>false</theme.skip.unpack>
   </properties>
 
   <version>1.0.0-SNAPSHOT</version>
