@@ -103,6 +103,10 @@ WComponents themes currently build using Maven. Therefore they need a POM. The f
 
   <version>1.0.0-SNAPSHOT</version>
   <groupId>wcomponent</groupId>
+  <!--
+    The artifactId must (currently) be the same as the project
+    directory name due to a flaw in the build mechanism.
+  -->
   <artifactId>my-theme</artifactId>
   <packaging>pom</packaging>
 </project>
