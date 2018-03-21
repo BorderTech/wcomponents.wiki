@@ -13,12 +13,6 @@ WHeading is a component for creating headings.
 - [HTML output](#html-output)
 - [WComponents which are not headings](#wcomponents-which-are-not-headings)
 - [Theme developers notes](#theme-developers-notes)
-  - [Sass](#sass)
-    - [Default heading states](#default-heading-states)
-    - [Page headers](#page-headers)
-    - [Section headings](#section-headings)
-    - [WCollapsible headings](#wcollapsible-headings)
-    - [WDialog headings](#wdialog-headings)
 - [Related components](#related-components)
 - [Further information](#further-information)
 
@@ -125,53 +119,6 @@ Some WComponents contain labeling elements which may appear similar to headings.
 
 Most headings are structured and styled on the element not on the WComponent default className for WHeading (`wc-heading`). This allows us to keep the same styles across all headings, however they arise (including, for example, the heading generated from [[WCollapsible]] with [[HeadingLevel]] set.)
 
-### Sass
-
-Headings can mostly be styled using a set of Sass variables.
-
-#### Default heading states
-
-The default theme sets the font-weight of h1 - h4 to normal. This should be pretty easy to override and _may_ be made into a switchable at some point. The only other default styles set on headings are size and colour using Sass variables as below.
-
-Variable                   | Notes
--------------------------- | -------------------------------------------------------------
-`$wc-heading-h1-font-size` | Size of h1 element. Set to -1 to use user agent defaults.
-`$wc-heading-h2-font-size` | Size of h2 element. Set to -1 to use user agent defaults.
-`$wc-heading-h3-font-size` | Size of h3 element. Set to -1 to use user agent defaults.
-`$wc-heading-h4-font-size` | Size of h4 element. Set to -1 to use user agent defaults.
-`$wc-heading-h5-font-size` | Size of h5 element. Set to -1 to use user agent defaults.
-`$wc-heading-h6-font-size` | Size of h6 element. Set to -1 to use user agent defaults.
-`$wc-ui-color-heading`     | Colour of all headings. Set to -1 to use user agent defaults.
-
-#### Page headers
-
-If a WHeading is inserted into a WPanel of Type.HEADER it _may_ be styled differently from regular headings. This _should_ really only apply to h1 elements.
-
-Variable                   | Notes
--------------------------- | -----------------------------------------------------------------------------------------------------
-`$wc-header-h1-size-full`  | Size of h1 in a header panel. Set to -1 to inherit from theme default.
-`$wc-header-h1-size-small` | Size of h1 in a header panel in narrow viewport. Set to -1 to inherit from `$wc-header-h1-size-full`.
-
-A h1 element in the banner will inherit the banner foreground colour if the banner background colour is set. [[WPanel > theme developer notes > type header|WPanel#sass]].
-
-#### Section headings
-
-The size and colour of the h1 element in a WSection or WPanel of Type.CHROME is set by a set of Sass variables. See [[WSection > theme developer notes > section headers|WSection#sass]].
-
-The size settings also apply to the h1 headings of [[WMessageBox]] and [[WValidationErrors]].
-
-#### WCollapsible headings
-
-If a [[WCollapsible]] has a [[HeadingLevel]] set the heading will be styled to match the theme's summary styles.
-
-#### WDialog headings
-
-The h1 heading of a WDialog is styled using Sass variables.
-
-Variable                 | Notes
------------------------- | -----------------------------------------------------------------------------
-`$wc-dialog-header-size` | The size of the dialog header. Set to -1 to use the theme's default h1 style.
-
 ## Related components
 
 - [[HeadingLevel]]
@@ -180,6 +127,7 @@ Variable                 | Notes
 - [[WCollapsible]] _may_ use a heading element as part of its labelling content if it has a [[HeadingLevel]] set
 
 ## Further information
+
 - [JavaDoc];
 - [HTML Specification][h1];
 - [WCAG SC 2.4.6][SC246];

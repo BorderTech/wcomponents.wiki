@@ -146,9 +146,9 @@ The `layout` property determines the visual layout of the form controls and thei
 
 ### Theme support
 
-If building a WComponents theme the level of support for `layout` is set using Sass variables.
+If building a WComponents theme the level of support for [layout] is set using Sass variables. The vsariables and their default values are listed in `src/main/sass/vars/_fieldlayout.scss`.
 
-If the variable `$wc-fieldlayout-force-stack` is set to `0` (which is the default) then `LAYOUT_FLAT` will be supported to some degree in wider viewports. See [the labelWidth property][labelwidth] and [responsive design] for more information.
+If the variable `$wc-fieldlayout-force-stack` is set to `false` (which is the default) then `LAYOUT_FLAT` will be supported to some degree in wider viewports. See [the labelWidth property][labelwidth] and [responsive design] for more information.
 
 ## Label control split
 
@@ -176,16 +176,16 @@ This diagram shows a `LAYOUT_FLAT` WFieldLayout and a `LAYOUT_STACKED` WFieldLay
 
 ### Theme support for labelWidth
 
-If building a WComponents theme the level of support for `labelWidth` is set using several Sass variables.
+If building a WComponents theme the level of support for [labelwidth] is set using several Sass variables.
 
-- `$wc-fieldlayout-force-stack` if set to `1` will force all WFieldLayouts to appear as [LAYOUT_STACKED][layout] and no values of `labelWidth` are honoured. If this is the case all of the following variables are ignored. The default is `0` which allows use of [LAYOUT_FLAT][layout]
-- `$wc-fieldlayout-default-label-width` is used to set the default `labelWidth` for [LAYOUT_FLAT][layout]. This will also be the width used if the `labelWidth` property is set to any unsupported value. It is recommended this be set to `25`, `33` or `50` but any value from `0` to `100` is acceptable.
+- `$wc-fieldlayout-force-stack` if set to `true` will force all WFieldLayouts to appear as [LAYOUT_STACKED][layout] and no values of [labelwidth] are honoured. If this is the case all of the following variables are ignored. The default is `0` which allows use of [LAYOUT_FLAT][layout]
+- `$wc-fieldlayout-default-label-width` is used to set the default [labelwidth] for [LAYOUT_FLAT][layout]. This will also be the width used if the [labelwidth] property is set to any unsupported value. It is recommended this be set to `25`, `33` or `50` but any value from `0` to `100` is acceptable.
 - `$wc-fld-list` is a complex variable which is used to determine which `labelWidth` values are supported by a theme. The supported options are:
   - if set to the single value `-1` then all `labelWidth` values (from `1` to `100`) will be supported but at the cost of a lot of CSS and no ability to enforce consistency;
   - if set to the single value `0` then all `labelWidth` values which are a multiple of 5 (from `5` to `100`) will be supported with a significant reduction in CSS and more consistency;
   - if set to a list of integer values (each between 1 and 100) then all `labelWidth` values which are a multiple of 5% will be supported along with the values included in the list.
 
-  The implementation of this variable is undergoing an update to separate the list of options from the 5% multiples allowing a theme to support a much smaller set of `labelWidth` values. This update will also allow a theme to	ignore all values of `labelWidth` and enforce the theme default.
+  The implementation of this variable is undergoing an update to separate the list of options from the 5% multiples allowing a theme to support a much smaller set of `labelWidth` values. This update will also allow a theme to ignore all values of `labelWidth` and enforce the theme default.
 
 ## Hiding
 
@@ -193,7 +193,7 @@ A WFieldLayout may be hidden on page load. This property is determined by a [[WS
 
 ## Responsive design
 
-When the [layout] is [LAYOUT_FLAT][layout] but the user has a narrow viewport the WFieldLayout will reflow to have an appearance identical to that of [LAYOUT_STACKED][layout] with no `labelWidth` set. The `labelWidth` property is ignored when the viewport is narrow for both [LAYOUT_FLAT][layout] and [LAYOUT_STACKED][layout] layouts. See [[Responsive Design]] for more information.
+When the [layout] is [LAYOUT_FLAT][layout] but the user has a narrow viewport the WFieldLayout will reflow to have an appearance identical to that of [LAYOUT_STACKED][layout] with no [labelwidth] set. The [labelwidth] property is ignored when the viewport is narrow for both [LAYOUT_FLAT][layout] and [LAYOUT_STACKED][layout] layouts. See [[Responsive Design]] for more information.
 
 ## Margins
 

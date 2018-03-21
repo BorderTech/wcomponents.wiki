@@ -5,6 +5,7 @@
 - [Creating WPanel](#creating-wpanel)
 - [Accessibility](#accessibility)
 - [Appearance](#appearance)
+  - [Sass](#sass)
   - [Type](#type)
     - [Type.ACTION](#typeaction)
     - [Type.BANNER](#typebanner)
@@ -62,7 +63,22 @@ WPanel is a generic layout component therefore has few accessibility concerns. I
 
 WPanel creates a block of content. It will always fill its available width. Other than this the appearance is determined by the theme in use, though some appearance hints appear in the JavaDoc for each [Type] and these hints _should_ be honoured in the theme.
 
-In the default theme the panel appearance is purposely plain to allow for easy extension with a minimum of CSS overrides. For more information regarding theme development for WPanel see [[WPanel Theme Development]].
+In the default theme the panel appearance is purposely plain to allow for easy extension with a minimum of CSS overrides.
+
+The appearance of decorated [Types][Type] such as [Type.HEADER], is a primary differentiator of applications from different themes. The theme appearance is all determined in CSS through the theme Sass source and is adjustable at theme build time and within an application using any theme. This section is concerned only with theme build-time options. For information about extending the appearance in a theme see [[Creating a theme]] and for application level changes see [[Adding custom CSS]]. In both cases the [[Theme class name conventions]] may prove useful.
+
+### Sass
+
+The core CSS for WPanel is in `src/main/sass/components/_wpanel.scss` and there is not much of it. The structural styles for the various layouts is found in `src/main/sass/components/_layout.scss` and should not usually need to be changed. There are a few constructs which straddle structure and style and these may be modified using Sass variables as shown below.
+
+|Sass var                        | Purpose                                                  | default         |
+|--------------------------------|----------------------------------------------------------|-----------------|
+|$wc-panel-feature-padding       |Padding of Types FEATURE and BOX                          |$wc-gap-normal   |
+|$wc-column-list                 |supported column widths supported                         |16,33,34,66,67,83|
+|$wc-column-widths-include-fives |add multiples of 5 to the list of supported column widths |true  |
+|$wc-list-layout-dot-spacing     |space between items in a flat dotted list                 |1.5rem|
+|$wc-list-layout-ordered-spacing |space between marker and items in a flat numbered list    |2rem  |
+|$wc-list-layout-bar-width-offset|space to allow for marker in a vertical bar separated list|1rem  |
 
 ### Type
 
@@ -90,8 +106,6 @@ For more information see [[WPanel Type ACTION]].
 #### Type.BANNER
 
 This `Type` is not currently implemented in the default WComponents theme.
-
-> A titled panel which is similar to [Type.CHROME] but with a fancier border.
 
 #### Type.BLOCK
 
@@ -137,7 +151,7 @@ Internal padding is used to move the content off of the border.
 
 ![WPanel type FOOTER](img/WPanel-footer.png)
 
-The default theme applies no specific style to this `Type` but does have a Sass variable to set footer padding.
+The default theme applies no specific style to this [Type].
 
 #### Type.HEADER
 
@@ -169,9 +183,9 @@ The WPanel may also contain simple content in which case all components added to
 
 ### Title
 
-The title property sets a text title for a WPanel. Whilst it is available on any WPanel it is only output on those WPanels which are indicated as having a visible title in the JavaDoc comments of the Type.
+The title property sets a text title for a WPanel. Whilst it is available on any WPanel it is only output on those WPanels which are indicated as having a visible title in the JavaDoc comments of the Type - i.e. [Type.ACTION] and [Type.CHROME].
 
-In effect it is **only** used if the [WPanel.Type][Type] is `CHROME` or `ACTION`, and in these cases the title is **mandatory** as it forms the content of the section header as a h1 element. If the `WPanel.Type` is `CHROME` or `ACTION` and the WPanel does not have a title (or its title os set to an empty or whitespace-only string) then it will have a placeholder for the title. **You will not want this placeholder**. It is an accessibility failure to have a WPanel of `Type.CHROME` or `Type.ACTION` without a title.
+In effect it is **only** used if the [WPanel.Type][Type] is `CHROME` or `ACTION`, and in these cases the title is **mandatory** as it forms the content of the section header as a h1 element. If the [WPanel.Type][Type] is [CHROME][Type.CHROME] or [ACTION][Type.ACTION] and the WPanel does not have a title (or its title os set to an empty or whitespace-only string) then it will have a placeholder for the title. **You will not want this placeholder**. It is an accessibility failure to have a WPanel of [Type.CHROME][Type.CHROME] or [Type.ACTION][Type.ACTION] without a title.
 
 ``` java
 WPanel mainPanel = new WPanel(WPanel.Type.CHROME);
@@ -184,7 +198,7 @@ WPanel is a [[marginable|Margin]] component.
 
 ### Responsive design
 
-The in-built responsive design for WPanels is concerned with adjusting in-built spacing such as the padding of Type.BOX and Type.FEATURE for better use of narrow screens. There are some opt-in responsive design features and some which are inbuilt without a need for opt-in by the applications using the theme. Note that these feature will only be available if the theme in use is built with support for the in-built responsive design. For more information see [[Responsive Design]].
+The in-built responsive design for WPanels is concerned with adjusting in-built spacing such as the padding of [Type.BOX] and [Type.FEATURE] for better use of narrow screens. There are some opt-in responsive design features and some which are inbuilt without a need for opt-in by the applications using the theme. Note that these feature will only be available if the theme in use is built with support for the in-built responsive design. For more information see [[Responsive Design]].
 
 ## HTML output
 
@@ -218,7 +232,7 @@ panel.setDefaultSubmitButton(button);
 
 The mode is used to set the AJAX content loading mode for the WPanel. For information about performance optimisation using modes see [[Ajax modes]]. The modes which are available to WPanel are:
 
--   `Mode.LAZY`
+- `Mode.LAZY`
 
   In `LAZY` mode the content of the WPanel is requested from the server when the panel is made visible in the client. If the panel is visible on page load the content will form part of the original page and no AJAX request will be made.
 

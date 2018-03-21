@@ -43,5 +43,4 @@ We have now changed the cachebuster to "foo=bar100" which will cause the browser
 
 - [[Creating a theme]]
 - [[Theme testing]]
-- [[Theme creation step by step]]
 - [[Debugging a theme]]

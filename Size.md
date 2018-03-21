@@ -17,14 +17,12 @@ In the default theme with responsive design enabled and with reduced spaces for 
 | `ZERO`     | 0            | 0                   |
 | `SMALL`    | 0.25rem      | 0.125rem            |
 | `MEDIUM`   | 0.5rem       | 0.25rem             |
-| `SMALL`    | 1rem         | 0.5rem              |
-| `SMALL`    | 1.5rem       | 0.75rem             |
+| `LARGE`    | 1rem         | 0.5rem              |
+| `XL`       | 1.5rem       | 0.75rem             |
 
 ## Theme developers
 
-To change these values use `/src/main/sass/_implementation_vars.scss` or override `/src/main/sass/vars/space.scss`.
-
-The dimension vars in `/src/main/sass/vars/space.scss` are the ones to override. **NOTE** though that if you do override `/src/main/sass/vars/space.scss` do not change `$wc-gap-suffix-list`.
+To change these values use `/src/main/sass/_theme-vars.scss` or override `/src/main/sass/vars/_space.scss` **NOTE** though that if you do override `/src/main/sass/vars/_space.scss` do not change `$wc-gap-suffix-list`.
 
 ## Further information
 

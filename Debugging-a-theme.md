@@ -40,7 +40,6 @@ The JavaScript in wcomponents-theme is tested by [the Intern]. How to do it is d
 ## Further information
 
 - [[Creating a theme]]
-- [[Theme creation step by step]] gives a quick overview of creating a simple theme.
 - [[Theme server config]]
 - [[Theme testing]]
 - [[Accessibility]]

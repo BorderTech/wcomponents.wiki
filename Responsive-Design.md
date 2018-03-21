@@ -16,19 +16,18 @@ Some components have in-built responsiveness. These are often form controls whic
 
 Build-time properties exist to turn off all or parts of the default responsive design CSS. This allows a reasonably significant reduction in WComponents CSS if the applications using a theme do not require responsiveness (e.g. intranet applications) or if the theme or application builds its own.
 
-The Sass var `$wc-use-respond` is used as a global swtich for _almost all_ responsive design. If it is set to a value other than its default (`1`) then the inbuilt responsive CSS is not built.
+The Sass var `$wc-use-respond` is used as a global swtich for _almost all_ responsive design. If it is set to a value other than its default (`true`) then the inbuilt responsive CSS is not built.
 
-The build-time properties are Sass variables found in the source file `src/main/sass/vars/_respond.scss` as tabulated below. For most purposes a "narrow" viewport is one the width of a large phone in landscape orientation or below. Setting the value of any of these to anything other than `1` will result in the default responsive CSS not being output.
+The build-time properties are Sass variables found in the source file `src/main/sass/vars/_respond.scss` as tabulated below. For most purposes a "narrow" viewport is one the width of a large phone in landscape orientation or below. Setting the value of any of these to anything other than `true` will result in the default responsive CSS not being output.
 
 
-| Sass var                  |Default|Purpose                                                                   |
-|---------------------------|-------|--------------------------------------------------------------------------|
-|$wc-use-respond            | 1     |Build responsive CSS. If this is off, all others are off.                 |
-|$wc-gap-reduce-when-narrow | 1     |Reduce intra-component spaces on narrow viewports.                        |
-|$wc-use-respond-gridlayout | 1     |Attempt to make WPanel GridLayout respond to smaller and narrow viewports.|
-|$wc-use-respond-fieldlayout| 1     |Allow WFieldLayout LAYOUT_FLAT to become STACKED on narrow viewports.     |
-|$wc-use-respond-table      | 1     |Basic responsive design for WTable.                                       |
-|$wc-use-respond-dialog     | 1     |Make all [[WDialog]]s full screen on narrow viewports.                    |
+| Sass var                    | Default | Purpose                                                                    |
+| --------------------------- | ------- | -------------------------------------------------------------------------- |
+| $wc-use-respond             | true    | Build responsive CSS. If this is off, all others are off.                  |
+| $wc-gap-reduce-when-narrow  | true    | Reduce intra-component spaces on narrow viewports.                         |
+| $wc-fieldlayout-use-respond | true    | Allow WFieldLayout LAYOUT_FLAT to become STACKED on narrow viewports.      |
+| $wc-use-respond-table       | true    | Basic responsive design for WTable.                                        |
+| $wc-use-respond-dialog      | true    | Make all [[WDialog]]s full screen on narrow viewports.                     |
 
 If responsive CSS is built into the theme there are other properties which then control specific aspects of the CSS.
 

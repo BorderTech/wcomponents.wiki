@@ -13,7 +13,6 @@ GridLayout is considered a **legacy layout** and should be _avoided_ in modern a
     - [Calculating horizontal spaces](#calculating-horizontal-spaces)
   - [Vertical spacing](#vertical-spacing)
     - [Calculating vertical spaces](#calculating-vertical-spaces)
-  - [Responsive design](#responsive-design)
 - [Empty Cells](#empty-cells)
 - [HTML output](#html-output)
   - [Example HTML](#example-html)
@@ -75,21 +74,6 @@ The `vgap` property specifies the space between rows of cells in a GridLayout. T
 From WComponents 1.1.4 onwards the `vgap` will be applied as described in [[Theme intra component spacing]]. The `vgap` class values are applied to the GridLayout root `div`. In WComponents 1.1.3 and before the `vgap` was applied as a number of pixels as inline CSS on each row in the grid other than the first.
 
 This change was made as part of addressing [Issue #571][571] since by moving the `vgap` from inline CSS to a small set of class attribute values the gaps may be more easily manipulated at the application level. The use of a small set of classes also improves UI consistency and application of a standard style to a suite of applications.
-
-### Responsive design
-
-The default theme includes Sass to attempt to make a GridLayout responsive to viewport size. This is a pretty rough guestimate at what may be considered suitable for any given grid. It is recommended that this CSS be excluded from production themes as it is quite extensive when fully built and may not meet any specific need.
-
-To implement the inbuilt responsive grid the HTML class attribute value "wc-respond" must be added to the GridLayout's parent [[WPanel]]. To invoke this use the `addHtmlClass(HtmlClassProperties)` method:
-
-``` java
-// with WPanel `gridPanel` which has a GridLayot
-gridPanel.addHtmlClass(HtmlClassProperties.RESPOND);
-```
-
-To built a theme without the GridLayout responsive design CSS set the Sass variable `$wc-use-respond-gridlayout` to any value other than `1` (the default).
-
-See [[Responsive Design]] for more information.
 
 ## Empty Cells
 

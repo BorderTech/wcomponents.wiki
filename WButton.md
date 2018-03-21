@@ -383,10 +383,9 @@ button.setPopupTrigger(true);
 
 [[WPopup]] is itself **extremely** controversial as it poses grave accessibility and usability problems and is under review.
 
-
 ## Styling
 
-The default appearance of WButton in WComponents allows buttons to inherit font styles. This will have a significant impact on browser default buttons which is most noticeable on iOS. A WComponents theme may prevent inheritance of font styles in all buttons, including WButton, by setting a Sass variable. In addition a theme may change or override styles for all buttons in Sass _or_ change or override just the styles for WButton. The following information, therefore, is applicable to the default theme but may vary from theme to theme.
+The default appearance of WButton in WComponents allows buttons to inherit font styles. This will have a significant impact on browser default buttons which is most noticeable on iOS. A theme may change or override styles for all buttons in Sass _or_ change or override just the styles for WButton. The following information, therefore, is applicable to the default theme but may vary from theme to theme.
 
 WComponents provides some classes which may be applied to WButton to change the default appearance. The most common of these is to make the button appear similar to a link ([a element][a-el]). This style should be applied by using the [renderAsLink property][renderAsLink].
 
@@ -402,17 +401,14 @@ cbSelect.setHtmlClass("wc-icon-after fa-question-circle");
 
 ### Inbuilt optional style classes
 
-There are a set of [[HTML class attribute values|WComponents HTML class property]] which may be applied to a WButton to change its style. These are enabled by setting the Sass variable `$wc-button-include-helper-classes` which is enabled by default. These classes are:
+There are a set of [[HTML class attribute values|WComponents HTML class property]] which may be applied to a WButton to change its style, but the actual styles not necessarily defined in the default theme. These classes are:
 
-- `wc-nobutton` removes **all** common button artefact styling from the button and changes the font styles and metrics (if required) so that the text looks like normal text. This style should rarely or never be used by itself as it causes the infamous "mystery meat" anti-pattern. It may be useful in combination with other styles though or as a start point to re-style an instance of WButton based on a [[custom class value|WComponents HTML class property]].
-- `wc-textbutton` sets the buttons font styles to inherit. This has no effect in the default theme as text styles are inherited in all buttons. The presence of this class is enabled by the Sass variable which turns off font inheritance in buttons.
-- `wc-simplebutton` sets a button to have a very basic appearance: a simple 1px solid border in the theme line colour and a background inherited from the platform's most basic button appearance. This is pretty ugly.
-- `wc-transparentbutton` a simple border, inherited fonts if required and a transparent background. Decent on a plain or white background, pretty iffy otherwise. This style is used within some components for their inbuilt icon-only buttons such as the pagination buttons in [[WTable]] or the selection manipulation buttons in [[WMultiSelectPair]].
-- `wc-bgbutton` a button which is probably the most plain but still button-like button available. The border and font inheritance is as per `wc-transparentbutton` but the background and foreground colours are set to the global background and foreground colours which are, by default, white and black. If this style is used it is recommended it be used in conjunction with `wc-invite`.
+- `wc-nobutton` removes **all** common button artefact styling from the button and changes the font styles and metrics (if required) so that the text looks like normal text. This style should rarely or never be used by itself as it causes the infamous "mystery meat" anti-pattern. It may be useful in combination with other styles though or as a start point to re-style an instance of WButton based on a [[custom class value|WComponents HTML class property]]. It is used on many inbuilt controls such as the button which is created as a [[WMenuItem]].
+- `wc-linkbutton` makes the button have the appearance of an _unvisited_ link (a element) and is used, for example, when a WButton is used with [link-like rendering][renderAsLink]. This class should not normally be used with WButton as the method `setRenderAsLink(true)` should be used instead.
 
-In addition to those button specific classes the following may be applied to WButton:
+A theme may add other helper classes and expose them through convention to consuming applications. The following common classes may be applied to WButton:
 
-- `wc-invite` adds hover/focus effects. If this class is set on a WButton then it is **strongly recommended** that a style be set on the button which at a minimum sets a border. This is because changing the background of a button will affect the border on many platforms causing a significant change in the appearance and size of a button. Some themes may set these styles on all buttons by setting a Sass variable.
+- `wc-invite` adds hover/focus effects. If this class is set on a WButton then it is **strongly recommended** that a style be set on the button which at a minimum sets a border. This is because changing the background of a button will affect the border on many platforms causing a significant change in the appearance and size of a button.
 - `wc-icon`, `wc-icon-before` and `wc-icon-after` and icon classes as listed in [[HtmlClassProperties]].
 
 ## Related components
@@ -435,7 +431,7 @@ In addition to those button specific classes the following may be applied to WBu
 [interactions]: #wbutton-interactions
 [jsactions]: #invoking-javascript-commands
 [msg]: #confirmation
-[renderAsLink]: #the-renderaslink-property
+[renderAsLink]: #rendering-modes
 [unsavedChanges]: #setting-an-unsavedchanges-flag
 
 <!-- external links -->

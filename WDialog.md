@@ -27,10 +27,6 @@ A dialog may be [modal] which prevents the user interacting with the underlying 
 - [Opening a dialog](#opening-a-dialog)
 - [HTML output](#html-output)
 - [Styling WDialog](#styling-wdialog)
-  - [Sass configuration](#sass-configuration)
-    - [Colours](#colours)
-    - [Title font](#title-font)
-    - [Minimum width and height](#minimum-width-and-height)
   - [JavaScript configuration](#javascript-configuration)
     - [Fullscreen changeover point](#fullscreen-changeover-point)
     - [Vertical offset](#vertical-offset)
@@ -286,29 +282,6 @@ WDialog may be styled using [[application specific CSS|Adding custom CSS]] based
 
 A dialog will open in the middle of the viewport but may be offset towards the top. The preferred size of the dialog may be set, this is the size of the dialog when it is first opened. **All** WDialogs are resizeable (except in narrow viewports). Resizing can be undertaken by dragging the resize handle in the lower right corner of the dialog or by using [keyboard shortcuts][resizeable] whilst the resize handle has focus.
 
-### Sass configuration
-
-The structure of the dialog frame should be left as-is. The following Sass vars allow for simple changes to some aspects of the dialog frame's appearance.
-
-#### Colours
-
-The header and footer foreground and background colours may be configured either together or individually.
-
-- header foreground colour: `$wc-color-dialog-header-fg`
-- header background colour: `$wc-color-dialog-header-bg`
-- footer foreground colour: `$wc-color-dialog-footer-fg`
-- footer background colour: `$wc-color-dialog-footer-bg`
-
-In the default theme the header and footer are configured together and both inherit from the primary and its highlight.
-
-#### Title font
-
-The title font size inherits from the section font but may be overridden. Using the Sass variable `$wc-dialog-header-font-size` rather than customising the Sass directly will ensure the glyphs rendered in the resize and close buttons scale appropriately.
-
-#### Minimum width and height
-
-If a minimum width is to be enforced it is done by setting the var `$wc-dialog-min-width` to a dimension &got; 0. Similarly, to set a minimum height set the var `$wc-dialog-min-width` to a dimension &gt; 0.
-
 ### JavaScript configuration
 
 There are two aspects of WDialog's JavaScript which can be changed through configuration:
@@ -339,31 +312,23 @@ require(["wc/config"], function(wcconfig) {
 })
 ```
 
-Then the Sass override should include:
+Then the Sass extension partial should include:
 
 ``` sass
-// This file imports all WComponents mxins and variables in the
-// correct order. It is not explicitly needed for the following
-// example but is safer than importing a specific mixin file such
-// as 'mixins/respond'.
-@import 'mixins/common';
-
-@include respond-smallscreen {
-	dialog {
-		height: 100%;
-		left: 0;
-		top: 0;
-		width: 100%;
-		// ... etc
-	}
+@media only screen and (max-width: 1000px) {
+  dialog {
+    height: 100%;
+    left: 0;
+    top: 0;
+    width: 100%;
+    // ... etc
+  }
 }
-
-// and the override file should not include the
-// call to the mixin respond-phonelike as that
-// changeover is no longer required.
 ```
 
-We will try to make all responsive Sass blocks variable configurable in the future but at the moment we are limited by the Java Sass compiler which has some issues.
+This partial may be included in the theme's `src/main/sass/_theme.scss` file or a file which is linked using JavaScript maodule `wc/loader/style`. In the second case the partial (or file as it does not have to be a partial) would be loaded with an appropriate media query so would not need the `@media` rule in Sass.
+
+The default theme partial to include full-screen dialogs on phone-sized viewports may be omitted by overriding `wc-phone.scss` or by setting either `$wc-use-respond` or `$wc-use-respond-dialog` to `false`.
 
 #### Vertical offset
 
