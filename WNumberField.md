@@ -39,7 +39,7 @@ WNumberField should be used when the input is a number and when it makes some se
 
 ### When not to use
 
-WNumberField is to be used for input which represent numbers, but **not** for inputs which represent number-like values which are not strict numbers. It would not be appropriate, for example, to use a WNumberField for an Australian ABN or Postcode. For more clarification see the [note on the specification][type-number]:
+WNumberField is to be used for input which represent numbers, but **not** for inputs which represent number-like values which are not strict numbers. It would not be appropriate, for example, to use a WNumberField for an Australian ABN or Postcode. For more clarification see the [note on the specification][type-number-inappropriate]:
 
 > The type=number state is not appropriate for input that happens to only consist of numbers but isn't strictly speaking a number. For example, it would be inappropriate for credit card numbers or US postal codes. A simple way of determining whether to use type=number is to consider whether it would make sense for the input control to have a spinbox interface (e.g. with "up" and "down" arrows). Getting a credit card number wrong by 1 in the last digit isn't a minor mistake, it's as wrong as getting every digit incorrect. So it would not make sense for the user to select a credit card number using "up" and "down" buttons. When a spinbox interface is not appropriate, type=text is probably the right choice (possibly with a pattern attribute).
 
@@ -49,7 +49,7 @@ WNumberField is to be used for input which represent numbers, but **not** for in
 - an ABN is **not** a number;
 - a credit card number (or segment thereof) is **not** a number.
 
-Don't believe me? See the [note on the specification][type-number]
+Don't believe me? See the [note on the specification][type-number-inappropriate]
 
 ## Creating a WNumberField
 
@@ -334,6 +334,7 @@ Many modern user agents do not allow users to enter non-numeric characters into 
 
 - [JavaDoc];
 - [HTML Specification][input];
+- [Specification of type number][type-number];
 - [[List of WComponents]].
 
 <!-- internal links -->
@@ -345,6 +346,7 @@ Many modern user agents do not allow users to enter non-numeric characters into 
 [step]: #step
 
 <!-- external links -->
-[input]: https://html.spec.whatwg.org/multipage/forms.html#the-input-element
+[input]: https://html.spec.whatwg.org/multipage/input.html#the-input-element
 [JavaDoc]: https://bordertech.github.io/wcomponents/apidocs/com/github/bordertech/wcomponents/WNumberField.html
-[type-number]: https://html.spec.whatwg.org/multipage/forms.html#number-state-(type=number)
+[type-number]: https://html.spec.whatwg.org/multipage/input.html#number-state-(type=number)
+[type-number-inappropriate]: https://html.spec.whatwg.org/multipage/input.html#when-number-is-not-appropriate
