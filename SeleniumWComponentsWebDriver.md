@@ -25,7 +25,6 @@ driver.waitForPageReady();
 
 Note, though, that some overridden methods may have an in-built wait for page ready. An example of this is the [[SeleniumWComponentWebElement]] override of `click()`. In these cases adding an extra wait will merely slow down your test run with no actual benefit.
 
-
 ## Session handling
 
 SeleniumWComponentsWebDriver provides means to access or manipulate application sessions during tests.
@@ -44,6 +43,16 @@ From v1.4 the following methods are available to help with writing tests of labe
 
 - `SeleniumWLabelWebElement findWLabelWithPartialText(String)` will find the first [[WLabel]] which contains the string; and
 - `SeleniumWLabelWebElement findWLabelWithPartialText(String, int)` will find the `nth` [[WLabel]] which contains the string.
+
+from v1.5.3 the following methods are available to help access [[WButton]]s:
+
+- `SeleniumWButtonWebElement findWButtonByText(String)` will find the first [[WButton]] containing the given text as visible text or in the button element's `title` and `aria-label` attributes.
+- `SeleniumWButtonWebElement findWButtonByText(String, boolean)` will find the first [[WButton]] containing the given text with the option to also hunt in the button element's `title` and `aria-label` attributes for the text.
+- `SeleniumWButtonWebElement findWButtonByText(String, boolean, int)` will find the `nth` [[WButton]] containing the given text with the option to also hunt in the button element's `title` and `aria-label` attributes for the text.
+
+Also new in 1.5.3 is a helper to get the first button, regardless of source component:
+
+- `WebElement findButton(String, boolean)` will attempt to find a button element which contains the given text with the option to also hunt in the button element's `title` and `aria-label` attributes for the text.
 
 ## Related components
 

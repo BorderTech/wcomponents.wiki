@@ -27,6 +27,7 @@ The helper classes [WCancelButton][cancel] and [WConfirmationButton][msg] exist 
 - [HTML output](#html-output)
 - [Disabling](#disabling)
 - [Hiding](#hiding)
+- [Testing](#testing)
 - [Styling](#styling)
   - [Customising](#customising)
   - [Inbuilt optional style classes](#inbuilt-optional-style-classes)
@@ -95,8 +96,8 @@ Under normal (and therefore default) conditions a WButton is used to invoke a fo
 2. If the WButton is a [[WDialog]] trigger component it will launch the dialog but **not** POST the form.
 3. If the [`clientCommandOnly` property][jsactions]is set `true` the WButton will **never** submit the form but **may** invoke an Ajax request if the WButton is a trigger for a [[WAjaxControl]] depending on how the client side command is written and all other interactions of the button are dependent on the commands supplied.
 4. If the WButton has its [cancel] property set it will require confirmation before posting the form if either:
-  - the user has made changes; or
-  - there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [unsavedChanges] property.
+    - the user has made changes; or
+    - there are unsaved changes on the server as flagged by the [[WApplication]] or WButton's [unsavedChanges] property.
 5. If the WButton has a [`msg` property][msg] set it will require confirmation before submitting the form.
 
 ## Creating a WButton
@@ -368,7 +369,6 @@ This property may be used in conjunction with [[WSubordinateControl]] controls t
 
 A WButton may be hidden on page load. When hidden the WButton is not available to any compliant user agent. It is present in the source and is not obscured in any way, nor is it disabled. This property is determined by a [[WSubordinateControl]].
 
-
 ```java
 // button to open help window:
 WButton button = new WButton("Pup me up a useless window");
@@ -382,6 +382,29 @@ button.setPopupTrigger(true);
 ```
 
 [[WPopup]] is itself **extremely** controversial as it poses grave accessibility and usability problems and is under review.
+
+## Testing
+
+WButton is a simple HTML button element so may be accessed in Selenium using any mechanism to acquire a WebElement.
+
+``` java
+// with WebDriver driver...
+WebElement button = driver.findElement(By.cssSelector(".wc-button"));
+```
+
+A typical application may contain many WButtons however and iterating through a `List<WebElement>` to get a specific one may be a bit irritating after the 400th time. In light of this the wcomponents-testlib module provides a `WebElement` extension `SeleniumWButtonWebElement` and [[SeleniumWComponentsWebDriver]] has methods to access WButton elements as `SeleniumWButtonWebElement`.
+
+- `SeleniumWButtonWebElement findWButtonByText(String)` will find the first [[WButton]] containing the given text as visible text or in the button element's `title` and `aria-label` attributes.
+- `SeleniumWButtonWebElement findWButtonByText(String, boolean)` will find the first [[WButton]] containing the given text with the option to also hunt in the button element's `title` and `aria-label` attributes for the text.
+- `SeleniumWButtonWebElement findWButtonByText(String, boolean, int)` will find the `nth` [[WButton]] containing the given text with the option to also hunt in the button element's `title` and `aria-label` attributes for the text.
+
+`SeleniumWButtonWebElement` also provides a static method to access a CSS selector for WButtons, for use in `By.cssSelector()`:
+
+``` java
+SeleniumWComponentsWebDriver driver = getDriver();
+WebElement button = driver.findElement(By.cssSelector(
+  SeleniumWButtonWebElement.getCssSelector()));
+```
 
 ## Styling
 
