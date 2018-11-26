@@ -11,7 +11,7 @@
 If you need to debug an issue without switching to debug mode on the server there are various techniques to request debug versions of the theme.
 
 ### Debug Mode Cookie
-Available since version 1.5.14
+Available since version 1.5.15
 
 In your browser:
 
