@@ -1,8 +1,39 @@
+- [Debugging in Production](#debugging-in-production)
 - [Debugging using the WComponents JAVA examples](#debugging-using-the-wcomponents-java-examples)
   - [Using a locally built theme with the WComponent examples](#using-a-locally-built-theme-with-the-wcomponent-examples)
   - [Changing the default session timeout](#changing-the-default-session-timeout)
 - [Testing theme JavaScript](#testing-theme-javascript)
 - [Further information](#further-information)
+
+## Debugging in Production
+If you need to debug an issue without switching to debug mode on the server there are various techniques to request debug versions of the theme.
+
+### Debug Mode Cookie
+In your browser:
+
+1. Open dev tools
+2. Enable debug mode:
+
+```javascript
+// Enable for one day - nice touch on another person's machine in case you forget to clean up
+require(["wc/dom/cookie"], function(cookie) {
+    cookie.create("wcforcedebug", true, 1);
+})
+```
+
+```javascript
+// Enable indefinitely - useful on a dev machine
+require(["wc/dom/cookie"], function(cookie) {
+    cookie.create("wcforcedebug", true);
+})
+```
+3. Disable debug mode
+```javascript
+// Disable
+require(["wc/dom/cookie"], function(cookie) {
+    cookie.create("wcforcedebug", false);
+})
+```
 
 ## Debugging using the WComponents JAVA examples
 
