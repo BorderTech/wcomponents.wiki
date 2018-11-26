@@ -1,4 +1,6 @@
 - [Debugging in Production](#debugging-in-production)
+  - [Debug Mode Cookie](#debug-mode-cookie)
+  - [FiddlerScript](#fiddlerscript)
 - [Debugging using the WComponents JAVA examples](#debugging-using-the-wcomponents-java-examples)
   - [Using a locally built theme with the WComponent examples](#using-a-locally-built-theme-with-the-wcomponent-examples)
   - [Changing the default session timeout](#changing-the-default-session-timeout)
@@ -34,6 +36,42 @@ require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", false);
 })
 ```
+
+### FiddlerScript
+1. Install [Fiddler](http://www.telerik.com/fiddler)
+
+2. Install [Syntax-Highlighting Add-Ons](http://www.telerik.com/fiddler/add-ons)
+
+3. Open Fiddler and go to the "FiddlerScript" tab
+
+4. Find the section starting with `class Handlers` and add these two lines:
+
+```
+public static RulesOption("Debug WC")
+var m_debugWC: boolean = false;
+```
+
+5. Find the section starting with `static function OnBeforeRequest(oSession: Session)` and add this block:
+
+```
+if(m_debugWC) {
+    var wcScriptPaths = ["/theme/scripts/", "/wc_th/scripts/", "/theme_external/scripts/"];
+    for (var idx = 0; idx < wcScriptPaths.length; idx++) {
+        var wcScriptPath = wcScriptPaths[idx];
+        if (oSession.uriContains(wcScriptPath)) {
+            oSession["ui-backcolor"] = "Lavender";
+            oSession.PathAndQuery = oSession.PathAndQuery.replace(wcScriptPath, wcScriptPath.replace("scripts", "scripts_debug"));
+            FiddlerObject.StatusText="Rewrote URL to " +  oSession.PathAndQuery.replace(wcScriptPath, wcScriptPath.replace("scripts", "scripts_debug"));
+            break;
+        }
+    }
+}
+```
+
+6. Click "Save Script".
+
+You should now have a Debug WC option in your Fiddler Rules menu.
+Enable it, clear your browser cache and try again.
 
 ## Debugging using the WComponents JAVA examples
 
