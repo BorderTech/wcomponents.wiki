@@ -22,21 +22,30 @@ In your browser:
 // Enable for one day - nice touch on another person's machine in case you forget to clean up
 require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", true, 1);
-})
+});
+
+// native code would look something like this:
+// document.cookie = "wcforcedebug=true; expires=Tue, 27 Nov 2018 23:01:32 GMT; path=/";
 ```
 
 ```javascript
 // Enable indefinitely - useful on a dev machine
 require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", true);
-})
+});
+
+// native code would look like this:
+// document.cookie = "wcforcedebug=true; path=/"
 ```
 3. Disable debug mode
 ```javascript
 // Disable
 require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", false);
-})
+});
+
+// native code would look like this:
+// document.cookie = "wcforcedebug=false; path=/"
 ```
 
 ### FiddlerScript
