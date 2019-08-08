@@ -605,7 +605,7 @@ A WTable may be hidden on page load. When hidden the WTable is not available to 
 
 ## Error states
 
-A WTable is merely a container for other content. It cannot, in itself, be in an error state. It is sometimes required that a table indicate some kind of error message to users. In this case the table should have a validation scenario and be immediately followed by a WFieldErrorIndicator which may be used to output error messages resulting from this validation. This level of container-based validation is not currently catered for by [[client-side validation|Client side validation]].
+A WTable is merely a container for other content. It cannot, in itself, be in an error state. It is sometimes required that a table indicate some kind of error message to users. In this case the table should have a validation scenario and be immediately followed by a [[WFieldErrorIndicator]] which may be used to output error messages resulting from this validation. This level of container-based validation is not currently catered for by [[client-side validation|Client side validation]].
 
 ## Related Components
 
@@ -647,3 +647,4 @@ A WTable is merely a container for other content. It cannot, in itself, be in an
 [thead]: https://html.spec.whatwg.org/multipage/tables.html#the-thead-element
 [tr]: https://html.spec.whatwg.org/multipage/tables.html#the-tr-element
 [treegrid]: https://www.w3.org/TR/wai-aria/states_and_properties#treegrid
+
