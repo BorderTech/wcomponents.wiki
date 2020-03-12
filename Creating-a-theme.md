@@ -1,3 +1,5 @@
+This page is out of date and needs to be completely rewritten for versions of WComponents post 1.5.11. 
+***
 
 - [Introduction](#introduction)
   - [The POM](#the-pom)
