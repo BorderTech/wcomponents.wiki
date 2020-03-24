@@ -30,13 +30,13 @@ WComponents endeavors to provide first class support for automated testing. If y
 
 ## Selenium
 
-The Selenium testing framework is made up of a few separate utility classes that can be used indepedently, and a few JUnit convenience classes that tie everything together. Either option can be used depending on the application's needs.
+The Selenium testing framework is made up of a few separate utility classes that can be used independently, and a few JUnit convenience classes that tie everything together. Either option can be used depending on the application's needs.
 
 ### Quick Start
 
 #### Extending WComponentSeleniumTestCase
 
-Extending from `WComponentSeleniumTestCase` is the easiest way to write a Selenium test. The default contructor will use a `PhantomJSWebDriver` and will launch an LDE using the `PlainLauncher` configuration. All you need to do is call `getDriver();` to access the Selenium `WebDriver` which will be created, launched, cached and shutdown automatically.
+Extending from `WComponentSeleniumTestCase` is the easiest way to write a Selenium test. The default constructor will use a `FirefoxWebDriver` and will launch an LDE using the `PlainLauncher` configuration. All you need to do is call `getDriver();` to access the Selenium `WebDriver` which will be created, launched, cached and shutdown automatically.
 
 ```java
 public class MyText extends WComponentSeleniumTestCase {
@@ -150,7 +150,7 @@ There are a few JUnit specific classes that bring all the Selenium components to
 `WComponentSeleniumTestCase` is an abstract class for Selenium testing - extending this class is the easiest way to test WComponents with Selenium.
 
 ##### Constructors
-The parameterized constructors can be used to define a particular driver instance (e.g. PhantomJS or Chrome), and optionally a target URL (for an already running server).
+The parameterized constructors can be used to define a particular driver instance (e.g. Firefox or Chrome), and optionally a target URL (for an already running server).
 
 ##### Property Configuration
 The boolean property `bordertech.wcomponents.test.selenium.launchServer` is used to determine whether to launch a new LDE at start-up, while the String property `bordertech.wcomponents.test.selenium.serverUrl` can be used to point to an existing server.
