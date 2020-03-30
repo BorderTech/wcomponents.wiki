@@ -19,6 +19,9 @@ WComponents endeavors to provide first class support for automated testing. If y
   - [JUnit convenience classes](#junit-convenience-classes)
     - [WComponentSeleniumTestCase](#wcomponentseleniumtestcase)
     - [MultiBrowserRunner](#multibrowserrunner)
+  - [WebDriverManager](#webdrivermanager)
+    - [On-Prem Mirror](#webdrivermanager-configure-a-mirror)
+    - [HTTP Proxy](#webdrivermanager-configure-a-proxy)
 - [Other Tools](#other-tools)
   - [Page Ready](#page-ready)
     - [DOM](#dom)
@@ -161,6 +164,32 @@ The method `getDriver()` will create, launch and cache the configured driver aut
 #### MultiBrowserRunner
 
 `MultiBrowserRunner` is a custom JUnit test runner that will execute the test multiple times for each `WebDriver` defined in the property `bordertech.wcomponents.test.selenium.driverTypes`. The property `bordertech.wcomponents.test.selenium.runParallel` can be set to run the different driver tests in parallel. The `WebDriverCache` used by the `MultiBrowserRunner` will ensure thread-safe behaviour between threads.
+
+### WebDriverManager
+
+Since [v1.5.17](https://github.com/BorderTech/wcomponents/releases/tag/wcomponents-parent-1.5.17) WComponents uses WebDriverManager to automate the download, caching and configuration of Selenium WebDriver binaries. This greatly simplifies setup, however in corporate environments without a direct line of sight to the internet there is some configuration necessary. WebDriverManager supports configuration via its API, commandline arguments or environment variables, as described here: [https://github.com/bonigarcia/webdrivermanager](https://github.com/bonigarcia/webdrivermanager#configuration) The examples below show environment variable usage.
+
+Without a clear line of sight to the internet you will need to configure either a proxy or an on-prem webdriver mirror, discussed below.
+
+#### WebDriverManager Configure a Mirror
+
+Assuming your mirror is hosted on Nexus Repository Manager raw repositories you will need to configure minimum TWO options to get an on-prem mirror working:
+
+```
+WDM_CHROMEDRIVERMIRRORURL=http://nexus.example.com/service/rest/repository/browse/MY_RAW/chromedriver/
+WDM_VERSIONPROPERTIESURL=http://nexus.example.com/repository/MY_RAW/webdrivermanager/versions.properties
+```
+
+Note that `versions.properties` will need to be kept up to date.
+
+At the time of writing WebDriverManager can not handle Nexus mirrors, [but it shouldn't be long](https://github.com/bonigarcia/webdrivermanager/pull/452).
+
+#### WebDriverManager Configure a Proxy
+
+As an alternative to the use of a mirror, WebDriverManager can be configured to use an HTTP proxy including support for NTLM authentication. For example your proxy configuration may look like this: `domain\username:password@my.http.proxy:1234`
+
+More details found here: [https://github.com/bonigarcia/webdrivermanager](https://github.com/bonigarcia/webdrivermanager#configuration)
+
 
 ## Other Tools
 
