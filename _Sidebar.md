@@ -9,4 +9,4 @@
 - [[Testing]]
 
 <!-- external links -->
-[API Documentation]: http://bordertech.github.io/wcomponents/
+[API Documentation]: https://javadoc.io/doc/com.github.bordertech.wcomponents/wcomponents-core/
