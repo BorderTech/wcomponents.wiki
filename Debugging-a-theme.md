@@ -20,6 +20,7 @@ In your browser:
 
 ```javascript
 // Enable for one day - nice touch on another person's machine in case you forget to clean up
+// import("wc/dom/cookie.mjs").then(function({default: cookie}) {
 require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", true, 1);
 });
@@ -30,6 +31,7 @@ require(["wc/dom/cookie"], function(cookie) {
 
 ```javascript
 // Enable indefinitely - useful on a dev machine
+// import("wc/dom/cookie.mjs").then(function({default: cookie}) {
 require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", true);
 });
@@ -40,6 +42,7 @@ require(["wc/dom/cookie"], function(cookie) {
 3. Disable debug mode
 ```javascript
 // Disable
+// import("wc/dom/cookie.mjs").then(function({default: cookie}) {
 require(["wc/dom/cookie"], function(cookie) {
     cookie.create("wcforcedebug", false);
 });
